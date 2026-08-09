@@ -88,14 +88,16 @@ async fn main() {
     // deterministic frames, write a PNG, and exit. MONSTERHALL_CAPTURE_SCENE
     // picks which screen to photograph — without it the boot flow lands on the
     // main menu and every screen built since goes unseen.
-    if let Some(config) = capture::CaptureConfig::from_env("MONSTERHALL") {
-        game.seed_capture_scene(&config.scene);
-        capture::run_capture(&config, |_dt| {
-            clear_background(dark::BACKGROUND);
-            game.update();
-            game.draw();
-        })
-        .await;
+    if let Some(configs) = capture::CaptureConfig::all_from_env("MONSTERHALL") {
+        for config in configs {
+            game.seed_capture_scene(&config.scene);
+            capture::run_capture_once(&config, |_dt| {
+                clear_background(dark::BACKGROUND);
+                game.update();
+                game.draw();
+            })
+            .await;
+        }
         return;
     }
 
