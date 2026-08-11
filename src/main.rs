@@ -40,8 +40,10 @@ fn window_conf() -> Conf {
     // puts a full game window on the desktop for its whole duration.
     capture::headless::arm("MONSTERHALL");
 
-    let startup_config =
-        serde_json::from_str::<StartupConfig>(include_str!("../assets/data/config.json")).ok();
+    let startup_config = serde_json::from_str::<StartupConfig>(
+        macroquad_toolkit::include_json_str!("../assets/data/config.json"),
+    )
+    .ok();
     let title = startup_config
         .as_ref()
         .map(|config| config.title.clone())
