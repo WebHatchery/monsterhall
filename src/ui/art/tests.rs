@@ -1,4 +1,16 @@
-use super::{condition_tone, trailing_limbs, ConditionTone};
+use super::{condition_tone, portrait_variant_for_id, trailing_limbs, ConditionTone};
+
+#[test]
+fn portrait_variant_is_stable_for_a_companion_id() {
+    assert_eq!(
+        portrait_variant_for_id("monster_001"),
+        portrait_variant_for_id("monster_001")
+    );
+    let variants = (0..100)
+        .map(|index| portrait_variant_for_id(&format!("monster_{index:03}")))
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(variants.len(), 2);
+}
 
 /// The badges exist to answer "who needs resting", and they answered it the
 /// same way at 0 fatigue and at 88.

@@ -401,12 +401,18 @@ pub fn draw_species_portrait(
         Color::new(theme::BG_1.r, theme::BG_1.g, theme::BG_1.b, 0.94),
         accent,
     );
+    let use_boy_portrait = portrait_variant_for_id(&monster.id);
     let has_generated_portrait = with_ui_textures(|textures| {
         textures
             .portraits
             .iter()
-            .find(|(id, _)| *id == monster.species_id)
-            .map(|(_, texture)| {
+            .find(|(id, _, _)| *id == monster.species_id)
+            .map(|(_, girl_texture, boy_texture)| {
+                let texture = if use_boy_portrait {
+                    boy_texture
+                } else {
+                    girl_texture
+                };
                 draw_cover_texture(texture, x + 8.0, y + 8.0, w - 16.0, h - 16.0, WHITE);
                 true
             })
@@ -470,6 +476,12 @@ pub fn draw_species_portrait(
             );
         }
     }
+}
+
+/// Keeps the presentation variant stable across every screen and save/load cycle
+/// without changing gameplay state or species eligibility.
+pub(crate) fn portrait_variant_for_id(companion_id: &str) -> bool {
+    hash_str(companion_id) % 2 == 0
 }
 
 /// One of the four trailing limbs a lamia or golemkin portrait draws.

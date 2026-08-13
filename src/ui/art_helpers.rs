@@ -22,7 +22,7 @@ pub(super) struct UiTextures {
     pub(super) packroom_annex_job: Texture2D,
     pub(super) nursery_wing_job: Texture2D,
     pub(super) reception_hall_job: Texture2D,
-    pub(super) portraits: Vec<(&'static str, Texture2D)>,
+    pub(super) portraits: Vec<(&'static str, Texture2D, Texture2D)>,
     pub(super) icon_atlas: Texture2D,
 }
 
@@ -519,6 +519,12 @@ impl UiTextures {
                         ),
                         FilterMode::Linear,
                     ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/slime_companion_portrait_boy.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
                 ),
                 (
                     "residue_slime",
@@ -526,11 +532,21 @@ impl UiTextures {
                         include_bytes!("../../assets/images/portraits/residue_slime_portrait.png"),
                         FilterMode::Linear,
                     ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/residue_slime_portrait_boy.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
                 ),
                 (
                     "imp_runner",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/imp_runner_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                    embedded_texture(
+                        include_bytes!("../../assets/images/portraits/imp_runner_portrait_boy.png"),
                         FilterMode::Linear,
                     ),
                 ),
@@ -542,11 +558,23 @@ impl UiTextures {
                         ),
                         FilterMode::Linear,
                     ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/golemkin_warden_portrait_boy.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
                 ),
                 (
                     "harpy_lookout",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/harpy_lookout_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/harpy_lookout_portrait_boy.png"
+                        ),
                         FilterMode::Linear,
                     ),
                 ),
@@ -555,6 +583,12 @@ impl UiTextures {
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/lamia_routekeeper_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/lamia_routekeeper_portrait_boy.png"
                         ),
                         FilterMode::Linear,
                     ),
@@ -567,11 +601,23 @@ impl UiTextures {
                         ),
                         FilterMode::Linear,
                     ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/minotaur_porter_portrait_boy.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
                 ),
                 (
                     "moth_archivist",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/moth_archivist_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/moth_archivist_portrait_boy.png"
+                        ),
                         FilterMode::Linear,
                     ),
                 ),
@@ -581,12 +627,24 @@ impl UiTextures {
                         include_bytes!("../../assets/images/portraits/wyrm_registrar_portrait.png"),
                         FilterMode::Linear,
                     ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/wyrm_registrar_portrait_boy.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
                 ),
                 (
                     "gargoyle_stairwarden",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/gargoyle_stairwarden_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/gargoyle_stairwarden_portrait_boy.png"
                         ),
                         FilterMode::Linear,
                     ),
@@ -599,12 +657,24 @@ impl UiTextures {
                         ),
                         FilterMode::Linear,
                     ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/revenant_chorister_portrait_boy.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
                 ),
                 (
                     "salamander_corekeeper",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/salamander_corekeeper_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/salamander_corekeeper_portrait_boy.png"
                         ),
                         FilterMode::Linear,
                     ),

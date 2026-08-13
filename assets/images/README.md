@@ -33,9 +33,10 @@ The atlas currently includes 43 icons across resources, stats, conditions, assig
 
 ## Character portraits
 
-`portraits/` contains one authored portrait for each species in `assets/data/species.json`.
-The runtime matches the filename stem to the species ID and falls back to the procedural
-portrait when an unknown species is encountered.
+`portraits/` contains authored girl and boy portrait variants for each species in
+`assets/data/species.json`. The runtime matches the filename stem to the species ID,
+uses the companion ID to select a stable presentation variant, and falls back to the
+procedural portrait when unknown content is encountered.
 
 ## Guild and feature scenes
 
