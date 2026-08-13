@@ -401,6 +401,36 @@ pub fn draw_species_portrait(
         Color::new(theme::BG_1.r, theme::BG_1.g, theme::BG_1.b, 0.94),
         accent,
     );
+    let has_generated_portrait = with_ui_textures(|textures| {
+        textures
+            .portraits
+            .iter()
+            .find(|(id, _)| *id == monster.species_id)
+            .map(|(_, texture)| {
+                draw_cover_texture(texture, x + 8.0, y + 8.0, w - 16.0, h - 16.0, WHITE);
+                true
+            })
+            .unwrap_or(false)
+    });
+    if has_generated_portrait {
+        draw_rectangle(
+            x + 8.0,
+            y + h - 34.0,
+            w - 16.0,
+            26.0,
+            Color::new(0.03, 0.02, 0.04, 0.72),
+        );
+        draw_text_center(
+            &species_name,
+            x + 12.0,
+            y + h - 32.0,
+            w - 24.0,
+            22.0,
+            14.0,
+            theme::TEXT_STRONG,
+        );
+        return;
+    }
     for band in 0..6 {
         let t = band as f32 / 5.0;
         let band_color = mix(Color::new(0.12, 0.1, 0.14, 0.95), accent, t * 0.5);
@@ -517,6 +547,20 @@ pub fn draw_room_thumbnail(room: &GuildRoomData, x: f32, y: f32, w: f32, h: f32)
         Color::new(theme::PANEL_0.r, theme::PANEL_0.g, theme::PANEL_0.b, 0.92),
         accent,
     );
+    let has_generated_scene = with_ui_textures(|textures| {
+        let texture = match room.id.as_str() {
+            "common_room" => &textures.common_room_job,
+            "packroom_annex" => &textures.packroom_annex_job,
+            "nursery_wing" => &textures.nursery_wing_job,
+            "reception_hall" => &textures.reception_hall_job,
+            _ => return false,
+        };
+        draw_cover_texture(texture, x + 8.0, y + 8.0, w - 16.0, h - 16.0, WHITE);
+        true
+    });
+    if has_generated_scene {
+        return;
+    }
     draw_room_scene(&room.id, x + 8.0, y + 8.0, w - 16.0, h - 16.0, accent);
 }
 

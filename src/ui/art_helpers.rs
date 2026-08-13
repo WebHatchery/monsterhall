@@ -14,8 +14,15 @@ pub(super) struct UiTextures {
     pub(super) main_menu_backdrop: Texture2D,
     pub(super) town_backdrop: Texture2D,
     pub(super) town_overview_backdrop: Texture2D,
-    pub(super) chamber_backdrop: Texture2D,
-    pub(super) expedition_backdrop: Texture2D,
+    pub(super) hatchery_feature: Texture2D,
+    pub(super) contracts_feature: Texture2D,
+    pub(super) expedition_feature: Texture2D,
+    pub(super) day_results_feature: Texture2D,
+    pub(super) common_room_job: Texture2D,
+    pub(super) packroom_annex_job: Texture2D,
+    pub(super) nursery_wing_job: Texture2D,
+    pub(super) reception_hall_job: Texture2D,
+    pub(super) portraits: Vec<(&'static str, Texture2D)>,
     pub(super) icon_atlas: Texture2D,
 }
 
@@ -397,14 +404,14 @@ pub(super) fn draw_backdrop_texture(kind: BackdropKind, w: f32, h: f32) -> bool 
         let texture = match kind {
             BackdropKind::MainMenu => &textures.title_page_backdrop,
             BackdropKind::Opening => &textures.main_menu_backdrop,
-            BackdropKind::Chamber => &textures.chamber_backdrop,
-            BackdropKind::Expedition => &textures.expedition_backdrop,
+            BackdropKind::Chamber => &textures.hatchery_feature,
+            BackdropKind::Expedition => &textures.expedition_feature,
+            BackdropKind::GuestDesk => &textures.contracts_feature,
+            BackdropKind::Results => &textures.day_results_feature,
             BackdropKind::Town
             | BackdropKind::TownManagement
             | BackdropKind::GuildJobs
-            | BackdropKind::GuestDesk
             | BackdropKind::Profile
-            | BackdropKind::Results
             | BackdropKind::Settings => &textures.town_backdrop,
         };
         draw_cover_texture(texture, 0.0, 0.0, w, h, WHITE);
@@ -471,14 +478,138 @@ impl UiTextures {
                 include_bytes!("../../assets/images/backdrops/town_overview.png"),
                 FilterMode::Linear,
             ),
-            chamber_backdrop: embedded_texture(
-                include_bytes!("../../assets/images/backdrops/chamber.png"),
+            hatchery_feature: embedded_texture(
+                include_bytes!("../../assets/images/scenes/hatchery_feature.png"),
                 FilterMode::Linear,
             ),
-            expedition_backdrop: embedded_texture(
-                include_bytes!("../../assets/images/backdrops/expedition.png"),
+            contracts_feature: embedded_texture(
+                include_bytes!("../../assets/images/scenes/contracts_feature.png"),
                 FilterMode::Linear,
             ),
+            expedition_feature: embedded_texture(
+                include_bytes!("../../assets/images/scenes/expedition_feature.png"),
+                FilterMode::Linear,
+            ),
+            day_results_feature: embedded_texture(
+                include_bytes!("../../assets/images/scenes/day_results_feature.png"),
+                FilterMode::Linear,
+            ),
+            common_room_job: embedded_texture(
+                include_bytes!("../../assets/images/scenes/common_room_job.png"),
+                FilterMode::Linear,
+            ),
+            packroom_annex_job: embedded_texture(
+                include_bytes!("../../assets/images/scenes/packroom_annex_job.png"),
+                FilterMode::Linear,
+            ),
+            nursery_wing_job: embedded_texture(
+                include_bytes!("../../assets/images/scenes/nursery_wing_job.png"),
+                FilterMode::Linear,
+            ),
+            reception_hall_job: embedded_texture(
+                include_bytes!("../../assets/images/scenes/reception_hall_job.png"),
+                FilterMode::Linear,
+            ),
+            portraits: vec![
+                (
+                    "slime_companion",
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/slime_companion_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "residue_slime",
+                    embedded_texture(
+                        include_bytes!("../../assets/images/portraits/residue_slime_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "imp_runner",
+                    embedded_texture(
+                        include_bytes!("../../assets/images/portraits/imp_runner_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "golemkin_warden",
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/golemkin_warden_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "harpy_lookout",
+                    embedded_texture(
+                        include_bytes!("../../assets/images/portraits/harpy_lookout_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "lamia_routekeeper",
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/lamia_routekeeper_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "minotaur_porter",
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/minotaur_porter_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "moth_archivist",
+                    embedded_texture(
+                        include_bytes!("../../assets/images/portraits/moth_archivist_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "wyrm_registrar",
+                    embedded_texture(
+                        include_bytes!("../../assets/images/portraits/wyrm_registrar_portrait.png"),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "gargoyle_stairwarden",
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/gargoyle_stairwarden_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "revenant_chorister",
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/revenant_chorister_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                ),
+                (
+                    "salamander_corekeeper",
+                    embedded_texture(
+                        include_bytes!(
+                            "../../assets/images/portraits/salamander_corekeeper_portrait.png"
+                        ),
+                        FilterMode::Linear,
+                    ),
+                ),
+            ],
             icon_atlas: embedded_texture(
                 include_bytes!("../../assets/images/icons/ui_icon_atlas.png"),
                 FilterMode::Linear,

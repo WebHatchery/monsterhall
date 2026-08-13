@@ -30,3 +30,16 @@ The atlas currently includes 43 icons across resources, stats, conditions, assig
 - Backdrops should be drawn with a dark overlay or panel scrim so current text contrast remains stable.
 - Icons are transparent and should be drawn over dark UI surfaces. They assume the current Monsterhall palette from `src/ui/theme.rs`.
 - If individual icon PNGs are preferred later, export from the atlas using the JSON coordinates instead of redrawing them manually.
+
+## Character portraits
+
+`portraits/` contains one authored portrait for each species in `assets/data/species.json`.
+The runtime matches the filename stem to the species ID and falls back to the procedural
+portrait when an unknown species is encountered.
+
+## Guild and feature scenes
+
+`scenes/` contains wide plates for the four guild rooms (`*_job.png`) and feature screens
+(`hatchery_feature.png`, `contracts_feature.png`, `expedition_feature.png`, and
+`day_results_feature.png`). They are embedded through the same UI texture loader as the
+existing backdrops and are drawn with the current panel scrims for text contrast.
