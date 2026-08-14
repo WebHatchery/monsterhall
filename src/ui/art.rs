@@ -419,22 +419,6 @@ pub fn draw_species_portrait(
             .unwrap_or(false)
     });
     if has_generated_portrait {
-        draw_rectangle(
-            x + 8.0,
-            y + h - 34.0,
-            w - 16.0,
-            26.0,
-            Color::new(0.03, 0.02, 0.04, 0.72),
-        );
-        draw_text_center(
-            &species_name,
-            x + 12.0,
-            y + h - 32.0,
-            w - 24.0,
-            22.0,
-            14.0,
-            theme::TEXT_STRONG,
-        );
         return;
     }
     for band in 0..6 {
