@@ -1,4 +1,6 @@
 //! Opening steps, debt milestones, patrons, contracts, and name pools.
+use std::collections::HashSet;
+
 use super::IdIndex;
 use super::{
     companion_skill_progression_is_empty, validate_reference_list,
@@ -175,6 +177,13 @@ impl GameData {
             species_ids,
             ..
         } = ids;
+        let deepest_floor = self
+            .floors
+            .floors
+            .iter()
+            .map(|floor| floor.depth)
+            .max()
+            .unwrap_or_default();
         for request in &self.contracts.requests {
             if request.name.trim().is_empty() {
                 return Err(format!("contract '{}' must contain a name.", request.id));
@@ -213,6 +222,12 @@ impl GameData {
                 return Err(format!(
                     "contract '{}' must define a positive deadline_days.",
                     request.id
+                ));
+            }
+            if request.minimum_surveyed_depth > deepest_floor {
+                return Err(format!(
+                    "contract '{}'.minimum_surveyed_depth is {}, deeper than the authored tower at {}.",
+                    request.id, request.minimum_surveyed_depth, deepest_floor
                 ));
             }
             // A contract may only ask for a skill some guild room actually
@@ -257,6 +272,7 @@ impl GameData {
                 ));
             }
         }
+        self.validate_contract_follow_ups()?;
 
         if self.story_events.first_client_skill_gains.hospitality == 0
             && self.story_events.first_client_skill_gains.scouting == 0
@@ -279,6 +295,33 @@ impl GameData {
             );
         }
         validate_story_event_text_fields(&self.story_events)?;
+        Ok(())
+    }
+
+    fn validate_contract_follow_ups(&self) -> Result<(), String> {
+        for request in &self.contracts.requests {
+            let mut seen = HashSet::new();
+            let mut cursor = request;
+            while let Some(follow_up_id) = cursor.follow_up_request_id.as_deref() {
+                if !seen.insert(cursor.id.as_str()) {
+                    return Err(format!(
+                        "contract '{}' belongs to a follow-up cycle; completed clients must eventually leave the desk.",
+                        request.id
+                    ));
+                }
+                cursor = self
+                    .contracts
+                    .requests
+                    .iter()
+                    .find(|candidate| candidate.id == follow_up_id)
+                    .ok_or_else(|| {
+                        format!(
+                            "contract '{}' references unknown follow_up_request_id '{}'.",
+                            cursor.id, follow_up_id
+                        )
+                    })?;
+            }
+        }
         Ok(())
     }
 
@@ -308,3 +351,6 @@ impl GameData {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests;

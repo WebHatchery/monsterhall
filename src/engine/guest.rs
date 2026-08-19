@@ -566,10 +566,22 @@ fn price_contract_request(data: &GameData, game_state: &GameState, request: &mut
         })
         .max()
         .unwrap_or(0);
+    let progression_premium_pct = data
+        .contracts
+        .requests
+        .iter()
+        .find(|template| template.id == request.template_id)
+        .map(contract_progression_premium_pct)
+        .unwrap_or(100);
+    let market_maturity_pct = contract_market_maturity_pct(best_shift_gold);
     let market_quote = u64::from(best_shift_gold)
         .saturating_mul(u64::from(
             data.config.day_cycle.contract_income_multiplier_pct,
         ))
+        .saturating_mul(u64::from(progression_premium_pct))
+        .saturating_mul(u64::from(market_maturity_pct))
+        .div_ceil(100)
+        .div_ceil(100)
         .div_ceil(100);
     request.reward.gold = request
         .reward
@@ -581,6 +593,25 @@ fn price_contract_request(data: &GameData, game_state: &GameState, request: &mut
     request.penalty_gold = request
         .penalty_gold
         .max(u32::try_from(market_penalty).unwrap_or(u32::MAX));
+}
+
+/// Deep clients are paying for a capability the hall had to earn, not merely
+/// buying another ordinary room shift. The two progression gates each add one
+/// percentage point, capped independently so future content cannot turn a gate
+/// typo into an unbounded payout. Ungated contracts stay exactly at 100%.
+fn contract_progression_premium_pct(template: &ContractData) -> u32 {
+    100u32
+        .saturating_add(template.minimum_reputation.min(30))
+        .saturating_add(template.minimum_surveyed_depth.min(30))
+}
+
+/// Mature rooms compound rank, skills, buildings, and reputation faster than
+/// the authored contract pool changes. A late client adds up to ten percent to
+/// the displaced-shift quote, but the first 250 gold and every starter booking
+/// remain untouched. This keeps contracts competitive without front-loading
+/// enough money to shortcut the building economy.
+fn contract_market_maturity_pct(best_shift_gold: u32) -> u32 {
+    100u32.saturating_add(best_shift_gold.saturating_sub(250).div_ceil(250).min(10))
 }
 
 fn request_candidates<'a>(
@@ -600,12 +631,14 @@ fn request_candidates<'a>(
         .collect()
 }
 
-fn request_template_available(
+pub(crate) fn request_template_available(
     data: &GameData,
     game_state: &GameState,
     template: &crate::data::ContractData,
 ) -> bool {
     (!template.is_special || game_state.current_day >= 3)
+        && guild_reputation(game_state) >= template.minimum_reputation
+        && deepest_surveyed_depth(data, game_state) >= template.minimum_surveyed_depth
         && game_state
             .town
             .unlocked_room_ids
@@ -639,6 +672,37 @@ fn request_template_available(
             .archetypes
             .iter()
             .any(|archetype| archetype.id == template.archetype_id)
+}
+
+/// One established companion can vouch for a young hall. Averaging reputation
+/// across the roster made hatching a new rank-one companion hide elite work the
+/// guild had already earned, while summing it let a crowd of unknown recruits
+/// impersonate a famous specialist.
+fn guild_reputation(game_state: &GameState) -> u32 {
+    game_state
+        .monsters
+        .iter()
+        .map(|monster| monster.reputation.max(0) as u32)
+        .max()
+        .unwrap_or_default()
+}
+
+/// Only a successful expedition records survey notes, so this is deeper than
+/// an unlocked map pin: it is the lowest place the guild can prove it reached.
+fn deepest_surveyed_depth(data: &GameData, game_state: &GameState) -> u32 {
+    data.floors
+        .floors
+        .iter()
+        .filter(|floor| {
+            game_state
+                .town
+                .floor_surveys
+                .iter()
+                .any(|survey| survey.floor_id == floor.id && survey.surveys > 0)
+        })
+        .map(|floor| floor.depth)
+        .max()
+        .unwrap_or_default()
 }
 
 fn room_name_by_id(data: &GameData, room_id: &str) -> String {

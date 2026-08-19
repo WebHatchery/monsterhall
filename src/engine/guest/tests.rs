@@ -1,9 +1,91 @@
 use super::*;
 use crate::data::test_game_data;
 use crate::state::{
-    CompanionSkillState, CompanionWorkHistoryState, GameState, OpeningChapterStep, PlayerTownState,
-    ResourcesState, StoryProgressState,
+    CompanionSkillState, CompanionWorkHistoryState, FloorSurveyState, GameState,
+    OpeningChapterStep, PlayerTownState, ResourcesState, StoryProgressState,
 };
+
+#[test]
+fn elite_requests_wait_for_both_a_proven_route_and_a_known_companion() {
+    let data = test_game_data();
+    let shallow = data
+        .floors
+        .floors
+        .iter()
+        .find(|floor| floor.depth == 10)
+        .expect("shipped tower reaches depth ten");
+    let required = data
+        .floors
+        .floors
+        .iter()
+        .find(|floor| floor.depth == 12)
+        .expect("shipped tower reaches depth twelve");
+    let mut template = data.contracts.requests[0].clone();
+    template.required_species_ids.clear();
+    template.minimum_reputation = 8;
+    template.minimum_surveyed_depth = 12;
+
+    let mut game_state = GameState {
+        current_day: 20,
+        town: PlayerTownState {
+            unlocked_room_ids: vec![template.requested_room_id.clone()],
+            patron_tiers: vec![template
+                .patron_tier_id
+                .clone()
+                .expect("test contract has a patron tier")],
+            floor_surveys: vec![FloorSurveyState {
+                floor_id: shallow.id.clone(),
+                surveys: 3,
+            }],
+            ..PlayerTownState::default()
+        },
+        monsters: vec![CompanionState {
+            id: "monster_001".to_owned(),
+            species_id: "slime_companion".to_owned(),
+            name: "Mira".to_owned(),
+            reputation: 7,
+            ..CompanionState::default()
+        }],
+        ..GameState::default()
+    };
+
+    assert!(!request_template_available(&data, &game_state, &template));
+    game_state.monsters[0].reputation = 8;
+    assert!(!request_template_available(&data, &game_state, &template));
+    game_state.town.floor_surveys.push(FloorSurveyState {
+        floor_id: required.id.clone(),
+        surveys: 1,
+    });
+    assert!(request_template_available(&data, &game_state, &template));
+}
+
+#[test]
+fn only_progression_gated_requests_receive_the_frontier_fee_premium() {
+    let data = test_game_data();
+    let starter = data
+        .contracts
+        .requests
+        .iter()
+        .find(|request| request.id == "starter_slime_bedding")
+        .expect("starter request exists");
+    let deep = data
+        .contracts
+        .requests
+        .iter()
+        .find(|request| request.id == "deep_concordat")
+        .expect("deep request exists");
+
+    assert_eq!(contract_progression_premium_pct(starter), 100);
+    assert_eq!(contract_progression_premium_pct(deep), 135);
+}
+
+#[test]
+fn mature_market_premium_leaves_early_bookings_alone_and_stops_at_ten_percent() {
+    assert_eq!(contract_market_maturity_pct(250), 100);
+    assert_eq!(contract_market_maturity_pct(251), 101);
+    assert_eq!(contract_market_maturity_pct(2_750), 110);
+    assert_eq!(contract_market_maturity_pct(u32::MAX), 110);
+}
 
 #[test]
 fn a_contract_is_quoted_against_the_shift_it_displaces() {

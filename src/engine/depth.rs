@@ -312,6 +312,9 @@ pub(crate) fn contract_follow_up_request(
         .requests
         .iter()
         .find(|template| template.id == follow_up_id)?;
+    if !super::guest::request_template_available(data, game_state, template) {
+        return None;
+    }
     Some(request_from_template(
         data,
         game_state,

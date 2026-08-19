@@ -774,6 +774,494 @@
       "patron_tier_id": "frontier_factions",
       "preparation_quality_required": 60,
       "preparation_quality_bonus": 10
+    },
+    {
+      "id": "fractured_route_commission",
+      "name": "Fractured Route Commission",
+      "description": "A survey captain has three maps of the sealed archive and none agree. She wants a mirror drake to compare the reflections the paper forgot and produce one route her party can survive.",
+      "category": "route_planning",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 10,
+      "minimum_surveyed_depth": 16,
+      "archetype_id": "caravan_captain",
+      "requested_room_id": "common_room",
+      "required_species_ids": ["mirror_drake_cartographer"],
+      "minimum_quality_rank": 3,
+      "required_skill_thresholds": {
+        "scouting": 3,
+        "navigation": 4,
+        "arcana": 2
+      },
+      "required_work_history_thresholds": {
+        "scouting_runs": 2,
+        "hospitality_jobs": 1,
+        "contracts_completed": 1
+      },
+      "reward": {
+        "gold": 190,
+        "tower_materials": 18,
+        "eggs": 0,
+        "relics": 1,
+        "arcane_residue": 24
+      },
+      "penalty_gold": 55,
+      "deadline_days": 6,
+      "preparation_quality_required": 34,
+      "preparation_quality_bonus": 6,
+      "is_special": false,
+      "preferred_trait_ids": ["prismatic_memory", "meticulous"],
+      "preferred_role": "versatile",
+      "follow_up_request_id": "impossible_angle_charter",
+      "partial_success_score": 42,
+      "reputation_reward": 4
+    },
+    {
+      "id": "impossible_angle_charter",
+      "name": "Impossible Angle Charter",
+      "description": "The corrected map worked until the corridor looked back. The same captain now needs a cartographer who can hold an impossible angle in memory while the rest of the party walks through it.",
+      "category": "route_planning",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 10,
+      "minimum_surveyed_depth": 16,
+      "archetype_id": "caravan_captain",
+      "requested_room_id": "common_room",
+      "required_species_ids": ["mirror_drake_cartographer"],
+      "minimum_quality_rank": 4,
+      "required_skill_thresholds": {
+        "scouting": 4,
+        "navigation": 6,
+        "arcana": 3,
+        "charm": 2
+      },
+      "required_work_history_thresholds": {
+        "scouting_runs": 3,
+        "hospitality_jobs": 2,
+        "contracts_completed": 2
+      },
+      "reward": {
+        "gold": 250,
+        "tower_materials": 24,
+        "eggs": 0,
+        "relics": 2,
+        "arcane_residue": 32
+      },
+      "penalty_gold": 72,
+      "deadline_days": 6,
+      "preparation_quality_required": 46,
+      "preparation_quality_bonus": 8,
+      "is_special": false,
+      "preferred_trait_ids": ["prismatic_memory", "meticulous"],
+      "preferred_role": "versatile",
+      "follow_up_request_id": "post_core_atlas",
+      "partial_success_score": 50,
+      "reputation_reward": 5
+    },
+    {
+      "id": "post_core_atlas",
+      "name": "Atlas of the Stair Below",
+      "description": "The factions are ready to admit the core was a landing, not a bottom. They are commissioning the first official atlas of the stair beneath it, signed by the monster who proved it exists.",
+      "category": "route_planning",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 10,
+      "minimum_surveyed_depth": 16,
+      "archetype_id": "tower_scholar",
+      "requested_room_id": "common_room",
+      "required_species_ids": ["mirror_drake_cartographer"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "scouting": 5,
+        "navigation": 8,
+        "arcana": 5,
+        "charm": 3
+      },
+      "required_work_history_thresholds": {
+        "scouting_runs": 5,
+        "hospitality_jobs": 3,
+        "contracts_completed": 3
+      },
+      "reward": {
+        "gold": 340,
+        "tower_materials": 32,
+        "eggs": 0,
+        "relics": 3,
+        "arcane_residue": 44
+      },
+      "penalty_gold": 98,
+      "deadline_days": 7,
+      "preparation_quality_required": 62,
+      "preparation_quality_bonus": 10,
+      "is_special": true,
+      "preferred_trait_ids": ["prismatic_memory", "meticulous"],
+      "preferred_role": "versatile",
+      "partial_success_score": 60,
+      "reputation_reward": 7
+    },
+    {
+      "id": "delver_convalescence",
+      "name": "Delver Convalescence",
+      "description": "A battered party refuses the town chirurgeon after what happened below the broodpens. They will accept treatment from a mycelial apothecary whose remedies can feel where the damage is hiding.",
+      "category": "recovery_service",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 8,
+      "minimum_surveyed_depth": 14,
+      "archetype_id": "curious_local",
+      "requested_room_id": "packroom_annex",
+      "required_species_ids": ["mycelial_apothecary"],
+      "minimum_quality_rank": 3,
+      "required_skill_thresholds": {
+        "recovery": 4,
+        "crafting": 3,
+        "hospitality": 2
+      },
+      "required_work_history_thresholds": {
+        "craft_jobs": 2,
+        "recovery_shifts": 2,
+        "contracts_completed": 1
+      },
+      "reward": {
+        "gold": 175,
+        "tower_materials": 12,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 28
+      },
+      "penalty_gold": 48,
+      "deadline_days": 5,
+      "preparation_quality_required": 30,
+      "preparation_quality_bonus": 6,
+      "is_special": false,
+      "preferred_trait_ids": ["sporewise", "calming_presence"],
+      "preferred_role": "comfort",
+      "follow_up_request_id": "living_antidote_trial",
+      "partial_success_score": 40,
+      "reputation_reward": 4
+    },
+    {
+      "id": "living_antidote_trial",
+      "name": "Living Antidote Trial",
+      "description": "The recovered delvers brought back a poison that changes after bottling. Their apothecary wants a living culture prepared, observed, and taught to change faster.",
+      "category": "recovery_service",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 8,
+      "minimum_surveyed_depth": 14,
+      "archetype_id": "tower_scholar",
+      "requested_room_id": "packroom_annex",
+      "required_species_ids": ["mycelial_apothecary"],
+      "minimum_quality_rank": 4,
+      "required_skill_thresholds": {
+        "recovery": 6,
+        "crafting": 5,
+        "arcana": 4
+      },
+      "required_work_history_thresholds": {
+        "craft_jobs": 3,
+        "recovery_shifts": 3,
+        "contracts_completed": 2
+      },
+      "reward": {
+        "gold": 245,
+        "tower_materials": 18,
+        "eggs": 0,
+        "relics": 1,
+        "arcane_residue": 38
+      },
+      "penalty_gold": 70,
+      "deadline_days": 6,
+      "preparation_quality_required": 44,
+      "preparation_quality_bonus": 8,
+      "is_special": true,
+      "preferred_trait_ids": ["sporewise", "calming_presence"],
+      "preferred_role": "comfort",
+      "follow_up_request_id": "underworks_hospice",
+      "partial_success_score": 50,
+      "reputation_reward": 5
+    },
+    {
+      "id": "underworks_hospice",
+      "name": "Underworks Field Hospice",
+      "description": "The frontier factions are opening a recovery station beneath the core. They need an apothecary who can keep remedies alive where ordinary bandages mildew in an hour.",
+      "category": "recovery_service",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 8,
+      "minimum_surveyed_depth": 14,
+      "archetype_id": "caravan_captain",
+      "requested_room_id": "packroom_annex",
+      "required_species_ids": ["mycelial_apothecary"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "recovery": 8,
+        "crafting": 6,
+        "hospitality": 4,
+        "arcana": 5
+      },
+      "required_work_history_thresholds": {
+        "craft_jobs": 5,
+        "recovery_shifts": 5,
+        "contracts_completed": 3
+      },
+      "reward": {
+        "gold": 330,
+        "tower_materials": 24,
+        "eggs": 0,
+        "relics": 2,
+        "arcane_residue": 50
+      },
+      "penalty_gold": 94,
+      "deadline_days": 7,
+      "preparation_quality_required": 60,
+      "preparation_quality_bonus": 10,
+      "is_special": true,
+      "preferred_trait_ids": ["sporewise", "calming_presence"],
+      "preferred_role": "comfort",
+      "partial_success_score": 60,
+      "reputation_reward": 7
+    },
+    {
+      "id": "foundation_resonance_audit",
+      "name": "Foundation Resonance Audit",
+      "description": "A caravan lost two pack frames to a crack nobody heard open. Its captain wants a bellkeeper to listen through the guild's route plan before another load goes down.",
+      "category": "hazard_handling",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 12,
+      "minimum_surveyed_depth": 18,
+      "archetype_id": "caravan_captain",
+      "requested_room_id": "reception_hall",
+      "required_species_ids": ["abyssal_bellkeeper"],
+      "minimum_quality_rank": 3,
+      "required_skill_thresholds": {
+        "guarding": 4,
+        "navigation": 3,
+        "strength": 4,
+        "recovery": 2
+      },
+      "required_work_history_thresholds": {
+        "guard_duties": 2,
+        "scouting_runs": 1,
+        "recovery_shifts": 1
+      },
+      "reward": {
+        "gold": 205,
+        "tower_materials": 22,
+        "eggs": 0,
+        "relics": 1,
+        "arcane_residue": 22
+      },
+      "penalty_gold": 58,
+      "deadline_days": 5,
+      "preparation_quality_required": 36,
+      "preparation_quality_bonus": 7,
+      "is_special": false,
+      "preferred_trait_ids": ["resonant_guard", "resilient"],
+      "preferred_role": "delver",
+      "follow_up_request_id": "silent_stair_escort",
+      "partial_success_score": 44,
+      "reputation_reward": 4
+    },
+    {
+      "id": "silent_stair_escort",
+      "name": "Silent Stair Escort",
+      "description": "The audited route is sound, which makes the new silence worse. The captain will descend only behind a bellkeeper who can hear danger without waiting for the stone to speak aloud.",
+      "category": "escort_preparation",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 12,
+      "minimum_surveyed_depth": 18,
+      "archetype_id": "caravan_captain",
+      "requested_room_id": "reception_hall",
+      "required_species_ids": ["abyssal_bellkeeper"],
+      "minimum_quality_rank": 4,
+      "required_skill_thresholds": {
+        "guarding": 6,
+        "navigation": 5,
+        "strength": 6,
+        "recovery": 3
+      },
+      "required_work_history_thresholds": {
+        "guard_duties": 4,
+        "scouting_runs": 2,
+        "recovery_shifts": 2,
+        "contracts_completed": 1
+      },
+      "reward": {
+        "gold": 275,
+        "tower_materials": 28,
+        "eggs": 0,
+        "relics": 2,
+        "arcane_residue": 30
+      },
+      "penalty_gold": 80,
+      "deadline_days": 6,
+      "preparation_quality_required": 50,
+      "preparation_quality_bonus": 9,
+      "is_special": false,
+      "preferred_trait_ids": ["resonant_guard", "resilient"],
+      "preferred_role": "delver",
+      "follow_up_request_id": "core_below_vigil",
+      "partial_success_score": 53,
+      "reputation_reward": 6
+    },
+    {
+      "id": "core_below_vigil",
+      "name": "Vigil Beneath the Core",
+      "description": "Something below the core has begun answering the tower's bells. The scholars need a bellkeeper to hold the answering note while they decide whether it is a warning or an invitation.",
+      "category": "hazard_handling",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 12,
+      "minimum_surveyed_depth": 18,
+      "archetype_id": "tower_scholar",
+      "requested_room_id": "reception_hall",
+      "required_species_ids": ["abyssal_bellkeeper"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "guarding": 8,
+        "navigation": 6,
+        "strength": 7,
+        "recovery": 5,
+        "arcana": 4
+      },
+      "required_work_history_thresholds": {
+        "guard_duties": 6,
+        "scouting_runs": 3,
+        "recovery_shifts": 3,
+        "contracts_completed": 2
+      },
+      "reward": {
+        "gold": 360,
+        "tower_materials": 36,
+        "eggs": 0,
+        "relics": 3,
+        "arcane_residue": 46
+      },
+      "penalty_gold": 105,
+      "deadline_days": 7,
+      "preparation_quality_required": 68,
+      "preparation_quality_bonus": 11,
+      "is_special": true,
+      "preferred_trait_ids": ["resonant_guard", "resilient"],
+      "preferred_role": "delver",
+      "partial_success_score": 64,
+      "reputation_reward": 8
+    },
+    {
+      "id": "ward_thread_arbitration",
+      "name": "Ward-Thread Arbitration",
+      "description": "Two sponsors each claim the same sealed route, and both contracts are tied into the ward. A threadseer must separate ownership from magic without snapping either agreement.",
+      "category": "ward_mediation",
+      "patron_tier_id": "guild_sponsors",
+      "minimum_reputation": 15,
+      "minimum_surveyed_depth": 20,
+      "archetype_id": "tower_scholar",
+      "requested_room_id": "nursery_wing",
+      "required_species_ids": ["threadseer_weaver"],
+      "minimum_quality_rank": 3,
+      "required_skill_thresholds": {
+        "bargaining": 4,
+        "arcana": 4,
+        "hospitality": 3,
+        "charm": 4
+      },
+      "required_work_history_thresholds": {
+        "hospitality_jobs": 2,
+        "contracts_completed": 2,
+        "hatchery_assists": 1
+      },
+      "reward": {
+        "gold": 220,
+        "tower_materials": 10,
+        "eggs": 0,
+        "relics": 1,
+        "arcane_residue": 30
+      },
+      "penalty_gold": 62,
+      "deadline_days": 5,
+      "preparation_quality_required": 38,
+      "preparation_quality_bonus": 7,
+      "is_special": true,
+      "preferred_trait_ids": ["tension_reader", "graceful"],
+      "preferred_role": "performer",
+      "follow_up_request_id": "snapped_treaty_repair",
+      "partial_success_score": 46,
+      "reputation_reward": 5
+    },
+    {
+      "id": "snapped_treaty_repair",
+      "name": "Snapped Treaty Repair",
+      "description": "The route is divided, but one sponsor cut her thread in anger and the ward cut back. The treaty must be rewoven around a promise neither side can quietly escape.",
+      "category": "ward_mediation",
+      "patron_tier_id": "guild_sponsors",
+      "minimum_reputation": 15,
+      "minimum_surveyed_depth": 20,
+      "archetype_id": "tower_scholar",
+      "requested_room_id": "nursery_wing",
+      "required_species_ids": ["threadseer_weaver"],
+      "minimum_quality_rank": 4,
+      "required_skill_thresholds": {
+        "bargaining": 6,
+        "arcana": 6,
+        "hospitality": 4,
+        "charm": 6
+      },
+      "required_work_history_thresholds": {
+        "hospitality_jobs": 4,
+        "contracts_completed": 3,
+        "hatchery_assists": 2
+      },
+      "reward": {
+        "gold": 290,
+        "tower_materials": 14,
+        "eggs": 0,
+        "relics": 2,
+        "arcane_residue": 40
+      },
+      "penalty_gold": 84,
+      "deadline_days": 6,
+      "preparation_quality_required": 52,
+      "preparation_quality_bonus": 9,
+      "is_special": true,
+      "preferred_trait_ids": ["tension_reader", "graceful"],
+      "preferred_role": "performer",
+      "follow_up_request_id": "deep_concordat",
+      "partial_success_score": 55,
+      "reputation_reward": 6
+    },
+    {
+      "id": "deep_concordat",
+      "name": "The Deep Concordat",
+      "description": "Every faction with a claim below the core has brought one thread. The guild needs a weaver to bind them into a charter strong enough to survive ambition, fear, and whatever is pulling from beneath.",
+      "category": "ward_mediation",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 15,
+      "minimum_surveyed_depth": 20,
+      "archetype_id": "tower_scholar",
+      "requested_room_id": "nursery_wing",
+      "required_species_ids": ["threadseer_weaver"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "bargaining": 8,
+        "arcana": 8,
+        "hospitality": 6,
+        "charm": 7
+      },
+      "required_work_history_thresholds": {
+        "hospitality_jobs": 6,
+        "contracts_completed": 5,
+        "hatchery_assists": 3
+      },
+      "reward": {
+        "gold": 390,
+        "tower_materials": 20,
+        "eggs": 0,
+        "relics": 4,
+        "arcane_residue": 54
+      },
+      "penalty_gold": 112,
+      "deadline_days": 7,
+      "preparation_quality_required": 72,
+      "preparation_quality_bonus": 12,
+      "is_special": true,
+      "preferred_trait_ids": ["tension_reader", "graceful"],
+      "preferred_role": "performer",
+      "partial_success_score": 66,
+      "reputation_reward": 9
     }
   ]
 }

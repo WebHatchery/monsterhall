@@ -300,6 +300,15 @@ pub struct ContractData {
     pub category: String,
     #[serde(default)]
     pub patron_tier_id: Option<String>,
+    /// Highest reputation held by any one companion before this client trusts
+    /// the hall with the request. Reputation belongs to companions in saved
+    /// state, so the best-known member stands as the guild's reference.
+    #[serde(default)]
+    pub minimum_reputation: u32,
+    /// Deepest successfully surveyed floor the guild must have brought notes
+    /// home from before this request can enter the contract pool.
+    #[serde(default)]
+    pub minimum_surveyed_depth: u32,
     pub archetype_id: String,
     pub requested_room_id: String,
     pub required_species_ids: Vec<String>,
