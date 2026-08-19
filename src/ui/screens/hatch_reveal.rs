@@ -26,13 +26,11 @@ pub fn draw_hatch_reveal(
     last_error: Option<&str>,
 ) -> Option<UiAction> {
     draw_backdrop(BackdropKind::Chamber);
-    if let Some(action) = draw_top_utility_bar("Settings") {
+    let ui = &data.ui_text.hatch_reveal;
+    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.settings_button) {
         return Some(action);
     }
-    draw_screen_header(
-        "Hatchery Reveal",
-        "Watch the egg open and confirm the companion joining the roster.",
-    );
+    draw_screen_header(&ui.title, &ui.subtitle);
 
     let now = get_time();
     let elapsed = hatch_state.elapsed_seconds(now);
@@ -45,7 +43,7 @@ pub fn draw_hatch_reveal(
         .find(|entry| entry.id == hatch_state.monster_id);
     let monster_name = monster
         .map(|entry| entry.name.as_str())
-        .unwrap_or("The new companion");
+        .unwrap_or(&ui.fallback_monster_name);
 
     let panel_x = layout::OUTER_MARGIN;
     let compact_height = screen_height() < 560.0;
@@ -57,13 +55,13 @@ pub fn draw_hatch_reveal(
         panel_y,
         panel_w,
         panel_h,
-        Some("Hatchery reveal"),
+        Some(&ui.panel_title),
         PanelTier::Primary,
         true,
     );
 
     draw_heading_in_box(
-        &stage_title(elapsed, monster_name),
+        &stage_title(data, elapsed, monster_name),
         panel_x + 28.0,
         panel_y + 34.0,
         panel_w - 56.0,
@@ -71,7 +69,7 @@ pub fn draw_hatch_reveal(
         if compact_height { 28.0 } else { 31.0 },
     );
     draw_body_text_in_box(
-        &stage_body(elapsed, monster_name),
+        &stage_body(data, elapsed, monster_name),
         panel_x + 42.0,
         panel_y + if compact_height { 70.0 } else { 80.0 },
         panel_w - 84.0,
@@ -127,11 +125,17 @@ pub fn draw_hatch_reveal(
     }
 
     if is_complete {
-        if primary_button(panel_x + panel_w - 252.0, button_y, 220.0, 44.0, "Continue") {
+        if primary_button(
+            panel_x + panel_w - 252.0,
+            button_y,
+            220.0,
+            44.0,
+            &ui.continue_button,
+        ) {
             return Some(UiAction::ContinueAfterHatch);
         }
         draw_body_text(
-            "Press Enter or Space to continue",
+            &ui.continue_hint,
             panel_x + 36.0,
             button_y + 28.0,
             16.0,
@@ -139,7 +143,7 @@ pub fn draw_hatch_reveal(
         );
     } else {
         draw_body_text_in_box(
-            "Stabilizing hatchery output...",
+            &ui.stabilizing_message,
             panel_x + 36.0,
             button_y + 8.0,
             panel_w - 72.0,
@@ -162,23 +166,31 @@ pub fn draw_hatch_reveal(
     None
 }
 
-fn stage_title(elapsed: f32, monster_name: &str) -> String {
+fn stage_title(data: &GameData, elapsed: f32, monster_name: &str) -> String {
+    let ui = &data.ui_text.hatch_reveal;
     if elapsed < 0.7 {
-        "Egg hatching".to_owned()
+        ui.stage_hatching_title.clone()
     } else if elapsed < 1.45 {
-        "Shell fracture".to_owned()
+        ui.stage_fracture_title.clone()
     } else {
-        format!("{monster_name} emerged")
+        crate::ui::view_models::fill_template(
+            &ui.stage_emerged_template,
+            &[("{name}", monster_name.to_owned())],
+        )
     }
 }
 
-fn stage_body(elapsed: f32, monster_name: &str) -> String {
+fn stage_body(data: &GameData, elapsed: f32, monster_name: &str) -> String {
+    let ui = &data.ui_text.hatch_reveal;
     if elapsed < 0.7 {
-        "The hatchery egg shivers as heat and arcane residue collect beneath the shell.".to_owned()
+        ui.stage_hatching_body.clone()
     } else if elapsed < 1.45 {
-        "Hairline cracks split across the shell and a bright pulse leaks through.".to_owned()
+        ui.stage_fracture_body.clone()
     } else {
-        format!("{monster_name} is now registered to the keep roster.")
+        crate::ui::view_models::fill_template(
+            &ui.stage_emerged_body_template,
+            &[("{name}", monster_name.to_owned())],
+        )
     }
 }
 
@@ -305,7 +317,7 @@ fn draw_emergence_portrait(
         y,
         w,
         h,
-        Some("Generated companion"),
+        Some(&data.ui_text.hatch_reveal.generated_companion_label),
         PanelTier::Support,
         reveal_progress > 0.8,
     );
@@ -330,7 +342,7 @@ fn draw_emergence_portrait(
         }
     } else {
         draw_body_text_in_box(
-            "The hatch succeeded, but this roster record is no longer available.",
+            &data.ui_text.hatch_reveal.missing_companion_message,
             inner_x,
             inner_y + 32.0,
             inner_w,
@@ -388,7 +400,7 @@ fn draw_outcome_panel(
         y,
         w,
         h,
-        Some("Result"),
+        Some(&data.ui_text.hatch_reveal.result_panel_title),
         PanelTier::Utility,
         reveal_progress > 0.9,
     );
@@ -411,28 +423,51 @@ fn outcome_lines(
     reveal_progress: f32,
 ) -> Vec<String> {
     if reveal_progress < 0.9 {
-        return vec![format!(
-            "Egg grade: {}. Outcome stabilizing...",
-            egg_grade_label(egg, data)
+        return vec![crate::ui::view_models::fill_template(
+            &data.ui_text.hatch_reveal.egg_grade_stabilizing_template,
+            &[("{grade}", egg_grade_label(egg, data).to_owned())],
         )];
     }
 
     if let Some(monster) = monster {
         vec![
-            format!(
-                "{} emerged from a {} egg.",
-                monster.name,
-                egg_grade_label(egg, data)
+            crate::ui::view_models::fill_template(
+                &data.ui_text.hatch_reveal.emerged_summary_template,
+                &[
+                    ("{name}", monster.name.clone()),
+                    ("{grade}", egg_grade_label(egg, data).to_owned()),
+                ],
             ),
-            format!("Species: {}", species_name_by_id(data, &monster.species_id)),
-            format!("Quality: {}", monster_quality_label(data, monster)),
-            format!("Bond {} / Reputation {}", monster.bond, monster.reputation),
-            format!("Traits: {}", trait_names_for_monster(data, monster)),
+            crate::ui::view_models::fill_template(
+                &data.ui_text.hatch_reveal.species_summary_template,
+                &[("{species}", species_name_by_id(data, &monster.species_id))],
+            ),
+            crate::ui::view_models::fill_template(
+                &data.ui_text.hatch_reveal.quality_summary_template,
+                &[("{quality}", monster_quality_label(data, monster))],
+            ),
+            crate::ui::view_models::fill_template(
+                &data.ui_text.hatch_reveal.bond_reputation_summary_template,
+                &[
+                    ("{bond}", monster.bond.to_string()),
+                    ("{reputation}", monster.reputation.to_string()),
+                ],
+            ),
+            crate::ui::view_models::fill_template(
+                &data.ui_text.hatch_reveal.traits_summary_template,
+                &[("{traits}", trait_names_for_monster(data, monster))],
+            ),
         ]
     } else {
         vec![
-            format!("Egg grade: {}", egg_grade_label(egg, data)),
-            "Roster profile unavailable.".to_owned(),
+            crate::ui::view_models::fill_template(
+                &data.ui_text.hatch_reveal.egg_grade_summary_template,
+                &[("{grade}", egg_grade_label(egg, data).to_owned())],
+            ),
+            data.ui_text
+                .hatch_reveal
+                .profile_unavailable_message
+                .clone(),
         ]
     }
 }

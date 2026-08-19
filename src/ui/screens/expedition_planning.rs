@@ -24,7 +24,8 @@ use crate::ui::screens::roster_window::{
 };
 use crate::ui::theme;
 use crate::ui::view_models::{
-    assignment_label, monster_depth_role_label, monster_quality_label, species_name_by_id,
+    assignment_label, fill_template, monster_depth_role_label, monster_quality_label,
+    species_name_by_id,
 };
 
 /// Top of the first floor row, just below the floors panel title.
@@ -43,25 +44,40 @@ fn compact_text(text: &str, max_len: usize) -> String {
     }
 }
 
-fn expedition_prep_cost_label(mission: &crate::data::MissionData) -> String {
+fn expedition_prep_cost_label(data: &GameData, mission: &crate::data::MissionData) -> String {
     let cost = &mission.prep_cost;
     let mut parts = Vec::new();
     if cost.gold > 0 {
-        parts.push(format!("{}g", cost.gold));
+        parts.push(format!("{} {}", cost.gold, data.ui_text.common.gold_unit));
     }
     if cost.tower_materials > 0 {
-        parts.push(format!("{} materials", cost.tower_materials));
+        parts.push(format!(
+            "{} {}",
+            cost.tower_materials, data.ui_text.common.materials_unit
+        ));
     }
     if cost.arcane_residue > 0 {
-        parts.push(format!("{} residue", cost.arcane_residue));
+        parts.push(format!(
+            "{} {}",
+            cost.arcane_residue, data.ui_text.common.residue_unit
+        ));
     }
     if cost.relics > 0 {
-        parts.push(format!("{} relics", cost.relics));
+        parts.push(format!(
+            "{} {}",
+            cost.relics, data.ui_text.common.relics_unit
+        ));
     }
     if parts.is_empty() {
-        "Prep cost: none".to_owned()
+        data.ui_text
+            .expedition_planning
+            .prep_cost_none_message
+            .clone()
     } else {
-        format!("Prep cost: {}", parts.join(" / "))
+        fill_template(
+            &data.ui_text.expedition_planning.prep_cost_template,
+            &[("{value}", parts.join(" / "))],
+        )
     }
 }
 
@@ -108,16 +124,17 @@ impl ExpeditionLayout {
 /// The score is how far past the injury threshold the most exposed companion
 /// sits, so zero is not "safe enough" — it is the exact point where somebody
 /// comes home hurt. Everything below it is margin.
-fn risk_label(score: Option<i32>) -> &'static str {
+fn risk_label<'a>(text: &'a crate::data::UiTextData, score: Option<i32>) -> &'a str {
+    let text = &text.expedition_planning;
     let Some(score) = score else {
-        return "Risk: no party assigned";
+        return &text.risk_no_party_label;
     };
     if score >= 0 {
-        "Risk: Injuries certain"
+        &text.risk_injuries_certain_label
     } else if score >= -15 {
-        "Risk: Narrow margin"
+        &text.risk_narrow_margin_label
     } else {
-        "Risk: Low"
+        &text.risk_low_label
     }
 }
 
@@ -262,6 +279,7 @@ pub fn draw_expedition_planning(
         &selected_floor.id,
         floor_window,
         &expedition_text.floor_depth_template,
+        &expedition_text.floor_range_template,
         layout.left_margin + 12.0,
         FLOORS_FIRST_ROW_Y,
         layout.floors_w - 24.0,
@@ -307,8 +325,22 @@ pub fn draw_expedition_planning(
         .as_ref()
         .and_then(|preview| preview.injury_risk_score)
         .map_or_else(
-            || format!("{assigned_count} assigned"),
-            |score| format!("{} assigned | {}", assigned_count, risk_label(Some(score))),
+            || {
+                fill_template(
+                    &expedition_text.assigned_count_template,
+                    &[("{count}", assigned_count.to_string())],
+                )
+            },
+            |score| {
+                format!(
+                    "{} | {}",
+                    fill_template(
+                        &expedition_text.assigned_count_template,
+                        &[("{count}", assigned_count.to_string())],
+                    ),
+                    risk_label(&data.ui_text, Some(score))
+                )
+            },
         );
     draw_inline_status(
         layout.detail_x + 252.0,
@@ -446,47 +478,47 @@ pub fn draw_expedition_planning(
         let metric_gap = 8.0;
         let mut metrics = vec![
             (
-                "Success Chance".to_owned(),
+                expedition_text.success_chance_label.clone(),
                 format!("{}%", preview.success_chance_pct),
                 theme::POSITIVE,
             ),
             (
-                "Injury Risk".to_owned(),
+                expedition_text.injury_risk_label.clone(),
                 preview
                     .injury_risk_score
                     .map_or_else(|| "—".to_owned(), |score| score.to_string()),
                 risk_color(preview.injury_risk_score),
             ),
             (
-                "Party Condition".to_owned(),
+                expedition_text.party_condition_label.clone(),
                 format!("{}%", preview.party_effectiveness_pct),
                 party_condition_color(data, preview.party_effectiveness_pct),
             ),
         ];
         if preview.projected_materials > 0 {
             metrics.push((
-                "Materials".to_owned(),
+                expedition_text.materials_label.clone(),
                 preview.projected_materials.to_string(),
                 theme::INFO,
             ));
         }
         if preview.projected_eggs > 0 {
             metrics.push((
-                "Eggs".to_owned(),
+                expedition_text.eggs_label.clone(),
                 preview.projected_eggs.to_string(),
                 theme::WARNING,
             ));
         }
         if preview.projected_arcane_residue > 0 {
             metrics.push((
-                "Residue".to_owned(),
+                expedition_text.residue_label.clone(),
                 preview.projected_arcane_residue.to_string(),
                 theme::PRIMARY,
             ));
         }
         if preview.projected_relics > 0 {
             metrics.push((
-                "Relics".to_owned(),
+                expedition_text.relics_label.clone(),
                 preview.projected_relics.to_string(),
                 theme::INFO,
             ));
@@ -510,7 +542,7 @@ pub fn draw_expedition_planning(
                 // The metric tiles end at 378 and the panel now closes at 398, so
                 // a 13px baseline at 394 clears both. It used to sit at 386,
                 // which drew the caption through the bottom of the Success tile.
-                &expedition_prep_cost_label(mission),
+                &expedition_prep_cost_label(data, mission),
                 layout.detail_x + 16.0,
                 394.0,
                 13.0,
@@ -604,18 +636,23 @@ pub fn draw_expedition_planning(
             let stats = crate::engine::effective_stats(data, monster);
             let effectiveness = crate::engine::companion_effectiveness(data, monster);
             let condition_note = if effectiveness < 100 {
-                format!(" | Worn {effectiveness}%")
+                fill_template(
+                    &expedition_text.worn_effectiveness_template,
+                    &[("{effectiveness}", effectiveness.to_string())],
+                )
             } else {
                 String::new()
             };
-            let key_value = format!(
-                "{} | Pow {} End {} Ins {}{} | Instability {}",
-                monster_depth_role_label(data, monster),
-                stats.power,
-                stats.endurance,
-                stats.instinct,
-                condition_note,
-                monster.corruption,
+            let key_value = fill_template(
+                &expedition_text.party_stats_template,
+                &[
+                    ("{role}", monster_depth_role_label(data, monster).to_owned()),
+                    ("{power}", stats.power.to_string()),
+                    ("{endurance}", stats.endurance.to_string()),
+                    ("{instinct}", stats.instinct.to_string()),
+                    ("{condition}", condition_note),
+                    ("{instability}", monster.corruption.to_string()),
+                ],
             );
             let card = draw_character_card(
                 data,

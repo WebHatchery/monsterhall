@@ -14,7 +14,7 @@ use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::theme;
 use crate::ui::view_models::{
-    building_decision_summary, format_resource_cost, projects_status_line,
+    building_decision_summary, fill_template, format_resource_cost, projects_status_line,
 };
 
 fn compact_text(text: &str, max_len: usize) -> String {
@@ -125,17 +125,41 @@ pub fn draw_town_management(
         false,
     );
     let core_pressed = if selected_group_id == "core" {
-        primary_button(layout.left_margin + 12.0, 104.0, 128.0, 28.0, "Core")
+        primary_button(
+            layout.left_margin + 12.0,
+            104.0,
+            128.0,
+            28.0,
+            &ui.core_tab_label,
+        )
     } else {
-        secondary_button(layout.left_margin + 12.0, 104.0, 128.0, 28.0, "Core")
+        secondary_button(
+            layout.left_margin + 12.0,
+            104.0,
+            128.0,
+            28.0,
+            &ui.core_tab_label,
+        )
     };
     if core_pressed {
         return Some(UiAction::SelectTownBuildingGroup("core".to_owned()));
     }
     let projects_pressed = if selected_group_id == "projects" {
-        primary_button(layout.left_margin + 148.0, 104.0, 140.0, 28.0, "Projects")
+        primary_button(
+            layout.left_margin + 148.0,
+            104.0,
+            140.0,
+            28.0,
+            &ui.projects_tab_label,
+        )
     } else {
-        secondary_button(layout.left_margin + 148.0, 104.0, 140.0, 28.0, "Projects")
+        secondary_button(
+            layout.left_margin + 148.0,
+            104.0,
+            140.0,
+            28.0,
+            &ui.projects_tab_label,
+        )
     };
     if projects_pressed {
         return Some(UiAction::SelectTownBuildingGroup("projects".to_owned()));
@@ -276,7 +300,10 @@ pub fn draw_town_management(
             detail_top_y + 98.0,
             220.0,
             24.0,
-            &format!("Unlock route: {}", summary.next_destination),
+            &fill_template(
+                &ui.unlock_route_template,
+                &[("{value}", summary.next_destination.clone())],
+            ),
             theme::WARNING,
         );
     }

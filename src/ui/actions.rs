@@ -25,6 +25,8 @@ pub enum UiAction {
     ClearGuestAssignment(String),
     DeclineContract(String),
     SelectChamberEgg(String),
+    SelectHatchReplacementSpecies(String),
+    SelectHatchReplacement(String, String, String),
     ReturnToTownOverview,
     SelectGuildRoom(String),
     SelectTownBuilding(String),

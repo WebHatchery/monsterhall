@@ -512,7 +512,7 @@ impl UiTextures {
             ),
             portraits: vec![
                 (
-                    "slime_companion",
+                    "slime_companion_portrait",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/slime_companion_portrait.png"
@@ -527,7 +527,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "residue_slime",
+                    "residue_slime_portrait",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/residue_slime_portrait.png"),
                         FilterMode::Linear,
@@ -540,7 +540,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "imp_runner",
+                    "imp_runner_portrait",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/imp_runner_portrait.png"),
                         FilterMode::Linear,
@@ -551,7 +551,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "golemkin_warden",
+                    "golemkin_warden_portrait",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/golemkin_warden_portrait.png"
@@ -566,7 +566,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "harpy_lookout",
+                    "harpy_lookout_portrait",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/harpy_lookout_portrait.png"),
                         FilterMode::Linear,
@@ -579,7 +579,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "lamia_routekeeper",
+                    "lamia_routekeeper_portrait",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/lamia_routekeeper_portrait.png"
@@ -594,7 +594,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "minotaur_porter",
+                    "minotaur_porter_portrait",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/minotaur_porter_portrait.png"
@@ -609,7 +609,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "moth_archivist",
+                    "moth_archivist_portrait",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/moth_archivist_portrait.png"),
                         FilterMode::Linear,
@@ -622,7 +622,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "wyrm_registrar",
+                    "wyrm_registrar_portrait",
                     embedded_texture(
                         include_bytes!("../../assets/images/portraits/wyrm_registrar_portrait.png"),
                         FilterMode::Linear,
@@ -635,7 +635,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "gargoyle_stairwarden",
+                    "gargoyle_stairwarden_portrait",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/gargoyle_stairwarden_portrait.png"
@@ -650,7 +650,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "revenant_chorister",
+                    "revenant_chorister_portrait",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/revenant_chorister_portrait.png"
@@ -665,7 +665,7 @@ impl UiTextures {
                     ),
                 ),
                 (
-                    "salamander_corekeeper",
+                    "salamander_corekeeper_portrait",
                     embedded_texture(
                         include_bytes!(
                             "../../assets/images/portraits/salamander_corekeeper_portrait.png"

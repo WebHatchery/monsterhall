@@ -3,7 +3,7 @@ use macroquad::prelude::{screen_height, screen_width};
 use crate::data::GameData;
 use crate::state::{GameState, OpeningChapterState, OpeningChapterStep};
 use crate::ui::actions::UiAction;
-use crate::ui::art::{draw_backdrop, draw_story_cg_placeholder, BackdropKind};
+use crate::ui::art::{draw_backdrop, draw_story_cg, BackdropKind};
 use crate::ui::chrome::{draw_inline_status, draw_tier_panel, PanelTier};
 use crate::ui::core::{draw_heading_in_box, draw_wrapped_lines_in_box};
 use crate::ui::core::{primary_button, secondary_button};
@@ -95,7 +95,7 @@ pub fn draw_opening_chapter(
         theme::TEXT_STRONG,
     );
     if show_art {
-        draw_story_cg_placeholder(
+        draw_story_cg(
             &step_data.title,
             panel_x + panel_width - art_size - 24.0,
             body_y + 4.0,

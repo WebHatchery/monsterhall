@@ -133,6 +133,8 @@ impl MonsterProfileState {
 #[derive(Debug, Clone)]
 pub struct HatcheryManagementState {
     pub selected_egg_id: Option<String>,
+    pub selected_replacement_species_id: Option<String>,
+    pub selected_replacement_monster_id: Option<String>,
     pub status_message: String,
     pub inventory_scroll: usize,
 }
@@ -145,9 +147,23 @@ impl HatcheryManagementState {
     ) -> Self {
         Self {
             selected_egg_id,
+            selected_replacement_species_id: None,
+            selected_replacement_monster_id: None,
             status_message: status_message.to_owned(),
             inventory_scroll,
         }
+    }
+
+    pub fn with_replacement(
+        mut self,
+        species_id: String,
+        monster_id: String,
+        status_message: &str,
+    ) -> Self {
+        self.selected_replacement_species_id = Some(species_id);
+        self.selected_replacement_monster_id = Some(monster_id);
+        self.status_message = status_message.to_owned();
+        self
     }
 }
 

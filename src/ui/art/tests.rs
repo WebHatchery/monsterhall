@@ -1,4 +1,7 @@
-use super::{condition_tone, portrait_variant_for_id, trailing_limbs, ConditionTone};
+use super::{
+    condition_tone, portrait_key_for_species, portrait_variant_for_id, trailing_limbs,
+    ConditionTone,
+};
 
 #[test]
 fn portrait_variant_is_stable_for_a_companion_id() {
@@ -10,6 +13,28 @@ fn portrait_variant_is_stable_for_a_companion_id() {
         .map(|index| portrait_variant_for_id(&format!("monster_{index:03}")))
         .collect::<std::collections::BTreeSet<_>>();
     assert_eq!(variants.len(), 2);
+}
+
+#[test]
+fn portrait_lookup_uses_species_data_and_falls_back_for_missing_content() {
+    let mut data = crate::data::test_game_data();
+    assert_eq!(
+        portrait_key_for_species(&data, "slime_companion"),
+        Some("slime_companion_portrait")
+    );
+    let loaded_keys = ["slime_companion_portrait"];
+    assert!(loaded_keys.contains(&portrait_key_for_species(&data, "slime_companion").unwrap()));
+
+    data.species.species[0].portrait_key = "portrait_missing".to_owned();
+    assert_eq!(
+        portrait_key_for_species(&data, "slime_companion"),
+        Some("portrait_missing")
+    );
+    assert!(!loaded_keys.contains(&portrait_key_for_species(&data, "slime_companion").unwrap()));
+    assert_eq!(
+        portrait_key_for_species(&data, "species_not_authored"),
+        None
+    );
 }
 
 /// The badges exist to answer "who needs resting", and they answered it the

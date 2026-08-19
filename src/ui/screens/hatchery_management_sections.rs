@@ -3,8 +3,7 @@ use macroquad::prelude::{screen_height, screen_width};
 use crate::data::{GameData, ResourceAmountData};
 use crate::engine::effective_population_cap;
 use crate::state::{
-    CompanionState, EggConversionKind, EggIncubationState, EggState, GameState,
-    HatcheryManagementState,
+    EggConversionKind, EggIncubationState, EggState, GameState, HatcheryManagementState,
 };
 use crate::ui::actions::UiAction;
 use crate::ui::art::draw_egg_thumbnail;
@@ -21,9 +20,10 @@ use crate::ui::layout;
 use crate::ui::theme;
 use crate::ui::view_models::{
     egg_grade_label, egg_origin_summary, egg_outcome_count_label, egg_outcome_preview_label,
-    egg_provenance_label, egg_quality_label, egg_quality_rank, format_resource_cost,
-    known_species_name_by_id, monster_quality_label, species_name_by_id,
+    egg_provenance_label, egg_quality_label, format_resource_cost, known_species_name_by_id,
 };
+
+use super::hatchery_replacement::draw_replacement_workflow;
 
 fn compact_text(text: &str, max_len: usize) -> String {
     let compact = text.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -185,48 +185,6 @@ fn is_roster_at_cap(data: &GameData, game_state: &GameState) -> bool {
     game_state.monsters.len() >= effective_population_cap(data, game_state)
 }
 
-fn species_count(game_state: &GameState, species_id: &str) -> usize {
-    game_state
-        .monsters
-        .iter()
-        .filter(|monster| monster.species_id == species_id)
-        .count()
-}
-
-/// How much the guild would lose by releasing this companion. The hatchery
-/// recommends replacing whoever scores lowest.
-///
-/// Counts every skill, not the five that existed when this was written. Recovery
-/// and bargaining are trainable and feed both `guild_job_skill_bonus` and the
-/// wage bill, so leaving them out made the game recommend releasing the very
-/// companion the player had spent the most shifts training.
-fn replacement_score(data: &GameData, monster: &CompanionState) -> u32 {
-    monster.quality_rank as u32 * 100
-        + crate::engine::companion_skill_total(&monster.skills)
-        + crate::engine::effective_stats(data, monster).charm.max(0) as u32
-}
-
-fn recommended_replacement<'a>(
-    data: &GameData,
-    game_state: &'a GameState,
-    species_id: &str,
-    new_quality_rank: u8,
-) -> Option<&'a CompanionState> {
-    game_state.monsters.iter().min_by_key(|monster| {
-        let same_species_upgrade =
-            monster.species_id == species_id && monster.quality_rank < new_quality_rank;
-        let duplicate_type = species_count(game_state, &monster.species_id) > 1;
-        let priority = if same_species_upgrade {
-            0
-        } else if duplicate_type {
-            1
-        } else {
-            2
-        };
-        (priority, replacement_score(data, monster))
-    })
-}
-
 pub(super) fn draw_inventory_panel(
     data: &GameData,
     chamber_state: &HatcheryManagementState,
@@ -373,6 +331,7 @@ pub(super) fn draw_inventory_panel(
 
 pub(super) fn draw_selected_egg_panel(
     data: &GameData,
+    chamber_state: &HatcheryManagementState,
     game_state: &GameState,
     selected_egg: Option<&EggState>,
     last_error: Option<&str>,
@@ -480,7 +439,22 @@ pub(super) fn draw_selected_egg_panel(
         theme::TEXT_STRONG,
     );
 
-    if unlocked_species_ids.len() <= 1 {
+    let at_cap = is_roster_at_cap(data, game_state);
+    if at_cap {
+        if let Some(action) = draw_replacement_workflow(
+            data,
+            chamber_state,
+            game_state,
+            egg,
+            &unlocked_species_ids,
+            layout,
+            top_section_y + 168.0,
+        ) {
+            return Some(action);
+        }
+    }
+
+    if !at_cap && unlocked_species_ids.len() <= 1 {
         let row_y = top_section_y + 174.0;
         let hatch_target = unlocked_species_ids.first().cloned();
         if let Some(species_id) = hatch_target.as_ref() {
@@ -548,44 +522,17 @@ pub(super) fn draw_selected_egg_panel(
             } else {
                 format!("{} ({})", chamber_text.hatch_button, cost_text)
             };
-            let at_cap = is_roster_at_cap(data, game_state);
-            let replacement = if at_cap {
-                recommended_replacement(data, game_state, species_id, egg_quality_rank(data, egg))
-            } else {
-                None
-            };
-            if let Some(replacement) = replacement {
-                draw_inline_status(
-                    layout.detail_x + 24.0,
-                    row_y + 66.0,
-                    result_w - 226.0,
-                    &format!(
-                        "At cap: replaces {} ({}, {})",
-                        replacement.name,
-                        species_name_by_id(data, &replacement.species_id),
-                        monster_quality_label(data, replacement)
-                    ),
-                    theme::WARNING,
-                );
-            }
             if primary_button(
                 layout.detail_x + 12.0 + result_w - 182.0,
                 row_y + 34.0,
                 170.0,
                 28.0,
-                if at_cap { "Replace" } else { &hatch_label },
+                &hatch_label,
             ) {
-                if let Some(replacement) = replacement {
-                    return Some(UiAction::ReplaceMonsterWithEgg(
-                        egg.id.clone(),
-                        hatch_target,
-                        replacement.id.clone(),
-                    ));
-                }
                 return Some(UiAction::HatchSelectedEgg(egg.id.clone(), hatch_target));
             }
         }
-    } else {
+    } else if !at_cap {
         let list_top = top_section_y + 168.0;
         let list_bottom = if last_error.is_some() {
             layout.content_y + layout.content_h - 96.0
@@ -661,29 +608,13 @@ pub(super) fn draw_selected_egg_panel(
             } else {
                 format!("{} ({})", chamber_text.hatch_button, cost_text)
             };
-            let at_cap = is_roster_at_cap(data, game_state);
-            let replacement = if at_cap {
-                recommended_replacement(data, game_state, species_id, egg_quality_rank(data, egg))
-            } else {
-                None
-            };
-            let action_label = replacement
-                .map(|monster| format!("Replace {}", compact_text(&monster.name, 10)))
-                .unwrap_or(hatch_label);
             if primary_button(
                 layout.detail_x + layout.detail_w - 194.0,
                 row_y + (row_height - button_h) * 0.5,
                 170.0,
                 button_h,
-                &action_label,
+                &hatch_label,
             ) {
-                if let Some(replacement) = replacement {
-                    return Some(UiAction::ReplaceMonsterWithEgg(
-                        egg.id.clone(),
-                        Some(species.id.clone()),
-                        replacement.id.clone(),
-                    ));
-                }
                 return Some(UiAction::HatchSelectedEgg(
                     egg.id.clone(),
                     Some(species.id.clone()),
@@ -708,7 +639,13 @@ pub(super) fn draw_selected_egg_panel(
     } else {
         layout.content_y + layout.content_h - 34.0
     };
-    if secondary_button(layout.detail_x + 18.0, conversion_y, 96.0, 24.0, "Sell Egg") {
+    if secondary_button(
+        layout.detail_x + 18.0,
+        conversion_y,
+        96.0,
+        24.0,
+        &chamber_text.sell_button,
+    ) {
         return Some(UiAction::ConvertEgg(
             egg.id.clone(),
             EggConversionKind::Sell,
@@ -719,7 +656,7 @@ pub(super) fn draw_selected_egg_panel(
         conversion_y,
         118.0,
         24.0,
-        "Dissolve",
+        &chamber_text.dissolve_button,
     ) {
         return Some(UiAction::ConvertEgg(
             egg.id.clone(),
@@ -727,7 +664,13 @@ pub(super) fn draw_selected_egg_panel(
         ));
     }
     if game_state.egg_inventory.len() >= 2
-        && secondary_button(layout.detail_x + 248.0, conversion_y, 116.0, 24.0, "Refine")
+        && secondary_button(
+            layout.detail_x + 248.0,
+            conversion_y,
+            116.0,
+            24.0,
+            &chamber_text.refine_button,
+        )
     {
         return Some(UiAction::ConvertEgg(
             egg.id.clone(),

@@ -191,3 +191,83 @@ fn a_campaign_plays_through_the_action_layer_without_getting_stuck() {
     crate::engine::validate_game_state_references(data, state)
         .expect("sixty days of play should leave a valid campaign");
 }
+
+#[test]
+fn hatchery_target_selection_reaches_the_existing_replacement_action() {
+    let mut game = game_through_the_opening();
+    let (cap, egg_id, target_id) = {
+        let data = game.data.as_ref().expect("test data should load");
+        let state = game
+            .game_state
+            .as_mut()
+            .expect("opening should leave a campaign");
+        state.resources.gold = 100_000;
+        state.resources.tower_materials = 100_000;
+        state.resources.arcane_residue = 100_000;
+        state.resources.relics = 100_000;
+        let cap = crate::engine::effective_population_cap(data, state);
+        while state.monsters.len() < cap {
+            let mut monster = state.monsters[0].clone();
+            let next_number = state.monsters.len() + 1;
+            monster.id = format!("monster_{next_number:03}");
+            monster.name = format!("Action Test {next_number}");
+            state.monsters.push(monster);
+        }
+        crate::engine::create_opening_egg(state, "slime_companion");
+        (
+            cap,
+            state.egg_inventory[0].id.clone(),
+            state.monsters[0].id.clone(),
+        )
+    };
+    game.phase = GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
+        Some(egg_id.clone()),
+        "ready",
+        0,
+    ));
+
+    game.apply_action(UiAction::SelectHatchReplacementSpecies(
+        "slime_companion".to_owned(),
+    ));
+    match &game.phase {
+        GamePhase::HatcheryManagement(state) => assert_eq!(
+            state.selected_replacement_species_id.as_deref(),
+            Some("slime_companion")
+        ),
+        phase => panic!("species selection left the hatchery phase: {phase:?}"),
+    }
+
+    game.apply_action(UiAction::SelectHatchReplacement(
+        egg_id.clone(),
+        "slime_companion".to_owned(),
+        target_id.clone(),
+    ));
+    match &game.phase {
+        GamePhase::HatcheryManagement(state) => assert_eq!(
+            state.selected_replacement_monster_id.as_deref(),
+            Some(target_id.as_str())
+        ),
+        phase => panic!("target selection left the hatchery phase: {phase:?}"),
+    }
+
+    game.apply_action(UiAction::ReplaceMonsterWithEgg(
+        egg_id,
+        Some("slime_companion".to_owned()),
+        target_id,
+    ));
+
+    assert!(
+        game.last_error.is_none(),
+        "replacement failed: {:?}",
+        game.last_error
+    );
+    assert!(matches!(game.phase, GamePhase::HatchReveal(_)));
+    assert_eq!(
+        game.game_state
+            .as_ref()
+            .expect("replacement should keep the campaign")
+            .monsters
+            .len(),
+        cap
+    );
+}

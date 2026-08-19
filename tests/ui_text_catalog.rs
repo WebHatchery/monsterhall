@@ -77,3 +77,102 @@ fn every_text_key_is_read_by_a_screen() {
         unread.len()
     );
 }
+
+fn string_literals_without_comments(source: &str) -> Vec<String> {
+    let bytes = source.as_bytes();
+    let mut literals = Vec::new();
+    let mut index = 0;
+
+    while index < bytes.len() {
+        if bytes[index] == b'/' && bytes.get(index + 1) == Some(&b'/') {
+            index += 2;
+            while index < bytes.len() && bytes[index] != b'\n' {
+                index += 1;
+            }
+            continue;
+        }
+        if bytes[index] == b'/' && bytes.get(index + 1) == Some(&b'*') {
+            index += 2;
+            while index + 1 < bytes.len() && !(bytes[index] == b'*' && bytes[index + 1] == b'/') {
+                index += 1;
+            }
+            index = (index + 2).min(bytes.len());
+            continue;
+        }
+        if bytes[index] != b'"' {
+            index += 1;
+            continue;
+        }
+
+        let start = index + 1;
+        index += 1;
+        let mut escaped = false;
+        while index < bytes.len() {
+            let byte = bytes[index];
+            if byte == b'"' && !escaped {
+                literals.push(source[start..index].to_owned());
+                index += 1;
+                break;
+            }
+            escaped = byte == b'\\' && !escaped;
+            if byte != b'\\' {
+                escaped = false;
+            }
+            index += 1;
+        }
+    }
+
+    literals
+}
+
+fn looks_like_catalogue_bypass(literal: &str) -> bool {
+    let literal = literal.trim();
+    if literal.is_empty() || literal.contains('{') || literal.contains('}') {
+        return false;
+    }
+    if !literal
+        .chars()
+        .any(|character| character.is_ascii_alphabetic())
+    {
+        return false;
+    }
+
+    // Screen implementation strings are normally ids (`core`, `projects`),
+    // format fragments, or punctuation. A readable phrase or an upper-case
+    // one-word label is player-facing copy and must come from `ui_text.json`.
+    literal.chars().any(char::is_whitespace)
+        || literal
+            .chars()
+            .next()
+            .is_some_and(|character| character.is_ascii_uppercase())
+}
+
+#[test]
+fn audited_screens_do_not_add_player_facing_literals() {
+    let root = manifest_dir();
+    let screen_paths = [
+        "expedition_planning.rs",
+        "expedition_planning_sections.rs",
+        "town_management.rs",
+        "monster_profile.rs",
+        "hatch_reveal.rs",
+        "hatchery_management_sections.rs",
+        "hatchery_replacement.rs",
+    ];
+    let mut bypasses = Vec::new();
+
+    for file_name in screen_paths {
+        let path = root.join("src/ui/screens").join(file_name);
+        let source = fs::read_to_string(&path).expect("audited UI screen should be readable");
+        for literal in string_literals_without_comments(&source) {
+            if looks_like_catalogue_bypass(&literal) {
+                bypasses.push(format!("{file_name}: {literal:?}"));
+            }
+        }
+    }
+
+    assert!(
+        bypasses.is_empty(),
+        "player-facing literals bypass ui_text.json: {bypasses:?}"
+    );
+}

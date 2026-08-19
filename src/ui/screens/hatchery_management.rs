@@ -29,6 +29,7 @@ pub fn draw_hatchery_management(
     }
     if let Some(action) = draw_selected_egg_panel(
         data,
+        chamber_state,
         game_state,
         super::hatchery_management_sections::selected_egg(chamber_state, game_state),
         last_error,

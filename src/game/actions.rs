@@ -52,6 +52,12 @@ impl Game {
                     self.open_hatchery_management(Some(egg_id));
                 }
             }
+            UiAction::SelectHatchReplacementSpecies(species_id) => {
+                self.select_hatch_replacement_species(&species_id);
+            }
+            UiAction::SelectHatchReplacement(egg_id, species_id, monster_id) => {
+                self.select_hatch_replacement(&egg_id, &species_id, &monster_id);
+            }
             UiAction::ReturnToTownOverview => {
                 self.phase = GamePhase::TownOverview(TownOverviewState::new("Back in town"));
             }
@@ -251,6 +257,73 @@ impl Game {
                 self.last_error = Some(message);
             }
         }
+    }
+
+    fn select_hatch_replacement_species(&mut self, species_id: &str) {
+        let Some(data) = self.data.as_ref() else {
+            self.last_error = Some("Game data is not available.".to_owned());
+            return;
+        };
+        let GamePhase::HatcheryManagement(state) = &self.phase else {
+            self.last_error = Some(
+                data.ui_text
+                    .hatchery_management
+                    .replacement_phase_error
+                    .clone(),
+            );
+            return;
+        };
+        let mut next = HatcheryManagementState::with_scroll(
+            state.selected_egg_id.clone(),
+            &data.ui_text.hatchery_management.replacement_target_prompt,
+            state.inventory_scroll,
+        );
+        next.selected_replacement_species_id = Some(species_id.to_owned());
+        self.phase = GamePhase::HatcheryManagement(next);
+        self.last_error = None;
+    }
+
+    fn select_hatch_replacement(&mut self, egg_id: &str, species_id: &str, monster_id: &str) {
+        let Some(data) = self.data.as_ref() else {
+            self.last_error = Some("Game data is not available.".to_owned());
+            return;
+        };
+        let GamePhase::HatcheryManagement(state) = &self.phase else {
+            self.last_error = Some(
+                data.ui_text
+                    .hatchery_management
+                    .replacement_phase_error
+                    .clone(),
+            );
+            return;
+        };
+        if state.selected_egg_id.as_deref() != Some(egg_id) {
+            self.last_error = Some(
+                data.ui_text
+                    .hatchery_management
+                    .replacement_selection_error
+                    .clone(),
+            );
+            return;
+        }
+        let next = HatcheryManagementState::with_scroll(
+            Some(egg_id.to_owned()),
+            &data
+                .ui_text
+                .hatchery_management
+                .replacement_selected_message,
+            state.inventory_scroll,
+        )
+        .with_replacement(
+            species_id.to_owned(),
+            monster_id.to_owned(),
+            &data
+                .ui_text
+                .hatchery_management
+                .replacement_selected_message,
+        );
+        self.phase = GamePhase::HatcheryManagement(next);
+        self.last_error = None;
     }
 
     fn replace_monster_with_egg_with_reveal(

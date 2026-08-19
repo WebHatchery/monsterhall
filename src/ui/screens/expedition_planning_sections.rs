@@ -95,6 +95,7 @@ pub(super) fn draw_floor_list(
     selected_floor_id: &str,
     window: FloorListWindow,
     depth_template: &str,
+    range_template: &str,
     x: f32,
     first_row_y: f32,
     width: f32,
@@ -154,11 +155,16 @@ pub(super) fn draw_floor_list(
             .map(|floor| UiAction::SelectExpeditionFloor(floor.id.clone()));
     }
 
-    let range_label = format!(
-        "{}-{} of {}",
-        window.first_index + 1,
-        window.first_index + window.visible_count,
-        floors.len()
+    let range_label = fill_template(
+        range_template,
+        &[
+            ("{first}", (window.first_index + 1).to_string()),
+            (
+                "{last}",
+                (window.first_index + window.visible_count).to_string(),
+            ),
+            ("{total}", floors.len().to_string()),
+        ],
     );
     draw_body_text(
         &range_label,

@@ -577,3 +577,6 @@ fn remove_monster_for_roster_change(
 
     Ok(monster)
 }
+
+#[cfg(test)]
+mod tests;

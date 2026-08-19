@@ -2,7 +2,9 @@
 
 mod actions;
 mod art;
+mod art_assets;
 mod art_helpers;
+mod art_thumbnails;
 mod chrome;
 mod components;
 mod core;

@@ -201,7 +201,7 @@ fn draw_profile_summary(
         chip_y,
         assignment_w,
         chip_h,
-        "Assignment",
+        &ui.assignment_label,
         assignment,
         role_summary.readiness_color,
     );
@@ -210,7 +210,7 @@ fn draw_profile_summary(
         chip_y,
         readiness_w,
         chip_h,
-        "Readiness",
+        &ui.readiness_label,
         &role_summary.readiness_label,
         role_summary.readiness_color,
     );
@@ -219,7 +219,7 @@ fn draw_profile_summary(
         chip_y,
         quality_w,
         chip_h,
-        "Quality",
+        &ui.quality_label,
         &monster_quality_label(data, monster),
         theme::WARNING,
     );
@@ -236,12 +236,13 @@ fn draw_identity_panel(
 ) -> Option<UiAction> {
     let x = layout.left_margin;
     let y = layout.content_y;
+    let ui = &data.ui_text.monster_profile;
     draw_tier_panel(
         x,
         y,
         w,
         layout.content_h,
-        Some(&data.ui_text.monster_profile.portrait_panel_title),
+        Some(&ui.portrait_panel_title),
         PanelTier::Support,
         false,
     );
@@ -264,7 +265,7 @@ fn draw_identity_panel(
         y + 164.0,
         w - 40.0,
         30.0,
-        "State",
+        &ui.state_label,
         assignment,
         role_summary.readiness_color,
     );
@@ -273,7 +274,7 @@ fn draw_identity_panel(
         y + 200.0,
         w - 40.0,
         30.0,
-        "Readiness",
+        &ui.readiness_label,
         &role_summary.readiness_label,
         role_summary.readiness_color,
     );
@@ -291,7 +292,13 @@ fn draw_identity_panel(
             0.46,
         ),
     );
-    draw_body_text("Today", x + 22.0, y + 264.0, 17.0, theme::TEXT_STRONG);
+    draw_body_text(
+        &ui.today_heading,
+        x + 22.0,
+        y + 264.0,
+        17.0,
+        theme::TEXT_STRONG,
+    );
     draw_body_text_in_box(
         &role_summary.best_next_use,
         x + 22.0,
@@ -303,7 +310,13 @@ fn draw_identity_panel(
     );
 
     let release_y = y + layout.content_h - 58.0;
-    draw_body_text("Danger Zone", x + 22.0, release_y, 15.0, theme::DANGER);
+    draw_body_text(
+        &ui.danger_zone_heading,
+        x + 22.0,
+        release_y,
+        15.0,
+        theme::DANGER,
+    );
     if utility_button(
         x + 22.0,
         release_y + 8.0,
@@ -350,7 +363,7 @@ fn draw_best_use_panel(
         y + 108.0,
         w * 0.36,
         32.0,
-        "Readiness",
+        &ui.readiness_label,
         &role_summary.readiness_label,
         role_summary.readiness_color,
     );
@@ -389,7 +402,7 @@ fn draw_best_use_panel(
         y + 42.0,
         tile_w,
         58.0,
-        "Instability",
+        &ui.instability_label,
         &monster.corruption.to_string(),
         theme::INFO,
     );
@@ -510,7 +523,7 @@ fn draw_stats_panel(data: &GameData, monster: &CompanionState, x: f32, y: f32, w
         tower_y,
         tower_w,
         chip_h,
-        "Power",
+        &data.ui_text.monster_profile.power_label,
         &stat_display(stats.power, trait_bonus.power),
         theme::INFO,
     );
@@ -519,7 +532,7 @@ fn draw_stats_panel(data: &GameData, monster: &CompanionState, x: f32, y: f32, w
         tower_y,
         tower_w,
         chip_h,
-        "Charm",
+        &data.ui_text.monster_profile.charm_label,
         &stat_display(stats.charm, trait_bonus.charm),
         theme::POSITIVE,
     );
@@ -528,7 +541,7 @@ fn draw_stats_panel(data: &GameData, monster: &CompanionState, x: f32, y: f32, w
         tower_y,
         tower_w,
         chip_h,
-        "Endure",
+        &data.ui_text.monster_profile.endurance_label,
         &stat_display(stats.endurance, trait_bonus.endurance),
         theme::WARNING,
     );
@@ -537,7 +550,7 @@ fn draw_stats_panel(data: &GameData, monster: &CompanionState, x: f32, y: f32, w
         tower_y,
         tower_w,
         chip_h,
-        "Instinct",
+        &data.ui_text.monster_profile.instinct_label,
         &stat_display(stats.instinct, trait_bonus.instinct),
         theme::ROSE,
     );

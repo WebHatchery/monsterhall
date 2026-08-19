@@ -18,6 +18,7 @@ mod guild_hall_management_sections;
 mod hatch_reveal;
 mod hatchery_management;
 mod hatchery_management_sections;
+mod hatchery_replacement;
 mod journal;
 mod loading;
 mod main_menu;
