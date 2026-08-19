@@ -67,3 +67,46 @@ fn a_guild_income_percent_moves_the_fee_by_that_percent() {
         boosted.projected_gold
     );
 }
+
+#[test]
+fn expedition_preview_names_the_route_a_success_will_advance() {
+    let data = test_game_data();
+    let floor = data
+        .floors
+        .floors
+        .iter()
+        .find(|floor| floor.id == "mirror_foundry")
+        .expect("post-core route should exist");
+    let mission = data
+        .missions
+        .missions
+        .iter()
+        .find(|mission| mission.id == "scout_route")
+        .expect("survey mission should exist");
+    let mut game_state = crate::engine::create_new_game_state(&data);
+    game_state.town.unlocked_floor_ids = data
+        .floors
+        .floors
+        .iter()
+        .filter(|candidate| candidate.depth <= floor.depth)
+        .map(|candidate| candidate.id.clone())
+        .collect();
+
+    let preview = super::calculate_expedition_plan(
+        &data,
+        &game_state,
+        floor,
+        mission,
+        &crate::state::ExpeditionPriority::Balanced,
+        &[],
+    );
+    let route = preview
+        .route_progress
+        .expect("locked child floor should be reported");
+
+    assert_eq!(route.next_floor_name, "The Pale Orchard");
+    assert_eq!(route.next_floor_depth, 27);
+    assert_eq!(route.current_surveys, 0);
+    assert_eq!(route.required_surveys, 1);
+    assert_eq!(route.survey_gain, 2);
+}

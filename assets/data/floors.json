@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.7.0",
   "floors": [
     {
       "id": "floor_1_slick_cellars",
@@ -1279,6 +1279,844 @@
       ],
       "egg_grade_bonus": 7,
       "corruption_pressure": 8
+    },
+    {
+      "id": "mirror_foundry",
+      "name": "The Mirror Foundry",
+      "depth": 26,
+      "description": "Beyond the core, molten silver runs uphill into frames that reflect corridors before they are built. Every route exists twice, but only one version bears weight.",
+      "difficulty": 108,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "tower_core"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "scout_route",
+        "relic_raid",
+        "resource_run",
+        "contract_fulfilment"
+      ],
+      "prep_cost": {
+        "gold": 250,
+        "tower_materials": 10,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 8
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 102,
+        "eggs": 5,
+        "relics": 22,
+        "arcane_residue": 43
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "mirror_drake_cartographer",
+          "weight": 12
+        },
+        {
+          "species_id": "lamia_routekeeper",
+          "weight": 4
+        },
+        {
+          "species_id": "moth_archivist",
+          "weight": 3
+        }
+      ],
+      "relic_drop_ids": [
+        "silver_route_plate"
+      ],
+      "hazard_tags": [
+        "recursive_reflections",
+        "glass_heat",
+        "false_horizons"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "recursive_reflections",
+          "label": "Prism route",
+          "trait_ids": [
+            "prismatic_memory"
+          ],
+          "species_ids": [
+            "mirror_drake_cartographer"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 8
+        }
+      ],
+      "egg_grade_bonus": 7,
+      "corruption_pressure": 9
+    },
+    {
+      "id": "pale_orchard",
+      "name": "The Pale Orchard",
+      "depth": 27,
+      "description": "Ivory trees fruit in the dark and breathe dreams through root-deep vents. Their medicines are real; so are the memories they borrow as payment.",
+      "difficulty": 112,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "mirror_foundry"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "rescue_retrieval",
+        "egg_hunt",
+        "scout_route",
+        "sealed_extraction"
+      ],
+      "prep_cost": {
+        "gold": 300,
+        "tower_materials": 12,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 10
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 106,
+        "eggs": 5,
+        "relics": 24,
+        "arcane_residue": 46
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "mycelial_apothecary",
+          "weight": 12
+        },
+        {
+          "species_id": "slime_companion",
+          "weight": 4
+        },
+        {
+          "species_id": "residue_slime",
+          "weight": 3
+        }
+      ],
+      "relic_drop_ids": [
+        "orchard_heart"
+      ],
+      "hazard_tags": [
+        "dream_spores",
+        "listening_roots",
+        "borrowed_memory"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "dream_spores",
+          "label": "Spore veil",
+          "trait_ids": [
+            "sporewise"
+          ],
+          "species_ids": [
+            "mycelial_apothecary"
+          ],
+          "roles": [
+            "comfort"
+          ],
+          "risk_relief": 8
+        }
+      ],
+      "egg_grade_bonus": 8,
+      "corruption_pressure": 10
+    },
+    {
+      "id": "resonance_bridge",
+      "name": "Resonance Bridge",
+      "depth": 28,
+      "description": "A bridge of black bells crosses a shaft without a visible bottom. Stone fails when the wrong footfall joins the chord, and the chord keeps changing.",
+      "difficulty": 116,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "pale_orchard"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "resource_run",
+        "relic_raid",
+        "rescue_retrieval",
+        "scout_route"
+      ],
+      "prep_cost": {
+        "gold": 350,
+        "tower_materials": 14,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 12
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 111,
+        "eggs": 5,
+        "relics": 26,
+        "arcane_residue": 49
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "abyssal_bellkeeper",
+          "weight": 13
+        },
+        {
+          "species_id": "gargoyle_stairwarden",
+          "weight": 4
+        },
+        {
+          "species_id": "golemkin_warden",
+          "weight": 3
+        }
+      ],
+      "relic_drop_ids": [
+        "tuning_keystone"
+      ],
+      "hazard_tags": [
+        "harmonic_fault",
+        "bottomless_span",
+        "changing_chord"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "harmonic_fault",
+          "label": "Resonance brace",
+          "trait_ids": [
+            "resonant_guard"
+          ],
+          "species_ids": [
+            "abyssal_bellkeeper"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 9
+        }
+      ],
+      "egg_grade_bonus": 8,
+      "corruption_pressure": 10
+    },
+    {
+      "id": "loom_vault",
+      "name": "The Loom Vault",
+      "depth": 29,
+      "description": "The tower's wards are woven here on frames taller than the hall. Loose threads hunt for promises to bind, and every careless word tightens the room.",
+      "difficulty": 120,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "resonance_bridge"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "contract_fulfilment",
+        "sealed_extraction",
+        "relic_raid",
+        "egg_hunt"
+      ],
+      "prep_cost": {
+        "gold": 400,
+        "tower_materials": 16,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 14
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 116,
+        "eggs": 5,
+        "relics": 28,
+        "arcane_residue": 52
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 13
+        },
+        {
+          "species_id": "revenant_chorister",
+          "weight": 4
+        },
+        {
+          "species_id": "moth_archivist",
+          "weight": 3
+        }
+      ],
+      "relic_drop_ids": [
+        "covenant_spool"
+      ],
+      "hazard_tags": [
+        "living_wards",
+        "binding_promises",
+        "predatory_thread"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "living_wards",
+          "label": "Tension reading",
+          "trait_ids": [
+            "tension_reader"
+          ],
+          "species_ids": [
+            "threadseer_weaver"
+          ],
+          "roles": [
+            "performer"
+          ],
+          "risk_relief": 9
+        }
+      ],
+      "egg_grade_bonus": 8,
+      "corruption_pressure": 11
+    },
+    {
+      "id": "inverted_belfry",
+      "name": "The Inverted Belfry",
+      "depth": 30,
+      "description": "A belfry hangs beneath the foundry, its bells opening into mirrors instead of air. Each peal sends a reflected party walking toward a different fall.",
+      "difficulty": 125,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "loom_vault"
+      ],
+      "required_surveys": 2,
+      "required_roster": [],
+      "mission_ids": [
+        "scout_route",
+        "sealed_extraction",
+        "rescue_retrieval",
+        "relic_raid"
+      ],
+      "prep_cost": {
+        "gold": 550,
+        "tower_materials": 20,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 18
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 122,
+        "eggs": 6,
+        "relics": 30,
+        "arcane_residue": 56
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "mirror_drake_cartographer",
+          "weight": 8
+        },
+        {
+          "species_id": "abyssal_bellkeeper",
+          "weight": 8
+        },
+        {
+          "species_id": "gargoyle_stairwarden",
+          "weight": 3
+        }
+      ],
+      "relic_drop_ids": [
+        "inverted_clapper"
+      ],
+      "hazard_tags": [
+        "bell_mirrors",
+        "harmonic_fault",
+        "reflected_falls"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "bell_mirrors",
+          "label": "Prism route",
+          "trait_ids": [
+            "prismatic_memory"
+          ],
+          "species_ids": [
+            "mirror_drake_cartographer"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 8
+        },
+        {
+          "hazard_tag": "harmonic_fault",
+          "label": "Resonance brace",
+          "trait_ids": [
+            "resonant_guard"
+          ],
+          "species_ids": [
+            "abyssal_bellkeeper"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 9
+        }
+      ],
+      "egg_grade_bonus": 9,
+      "corruption_pressure": 12
+    },
+    {
+      "id": "rootward_infirmary",
+      "name": "Rootward Infirmary",
+      "depth": 31,
+      "description": "Beds grown from orchard roots line a ward stitched shut with silk. The sleepers are healing from injuries the guild has not suffered yet.",
+      "difficulty": 130,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "inverted_belfry"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "rescue_retrieval",
+        "contract_fulfilment",
+        "egg_hunt",
+        "scout_route"
+      ],
+      "prep_cost": {
+        "gold": 700,
+        "tower_materials": 24,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 22
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 128,
+        "eggs": 6,
+        "relics": 32,
+        "arcane_residue": 59
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "mycelial_apothecary",
+          "weight": 8
+        },
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 8
+        },
+        {
+          "species_id": "salamander_corekeeper",
+          "weight": 3
+        }
+      ],
+      "relic_drop_ids": [
+        "root_surgeons_cup"
+      ],
+      "hazard_tags": [
+        "prophetic_injuries",
+        "dream_spores",
+        "living_wards"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "dream_spores",
+          "label": "Spore veil",
+          "trait_ids": [
+            "sporewise"
+          ],
+          "species_ids": [
+            "mycelial_apothecary"
+          ],
+          "roles": [
+            "comfort"
+          ],
+          "risk_relief": 8
+        },
+        {
+          "hazard_tag": "living_wards",
+          "label": "Tension reading",
+          "trait_ids": [
+            "tension_reader"
+          ],
+          "species_ids": [
+            "threadseer_weaver"
+          ],
+          "roles": [
+            "performer"
+          ],
+          "risk_relief": 9
+        }
+      ],
+      "egg_grade_bonus": 9,
+      "corruption_pressure": 12
+    },
+    {
+      "id": "glass_tide",
+      "name": "The Glass Tide",
+      "depth": 32,
+      "description": "A sea of mirrored panes advances and withdraws through the tower's foundations. At low tide it exposes maps; at high tide it remembers everyone standing on it.",
+      "difficulty": 135,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "rootward_infirmary"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "scout_route",
+        "resource_run",
+        "relic_raid",
+        "sealed_extraction"
+      ],
+      "prep_cost": {
+        "gold": 900,
+        "tower_materials": 28,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 26
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 134,
+        "eggs": 6,
+        "relics": 34,
+        "arcane_residue": 63
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "mirror_drake_cartographer",
+          "weight": 10
+        },
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 5
+        },
+        {
+          "species_id": "lamia_routekeeper",
+          "weight": 4
+        }
+      ],
+      "relic_drop_ids": [
+        "glass_tide_compass"
+      ],
+      "hazard_tags": [
+        "moving_horizon",
+        "recursive_reflections",
+        "memory_tide"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "recursive_reflections",
+          "label": "Prism route",
+          "trait_ids": [
+            "prismatic_memory"
+          ],
+          "species_ids": [
+            "mirror_drake_cartographer"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 9
+        }
+      ],
+      "egg_grade_bonus": 10,
+      "corruption_pressure": 13
+    },
+    {
+      "id": "buried_chorus",
+      "name": "The Buried Chorus",
+      "depth": 33,
+      "description": "The voices beneath the answering stone were never echoes. They sing through fungal lungs now, and every harmony opens another chamber in the dark.",
+      "difficulty": 140,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "glass_tide"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "rescue_retrieval",
+        "sealed_extraction",
+        "relic_raid",
+        "contract_fulfilment"
+      ],
+      "prep_cost": {
+        "gold": 1200,
+        "tower_materials": 32,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 30
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 140,
+        "eggs": 6,
+        "relics": 36,
+        "arcane_residue": 67
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "abyssal_bellkeeper",
+          "weight": 8
+        },
+        {
+          "species_id": "mycelial_apothecary",
+          "weight": 8
+        },
+        {
+          "species_id": "revenant_chorister",
+          "weight": 6
+        }
+      ],
+      "relic_drop_ids": [
+        "buried_refrain"
+      ],
+      "hazard_tags": [
+        "harmonic_fault",
+        "dream_spores",
+        "opening_chambers"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "harmonic_fault",
+          "label": "Resonance brace",
+          "trait_ids": [
+            "resonant_guard"
+          ],
+          "species_ids": [
+            "abyssal_bellkeeper"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 9
+        },
+        {
+          "hazard_tag": "dream_spores",
+          "label": "Spore veil",
+          "trait_ids": [
+            "sporewise"
+          ],
+          "species_ids": [
+            "mycelial_apothecary"
+          ],
+          "roles": [
+            "comfort"
+          ],
+          "risk_relief": 9
+        }
+      ],
+      "egg_grade_bonus": 10,
+      "corruption_pressure": 14
+    },
+    {
+      "id": "first_design",
+      "name": "The First Design",
+      "depth": 34,
+      "description": "A chamber-sized plan for the tower hangs in silver thread. The guild hall is already woven into it, along with doors the guild has not chosen to build.",
+      "difficulty": 145,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "buried_chorus"
+      ],
+      "required_surveys": 1,
+      "required_roster": [],
+      "mission_ids": [
+        "contract_fulfilment",
+        "scout_route",
+        "sealed_extraction",
+        "relic_raid"
+      ],
+      "prep_cost": {
+        "gold": 1800,
+        "tower_materials": 36,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 36
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 146,
+        "eggs": 7,
+        "relics": 38,
+        "arcane_residue": 71
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 10
+        },
+        {
+          "species_id": "mirror_drake_cartographer",
+          "weight": 8
+        },
+        {
+          "species_id": "moth_archivist",
+          "weight": 4
+        }
+      ],
+      "relic_drop_ids": [
+        "first_pattern"
+      ],
+      "hazard_tags": [
+        "living_wards",
+        "recursive_reflections",
+        "unbuilt_doors"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "living_wards",
+          "label": "Tension reading",
+          "trait_ids": [
+            "tension_reader"
+          ],
+          "species_ids": [
+            "threadseer_weaver"
+          ],
+          "roles": [
+            "performer"
+          ],
+          "risk_relief": 9
+        },
+        {
+          "hazard_tag": "recursive_reflections",
+          "label": "Prism route",
+          "trait_ids": [
+            "prismatic_memory"
+          ],
+          "species_ids": [
+            "mirror_drake_cartographer"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 9
+        }
+      ],
+      "egg_grade_bonus": 11,
+      "corruption_pressure": 15
+    },
+    {
+      "id": "worldroot_gate",
+      "name": "The Worldroot Gate",
+      "depth": 35,
+      "description": "Roots, bells, mirrors, and ward-thread converge around a gate pointed deeper than down. It opens only when the tower's four answers agree on what the guild has become.",
+      "difficulty": 152,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "first_design"
+      ],
+      "required_surveys": 2,
+      "required_roster": [],
+      "mission_ids": [
+        "sealed_extraction",
+        "rescue_retrieval",
+        "scout_route",
+        "relic_raid",
+        "contract_fulfilment"
+      ],
+      "prep_cost": {
+        "gold": 5000,
+        "tower_materials": 45,
+        "eggs": 0,
+        "relics": 0,
+        "arcane_residue": 45
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 154,
+        "eggs": 7,
+        "relics": 42,
+        "arcane_residue": 76
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "mirror_drake_cartographer",
+          "weight": 7
+        },
+        {
+          "species_id": "mycelial_apothecary",
+          "weight": 7
+        },
+        {
+          "species_id": "abyssal_bellkeeper",
+          "weight": 7
+        },
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 7
+        },
+        {
+          "species_id": "salamander_corekeeper",
+          "weight": 4
+        }
+      ],
+      "relic_drop_ids": [
+        "worldroot_key"
+      ],
+      "hazard_tags": [
+        "recursive_reflections",
+        "dream_spores",
+        "harmonic_fault",
+        "living_wards"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "recursive_reflections",
+          "label": "Prism route",
+          "trait_ids": [
+            "prismatic_memory"
+          ],
+          "species_ids": [
+            "mirror_drake_cartographer"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 9
+        },
+        {
+          "hazard_tag": "dream_spores",
+          "label": "Spore veil",
+          "trait_ids": [
+            "sporewise"
+          ],
+          "species_ids": [
+            "mycelial_apothecary"
+          ],
+          "roles": [
+            "comfort"
+          ],
+          "risk_relief": 9
+        },
+        {
+          "hazard_tag": "harmonic_fault",
+          "label": "Resonance brace",
+          "trait_ids": [
+            "resonant_guard"
+          ],
+          "species_ids": [
+            "abyssal_bellkeeper"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 10
+        },
+        {
+          "hazard_tag": "living_wards",
+          "label": "Tension reading",
+          "trait_ids": [
+            "tension_reader"
+          ],
+          "species_ids": [
+            "threadseer_weaver"
+          ],
+          "roles": [
+            "performer"
+          ],
+          "risk_relief": 10
+        }
+      ],
+      "egg_grade_bonus": 12,
+      "corruption_pressure": 16
     }
   ]
 }

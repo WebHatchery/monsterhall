@@ -63,6 +63,73 @@ fn hazard_never_falls_below_zero() {
     assert!(floor_hazard_risk(&data, &game_state, &floor, &mission) >= 0);
 }
 
+#[test]
+fn authored_party_counter_reduces_deep_floor_danger() {
+    let data = test_game_data();
+    let game_state = crate::engine::create_new_game_state(&data);
+    let floor = floor_named(&data, "mirror_foundry");
+    let mission = mission_named(&data, "scout_route");
+    let cartographer = CompanionState {
+        species_id: "mirror_drake_cartographer".to_owned(),
+        trait_ids: vec!["prismatic_memory".to_owned()],
+        quality_rank: 3,
+        ..CompanionState::default()
+    };
+
+    let unprepared = expedition_depth_profile(
+        &data,
+        &game_state,
+        floor,
+        mission,
+        &ExpeditionPriority::Balanced,
+        &[],
+    );
+    let prepared = expedition_depth_profile(
+        &data,
+        &game_state,
+        floor,
+        mission,
+        &ExpeditionPriority::Balanced,
+        &[&cartographer],
+    );
+
+    assert!(prepared.success_bonus > unprepared.success_bonus);
+    assert!(prepared.injury_risk_delta < unprepared.injury_risk_delta);
+    assert_eq!(prepared.hazard_countermeasures.len(), 1);
+    assert!(prepared.hazard_countermeasures[0].matched);
+    assert_eq!(prepared.hazard_countermeasures[0].label, "Prism route");
+}
+
+#[test]
+fn unrelated_companion_leaves_authored_counter_open() {
+    let data = test_game_data();
+    let game_state = crate::engine::create_new_game_state(&data);
+    let floor = floor_named(&data, "mirror_foundry");
+    let mission = mission_named(&data, "scout_route");
+    let unrelated = CompanionState {
+        species_id: "golemkin_warden".to_owned(),
+        quality_rank: 1,
+        stats: crate::data::StatBlockData {
+            power: 9,
+            charm: 1,
+            endurance: 5,
+            instinct: 1,
+        },
+        ..CompanionState::default()
+    };
+
+    let profile = expedition_depth_profile(
+        &data,
+        &game_state,
+        floor,
+        mission,
+        &ExpeditionPriority::Balanced,
+        &[&unrelated],
+    );
+
+    assert!(!profile.hazard_countermeasures[0].matched);
+}
+
 /// The relic gate used to read `floor.depth >= 3`, which silently ignored
 /// the relics a floor actually declares. A shallow floor holding a named
 /// relic should yield it; a deep floor holding none should not.

@@ -33,6 +33,19 @@ pub(crate) struct ExpeditionDepthProfile {
     pub(crate) relic_bonus: u32,
     pub(crate) egg_grade_score: u32,
     pub(crate) corruption_pressure: u32,
+    pub(crate) hazard_countermeasures: Vec<HazardCountermeasureMatch>,
+}
+
+#[derive(Debug, Clone)]
+pub(crate) struct HazardCountermeasureMatch {
+    pub(crate) label: String,
+    pub(crate) matched: bool,
+}
+
+#[derive(Debug, Clone, Default)]
+struct HazardCounterReport {
+    risk_relief: i32,
+    matches: Vec<HazardCountermeasureMatch>,
 }
 
 pub(crate) fn room_depth_profile(
@@ -152,7 +165,10 @@ pub(crate) fn expedition_depth_profile(
         })
         .unwrap_or_else(|| inferred_mission_role_bonus(data, mission, party));
     let project_bonus = town_project_count(data, game_state) as i32 * 2;
-    let hazard_risk = floor_hazard_risk(data, game_state, floor, mission);
+    let counter_report = hazard_counter_report(data, floor, party);
+    let hazard_risk = floor_hazard_risk(data, game_state, floor, mission)
+        .saturating_sub(counter_report.risk_relief)
+        .max(0);
     let priority_grade_bonus = match priority {
         ExpeditionPriority::Aggressive => 1,
         ExpeditionPriority::Safe => 0,
@@ -187,6 +203,47 @@ pub(crate) fn expedition_depth_profile(
         corruption_pressure: floor.corruption_pressure
             + u32::from(mission.reward_focus == "residue") * 2
             + floor.depth / 2,
+        hazard_countermeasures: counter_report.matches,
+    }
+}
+
+fn hazard_counter_report(
+    data: &GameData,
+    floor: &TowerFloorData,
+    party: &[&CompanionState],
+) -> HazardCounterReport {
+    let matches = floor
+        .hazard_countermeasures
+        .iter()
+        .map(|counter| {
+            let matched = party.iter().any(|monster| {
+                counter.species_ids.contains(&monster.species_id)
+                    || counter
+                        .trait_ids
+                        .iter()
+                        .any(|trait_id| monster.trait_ids.contains(trait_id))
+                    || counter
+                        .roles
+                        .iter()
+                        .any(|role| monster_role(data, monster) == *role)
+            });
+            HazardCountermeasureMatch {
+                label: counter.label.clone(),
+                matched,
+            }
+        })
+        .collect::<Vec<_>>();
+    let risk_relief = floor
+        .hazard_countermeasures
+        .iter()
+        .zip(&matches)
+        .filter(|(_, status)| status.matched)
+        .map(|(counter, _)| counter.risk_relief.min(i32::MAX as u32) as i32)
+        .fold(0_i32, i32::saturating_add);
+
+    HazardCounterReport {
+        risk_relief,
+        matches,
     }
 }
 

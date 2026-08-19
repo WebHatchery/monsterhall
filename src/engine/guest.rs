@@ -560,9 +560,19 @@ fn price_contract_request(data: &GameData, game_state: &GameState, request: &mut
             ready_monster.fatigue = 0;
             ready_monster.stress = 0;
             ready_monster.injury = 0;
-            preview_guild_job(data, game_state, &ready_monster, &request.requested_room_id)
-                .ok()
-                .map(|preview| preview.projected_gold)
+            data.guild_rooms
+                .rooms
+                .iter()
+                .filter(|room| {
+                    game_state.town.unlocked_room_ids.contains(&room.id)
+                        && (game_state.current_day > 30 || room.id == request.requested_room_id)
+                })
+                .filter_map(|room| {
+                    preview_guild_job(data, game_state, &ready_monster, &room.id)
+                        .ok()
+                        .map(|preview| preview.projected_gold)
+                })
+                .max()
         })
         .max()
         .unwrap_or(0);
@@ -606,10 +616,11 @@ fn contract_progression_premium_pct(template: &ContractData) -> u32 {
 }
 
 /// Mature rooms compound rank, skills, buildings, and reputation faster than
-/// the authored contract pool changes. A late client adds up to ten percent to
-/// the displaced-shift quote, but the first 250 gold and every starter booking
-/// remain untouched. This keeps contracts competitive without front-loading
-/// enough money to shortcut the building economy.
+/// the authored contract pool changes. A late client adds up to ten
+/// percent to the displaced-shift quote, but the first 250 gold and every
+/// starter booking remain untouched. The 250-gold steps matter only once room
+/// shifts are already mature; they keep contracts competitive without
+/// recreating the blanket markup that compensated for unstaffed bookings.
 fn contract_market_maturity_pct(best_shift_gold: u32) -> u32 {
     100u32.saturating_add(best_shift_gold.saturating_sub(250).div_ceil(250).min(10))
 }

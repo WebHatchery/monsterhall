@@ -332,7 +332,48 @@ pub(crate) fn calculate_expedition_plan(
         projected_relics,
         injury_risk_score,
         party_effectiveness_pct,
+        hazard_countermeasures: depth_profile
+            .hazard_countermeasures
+            .iter()
+            .map(|counter| super::HazardCountermeasureStatus {
+                label: counter.label.clone(),
+                matched: counter.matched,
+            })
+            .collect(),
+        route_progress: expedition_route_progress(data, game_state, floor, mission),
     }
+}
+
+fn expedition_route_progress(
+    data: &GameData,
+    game_state: &GameState,
+    floor: &crate::data::TowerFloorData,
+    mission: &crate::data::MissionData,
+) -> Option<super::ExpeditionRouteProgressStatus> {
+    let next_floor = data
+        .floors
+        .floors
+        .iter()
+        .filter(|candidate| {
+            !game_state.town.unlocked_floor_ids.contains(&candidate.id)
+                && candidate.requires_surveyed_floor_ids.contains(&floor.id)
+        })
+        .min_by_key(|candidate| candidate.depth)?;
+    let current_surveys = game_state
+        .town
+        .floor_surveys
+        .iter()
+        .find(|survey| survey.floor_id == floor.id)
+        .map(|survey| survey.surveys)
+        .unwrap_or_default();
+
+    Some(super::ExpeditionRouteProgressStatus {
+        next_floor_name: next_floor.name.clone(),
+        next_floor_depth: next_floor.depth,
+        current_surveys,
+        required_surveys: next_floor.required_surveys.max(1),
+        survey_gain: mission.survey_value,
+    })
 }
 
 pub(super) fn preview_guild_job_for_town(

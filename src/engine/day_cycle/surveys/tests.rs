@@ -13,10 +13,12 @@ fn floor(id: &str, requires: &[&str], required_surveys: u32) -> crate::data::Tow
         required_surveys,
         required_roster: Vec::new(),
         mission_ids: vec!["resource_run".to_owned()],
+        prep_cost: Default::default(),
         baseline_rewards: Default::default(),
         egg_species_entries: Vec::new(),
         relic_drop_ids: Vec::new(),
         hazard_tags: Vec::new(),
+        hazard_countermeasures: Vec::new(),
         egg_grade_bonus: 0,
         corruption_pressure: 0,
     }

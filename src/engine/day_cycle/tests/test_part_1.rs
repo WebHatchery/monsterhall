@@ -58,10 +58,12 @@ fn scout_route_rewards_more_corruption() {
         required_surveys: 1,
         required_roster: Vec::new(),
         mission_ids: vec!["scout_route".to_owned()],
+        prep_cost: ResourceAmountData::default(),
         baseline_rewards: ResourceAmountData::default(),
         egg_species_entries: Vec::new(),
         relic_drop_ids: Vec::new(),
         hazard_tags: Vec::new(),
+        hazard_countermeasures: Vec::new(),
         egg_grade_bonus: 0,
         corruption_pressure: 0,
     };

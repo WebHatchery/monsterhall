@@ -201,7 +201,10 @@ impl MissionGrid {
         // How many minimum-width buttons fit across, before deciding to wrap.
         let fitting =
             ((inner_w + MISSION_GAP) / (MISSION_MIN_BUTTON_W + MISSION_GAP)).floor() as usize;
-        let columns = fitting.clamp(1, mission_count);
+        // Four columns is the readability ceiling. Six barely-minimum buttons
+        // technically fit the panel but their labels do not, which made the
+        // final floors paint mission names through one another.
+        let columns = fitting.clamp(1, mission_count.min(4));
         let rows = mission_count.div_ceil(columns);
         // Spend the whole panel width on however many columns are actually used,
         // so a two-mission floor still draws two wide buttons.

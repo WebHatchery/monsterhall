@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "common": {
     "settings_button": "Settings",
     "return_to_town_button": "Guild Hall",
@@ -443,6 +443,11 @@
     "risk_narrow_margin_label": "Risk: Narrow margin",
     "risk_low_label": "Risk: Low",
     "assigned_count_template": "{count} assigned",
+    "hazard_counters_template": "Hazard counters {met}/{total}: {counters}",
+    "hazard_counter_met_label": "met",
+    "hazard_counter_open_label": "open",
+    "route_progress_template": "Route to {floor}: {current}/{required} surveys (+{gain})",
+    "expedition_context_template": "{route} | {hazards}",
     "success_chance_label": "Success Chance",
     "injury_risk_label": "Injury Risk",
     "party_condition_label": "Party Condition",

@@ -52,12 +52,25 @@ const FLOOR_KEYS: [&str; 25] = [
     "threshold_ward",
     "tower_core",
 ];
+const DEEP_FLOOR_KEYS: [&str; 10] = [
+    "mirror_foundry",
+    "pale_orchard",
+    "resonance_bridge",
+    "loom_vault",
+    "inverted_belfry",
+    "rootward_infirmary",
+    "glass_tide",
+    "buried_chorus",
+    "first_design",
+    "worldroot_gate",
+];
 const PATRON_KEYS: [&str; 3] = ["curious_local", "caravan_captain", "tower_scholar"];
 
 pub(super) struct ArtAssets {
     room_atlas: Texture2D,
     building_atlas: Texture2D,
     floor_atlas: Texture2D,
+    deep_floor_atlas: Texture2D,
     patron_atlas: Texture2D,
     opening_story_cg: Texture2D,
     egg_art: Texture2D,
@@ -88,6 +101,9 @@ impl ArtAssets {
             )),
             floor_atlas: embedded_texture(include_bytes!(
                 "../../assets/images/atlases/floor_thumbnails_atlas.png"
+            )),
+            deep_floor_atlas: embedded_texture(include_bytes!(
+                "../../assets/images/atlases/deep_floor_thumbnails_atlas.png"
             )),
             patron_atlas: embedded_texture(include_bytes!(
                 "../../assets/images/atlases/patron_portraits_atlas.png"
@@ -190,6 +206,15 @@ pub(super) fn draw_floor_thumbnail_art(floor_id: &str, x: f32, y: f32, w: f32, h
             5,
             5,
             slot_for_key(&FLOOR_KEYS, floor_id),
+            x,
+            y,
+            w,
+            h,
+        ) || draw_tile(
+            &assets.deep_floor_atlas,
+            5,
+            2,
+            slot_for_key(&DEEP_FLOOR_KEYS, floor_id),
             x,
             y,
             w,

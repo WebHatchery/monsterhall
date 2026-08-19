@@ -114,16 +114,30 @@ fn utility_button_style() -> ButtonStyle {
 
 fn draw_button_label(text: &str, x: f32, y: f32, w: f32, h: f32, color: Color, font_size: f32) {
     let size = scaled_font_size(font_size.max(h * 0.38));
-    let dims = measure_text_size(text, TextStyle::new(size, color));
+    let style = TextStyle::new(size, color);
+    let label = fit_single_line_text(text, style, (w - scaled_spacing(10.0)).max(1.0));
+    let dims = measure_text_size(&label, style);
     let text_x = x + (w - dims.width) * 0.5;
     let text_y = y + (h + dims.height) * 0.5 - 2.0;
     draw_ui_text_ex(
-        text,
+        &label,
         text_x + 1.5,
         text_y + 2.0,
         TextStyle::new(size, Color::new(0.02, 0.01, 0.03, 0.88)).params(),
     );
-    draw_ui_text_ex(text, text_x, text_y, TextStyle::new(size, color).params());
+    draw_ui_text_ex(&label, text_x, text_y, style.params());
+}
+
+fn fit_single_line_text(text: &str, style: TextStyle, max_width: f32) -> String {
+    if measure_text_size(text, style).width <= max_width {
+        return text.to_owned();
+    }
+    let characters = text.chars().collect::<Vec<_>>();
+    (1..characters.len())
+        .rev()
+        .map(|take| characters[..take].iter().collect::<String>() + "...")
+        .find(|candidate| measure_text_size(candidate, style).width <= max_width)
+        .unwrap_or_default()
 }
 
 fn button_rect(x: f32, y: f32, w: f32, h: f32, style: &ButtonStyle) -> bool {

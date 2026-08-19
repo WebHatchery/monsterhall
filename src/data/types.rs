@@ -377,15 +377,38 @@ pub struct TowerFloorData {
     #[serde(default)]
     pub required_roster: Vec<FloorRosterRequirementData>,
     pub mission_ids: Vec<String>,
+    /// Logistics charged in addition to the chosen mission's preparations.
+    /// Shallow floors default to free; authored deep floors can demand the
+    /// supplies their distance and specialist hazards imply.
+    #[serde(default)]
+    pub prep_cost: ResourceAmountData,
     pub baseline_rewards: ResourceAmountData,
     pub egg_species_entries: Vec<EggSpeciesEntryData>,
     pub relic_drop_ids: Vec<String>,
     #[serde(default)]
     pub hazard_tags: Vec<String>,
+    /// Party-building answers to named hazards on this floor. A counter is
+    /// satisfied when any assigned companion matches one of its authored
+    /// traits, species, or roles.
+    #[serde(default)]
+    pub hazard_countermeasures: Vec<FloorHazardCountermeasureData>,
     #[serde(default)]
     pub egg_grade_bonus: u32,
     #[serde(default)]
     pub corruption_pressure: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct FloorHazardCountermeasureData {
+    pub hazard_tag: String,
+    pub label: String,
+    #[serde(default)]
+    pub trait_ids: Vec<String>,
+    #[serde(default)]
+    pub species_ids: Vec<String>,
+    #[serde(default)]
+    pub roles: Vec<String>,
+    pub risk_relief: u32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]

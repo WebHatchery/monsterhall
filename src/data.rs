@@ -19,4 +19,4 @@ pub use types::{
     BuildingData, ContractData, EggSpeciesEntryData, EventData, GameData, GuildRoomData,
     MissionData, PatronTierData, ResourceAmountData, SpeciesData, StatBlockData, TowerFloorData,
 };
-pub use ui_text::UiTextData;
+pub use ui_text::{ExpeditionPlanningUiText, UiTextData};

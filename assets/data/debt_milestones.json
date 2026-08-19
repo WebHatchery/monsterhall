@@ -110,8 +110,8 @@
     {
       "id": "founders_due_7",
       "name": "Founder's Due",
-      "description": "This final payment marks the point where Monsterhall stops being a desperate outpost and starts becoming a serious institution.",
-      "amount_due": 2500000,
+      "description": "This final payment marks the point where Monsterhall's claim extends beyond the core and the outpost becomes a serious institution.",
+      "amount_due": 3100000,
       "days_allowed": 180,
       "reward": {
         "gold": 0,

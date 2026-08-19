@@ -22,6 +22,7 @@ mod condition;
 mod eggs;
 mod events;
 mod expedition_outcomes;
+mod expedition_supplies;
 mod helpers;
 mod modifiers;
 mod previews;
@@ -40,6 +41,7 @@ use condition::*;
 use eggs::*;
 use events::*;
 use expedition_outcomes::*;
+use expedition_supplies::*;
 use helpers::*;
 use modifiers::*;
 use previews::*;
@@ -61,6 +63,7 @@ pub(crate) use condition::{companion_effectiveness_pct, scale_by_effectiveness};
 pub use eggs::{create_opening_egg, sync_egg_resource_count};
 #[cfg(test)]
 pub use eggs::{raw_egg_count_for_species, ready_egg_count_for_species};
+pub use expedition_supplies::expedition_prep_cost;
 pub use helpers::{egg_quality_rank, max_quality_rank};
 pub(crate) use modifiers::charm_training_bonus;
 pub use previews::{
@@ -69,4 +72,7 @@ pub use previews::{
 pub(crate) use progression::apply_guild_job_progression;
 pub use progression::{charm_training_chance_pct, format_skill_name};
 pub use resolution::resolve_day;
-pub use types::{ExpeditionPlanPreview, GuildJobPreview, UpkeepForecast};
+pub use types::{
+    ExpeditionPlanPreview, ExpeditionRouteProgressStatus, GuildJobPreview,
+    HazardCountermeasureStatus, UpkeepForecast,
+};

@@ -539,25 +539,18 @@ fn long_campaign_simulation_reports_stay_valid() {
                         report.final_skill_totals
                     );
                 }
-                let final_debt = report.final_debt.as_ref().expect(
-                    "365-day simulation should leave Founder's Due active for future floors",
-                );
-                assert!(
-                    final_debt.status_message.contains("Founder's Due"),
-                    "365-day simulation should only have final debt remaining, got '{}'",
-                    final_debt.status_message
-                );
-                assert!(
-                    report.final_resources.gold < final_debt.current_balance_due,
-                    "three-floor economy should not fully cover Founder's Due, got {} gold against {} due",
-                    report.final_resources.gold,
-                    final_debt.current_balance_due
-                );
-                assert!(
-                    final_debt.missed_payment_count <= 5,
-                    "365-day simulation should not spiral into repeated debt misses, got {}",
-                    final_debt.missed_payment_count
-                );
+                if let Some(final_debt) = report.final_debt.as_ref() {
+                    assert!(
+                        final_debt.status_message.contains("Founder's Due"),
+                        "365-day simulation should only have final debt remaining, got '{}'",
+                        final_debt.status_message
+                    );
+                    assert!(
+                        final_debt.missed_payment_count <= 5,
+                        "365-day simulation should not spiral into repeated debt misses, got {}",
+                        final_debt.missed_payment_count
+                    );
+                }
             }
             _ => {}
         }
@@ -757,15 +750,14 @@ fn multi_seed_365_simulation_summary_reports_variance() {
         reached_final_window + cleared > summary.samples.len() / 2,
         "most seeds should reach or clear the final debt window by day 365, got {reached_final_window} at it and {cleared} past it",
         );
-    // Rewritten for an eleven-floor tower. This used to read "current
-    // three-floor samples should not fully clear Founder's Due", from a point
-    // where the campaign simply could not be finished. With bands one and two
-    // authored and the escort economy paying for depth, some campaigns now win
-    // — and that is the intended shape. What must stay true is that winning is
-    // not a formality: it has to remain out of reach for a fair share of runs.
+    // With all thirty-five floors authored, a representative year reaches the
+    // real endgame rather than reserving most of Founder's Due for hypothetical
+    // future content. Some stewards should clear it and some should still be in
+    // the final window; the cohort's average should sit near the line instead
+    // of guaranteeing either outcome.
     assert!(
         cleared > 0,
-        "an eleven-floor tower should let some campaigns clear Founder's Due"
+        "the full tower should let some campaigns clear Founder's Due"
     );
     assert!(
         cleared < summary.samples.len(),
@@ -773,8 +765,8 @@ fn multi_seed_365_simulation_summary_reports_variance() {
         summary.samples.len()
     );
     assert!(
-        summary.debt_gap.average < -500_000.0,
-        "average day-365 debt gap should leave room for future floors, got {:.1}",
+        summary.debt_gap.average > -500_000.0 && summary.debt_gap.average < 250_000.0,
+        "average day-365 debt gap should remain near the final payment line, got {:.1}",
         summary.debt_gap.average
     );
     assert!(

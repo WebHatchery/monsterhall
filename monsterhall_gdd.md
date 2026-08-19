@@ -249,6 +249,25 @@ Expeditions are planned, not directly controlled. The player assembles a support
 - corrupted finds
 - failed objectives
 
+### Deep-Floor Preparation
+Floors beyond the original tower core turn preparation into an explicit resource
+decision. Each deep floor adds a fixed gold, material, and arcane-residue supply
+cost to the chosen mission's stance cost. Paying it keeps a deep push from being a
+free daily default and ties town production directly to exploration.
+
+### Hazard Countermeasures
+Deep-floor hazards name one or more useful species, traits, or expedition roles.
+Each matching companion reduces that hazard's risk by its authored relief value.
+The Expedition Desk shows every countermeasure as **Matched** or **Needed** before
+the player commits the day, so roster diversity becomes a legible planning tool
+rather than a hidden modifier.
+
+### Route Surveys
+Successful scout work advances the next floor's route requirement. The planner
+shows current survey progress, the amount this run can add, and the next floor it
+will unlock. This makes a deep push a sequence of researched routes rather than a
+single power check.
+
 The tower should feel like a place of mounting unknowns, not a guaranteed reward fountain.
 
 ---
@@ -476,4 +495,3 @@ Future versions can add:
 Its strongest promise is clear:
 
 **Run the only guild capable of surviving the tower, because your monster companions make the impossible practical.**
-

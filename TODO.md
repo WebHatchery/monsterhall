@@ -31,6 +31,14 @@ settled.
 
 ## Art
 
+### Extend the tower below the core
+
+- [x] Author ten additional floors, from the Mirror Foundry to the Worldroot Gate.
+- [x] Give every new floor a distinct thumbnail painting and relic discovery.
+- [x] Add data-authored species, trait, and role counters for deep hazards.
+- [x] Show counter readiness and route-survey progress in the Expedition Desk.
+- [x] Add escalating supply costs so post-core expeditions consume town production.
+
 ### Replace remaining procedural visuals
 
 - [x] Create and wire authored room thumbnail assets, with a tested fallback.

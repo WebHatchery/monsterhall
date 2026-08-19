@@ -13,6 +13,8 @@ fn a_failed_expedition_returns_only_salvage() {
         projected_relics: 2,
         injury_risk_score: Some(4),
         party_effectiveness_pct: 100,
+        hazard_countermeasures: Vec::new(),
+        route_progress: None,
     };
 
     assert_eq!(

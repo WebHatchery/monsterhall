@@ -19,12 +19,14 @@ pub use companion::{
 pub use day_cycle::{
     assign_monster_to_expedition, assign_monster_to_idle, assign_monster_to_rest,
     assign_monster_to_room, charm_training_chance_pct, configure_expedition_plan, convert_egg,
-    create_opening_egg, effective_population_cap, egg_quality_rank, format_skill_name,
-    hatch_selected_egg, hatch_species, is_booked_for_contract, max_quality_rank,
+    create_opening_egg, effective_population_cap, egg_quality_rank, expedition_prep_cost,
+    format_skill_name, hatch_selected_egg, hatch_species, is_booked_for_contract, max_quality_rank,
     missing_building_prerequisite_names, preview_expedition_plan, preview_guild_job,
     preview_upkeep, purchase_building, release_monster, replace_monster_with_selected_egg,
-    resolve_day,
+    resolve_day, ExpeditionPlanPreview,
 };
+#[allow(unused_imports)]
+pub use day_cycle::{ExpeditionRouteProgressStatus, HazardCountermeasureStatus};
 pub use debt::{debt_intro_status, initialize_first_debt, pay_debt_now};
 pub(crate) use depth::{
     active_situation_guest_bonus, apply_monster_relationship_gain, complete_town_project_if_needed,

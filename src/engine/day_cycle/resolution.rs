@@ -139,7 +139,14 @@ pub fn resolve_day(data: &GameData, game_state: &mut GameState) -> DayResolution
                 .iter()
                 .find(|entry| entry.id == expedition.mission_id)
             {
-                apply_expedition_prep_cost(game_state, &mut summary, mission);
+                if let Some(floor) = data
+                    .floors
+                    .floors
+                    .iter()
+                    .find(|floor| floor.id == expedition.floor_id)
+                {
+                    apply_expedition_prep_cost(game_state, &mut summary, floor, mission);
+                }
             }
         }
     }
@@ -644,58 +651,6 @@ fn display_room_niche(niche: &str) -> &str {
     }
 }
 
-pub(super) fn apply_expedition_prep_cost(
-    game_state: &mut GameState,
-    summary: &mut DayResolutionSummary,
-    mission: &crate::data::MissionData,
-) {
-    let cost = &mission.prep_cost;
-    let gold_paid = game_state.resources.gold.min(cost.gold);
-    let materials_paid = game_state
-        .resources
-        .tower_materials
-        .min(cost.tower_materials);
-    let residue_paid = game_state.resources.arcane_residue.min(cost.arcane_residue);
-
-    game_state.resources.gold = game_state.resources.gold.saturating_sub(gold_paid);
-    game_state.resources.tower_materials = game_state
-        .resources
-        .tower_materials
-        .saturating_sub(materials_paid);
-    game_state.resources.arcane_residue = game_state
-        .resources
-        .arcane_residue
-        .saturating_sub(residue_paid);
-
-    summary.expedition_prep_gold = gold_paid;
-    summary.expedition_prep_materials = materials_paid;
-    summary.expedition_prep_arcane_residue = residue_paid;
-    summary.expedition_prep_shortfall = cost
-        .gold
-        .saturating_sub(gold_paid)
-        .saturating_add(cost.tower_materials.saturating_sub(materials_paid))
-        .saturating_add(cost.arcane_residue.saturating_sub(residue_paid));
-
-    if gold_paid > 0 || materials_paid > 0 || residue_paid > 0 {
-        summary.event_lines.push(format!(
-            "Prepared {} for {} gold, {} materials, and {} arcane residue.",
-            mission.name, gold_paid, materials_paid, residue_paid
-        ));
-    }
-
-    if summary.expedition_prep_shortfall > 0 {
-        let stress_penalty = 1 + summary.expedition_prep_shortfall / 10;
-        for monster in &mut game_state.monsters {
-            if matches!(monster.current_job, CompanionJobState::OnExpedition { .. }) {
-                monster.stress = monster.stress.saturating_add(stress_penalty);
-            }
-        }
-        summary.roster_updates.push(format!(
-            "Thin expedition supplies added {} stress to the tower team.",
-            stress_penalty
-        ));
-    }
-}
 pub(super) fn ensure_active_expedition(game_state: &mut GameState, floor_id: &str) {
     if game_state.active_expedition.is_none() {
         game_state.active_expedition = Some(ExpeditionState {

@@ -158,7 +158,10 @@ pub(super) fn best_growth_expedition_plan(
             else {
                 continue;
             };
-            if reserve_egg_run && mission.reward_focus != "eggs" {
+            if reserve_egg_run
+                && mission.reward_focus != "eggs"
+                && !floor_advances_locked_route(data, game_state, floor)
+            {
                 continue;
             }
             let mut mission_monster_ids = available_monster_ids.clone();
@@ -193,7 +196,8 @@ pub(super) fn best_growth_expedition_plan(
                     };
                     let score = expedition_growth_score(game_state, &preview)
                         - expedition_party_opportunity_cost(data, game_state, &party)
-                        + expedition_stance_value(data, game_state, &party, &priority);
+                        + expedition_stance_value(data, game_state, &party, &priority)
+                        + expedition_frontier_value(&preview);
 
                     if !reserve_egg_run
                         && (!can_survive_debt_after_growth_assignment(
@@ -218,6 +222,18 @@ pub(super) fn best_growth_expedition_plan(
     }
 
     best_plan
+}
+
+fn floor_advances_locked_route(
+    data: &GameData,
+    game_state: &GameState,
+    floor: &crate::data::TowerFloorData,
+) -> bool {
+    data.floors.floors.iter().any(|candidate| {
+        candidate.depth > 25
+            && !game_state.town.unlocked_floor_ids.contains(&candidate.id)
+            && candidate.requires_surveyed_floor_ids.contains(&floor.id)
+    })
 }
 
 fn expedition_candidate_score(
@@ -392,6 +408,32 @@ pub(super) fn expedition_growth_score(
         + preview.projected_arcane_residue as i32 * residue_value
         + preview.success_score.max(0)
         - injury_penalty
+}
+
+/// The policy stands in for a player who wants to see what lies below, so an
+/// expedition that advances the serial floor chain must price the unlocked
+/// route as well as today's salvage. Weight it by the live chance of success:
+/// a desperate 5% plunge is not suddenly rational just because it is new.
+fn expedition_frontier_value(preview: &crate::engine::day_cycle::ExpeditionPlanPreview) -> i32 {
+    let Some(progress) = preview.route_progress.as_ref().filter(|progress| {
+        progress.next_floor_depth > 25
+            && progress.current_surveys < progress.required_surveys
+            && progress.survey_gain > 0
+    }) else {
+        return 0;
+    };
+    let remaining = progress
+        .required_surveys
+        .saturating_sub(progress.current_surveys);
+    let useful_gain = progress.survey_gain.min(remaining);
+
+    i32::try_from(
+        useful_gain
+            .saturating_mul(2_000)
+            .saturating_mul(preview.success_chance_pct)
+            / 100,
+    )
+    .unwrap_or(i32::MAX)
 }
 
 pub(super) fn should_reserve_egg_expedition(game_state: &GameState) -> bool {

@@ -43,21 +43,24 @@ pub(super) fn assign_guest_bookings(data: &GameData, game_state: &mut GameState)
             )
         });
 
-        for monster_id in monster_ids {
-            let Some(monster) = game_state
-                .monsters
-                .iter()
-                .find(|entry| entry.id == monster_id)
-            else {
-                continue;
-            };
-
-            let report =
-                crate::engine::evaluate_contract_eligibility(data, game_state, &request, monster);
-            if report.is_eligible
-                && assign_monster_to_contract(data, game_state, &request_id, &monster_id).is_ok()
-            {
-                break;
+        'outcomes: for desired_outcome in [
+            crate::engine::ContractServiceOutcome::Full,
+            crate::engine::ContractServiceOutcome::Partial,
+        ] {
+            for monster_id in &monster_ids {
+                let Some(monster) = game_state
+                    .monsters
+                    .iter()
+                    .find(|entry| entry.id == *monster_id)
+                else {
+                    continue;
+                };
+                if crate::engine::contract_service_outcome(data, game_state, &request, monster)
+                    == desired_outcome
+                    && assign_monster_to_contract(data, game_state, &request_id, monster_id).is_ok()
+                {
+                    break 'outcomes;
+                }
             }
         }
     }

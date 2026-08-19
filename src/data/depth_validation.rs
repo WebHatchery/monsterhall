@@ -10,6 +10,7 @@ pub(super) fn validate_depth_systems(data: &GameData) -> Result<(), String> {
             .map(|entry| entry.id.as_str()),
     );
     let trait_ids = id_set(data.traits.traits.iter().map(|entry| entry.id.as_str()));
+    let species_ids = id_set(data.species.species.iter().map(|entry| entry.id.as_str()));
     let request_ids = id_set(
         data.contracts
             .requests
@@ -75,6 +76,42 @@ pub(super) fn validate_depth_systems(data: &GameData) -> Result<(), String> {
     for floor in &data.floors.floors {
         if floor.hazard_tags.iter().any(|tag| tag.trim().is_empty()) {
             return Err(format!("floor '{}' contains a blank hazard tag.", floor.id));
+        }
+        for counter in &floor.hazard_countermeasures {
+            let label = format!(
+                "floor '{}'.hazard_countermeasures['{}']",
+                floor.id, counter.hazard_tag
+            );
+            if !floor.hazard_tags.contains(&counter.hazard_tag) {
+                return Err(format!(
+                    "{label} answers a hazard the floor does not declare."
+                ));
+            }
+            if counter.label.trim().is_empty() {
+                return Err(format!("{label} has a blank player-facing label."));
+            }
+            if counter.risk_relief == 0 {
+                return Err(format!("{label} must relieve at least one point of risk."));
+            }
+            if counter.trait_ids.is_empty()
+                && counter.species_ids.is_empty()
+                && counter.roles.is_empty()
+            {
+                return Err(format!("{label} has no party match criteria."));
+            }
+            validate_known_ids(
+                &counter.trait_ids,
+                &trait_ids,
+                &format!("{label}.trait_ids"),
+            )?;
+            validate_known_ids(
+                &counter.species_ids,
+                &species_ids,
+                &format!("{label}.species_ids"),
+            )?;
+            for role in &counter.roles {
+                validate_companion_role(role, &format!("{label}.roles"))?;
+            }
         }
     }
 

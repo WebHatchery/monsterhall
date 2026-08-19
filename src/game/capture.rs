@@ -72,6 +72,48 @@ impl Game {
         if let Some(action) = action {
             self.apply_action(action);
         }
+        if scene == "expedition_deep" {
+            self.prepare_deep_expedition_capture();
+        }
+    }
+
+    /// Opens the final authored floor with the campaign state needed to make
+    /// its route, supplies, art, and countermeasure readouts visible together.
+    fn prepare_deep_expedition_capture(&mut self) {
+        let floor_ids = self
+            .data
+            .as_ref()
+            .map(|data| {
+                data.floors
+                    .floors
+                    .iter()
+                    .map(|floor| floor.id.clone())
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
+        // The penultimate floor shows both deep-floor context systems: its own
+        // hazard counters and the route still leading to the final gate.
+        let Some(deep_floor_id) = floor_ids.get(floor_ids.len().saturating_sub(2)).cloned() else {
+            return;
+        };
+        let Some(game_state) = self.game_state.as_mut() else {
+            return;
+        };
+        game_state.town.unlocked_floor_ids =
+            floor_ids[..floor_ids.len().saturating_sub(1)].to_vec();
+        let counter_monster_id = game_state
+            .monsters
+            .iter()
+            .find(|monster| monster.species_id == "threadseer_weaver")
+            .map(|monster| monster.id.clone());
+        self.apply_action(UiAction::OpenExpeditionPlanning);
+        self.apply_action(UiAction::SelectExpeditionFloor(deep_floor_id.clone()));
+        if let Some(monster_id) = counter_monster_id {
+            self.apply_action(UiAction::AssignMonsterToExpedition(
+                monster_id,
+                deep_floor_id,
+            ));
+        }
     }
 
     /// Pads the roster to the population cap, and the hatchery to more eggs than

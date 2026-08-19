@@ -27,6 +27,27 @@ pub struct ExpeditionPlanPreview {
     pub injury_risk_score: Option<i32>,
     /// Average share of full output the assigned party can deliver.
     pub party_effectiveness_pct: u32,
+    /// Authored deep-floor counters, with the selected party's live match
+    /// state, so the planner can explain why the risk projection changed.
+    pub hazard_countermeasures: Vec<HazardCountermeasureStatus>,
+    /// The nearest locked floor this run advances, when the selected floor is
+    /// part of an authored survey chain.
+    pub route_progress: Option<ExpeditionRouteProgressStatus>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HazardCountermeasureStatus {
+    pub label: String,
+    pub matched: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ExpeditionRouteProgressStatus {
+    pub next_floor_name: String,
+    pub next_floor_depth: u32,
+    pub current_surveys: u32,
+    pub required_surveys: u32,
+    pub survey_gain: u32,
 }
 
 #[derive(Debug, Clone, Default)]

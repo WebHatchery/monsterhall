@@ -494,7 +494,7 @@ pub(crate) fn portrait_key_for_species<'a>(
 /// Keeps the presentation variant stable across every screen and save/load cycle
 /// without changing gameplay state or species eligibility.
 pub(crate) fn portrait_variant_for_id(companion_id: &str) -> bool {
-    hash_str(companion_id) % 2 == 0
+    hash_str(companion_id).is_multiple_of(2)
 }
 
 /// One of the four trailing limbs a lamia or golemkin portrait draws.

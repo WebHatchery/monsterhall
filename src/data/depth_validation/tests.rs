@@ -72,3 +72,36 @@ fn every_room_authors_a_niche_the_profile_understands() {
         );
     }
 }
+
+#[test]
+fn floor_counter_must_answer_one_of_its_own_hazards() {
+    let mut data = crate::data::test_game_data();
+    let floor = data
+        .floors
+        .floors
+        .iter_mut()
+        .find(|floor| floor.id == "mirror_foundry")
+        .expect("deep floor should exist");
+    floor.hazard_countermeasures[0].hazard_tag = "some_other_floor".to_owned();
+
+    let error = validate_depth_systems(&data).expect_err("unknown floor hazard should fail");
+    assert!(
+        error.contains("hazard the floor does not declare"),
+        "{error}"
+    );
+}
+
+#[test]
+fn floor_counter_party_criteria_must_reference_known_content() {
+    let mut data = crate::data::test_game_data();
+    let floor = data
+        .floors
+        .floors
+        .iter_mut()
+        .find(|floor| floor.id == "mirror_foundry")
+        .expect("deep floor should exist");
+    floor.hazard_countermeasures[0].trait_ids = vec!["invented_trait".to_owned()];
+
+    let error = validate_depth_systems(&data).expect_err("unknown counter trait should fail");
+    assert!(error.contains("unknown id 'invented_trait'"), "{error}");
+}

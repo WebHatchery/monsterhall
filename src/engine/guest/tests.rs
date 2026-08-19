@@ -98,6 +98,7 @@ fn a_contract_is_quoted_against_the_shift_it_displaces() {
         ..CompanionState::default()
     };
     let game_state = GameState {
+        current_day: 31,
         town: PlayerTownState {
             unlocked_room_ids: vec!["common_room".to_owned()],
             patron_tiers: vec!["local_delvers".to_owned()],
@@ -132,6 +133,51 @@ fn a_contract_is_quoted_against_the_shift_it_displaces() {
         .div_ceil(100);
     assert!(request.reward.gold >= minimum_quote);
     assert!(request.penalty_gold >= minimum_penalty);
+}
+
+#[test]
+fn a_booking_prices_the_workers_best_unlocked_alternative() {
+    let data = test_game_data();
+    let monster = CompanionState {
+        id: "monster_001".to_owned(),
+        species_id: "slime_companion".to_owned(),
+        name: "Mira".to_owned(),
+        quality_rank: 3,
+        ..CompanionState::default()
+    };
+    let game_state = GameState {
+        current_day: 31,
+        town: PlayerTownState {
+            unlocked_room_ids: vec!["common_room".to_owned(), "reception_hall".to_owned()],
+            patron_tiers: vec!["local_delvers".to_owned()],
+            ..PlayerTownState::default()
+        },
+        monsters: vec![monster.clone()],
+        ..GameState::default()
+    };
+    let best_shift_gold = game_state
+        .town
+        .unlocked_room_ids
+        .iter()
+        .filter_map(|room_id| preview_guild_job(&data, &game_state, &monster, room_id).ok())
+        .map(|preview| preview.projected_gold)
+        .max()
+        .unwrap();
+    let mut request = ContractState {
+        requested_room_id: "common_room".to_owned(),
+        minimum_quality_rank: 1,
+        reward: ResourcesState::default(),
+        ..ContractState::default()
+    };
+
+    price_contract_request(&data, &game_state, &mut request);
+
+    assert!(
+        request.reward.gold
+            >= best_shift_gold
+                .saturating_mul(data.config.day_cycle.contract_income_multiplier_pct)
+                .div_ceil(100)
+    );
 }
 
 #[test]

@@ -16,6 +16,7 @@ use crate::ui::core::{
     draw_body_text, draw_body_text_in_box, primary_button, secondary_button, utility_button,
 };
 use crate::ui::layout;
+use crate::ui::screens::expedition_hazards::expedition_context_summary;
 use crate::ui::screens::expedition_planning_sections::{
     draw_floor_list, floor_row_capacity, FloorListWindow, MissionGrid, MISSION_BUTTON_H,
 };
@@ -44,8 +45,12 @@ fn compact_text(text: &str, max_len: usize) -> String {
     }
 }
 
-fn expedition_prep_cost_label(data: &GameData, mission: &crate::data::MissionData) -> String {
-    let cost = &mission.prep_cost;
+fn expedition_prep_cost_label(
+    data: &GameData,
+    floor: &crate::data::TowerFloorData,
+    mission: &crate::data::MissionData,
+) -> String {
+    let cost = crate::engine::expedition_prep_cost(floor, mission);
     let mut parts = Vec::new();
     if cost.gold > 0 {
         parts.push(format!("{} {}", cost.gold, data.ui_text.common.gold_unit));
@@ -100,10 +105,11 @@ impl ExpeditionLayout {
         let floors_w = 278.0;
         let detail_x = left_margin + floors_w + layout::SECTION_GAP;
         let detail_w = content_width - floors_w - layout::SECTION_GAP;
-        // Tall enough for the prep-cost caption under the metric row: tiles run
-        // 328..378, caption baseline 394, panel closes at 92 + 306 = 398.
-        let detail_h = 306.0;
-        let team_y = 418.0;
+        // Deep floors can carry a route line and four countermeasures. The
+        // details panel gives that context two lines without pushing it through
+        // the mission controls; the four-row roster still fits below.
+        let detail_h = 342.0;
+        let team_y = 454.0;
         let footer_y = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
         let team_h = (footer_y - team_y - layout::SECTION_GAP).max(240.0);
 
@@ -124,7 +130,7 @@ impl ExpeditionLayout {
 /// The score is how far past the injury threshold the most exposed companion
 /// sits, so zero is not "safe enough" — it is the exact point where somebody
 /// comes home hurt. Everything below it is margin.
-fn risk_label<'a>(text: &'a crate::data::UiTextData, score: Option<i32>) -> &'a str {
+fn risk_label(text: &crate::data::UiTextData, score: Option<i32>) -> &str {
     let text = &text.expedition_planning;
     let Some(score) = score else {
         return &text.risk_no_party_label;
@@ -359,19 +365,33 @@ pub fn draw_expedition_planning(
             .unwrap_or_else(|| floor_difficulty_color(data, selected_floor.difficulty)),
     );
     draw_body_text_in_box(
-        &compact_text(&selected_floor.description, 160),
+        &compact_text(&selected_floor.description, 120),
         layout.detail_x + 252.0,
-        190.0,
+        186.0,
         layout.detail_w - 268.0,
-        34.0,
+        30.0,
         15.0,
         theme::TEXT_BODY,
     );
+    if let Some(summary) = preview
+        .as_ref()
+        .and_then(|preview| expedition_context_summary(expedition_text, preview))
+    {
+        draw_body_text_in_box(
+            &compact_text(&summary, 190),
+            layout.detail_x + 252.0,
+            218.0,
+            layout.detail_w - 268.0,
+            38.0,
+            13.0,
+            theme::INFO,
+        );
+    }
     let control_x = layout.detail_x + 252.0;
-    let control_y = 236.0;
+    let control_y = 258.0;
     let control_w = layout.detail_w - 268.0;
     let control_gap = 12.0;
-    let mission_panel_w = 292.0_f32.min(control_w * 0.42);
+    let mission_panel_w = 420.0_f32.min(control_w * 0.42);
     let priority_panel_x = control_x + mission_panel_w + control_gap;
     let priority_panel_w = (control_w - mission_panel_w - control_gap).max(240.0);
     let mission_inner_w = mission_panel_w - 24.0;
@@ -474,7 +494,7 @@ pub fn draw_expedition_planning(
     }
 
     if let Some(preview) = &preview {
-        let metric_y = 328.0;
+        let metric_y = 360.0;
         let metric_gap = 8.0;
         let mut metrics = vec![
             (
@@ -539,12 +559,10 @@ pub fn draw_expedition_planning(
         }
         if let Some(mission) = selected_mission {
             draw_body_text(
-                // The metric tiles end at 378 and the panel now closes at 398, so
-                // a 13px baseline at 394 clears both. It used to sit at 386,
-                // which drew the caption through the bottom of the Success tile.
-                &expedition_prep_cost_label(data, mission),
+                // The metric tiles end at 410 and the panel closes at 434.
+                &expedition_prep_cost_label(data, selected_floor, mission),
                 layout.detail_x + 16.0,
-                394.0,
+                426.0,
                 13.0,
                 theme::TEXT_MUTED,
             );
@@ -553,7 +571,7 @@ pub fn draw_expedition_planning(
         draw_body_text(
             &expedition_text.no_preview_message,
             layout.detail_x + 16.0,
-            316.0,
+            344.0,
             14.0,
             theme::TEXT_MUTED,
         );

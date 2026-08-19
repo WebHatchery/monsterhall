@@ -28,8 +28,14 @@ fn probe_floor_usage() {
     // Sampled after the policy has staffed the hall and before the day is
     // resolved, which is the moment a contract is judged against it.
     let mut staffed_preparation: Vec<u32> = Vec::new();
+    let mut expedition_floor_days = std::collections::HashMap::<String, u32>::new();
     for day in 0..365u32 {
         run_daily_policy(&data, &mut game_state);
+        if let Some(expedition) = &game_state.active_expedition {
+            *expedition_floor_days
+                .entry(expedition.floor_id.clone())
+                .or_default() += 1;
+        }
         staffed_preparation.push(crate::engine::depth::hall_preparation_quality(
             &data,
             &game_state,
@@ -86,14 +92,15 @@ fn probe_floor_usage() {
                     &ExpeditionPriority::Balanced,
                 ) {
                     Ok(p) => println!(
-                        "SCORE {:<22} {:<14} eggs={} relics={} mat={} injury={} success={}",
+                        "SCORE {:<22} {:<14} eggs={} relics={} mat={} injury={} success={} route={:?}",
                         floor.id,
                         mission_id,
                         p.projected_eggs,
                         p.projected_relics,
                         p.projected_materials,
                         p.injury_risk_score.map_or(-1, |score| score),
-                        p.success_score
+                        p.success_score,
+                        p.route_progress
                     ),
                     Err(e) => println!("SCORE {:<22} {:<14} PREVIEW-ERR {e}", floor.id, mission_id),
                 }
@@ -137,6 +144,17 @@ fn probe_floor_usage() {
     println!(
         "BUILDINGS {:?}",
         game_state.town.constructed_building_ids.clone()
+    );
+    let mut expedition_floor_days = expedition_floor_days.into_iter().collect::<Vec<_>>();
+    expedition_floor_days.sort_by(|left, right| left.0.cmp(&right.0));
+    println!("EXPEDITION_FLOOR_DAYS {expedition_floor_days:?}");
+    println!(
+        "NEXT_EXPEDITION_PLAN {:?}",
+        super::policy_jobs::best_growth_expedition_plan(
+            &data,
+            &game_state,
+            &std::collections::HashSet::new(),
+        )
     );
 
     // A contract pays half when the hall is under-prepared for it, so the

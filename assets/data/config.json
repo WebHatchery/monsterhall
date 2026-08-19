@@ -1,6 +1,6 @@
 {
   "title": "Monsterhall",
-  "content_version": "1.38.0",
+  "content_version": "1.39.0",
   "save_version": 11,
   "input": {
     "primary_mode": "mouse",
@@ -120,7 +120,7 @@
     "skill_wage_divisor": 3,
     "species_stat_wage_divisor": 4,
     "contract_preparation_score_cap": 10,
-    "contract_income_multiplier_pct": 135,
+    "contract_income_multiplier_pct": 100,
     "contract_penalty_pct": 50,
     "understrength_income_pct": 70,
     "building_maintenance_cost_divisor": 20,
@@ -162,7 +162,7 @@
     "hazard_tag_risk": 3,
     "survey_familiarity_relief": 1,
     "max_survey_familiarity_relief": 6,
-    "max_floor_difficulty": 120,
+    "max_floor_difficulty": 160,
     "reward_threshold_depth_relief_pct": 60,
     "mission_focus_reward_relief_pct": 17,
     "expedition_egg_reward_threshold": 68,

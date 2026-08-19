@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "relics": [
     {
       "id": "unspent_lamp",
@@ -168,6 +168,66 @@
       "name": "Founding Shell",
       "description": "Shell from the core's own clutch, matching the fragments kept in the guild's first record.",
       "discovery_note": "A shell fragment matches the one in the guild's founding record exactly."
+    },
+    {
+      "id": "silver_route_plate",
+      "name": "Silver Route Plate",
+      "description": "A foundry plate etched with every safe route through a corridor that has never held still.",
+      "discovery_note": "A route plate is lifted from the silver run, and its lines rearrange around the carrier."
+    },
+    {
+      "id": "orchard_heart",
+      "name": "Orchard Heart",
+      "description": "A warm knot of ivory root that distils medicine from whatever memory is whispered into it.",
+      "discovery_note": "The party coaxes an orchard heart free, still murmuring the name it was fed."
+    },
+    {
+      "id": "tuning_keystone",
+      "name": "Tuning Keystone",
+      "description": "Bridge-stone cut to ring at the exact note that keeps the surrounding span from failing.",
+      "discovery_note": "A tuning keystone comes up wrapped in felt, and the bridge changes key behind it."
+    },
+    {
+      "id": "covenant_spool",
+      "name": "Covenant Spool",
+      "description": "Ward-thread wound around a promise nobody remembers making. It tightens whenever the promise is nearly broken.",
+      "discovery_note": "A covenant spool is cut from the loom, tugging toward a speaker in the hall."
+    },
+    {
+      "id": "inverted_clapper",
+      "name": "Inverted Clapper",
+      "description": "A bell clapper that strikes its own reflection and leaves the metal beside it untouched.",
+      "discovery_note": "An inverted clapper is carried out without ringing, though every mirror on the route shivers."
+    },
+    {
+      "id": "root_surgeons_cup",
+      "name": "Root Surgeon's Cup",
+      "description": "A shallow cup grown around the imprint of a healer's hand, stained by cures for wounds that have not happened.",
+      "discovery_note": "The cup is lifted from beneath an empty bed, already holding the draught one companion will need."
+    },
+    {
+      "id": "glass_tide_compass",
+      "name": "Glass-Tide Compass",
+      "description": "Its needle points toward the route the tide will expose next rather than any ordinary direction.",
+      "discovery_note": "A glass-tide compass rises in a mirrored wave and settles pointing through the wall."
+    },
+    {
+      "id": "buried_refrain",
+      "name": "Buried Refrain",
+      "description": "A stoppered crystal holding one phrase of the chorus. It harmonizes with rooms that do not exist yet.",
+      "discovery_note": "The party bottles a buried refrain; another chamber opens when it goes quiet."
+    },
+    {
+      "id": "first_pattern",
+      "name": "The First Pattern",
+      "description": "A loose fragment of the tower's original design, showing the guild hall as both entrance and destination.",
+      "discovery_note": "A strip of first-pattern thread comes free, and one unbuilt door vanishes from the plan."
+    },
+    {
+      "id": "worldroot_key",
+      "name": "Worldroot Key",
+      "description": "A key braided from root, silver, bell-metal, and ward-thread. Its teeth point in a direction the eye cannot follow.",
+      "discovery_note": "The worldroot key turns once in the gate, opening a depth the guild cannot yet name."
     }
   ]
 }

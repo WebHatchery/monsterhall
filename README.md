@@ -23,7 +23,13 @@ Build the only guild capable of surviving the tower by proving that monster comp
 
 ## Current Scope
 
-Playable management loop with hatching, assignments, daily results, expeditions, contracts, debt progression, rooms, species, and events.
+Playable management campaign with hatching, assignments, daily results, expeditions, contracts, debt progression, rooms, species, and events.
+
+- 16 recruitable monster species with authored girl and boy portraits.
+- 28 adventurer requests, including four reputation-gated multi-part request chains.
+- 35 tower floors with discoveries, hazards, route surveys, relics, and floor artwork.
+- Post-core expeditions require material supplies and reward teams that bring species,
+  traits, or roles suited to each floor's hazards.
 
 ## Documentation
 

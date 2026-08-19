@@ -1668,6 +1668,29 @@ Stop the loop and report if:
   (c) the `salamander_corekeeper` reachability question is still an open content
   decision.
 
+- **2026-08-20 — the stair below the core (depths 26-35).** Extended the
+  finished five-band tower into a ten-floor post-core campaign: Mirror Foundry,
+  Pale Orchard, Resonance Bridge, Loom Vault, Inverted Belfry, Rootward
+  Infirmary, Glass Tide, Buried Chorus, First Design, and Worldroot Gate. Every
+  floor has its own discovery, escalating difficulty, fixed expedition supplies,
+  relic, and authored thumbnail painting. Deep hazards now carry data-authored
+  species, trait, or role countermeasures; the engine applies their relief and
+  the Expedition Desk shows **Matched/Needed** status before committing the day.
+  The same panel names the next route, current survey, requirement, and this
+  mission's gain. The new supply layer charges gold, materials, and residue in
+  addition to stance preparation, making town production a real prerequisite
+  for pushing below the core.
+  **Campaign integration:** the validation policy now values only post-core
+  frontier progress, can take partial-pay requests just as the player can, and
+  preserves early-game behaviour. The final Founder's Due was recalibrated from
+  2.5M to 3.1M for the longer campaign; a ten-seed day-365 cohort has zero
+  foreclosures, averages 4.3 expired requests, keeps room income at 68.61% of
+  room-plus-contract income, and leaves a mixed final-debt result rather than
+  making every seed automatically clear it. All ten seeds reach and survey all
+  35 floors.
+  **Content total:** 16 species, 28 request templates, 35 floors, and 38 relics.
+  `content_version` 1.39.0, floors 1.7.0, relics 1.1.0, UI text 1.10.0.
+
 ## Deferred (needs a new system or a decision; not for this loop)
 
 - **Make the validation policy's build order a plan rather than a shopping list.** Measured and
