@@ -1250,6 +1250,22 @@
         {
           "species_id": "salamander_corekeeper",
           "weight": 14
+        },
+        {
+          "species_id": "mirror_drake_cartographer",
+          "weight": 2
+        },
+        {
+          "species_id": "mycelial_apothecary",
+          "weight": 2
+        },
+        {
+          "species_id": "abyssal_bellkeeper",
+          "weight": 2
+        },
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 2
         }
       ],
       "relic_drop_ids": [

@@ -50,7 +50,8 @@
         "slime_companion",
         "residue_slime",
         "imp_runner",
-        "harpy_lookout"
+        "harpy_lookout",
+        "mycelial_apothecary"
       ],
       "strategic_niche": "comfort",
       "upgrade_building_ids": [
@@ -120,7 +121,9 @@
         "golemkin_warden",
         "lamia_routekeeper",
         "minotaur_porter",
-        "gargoyle_stairwarden"
+        "gargoyle_stairwarden",
+        "mirror_drake_cartographer",
+        "abyssal_bellkeeper"
       ],
       "strategic_niche": "corruption",
       "upgrade_building_ids": [
@@ -268,7 +271,8 @@
         "harpy_lookout",
         "moth_archivist",
         "wyrm_registrar",
-        "revenant_chorister"
+        "revenant_chorister",
+        "threadseer_weaver"
       ],
       "strategic_niche": "performance",
       "upgrade_building_ids": [

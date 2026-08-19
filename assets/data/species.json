@@ -318,6 +318,110 @@
         "relics": 4,
         "arcane_residue": 40
       }
+    },
+    {
+      "id": "mirror_drake_cartographer",
+      "name": "Mirror Drake Cartographer",
+      "description": "A glass-scaled navigator who remembers a route in every reflection. Mirror drakes turn broken sightlines, false doors, and impossible angles into maps another party can actually follow.",
+      "portrait_key": "mirror_drake_cartographer_portrait",
+      "base_stats": {
+        "power": 7,
+        "charm": 8,
+        "endurance": 7,
+        "instinct": 12
+      },
+      "starting_traits": [
+        "prismatic_memory",
+        "meticulous"
+      ],
+      "preferred_room_ids": [
+        "packroom_annex"
+      ],
+      "hatching_cost": {
+        "gold": 260,
+        "tower_materials": 110,
+        "eggs": 1,
+        "relics": 5,
+        "arcane_residue": 45
+      }
+    },
+    {
+      "id": "mycelial_apothecary",
+      "name": "Mycelial Apothecary",
+      "description": "A deep-vault healer whose living medicines listen before they mend. Apothecaries stabilize bruised delvers, cultivate field salves, and make frightened clients feel carefully tended.",
+      "portrait_key": "mycelial_apothecary_portrait",
+      "base_stats": {
+        "power": 5,
+        "charm": 10,
+        "endurance": 11,
+        "instinct": 8
+      },
+      "starting_traits": [
+        "sporewise",
+        "calming_presence"
+      ],
+      "preferred_room_ids": [
+        "common_room"
+      ],
+      "hatching_cost": {
+        "gold": 250,
+        "tower_materials": 105,
+        "eggs": 1,
+        "relics": 4,
+        "arcane_residue": 38
+      }
+    },
+    {
+      "id": "abyssal_bellkeeper",
+      "name": "Abyssal Bellkeeper",
+      "description": "A blind sentinel who reads strain through stone, steel, and bone. Bellkeepers hear a collapse before it begins and hold the dangerous note until everyone else is clear.",
+      "portrait_key": "abyssal_bellkeeper_portrait",
+      "base_stats": {
+        "power": 11,
+        "charm": 5,
+        "endurance": 11,
+        "instinct": 10
+      },
+      "starting_traits": [
+        "resonant_guard",
+        "resilient"
+      ],
+      "preferred_room_ids": [
+        "packroom_annex"
+      ],
+      "hatching_cost": {
+        "gold": 300,
+        "tower_materials": 130,
+        "eggs": 1,
+        "relics": 6,
+        "arcane_residue": 50
+      }
+    },
+    {
+      "id": "threadseer_weaver",
+      "name": "Threadseer Weaver",
+      "description": "A four-eyed ward-crafter who reads tension in silk, spells, and conversation. Threadseers repair subtle failures and know exactly which word will keep a brittle negotiation from snapping.",
+      "portrait_key": "threadseer_weaver_portrait",
+      "base_stats": {
+        "power": 5,
+        "charm": 12,
+        "endurance": 7,
+        "instinct": 12
+      },
+      "starting_traits": [
+        "tension_reader",
+        "graceful"
+      ],
+      "preferred_room_ids": [
+        "reception_hall"
+      ],
+      "hatching_cost": {
+        "gold": 320,
+        "tower_materials": 120,
+        "eggs": 1,
+        "relics": 6,
+        "arcane_residue": 55
+      }
     }
   ]
 }

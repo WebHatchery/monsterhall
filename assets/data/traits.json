@@ -221,6 +221,74 @@
       "expedition_success_pct": 7,
       "injury_risk_pct": 1,
       "stress_change_flat": 1
+    },
+    {
+      "id": "prismatic_memory",
+      "name": "Prismatic Memory",
+      "category": "instinct",
+      "icon_key": "shelfmark",
+      "description": "Stores a route from several reflected angles and notices when the tower has moved one of them.",
+      "stat_modifiers": {
+        "power": 0,
+        "charm": 0,
+        "endurance": 0,
+        "instinct": 3
+      },
+      "guild_income_pct": 2,
+      "expedition_success_pct": 11,
+      "injury_risk_pct": -4,
+      "stress_change_flat": 0
+    },
+    {
+      "id": "sporewise",
+      "name": "Sporewise",
+      "category": "recovery",
+      "icon_key": "nest",
+      "description": "Living remedies answer strain early, reducing the harm and panic that survive a difficult run.",
+      "stat_modifiers": {
+        "power": 0,
+        "charm": 1,
+        "endurance": 2,
+        "instinct": 0
+      },
+      "guild_income_pct": 3,
+      "expedition_success_pct": 4,
+      "injury_risk_pct": -12,
+      "stress_change_flat": -2
+    },
+    {
+      "id": "resonant_guard",
+      "name": "Resonant Guard",
+      "category": "body",
+      "icon_key": "shield",
+      "description": "Hears structural danger through the floor and braces the party before the impact arrives.",
+      "stat_modifiers": {
+        "power": 1,
+        "charm": 0,
+        "endurance": 2,
+        "instinct": 1
+      },
+      "guild_income_pct": 0,
+      "expedition_success_pct": 8,
+      "injury_risk_pct": -9,
+      "stress_change_flat": -1
+    },
+    {
+      "id": "tension_reader",
+      "name": "Tension Reader",
+      "category": "arcane",
+      "icon_key": "veil",
+      "description": "Reads the strain in wards and conversations, then eases the one thread that keeps everything together.",
+      "stat_modifiers": {
+        "power": 0,
+        "charm": 2,
+        "endurance": 0,
+        "instinct": 2
+      },
+      "guild_income_pct": 5,
+      "expedition_success_pct": 6,
+      "injury_risk_pct": -3,
+      "stress_change_flat": -1
     }
   ]
 }

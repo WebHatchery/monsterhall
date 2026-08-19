@@ -319,7 +319,11 @@
         "species_ids": [
           "moth_archivist",
           "revenant_chorister",
-          "salamander_corekeeper"
+          "salamander_corekeeper",
+          "mirror_drake_cartographer",
+          "mycelial_apothecary",
+          "abyssal_bellkeeper",
+          "threadseer_weaver"
         ],
         "patron_tiers": [
           "frontier_factions"

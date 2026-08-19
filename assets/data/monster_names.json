@@ -252,6 +252,46 @@
         "Thala",
         "Emberis"
       ]
+    },
+    {
+      "id": "mirror_drake_cartographer_lineage",
+      "species_ids": [
+        "mirror_drake_cartographer"
+      ],
+      "names": [
+        "Veyra", "Orisel", "Calix", "Prisme", "Nacra", "Tirren",
+        "Silune", "Aster", "Mirex", "Velith", "Orren", "Kalyx"
+      ]
+    },
+    {
+      "id": "mycelial_apothecary_lineage",
+      "species_ids": [
+        "mycelial_apothecary"
+      ],
+      "names": [
+        "Morael", "Tansy", "Velva", "Ruell", "Amanis", "Corda",
+        "Myrren", "Sablecap", "Ione", "Pella", "Sorrel", "Numa"
+      ]
+    },
+    {
+      "id": "abyssal_bellkeeper_lineage",
+      "species_ids": [
+        "abyssal_bellkeeper"
+      ],
+      "names": [
+        "Tollan", "Vesper", "Orra", "Cadence", "Mourn", "Neme",
+        "Brazen", "Ellum", "Sonra", "Vale", "Thren", "Cymra"
+      ]
+    },
+    {
+      "id": "threadseer_weaver_lineage",
+      "species_ids": [
+        "threadseer_weaver"
+      ],
+      "names": [
+        "Arachne", "Silka", "Vey", "Orris", "Tressa", "Calenne",
+        "Miraq", "Skein", "Looma", "Tavil", "Nesset", "Yara"
+      ]
     }
   ]
 }
