@@ -35,5 +35,5 @@
   },
   "wasm_cache_bust": "monsterhall-1-9-33",
   "asset_cache_bust": "monsterhall-1-9-33",
-  "repository": "https://github.com/Kalaith/monsterhall"
+  "repository": "https://github.com/WebHatchery/monsterhall"
 }
