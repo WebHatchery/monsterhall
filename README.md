@@ -31,5 +31,4 @@ Playable management loop with hatching, assignments, daily results, expeditions,
 - `docs/UI_STYLE_GUIDE.md` — layout, hierarchy, component behaviour, and copy rules.
 - `docs/UI_THEME_SHEET.md` — palette, mood, and colour semantics.
 - `assets/images/README.md` — backdrop and icon-atlas asset notes.
-- `TODO.md` — open balance, UI, and art work.
-
+- `TODO.md` — open gameplay, UI, data, and art work.

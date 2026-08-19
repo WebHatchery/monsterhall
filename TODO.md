@@ -1,45 +1,49 @@
 # TODO — Monsterhall
 
-Only unresolved work belongs here. Completed fixes, measurements, rejected
-experiments, and review history belong in the commit log or design notes.
+Only concrete implementation and content tasks belong here. Product decisions
+and balance reviews belong in the design documents until their requirements are
+settled.
 
-## Gameplay and balance
+## Gameplay
 
-- Decide how expedition incentives should keep a well-resourced guild exploring
-  after the early game, so later floors and non-slime egg lineages remain part
-  of normal play.
-- Add a one-step hatchery flow that compares a pending egg with the roster and
-  replaces a companion when the population cap is full; define a worthwhile
-  non-egg mission purpose at the cap.
-- Decide what should prevent a strong guild from finishing the campaign early:
-  a scalable late-game cost, a different simulation target, or an explicitly
-  winnable day-365 campaign. Revisit the 30-, 90-, 180-, and 365-day balance
-  targets after that decision.
-- Decide whether navigation, arcana, and strength should receive new training
-  sources; they currently function as authored requirements and scoring inputs
-  but are not taught by guild-room work history.
-- Decide whether the simulation's replacement policy should value all skills
-  and work-history categories (`monster_service_score`); the complete version
-  changes campaign balance and needs an intentional rebaseline.
-- Decide whether a fourth patron tier is needed. If it is, author the matching
-  room, building, contracts, and upkeep behavior.
-- Decide whether patron satisfaction needs explicit state beyond contract
-  completions and expirations.
-- Review whether special-event costs should scale with roster size, reputation,
-  or project count.
+### Player-selected roster replacement
+
+- Replace the automatic at-cap replacement target with a selectable roster
+  target.
+- Show the pending egg and selected companion side by side, including species,
+  quality, stats, skills, traits, and replacement warnings.
+- Route the selected companion through the existing replacement action and
+  preserve the current hatchery validation and resource rules.
+- Add action and UI tests for successful replacement, invalid targets, and
+  attempting to hatch while under the population cap.
 
 ## UI and data
 
-- Move the remaining hardcoded player-facing copy on the Expedition Desk, Town
-  Management, Hatchery, Profile, and Hatch Reveal screens into `ui_text.json`.
-- Clarify or rename the misleading `*_pct` fields whose values are added to
-  scores rather than applied as percentages, while preserving save/data
-  compatibility.
+### Centralize player-facing copy
+
+- Move Expedition Desk metric labels and status text into `ui_text.json`.
+- Move Town Management tab labels into `ui_text.json`.
+- Move Hatchery conversion and action labels into `ui_text.json`.
+- Move Monster Profile labels and section headings into `ui_text.json`.
+- Move Hatch Reveal copy into `ui_text.json`.
+- Extend the UI-text audit so newly added player-facing literals cannot bypass
+  the catalogue.
 
 ## Art
 
-- Replace the remaining procedural art: room, building, and floor thumbnails,
-  the opening story CG, patron art, and egg art.
-- Make image lookup data-driven through `SpeciesData.portrait_key` instead of
-  maintaining the portrait species list in Rust, with a tested fallback for
-  missing content.
+### Replace remaining procedural visuals
+
+- Create and wire authored room thumbnail assets, with a tested fallback.
+- Create and wire authored building thumbnail assets, with a tested fallback.
+- Create and wire authored floor thumbnail assets, with a tested fallback.
+- Replace the opening story-CG placeholder with an authored image asset.
+- Create and wire patron artwork for contract-desk guests.
+- Create and wire egg artwork for hatchery inventory and reveal states.
+
+### Make portrait assets data-driven
+
+- Load portrait textures through `SpeciesData.portrait_key` instead of the
+  hardcoded species list in Rust.
+- Preserve the girl/boy variant selection and procedural fallback for missing
+  or unknown content.
+- Add a loader test covering a valid key, a missing key, and an unknown species.
