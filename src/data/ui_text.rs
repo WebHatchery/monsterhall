@@ -434,6 +434,7 @@ pub struct ExpeditionPlanningUiText {
     pub hazard_counter_met_label: String,
     pub hazard_counter_open_label: String,
     pub route_progress_template: String,
+    pub route_mastery_template: String,
     pub relic_insight_template: String,
     pub counter_fit_template: String,
     pub success_chance_label: String,

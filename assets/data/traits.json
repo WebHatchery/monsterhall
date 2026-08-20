@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "traits": [
     {
       "id": "stretchy",
@@ -288,6 +288,40 @@
       "guild_income_pct": 5,
       "expedition_success_pct": 6,
       "injury_risk_pct": -3,
+      "stress_change_flat": -1
+    },
+    {
+      "id": "void_attuned",
+      "name": "Void-Attuned",
+      "category": "arcane",
+      "icon_key": "veil",
+      "description": "Feels the shape of a route before it exists, and keeps the abyss from turning a map inside out.",
+      "stat_modifiers": {
+        "power": 0,
+        "charm": 1,
+        "endurance": 0,
+        "instinct": 3
+      },
+      "guild_income_pct": 1,
+      "expedition_success_pct": 9,
+      "injury_risk_pct": -2,
+      "stress_change_flat": 0
+    },
+    {
+      "id": "rootbound",
+      "name": "Rootbound",
+      "category": "body",
+      "icon_key": "slab",
+      "description": "Carries the tower's weight in her bones and anchors a party when the floor decides to move.",
+      "stat_modifiers": {
+        "power": 2,
+        "charm": 0,
+        "endurance": 3,
+        "instinct": 0
+      },
+      "guild_income_pct": 0,
+      "expedition_success_pct": 8,
+      "injury_risk_pct": -10,
       "stress_change_flat": -1
     }
   ]

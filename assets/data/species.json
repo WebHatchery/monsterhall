@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "species": [
     {
       "id": "slime_companion",
@@ -421,6 +421,58 @@
         "eggs": 1,
         "relics": 6,
         "arcane_residue": 55
+      }
+    },
+    {
+      "id": "void_lantern",
+      "name": "Void Lantern",
+      "description": "A deep-tower guide with a violet lantern-organ burning behind her ribs. Void lanterns read impossible angles as if the abyss were a familiar room.",
+      "portrait_key": "void_lantern_portrait",
+      "base_stats": {
+        "power": 6,
+        "charm": 11,
+        "endurance": 7,
+        "instinct": 14
+      },
+      "starting_traits": [
+        "void_attuned",
+        "prismatic_memory"
+      ],
+      "preferred_room_ids": [
+        "reception_hall"
+      ],
+      "hatching_cost": {
+        "gold": 420,
+        "tower_materials": 160,
+        "eggs": 1,
+        "relics": 8,
+        "arcane_residue": 70
+      }
+    },
+    {
+      "id": "rootbound_colossus",
+      "name": "Rootbound Colossus",
+      "description": "A patient guardian grown where the tower's pale roots meet its oldest stone. Rootbound colossi make unstable chambers hold long enough for everyone to cross.",
+      "portrait_key": "rootbound_colossus_portrait",
+      "base_stats": {
+        "power": 13,
+        "charm": 5,
+        "endurance": 14,
+        "instinct": 7
+      },
+      "starting_traits": [
+        "rootbound",
+        "resonant_guard"
+      ],
+      "preferred_room_ids": [
+        "packroom_annex"
+      ],
+      "hatching_cost": {
+        "gold": 460,
+        "tower_materials": 190,
+        "eggs": 1,
+        "relics": 9,
+        "arcane_residue": 78
       }
     }
   ]

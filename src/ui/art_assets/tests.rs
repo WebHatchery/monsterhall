@@ -1,4 +1,7 @@
-use super::{slot_for_key, BUILDING_KEYS, DEEP_FLOOR_KEYS, FLOOR_KEYS, PATRON_KEYS, ROOM_KEYS};
+use super::{
+    slot_for_key, ABYSS_FLOOR_KEYS, BUILDING_KEYS, DEEP_FLOOR_KEYS, FLOOR_KEYS, PATRON_KEYS,
+    ROOM_KEYS,
+};
 
 #[test]
 fn authored_thumbnail_slots_cover_each_catalogue_entry() {
@@ -14,6 +17,9 @@ fn authored_thumbnail_slots_cover_each_catalogue_entry() {
     for (index, key) in DEEP_FLOOR_KEYS.iter().enumerate() {
         assert_eq!(slot_for_key(&DEEP_FLOOR_KEYS, key), Some(index));
     }
+    for (index, key) in ABYSS_FLOOR_KEYS.iter().enumerate() {
+        assert_eq!(slot_for_key(&ABYSS_FLOOR_KEYS, key), Some(index));
+    }
     for (index, key) in PATRON_KEYS.iter().enumerate() {
         assert_eq!(slot_for_key(&PATRON_KEYS, key), Some(index));
     }
@@ -25,6 +31,7 @@ fn every_shipped_floor_has_authored_art() {
     let authored = FLOOR_KEYS
         .iter()
         .chain(DEEP_FLOOR_KEYS.iter())
+        .chain(ABYSS_FLOOR_KEYS.iter())
         .copied()
         .collect::<std::collections::HashSet<_>>();
 
@@ -57,5 +64,6 @@ fn unknown_thumbnail_keys_use_the_procedural_fallback() {
     assert_eq!(slot_for_key(&BUILDING_KEYS, "building_added_later"), None);
     assert_eq!(slot_for_key(&FLOOR_KEYS, "floor_added_later"), None);
     assert_eq!(slot_for_key(&DEEP_FLOOR_KEYS, "floor_added_later"), None);
+    assert_eq!(slot_for_key(&ABYSS_FLOOR_KEYS, "floor_added_later"), None);
     assert_eq!(slot_for_key(&PATRON_KEYS, "guest_added_later"), None);
 }

@@ -58,6 +58,22 @@ pub(super) fn expedition_context_summary(
         )
     });
     let hazards = hazard_counter_summary(text, preview);
+    let mastery = (preview.route_mastery_rank > 0).then(|| {
+        fill_template(
+            &text.route_mastery_template,
+            &[
+                ("{rank}", preview.route_mastery_rank.to_string()),
+                ("{success}", preview.route_mastery_success_bonus.to_string()),
+                (
+                    "{reward}",
+                    preview
+                        .route_mastery_reward_multiplier_pct
+                        .saturating_sub(100)
+                        .to_string(),
+                ),
+            ],
+        )
+    });
     let insight = (preview.relic_insight_risk_relief > 0).then(|| {
         fill_template(
             &text.relic_insight_template,
@@ -68,6 +84,9 @@ pub(super) fn expedition_context_summary(
     let mut parts = Vec::new();
     if let Some(route) = route {
         parts.push(route);
+    }
+    if let Some(mastery) = mastery {
+        parts.push(mastery);
     }
     // Permanent knowledge is short and economically actionable, so keep it
     // before the longer per-counter explanation on compact browser layouts.

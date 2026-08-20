@@ -27,6 +27,12 @@ pub struct ExpeditionPlanPreview {
     pub injury_risk_score: Option<i32>,
     /// Average share of full output the assigned party can deliver.
     pub party_effectiveness_pct: u32,
+    /// Number of practical route-manual ranks banked on the selected floor.
+    pub route_mastery_rank: u32,
+    /// Success-score contribution from route mastery.
+    pub route_mastery_success_bonus: i32,
+    /// Salvage multiplier contributed by route mastery.
+    pub route_mastery_reward_multiplier_pct: u32,
     /// Authored deep-floor counters, with the selected party's live match
     /// state, so the planner can explain why the risk projection changed.
     pub hazard_countermeasures: Vec<HazardCountermeasureStatus>,

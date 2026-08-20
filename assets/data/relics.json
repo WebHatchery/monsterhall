@@ -228,6 +228,30 @@
       "name": "Worldroot Key",
       "description": "A key braided from root, silver, bell-metal, and ward-thread. Its teeth point in a direction the eye cannot follow.",
       "discovery_note": "The worldroot key turns once in the gate, opening a depth the guild cannot yet name."
+    },
+    {
+      "id": "observatory_lens",
+      "name": "Abyssal Observatory Lens",
+      "description": "A lens that shows the route a party will take only after it has already returned by it.",
+      "discovery_note": "An observatory lens comes up dark, then fills with a map of the party's next descent."
+    },
+    {
+      "id": "root_cathedral_anchor",
+      "name": "Root Cathedral Anchor",
+      "description": "A root-wrapped weight from the inverted nave, still holding the cathedral to a direction called down.",
+      "discovery_note": "A cathedral anchor is hauled free, and every loose root in the hall settles."
+    },
+    {
+      "id": "blackwater_nameplate",
+      "name": "Blackwater Nameplate",
+      "description": "A drowned archive plate engraved with a name the tower has been trying to remember.",
+      "discovery_note": "A blackwater nameplate rises from the archive, dry enough to read and wet enough to whisper."
+    },
+    {
+      "id": "crown_seed",
+      "name": "Worldroot Crown Seed",
+      "description": "A warm seed of root, bell-metal, and void glass. It is not an egg, but something in the hatchery recognizes it.",
+      "discovery_note": "The crown seed comes up beating once, and every egg in the hatchery turns toward it."
     }
   ]
 }

@@ -123,7 +123,8 @@
         "minotaur_porter",
         "gargoyle_stairwarden",
         "mirror_drake_cartographer",
-        "abyssal_bellkeeper"
+        "abyssal_bellkeeper",
+        "rootbound_colossus"
       ],
       "strategic_niche": "corruption",
       "upgrade_building_ids": [
@@ -272,7 +273,8 @@
         "moth_archivist",
         "wyrm_registrar",
         "revenant_chorister",
-        "threadseer_weaver"
+        "threadseer_weaver",
+        "void_lantern"
       ],
       "strategic_niche": "performance",
       "upgrade_building_ids": [

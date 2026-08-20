@@ -110,3 +110,51 @@ fn expedition_preview_names_the_route_a_success_will_advance() {
     assert_eq!(route.required_surveys, 1);
     assert_eq!(route.survey_gain, 2);
 }
+
+#[test]
+fn repeated_route_surveys_bank_mastery_without_replacing_party_strength() {
+    let data = test_game_data();
+    let floor = data
+        .floors
+        .floors
+        .iter()
+        .find(|floor| floor.id == "mirror_foundry")
+        .expect("post-core route should exist");
+    let mission = data
+        .missions
+        .missions
+        .iter()
+        .find(|mission| mission.id == "resource_run")
+        .expect("resource mission should exist");
+    let game_state = crate::engine::create_new_game_state(&data);
+    let baseline = super::calculate_expedition_plan(
+        &data,
+        &game_state,
+        floor,
+        mission,
+        &crate::state::ExpeditionPriority::Balanced,
+        &[],
+    );
+    let mut mastered_state = game_state;
+    mastered_state
+        .town
+        .floor_surveys
+        .push(crate::state::FloorSurveyState {
+            floor_id: floor.id.clone(),
+            surveys: 3,
+        });
+    let mastered = super::calculate_expedition_plan(
+        &data,
+        &mastered_state,
+        floor,
+        mission,
+        &crate::state::ExpeditionPriority::Balanced,
+        &[],
+    );
+
+    assert_eq!(mastered.route_mastery_rank, 3);
+    assert_eq!(mastered.route_mastery_success_bonus, 6);
+    assert_eq!(mastered.route_mastery_reward_multiplier_pct, 109);
+    assert!(mastered.success_score > baseline.success_score);
+    assert!(mastered.projected_materials > baseline.projected_materials);
+}

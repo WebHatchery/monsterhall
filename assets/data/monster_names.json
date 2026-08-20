@@ -292,6 +292,26 @@
         "Arachne", "Silka", "Vey", "Orris", "Tressa", "Calenne",
         "Miraq", "Skein", "Looma", "Tavil", "Nesset", "Yara"
       ]
+    },
+    {
+      "id": "void_lantern_lineage",
+      "species_ids": [
+        "void_lantern"
+      ],
+      "names": [
+        "Veyra", "Noctis", "Lumen", "Ilyx", "Sable", "Astra",
+        "Neris", "Umbra", "Caligo", "Mirae", "Oriel", "Vanta"
+      ]
+    },
+    {
+      "id": "rootbound_colossus_lineage",
+      "species_ids": [
+        "rootbound_colossus"
+      ],
+      "names": [
+        "Alder", "Briar", "Cairn", "Elder", "Morrow", "Tarn",
+        "Sylva", "Rook", "Grove", "Hearth", "Cedar", "Thorn"
+      ]
     }
   ]
 }

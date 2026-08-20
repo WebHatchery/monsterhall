@@ -48,6 +48,8 @@ portrait_catalog!(
     "mycelial_apothecary_portrait",
     "abyssal_bellkeeper_portrait",
     "threadseer_weaver_portrait",
+    "void_lantern_portrait",
+    "rootbound_colossus_portrait",
 );
 
 #[cfg(test)]

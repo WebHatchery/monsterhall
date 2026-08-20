@@ -64,6 +64,12 @@ const DEEP_FLOOR_KEYS: [&str; 10] = [
     "first_design",
     "worldroot_gate",
 ];
+const ABYSS_FLOOR_KEYS: [&str; 4] = [
+    "abyssal_observatory",
+    "root_cathedral",
+    "blackwater_archive",
+    "crown_of_the_worldroot",
+];
 const PATRON_KEYS: [&str; 7] = [
     "curious_local",
     "caravan_captain",
@@ -79,6 +85,7 @@ pub(super) struct ArtAssets {
     building_atlas: Texture2D,
     floor_atlas: Texture2D,
     deep_floor_atlas: Texture2D,
+    abyss_floor_atlas: Texture2D,
     patron_atlas: Texture2D,
     opening_story_cg: Texture2D,
     egg_art: Texture2D,
@@ -112,6 +119,9 @@ impl ArtAssets {
             )),
             deep_floor_atlas: embedded_texture(include_bytes!(
                 "../../assets/images/atlases/deep_floor_thumbnails_atlas.png"
+            )),
+            abyss_floor_atlas: embedded_texture(include_bytes!(
+                "../../assets/images/atlases/abyss_floor_atlas.png"
             )),
             patron_atlas: embedded_texture(include_bytes!(
                 "../../assets/images/atlases/patron_portraits_atlas.png"
@@ -223,6 +233,15 @@ pub(super) fn draw_floor_thumbnail_art(floor_id: &str, x: f32, y: f32, w: f32, h
             5,
             2,
             slot_for_key(&DEEP_FLOOR_KEYS, floor_id),
+            x,
+            y,
+            w,
+            h,
+        ) || draw_tile(
+            &assets.abyss_floor_atlas,
+            2,
+            2,
+            slot_for_key(&ABYSS_FLOOR_KEYS, floor_id),
             x,
             y,
             w,

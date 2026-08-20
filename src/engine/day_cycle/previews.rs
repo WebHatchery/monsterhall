@@ -332,6 +332,9 @@ pub(crate) fn calculate_expedition_plan(
         projected_relics,
         injury_risk_score,
         party_effectiveness_pct,
+        route_mastery_rank: depth_profile.route_mastery_rank,
+        route_mastery_success_bonus: depth_profile.route_mastery_rank as i32 * 2,
+        route_mastery_reward_multiplier_pct: depth_profile.route_mastery_reward_multiplier_pct,
         hazard_countermeasures: depth_profile
             .hazard_countermeasures
             .iter()

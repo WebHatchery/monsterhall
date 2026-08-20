@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "floors": [
     {
       "id": "floor_1_slick_cellars",
@@ -2117,6 +2117,388 @@
       ],
       "egg_grade_bonus": 12,
       "corruption_pressure": 16
+    },
+    {
+      "id": "abyssal_observatory",
+      "name": "The Abyssal Observatory",
+      "depth": 36,
+      "description": "The gate opens onto an observatory with no sky. A broken astrolabe turns above the void, and every route is visible only from the angle the party has not tried.",
+      "difficulty": 156,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "worldroot_gate"
+      ],
+      "required_surveys": 2,
+      "required_roster": [],
+      "mission_ids": [
+        "scout_route",
+        "relic_raid",
+        "sealed_extraction",
+        "contract_fulfilment",
+        "crown_attunement"
+      ],
+      "prep_cost": {
+        "gold": 6500,
+        "tower_materials": 54,
+        "eggs": 0,
+        "relics": 1,
+        "arcane_residue": 55
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 164,
+        "eggs": 7,
+        "relics": 45,
+        "arcane_residue": 82
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "void_lantern",
+          "weight": 14
+        },
+        {
+          "species_id": "mirror_drake_cartographer",
+          "weight": 6
+        },
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 4
+        }
+      ],
+      "relic_drop_ids": [
+        "observatory_lens"
+      ],
+      "hazard_tags": [
+        "void_tides",
+        "false_horizons",
+        "starless_drop"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "void_tides",
+          "label": "Void compass",
+          "trait_ids": [
+            "void_attuned"
+          ],
+          "species_ids": [
+            "void_lantern"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 12
+        },
+        {
+          "hazard_tag": "false_horizons",
+          "label": "Prism route",
+          "trait_ids": [
+            "prismatic_memory"
+          ],
+          "species_ids": [
+            "mirror_drake_cartographer"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 10
+        }
+      ],
+      "egg_grade_bonus": 13,
+      "corruption_pressure": 18
+    },
+    {
+      "id": "root_cathedral",
+      "name": "The Root Cathedral",
+      "depth": 37,
+      "description": "A pale root cathedral hangs upside down around a nave of suspended stone. The roots remember every footfall and pull the floor toward the heaviest mistake.",
+      "difficulty": 158,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "abyssal_observatory"
+      ],
+      "required_surveys": 2,
+      "required_roster": [],
+      "mission_ids": [
+        "resource_run",
+        "rescue_retrieval",
+        "sealed_extraction",
+        "crown_attunement"
+      ],
+      "prep_cost": {
+        "gold": 8500,
+        "tower_materials": 64,
+        "eggs": 0,
+        "relics": 1,
+        "arcane_residue": 70
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 176,
+        "eggs": 7,
+        "relics": 50,
+        "arcane_residue": 91
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "rootbound_colossus",
+          "weight": 14
+        },
+        {
+          "species_id": "salamander_corekeeper",
+          "weight": 5
+        },
+        {
+          "species_id": "abyssal_bellkeeper",
+          "weight": 4
+        }
+      ],
+      "relic_drop_ids": [
+        "root_cathedral_anchor"
+      ],
+      "hazard_tags": [
+        "root_memory",
+        "inverted_weight",
+        "living_wards"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "root_memory",
+          "label": "Root anchor",
+          "trait_ids": [
+            "rootbound"
+          ],
+          "species_ids": [
+            "rootbound_colossus"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 13
+        },
+        {
+          "hazard_tag": "living_wards",
+          "label": "Tension reading",
+          "trait_ids": [
+            "tension_reader"
+          ],
+          "species_ids": [
+            "threadseer_weaver"
+          ],
+          "roles": [
+            "performer"
+          ],
+          "risk_relief": 11
+        }
+      ],
+      "egg_grade_bonus": 13,
+      "corruption_pressure": 19
+    },
+    {
+      "id": "blackwater_archive",
+      "name": "The Blackwater Archive",
+      "depth": 38,
+      "description": "Black water fills an archive whose shelves descend below sight. Sealed books float like stepping stones, and the names in them tug at whoever reads them aloud.",
+      "difficulty": 160,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "root_cathedral"
+      ],
+      "required_surveys": 2,
+      "required_roster": [],
+      "mission_ids": [
+        "scout_route",
+        "relic_raid",
+        "contract_fulfilment",
+        "crown_attunement"
+      ],
+      "prep_cost": {
+        "gold": 11000,
+        "tower_materials": 74,
+        "eggs": 0,
+        "relics": 2,
+        "arcane_residue": 86
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 190,
+        "eggs": 8,
+        "relics": 55,
+        "arcane_residue": 103
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "void_lantern",
+          "weight": 10
+        },
+        {
+          "species_id": "rootbound_colossus",
+          "weight": 8
+        },
+        {
+          "species_id": "moth_archivist",
+          "weight": 5
+        }
+      ],
+      "relic_drop_ids": [
+        "blackwater_nameplate"
+      ],
+      "hazard_tags": [
+        "memory_tide",
+        "flooded_shelves",
+        "sealed_names"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "memory_tide",
+          "label": "Void listening",
+          "trait_ids": [
+            "void_attuned"
+          ],
+          "species_ids": [
+            "void_lantern"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 12
+        },
+        {
+          "hazard_tag": "flooded_shelves",
+          "label": "Load-bearing route",
+          "trait_ids": [
+            "rootbound"
+          ],
+          "species_ids": [
+            "rootbound_colossus"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 12
+        }
+      ],
+      "egg_grade_bonus": 14,
+      "corruption_pressure": 20
+    },
+    {
+      "id": "crown_of_the_worldroot",
+      "name": "The Crown of the Worldroot",
+      "depth": 39,
+      "description": "The final chamber is a crown-shaped engine around a gate that points beyond the tower. Four answers must hold at once: sight, weight, memory, and promise.",
+      "difficulty": 160,
+      "requires_building_ids": [],
+      "requires_surveyed_floor_ids": [
+        "blackwater_archive"
+      ],
+      "required_surveys": 3,
+      "required_roster": [],
+      "mission_ids": [
+        "sealed_extraction",
+        "relic_raid",
+        "contract_fulfilment",
+        "crown_attunement"
+      ],
+      "prep_cost": {
+        "gold": 15000,
+        "tower_materials": 90,
+        "eggs": 0,
+        "relics": 3,
+        "arcane_residue": 110
+      },
+      "baseline_rewards": {
+        "gold": 0,
+        "tower_materials": 212,
+        "eggs": 8,
+        "relics": 64,
+        "arcane_residue": 120
+      },
+      "egg_species_entries": [
+        {
+          "species_id": "void_lantern",
+          "weight": 8
+        },
+        {
+          "species_id": "rootbound_colossus",
+          "weight": 8
+        },
+        {
+          "species_id": "threadseer_weaver",
+          "weight": 4
+        },
+        {
+          "species_id": "abyssal_bellkeeper",
+          "weight": 4
+        }
+      ],
+      "relic_drop_ids": [
+        "crown_seed"
+      ],
+      "hazard_tags": [
+        "worldroot_command",
+        "fourfold_gate",
+        "crown_pressure",
+        "memory_tide"
+      ],
+      "hazard_countermeasures": [
+        {
+          "hazard_tag": "worldroot_command",
+          "label": "Root anchor",
+          "trait_ids": [
+            "rootbound"
+          ],
+          "species_ids": [
+            "rootbound_colossus"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 13
+        },
+        {
+          "hazard_tag": "fourfold_gate",
+          "label": "Void compass",
+          "trait_ids": [
+            "void_attuned"
+          ],
+          "species_ids": [
+            "void_lantern"
+          ],
+          "roles": [
+            "versatile"
+          ],
+          "risk_relief": 13
+        },
+        {
+          "hazard_tag": "crown_pressure",
+          "label": "Resonance brace",
+          "trait_ids": [
+            "resonant_guard"
+          ],
+          "species_ids": [
+            "abyssal_bellkeeper"
+          ],
+          "roles": [
+            "delver"
+          ],
+          "risk_relief": 12
+        },
+        {
+          "hazard_tag": "memory_tide",
+          "label": "Tension reading",
+          "trait_ids": [
+            "tension_reader"
+          ],
+          "species_ids": [
+            "threadseer_weaver"
+          ],
+          "roles": [
+            "performer"
+          ],
+          "risk_relief": 12
+        }
+      ],
+      "egg_grade_bonus": 15,
+      "corruption_pressure": 22
     }
   ]
 }

@@ -29,6 +29,8 @@ pub(crate) struct ExpeditionDepthProfile {
     pub(crate) material_multiplier_pct: u32,
     pub(crate) residue_multiplier_pct: u32,
     pub(crate) injury_risk_delta: i32,
+    pub(crate) route_mastery_rank: u32,
+    pub(crate) route_mastery_reward_multiplier_pct: u32,
     pub(crate) egg_bonus: u32,
     pub(crate) relic_bonus: u32,
     pub(crate) egg_grade_score: u32,
@@ -169,6 +171,27 @@ fn floor_familiarity_relief(
         .clamp(0, day_cycle.max_survey_familiarity_relief.max(0))
 }
 
+/// Repeated successful runs turn survey notes into a practical route manual.
+///
+/// Surveys still unlock the next floor at the authored threshold, but keeping
+/// a route alive after that point now pays back the party: each completed
+/// threshold banks another mastery rank, up to three. Mastery is deliberately
+/// modest so the best reason to return is a safer, better-understood route,
+/// not an infinite reward multiplier.
+pub(crate) fn floor_route_mastery(game_state: &GameState, floor: &TowerFloorData) -> u32 {
+    let surveys = game_state
+        .town
+        .floor_surveys
+        .iter()
+        .find(|entry| entry.floor_id == floor.id)
+        .map(|entry| entry.surveys)
+        .unwrap_or_default();
+    surveys
+        .checked_div(floor.required_surveys.max(1))
+        .unwrap_or_default()
+        .min(3)
+}
+
 pub(crate) fn expedition_depth_profile(
     data: &GameData,
     game_state: &GameState,
@@ -190,6 +213,8 @@ pub(crate) fn expedition_depth_profile(
     let project_bonus = town_project_count(data, game_state) as i32 * 2;
     let counter_report = hazard_counter_report(data, floor, party);
     let relic_insight_risk_relief = floor_relic_insight_relief(data, game_state, floor);
+    let route_mastery_rank = floor_route_mastery(game_state, floor);
+    let route_mastery_success_bonus = route_mastery_rank as i32 * 2;
     let hazard_risk = floor_hazard_risk(data, game_state, floor, mission)
         .saturating_sub(counter_report.risk_relief)
         .max(0);
@@ -203,18 +228,20 @@ pub(crate) fn expedition_depth_profile(
     let reward_focus_bonus = u32::from(mission.reward_focus == "eggs");
 
     ExpeditionDepthProfile {
-        success_bonus: role_bonus + project_bonus - hazard_risk / 3,
-        material_multiplier_pct: if mission.reward_focus == "materials" {
+        success_bonus: role_bonus + project_bonus + route_mastery_success_bonus - hazard_risk / 3,
+        material_multiplier_pct: (if mission.reward_focus == "materials" {
             110
         } else {
             100
-        },
-        residue_multiplier_pct: if mission.reward_focus == "residue" {
+        }) + route_mastery_rank * 3,
+        residue_multiplier_pct: (if mission.reward_focus == "residue" {
             112
         } else {
             100
-        },
-        injury_risk_delta: hazard_risk - role_bonus / 2,
+        }) + route_mastery_rank * 3,
+        injury_risk_delta: hazard_risk - role_bonus / 2 - route_mastery_success_bonus,
+        route_mastery_rank,
+        route_mastery_reward_multiplier_pct: 100 + route_mastery_rank * 3,
         egg_bonus: reward_focus_bonus,
         relic_bonus: u32::from(
             mission.reward_focus == "relics" && !floor.relic_drop_ids.is_empty(),

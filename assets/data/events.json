@@ -1202,6 +1202,58 @@
       "required_floor_ids": [
         "worldroot_gate"
       ]
+    },
+    {
+      "id": "tower_abyssal_observatory_starless_chart",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "The Abyssal Observatory turns its dead lenses toward the party. A chart appears in violet dust, mapping a route through a sky that has no stars.",
+      "required_trait_ids": [],
+      "required_species_ids": [
+        "void_lantern"
+      ],
+      "required_floor_ids": [
+        "abyssal_observatory"
+      ]
+    },
+    {
+      "id": "tower_root_cathedral_heartwood_choir",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "The Root Cathedral answers the party's footsteps with a slow chord. The rootbound colossus places one hand on the nave and the living walls make room.",
+      "required_trait_ids": [
+        "rootbound"
+      ],
+      "required_species_ids": [
+        "rootbound_colossus"
+      ],
+      "required_floor_ids": [
+        "root_cathedral"
+      ]
+    },
+    {
+      "id": "tower_blackwater_archive_name_returned",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "In the Blackwater Archive, a name rises from the flooded shelves and settles onto the recovered nameplate. The ink is still wet when the party reaches the stairs.",
+      "required_trait_ids": [],
+      "required_species_ids": [
+        "void_lantern"
+      ],
+      "required_floor_ids": [
+        "blackwater_archive"
+      ]
+    },
+    {
+      "id": "tower_crown_of_the_worldroot_fourfold_breath",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "At the Crown of the Worldroot, four hazards pull in different directions. The party holds the anchors together long enough for the seed to choose a bearer.",
+      "required_trait_ids": [],
+      "required_species_ids": [],
+      "required_floor_ids": [
+        "crown_of_the_worldroot"
+      ]
     }
   ]
 }

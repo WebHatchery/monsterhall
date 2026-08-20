@@ -12,6 +12,9 @@ fn summary_reports_each_live_party_match() {
         projected_relics: 0,
         injury_risk_score: None,
         party_effectiveness_pct: 100,
+        route_mastery_rank: 0,
+        route_mastery_success_bonus: 0,
+        route_mastery_reward_multiplier_pct: 100,
         hazard_countermeasures: vec![
             crate::engine::HazardCountermeasureStatus {
                 label: "Prism map".to_owned(),
@@ -54,6 +57,9 @@ fn summary_names_permanent_relic_insight() {
         projected_relics: 0,
         injury_risk_score: None,
         party_effectiveness_pct: 100,
+        route_mastery_rank: 0,
+        route_mastery_success_bonus: 0,
+        route_mastery_reward_multiplier_pct: 100,
         hazard_countermeasures: Vec::new(),
         relic_insight_risk_relief: 2,
         route_progress: None,
@@ -77,6 +83,9 @@ fn combined_summary_keeps_relic_insight_before_long_hazard_details() {
         projected_relics: 0,
         injury_risk_score: None,
         party_effectiveness_pct: 100,
+        route_mastery_rank: 0,
+        route_mastery_success_bonus: 0,
+        route_mastery_reward_multiplier_pct: 100,
         relic_insight_risk_relief: 2,
         hazard_countermeasures: vec![crate::engine::HazardCountermeasureStatus {
             label: "Prism map".to_owned(),

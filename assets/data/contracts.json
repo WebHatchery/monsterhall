@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "requests": [
     {
       "id": "starter_slime_bedding",
@@ -1262,6 +1262,258 @@
       "preferred_role": "performer",
       "partial_success_score": 66,
       "reputation_reward": 9
+    },
+    {
+      "id": "observatory_route_commission",
+      "name": "Observatory Route Commission",
+      "description": "A syndicate cartographer wants a void lantern to walk the starless observatory and return with a route that still exists when written down.",
+      "category": "deep_route",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 14,
+      "minimum_surveyed_depth": 27,
+      "archetype_id": "cartographer_syndicate",
+      "requested_room_id": "reception_hall",
+      "required_species_ids": ["void_lantern"],
+      "minimum_quality_rank": 4,
+      "required_skill_thresholds": {
+        "scouting": 6,
+        "navigation": 7,
+        "charm": 5,
+        "arcana": 4
+      },
+      "required_work_history_thresholds": {
+        "scouting_runs": 5,
+        "contracts_completed": 3,
+        "hospitality_jobs": 2
+      },
+      "reward": {
+        "gold": 460,
+        "tower_materials": 16,
+        "eggs": 0,
+        "relics": 2,
+        "arcane_residue": 44
+      },
+      "penalty_gold": 132,
+      "deadline_days": 7,
+      "preparation_quality_required": 54,
+      "preparation_quality_bonus": 10,
+      "is_special": true,
+      "preferred_trait_ids": ["void_attuned", "prismatic_memory"],
+      "preferred_role": "versatile",
+      "follow_up_request_id": "blackwater_shelfmark",
+      "partial_success_score": 60,
+      "reputation_reward": 6
+    },
+    {
+      "id": "blackwater_shelfmark",
+      "name": "Blackwater Shelfmark",
+      "description": "The same syndicate has found a shelfmark in the drowned archive that names a route nobody remembers mapping. They need the lantern back in the water.",
+      "category": "deep_route",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 18,
+      "minimum_surveyed_depth": 32,
+      "archetype_id": "cartographer_syndicate",
+      "requested_room_id": "reception_hall",
+      "required_species_ids": ["void_lantern"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "scouting": 7,
+        "navigation": 8,
+        "charm": 6,
+        "arcana": 7,
+        "bargaining": 4
+      },
+      "required_work_history_thresholds": {
+        "scouting_runs": 7,
+        "contracts_completed": 5,
+        "hospitality_jobs": 3
+      },
+      "reward": {
+        "gold": 620,
+        "tower_materials": 22,
+        "eggs": 0,
+        "relics": 3,
+        "arcane_residue": 58
+      },
+      "penalty_gold": 180,
+      "deadline_days": 8,
+      "preparation_quality_required": 66,
+      "preparation_quality_bonus": 12,
+      "is_special": true,
+      "preferred_trait_ids": ["void_attuned", "meticulous"],
+      "preferred_role": "versatile",
+      "follow_up_request_id": "crown_opening_audience",
+      "partial_success_score": 72,
+      "reputation_reward": 8
+    },
+    {
+      "id": "root_cathedral_relocation",
+      "name": "Root Cathedral Relocation",
+      "description": "An underworks physician needs a rootbound colossus to move a warded infirmary through the inverted cathedral without letting its patients become part of the architecture.",
+      "category": "deep_recovery",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 15,
+      "minimum_surveyed_depth": 29,
+      "archetype_id": "underworks_physician",
+      "requested_room_id": "packroom_annex",
+      "required_species_ids": ["rootbound_colossus"],
+      "minimum_quality_rank": 4,
+      "required_skill_thresholds": {
+        "guarding": 7,
+        "crafting": 6,
+        "strength": 7,
+        "recovery": 4
+      },
+      "required_work_history_thresholds": {
+        "guard_duties": 5,
+        "craft_jobs": 4,
+        "recovery_shifts": 3
+      },
+      "reward": {
+        "gold": 500,
+        "tower_materials": 24,
+        "eggs": 0,
+        "relics": 2,
+        "arcane_residue": 48
+      },
+      "penalty_gold": 148,
+      "deadline_days": 7,
+      "preparation_quality_required": 58,
+      "preparation_quality_bonus": 10,
+      "is_special": true,
+      "preferred_trait_ids": ["rootbound", "resonant_guard"],
+      "preferred_role": "delver",
+      "follow_up_request_id": "rootward_antidote",
+      "partial_success_score": 62,
+      "reputation_reward": 6
+    },
+    {
+      "id": "rootward_antidote",
+      "name": "Rootward Antidote Trial",
+      "description": "The first patients survived the cathedral. Now the physician wants a living antidote from the blackwater archive, carried by the same colossus before the roots learn the recipe.",
+      "category": "deep_recovery",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 19,
+      "minimum_surveyed_depth": 34,
+      "archetype_id": "underworks_physician",
+      "requested_room_id": "nursery_wing",
+      "required_species_ids": ["rootbound_colossus"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "hospitality": 6,
+        "recovery": 7,
+        "arcana": 7,
+        "charm": 5,
+        "strength": 6
+      },
+      "required_work_history_thresholds": {
+        "hospitality_jobs": 4,
+        "recovery_shifts": 6,
+        "hatchery_assists": 2,
+        "contracts_completed": 4
+      },
+      "reward": {
+        "gold": 680,
+        "tower_materials": 26,
+        "eggs": 1,
+        "relics": 3,
+        "arcane_residue": 62
+      },
+      "penalty_gold": 200,
+      "deadline_days": 8,
+      "preparation_quality_required": 70,
+      "preparation_quality_bonus": 13,
+      "is_special": true,
+      "preferred_trait_ids": ["rootbound", "sporewise"],
+      "preferred_role": "comfort",
+      "follow_up_request_id": "fourfold_anchor_protocol",
+      "partial_success_score": 76,
+      "reputation_reward": 9
+    },
+    {
+      "id": "fourfold_anchor_protocol",
+      "name": "Fourfold Anchor Protocol",
+      "description": "The bellwardens and the envoy agree on one thing: the crown chamber cannot be opened by a single answer. Bring a colossus and a void lantern who can hold the gate together long enough to listen.",
+      "category": "crown_protocol",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 22,
+      "minimum_surveyed_depth": 36,
+      "archetype_id": "bellwarden_delegation",
+      "requested_room_id": "packroom_annex",
+      "required_species_ids": ["rootbound_colossus", "void_lantern"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "guarding": 8,
+        "crafting": 7,
+        "navigation": 7,
+        "arcana": 7,
+        "strength": 8
+      },
+      "required_work_history_thresholds": {
+        "guard_duties": 7,
+        "craft_jobs": 5,
+        "scouting_runs": 6,
+        "contracts_completed": 6,
+        "recovery_shifts": 4
+      },
+      "reward": {
+        "gold": 920,
+        "tower_materials": 36,
+        "eggs": 1,
+        "relics": 4,
+        "arcane_residue": 78
+      },
+      "penalty_gold": 270,
+      "deadline_days": 9,
+      "preparation_quality_required": 84,
+      "preparation_quality_bonus": 15,
+      "is_special": true,
+      "preferred_trait_ids": ["rootbound", "void_attuned", "resonant_guard"],
+      "preferred_role": "delver",
+      "partial_success_score": 88,
+      "reputation_reward": 11
+    },
+    {
+      "id": "crown_opening_audience",
+      "name": "Crown Opening Audience",
+      "description": "An envoy from below the worldroot asks the hall to open the final gate as a guest rather than a conqueror. The audience will be brief, formal, and held at the edge of everything.",
+      "category": "crown_protocol",
+      "patron_tier_id": "frontier_factions",
+      "minimum_reputation": 25,
+      "minimum_surveyed_depth": 39,
+      "archetype_id": "ward_envoy",
+      "requested_room_id": "reception_hall",
+      "required_species_ids": ["rootbound_colossus", "void_lantern"],
+      "minimum_quality_rank": 5,
+      "required_skill_thresholds": {
+        "scouting": 7,
+        "navigation": 8,
+        "arcana": 8,
+        "bargaining": 7,
+        "charm": 8
+      },
+      "required_work_history_thresholds": {
+        "scouting_runs": 8,
+        "hospitality_jobs": 5,
+        "contracts_completed": 8,
+        "recovery_shifts": 5
+      },
+      "reward": {
+        "gold": 1250,
+        "tower_materials": 44,
+        "eggs": 1,
+        "relics": 5,
+        "arcane_residue": 96
+      },
+      "penalty_gold": 360,
+      "deadline_days": 10,
+      "preparation_quality_required": 96,
+      "preparation_quality_bonus": 18,
+      "is_special": true,
+      "preferred_trait_ids": ["void_attuned", "rootbound", "tension_reader"],
+      "preferred_role": "performer",
+      "partial_success_score": 104,
+      "reputation_reward": 14
     }
   ]
 }

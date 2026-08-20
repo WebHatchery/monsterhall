@@ -454,6 +454,7 @@
     "hazard_counter_met_label": "met",
     "hazard_counter_open_label": "open",
     "route_progress_template": "Route to {floor}: {current}/{required} surveys (+{gain})",
+    "route_mastery_template": "Route mastery {rank}/3: +{success} success, +{reward}% salvage",
     "relic_insight_template": "Relic insight: -{relief} risk",
     "counter_fit_template": " | Counters {counters}",
     "success_chance_label": "Success Chance",

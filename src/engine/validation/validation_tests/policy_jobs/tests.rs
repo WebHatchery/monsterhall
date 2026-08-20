@@ -30,6 +30,9 @@ fn frontier_value_counts_only_useful_survey_progress() {
         projected_relics: 0,
         injury_risk_score: None,
         party_effectiveness_pct: 100,
+        route_mastery_rank: 0,
+        route_mastery_success_bonus: 0,
+        route_mastery_reward_multiplier_pct: 100,
         hazard_countermeasures: Vec::new(),
         relic_insight_risk_relief: 0,
         route_progress: Some(crate::engine::ExpeditionRouteProgressStatus {
