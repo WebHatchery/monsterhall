@@ -68,3 +68,17 @@ fn every_declared_relic_has_a_discovery_note() {
         }
     }
 }
+
+#[test]
+fn named_find_enters_the_archive_only_once() {
+    let data = test_game_data();
+    let relic_floor = floor(&data, "floor_2_molten_baths");
+    let mut town = crate::state::PlayerTownState::default();
+
+    let first = record_relic_discovery(&data, &mut town, relic_floor, 1);
+    let repeated = record_relic_discovery(&data, &mut town, relic_floor, 1);
+
+    assert!(first.is_some());
+    assert_eq!(repeated, first);
+    assert_eq!(town.discovered_relic_ids, relic_floor.relic_drop_ids);
+}

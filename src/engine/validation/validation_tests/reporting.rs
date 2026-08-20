@@ -183,6 +183,8 @@ pub(super) struct SimulationReport {
     pub(super) final_roster_size: usize,
     pub(super) final_buildings: usize,
     pub(super) final_unlocked_floors: usize,
+    /// Named relic catalogue entries recovered at least once.
+    pub(super) final_discovered_relic_ids: Vec<String>,
     /// Floors that can never open again — see `engine::stranded_floor_ids`.
     /// Distinct from floors the guild simply has not walked to.
     pub(super) final_stranded_floor_ids: Vec<String>,

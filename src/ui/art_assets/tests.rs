@@ -39,6 +39,19 @@ fn every_shipped_floor_has_authored_art() {
 }
 
 #[test]
+fn every_shipped_patron_has_authored_art() {
+    let data = crate::data::test_game_data();
+    assert_eq!(PATRON_KEYS.len(), data.patron_archetypes.archetypes.len());
+    for archetype in &data.patron_archetypes.archetypes {
+        assert!(
+            PATRON_KEYS.contains(&archetype.id.as_str()),
+            "patron archetype '{}' has no portrait",
+            archetype.id
+        );
+    }
+}
+
+#[test]
 fn unknown_thumbnail_keys_use_the_procedural_fallback() {
     assert_eq!(slot_for_key(&ROOM_KEYS, "room_added_later"), None);
     assert_eq!(slot_for_key(&BUILDING_KEYS, "building_added_later"), None);

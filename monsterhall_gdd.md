@@ -196,6 +196,8 @@ Contracts should:
 - create short-term priorities
 - generate gold and reputation
 - sometimes request specific species or specialties
+- let longer deep-tower chains develop a recognizable commissioning patron
+- show chain position and the next commission before the current request resolves
 
 Examples:
 - A scholar wants a slime assistant to safely retrieve corrosive residue.
@@ -260,13 +262,38 @@ Deep-floor hazards name one or more useful species, traits, or expedition roles.
 Each matching companion reduces that hazard's risk by its authored relief value.
 The Expedition Desk shows every countermeasure as **Matched** or **Needed** before
 the player commits the day, so roster diversity becomes a legible planning tool
-rather than a hidden modifier.
+rather than a hidden modifier. Each roster card also names the counters that
+companion can provide on the selected floor, so the player can assemble the answer
+without memorizing species, trait, and role mappings.
 
 ### Route Surveys
 Successful scout work advances the next floor's route requirement. The planner
 shows current survey progress, the amount this run can add, and the next floor it
 will unlock. This makes a deep push a sequence of researched routes rather than a
 single power check.
+
+### Floor Encounters
+Expedition-resolution events may name the floors where they can occur. Every
+post-core floor has a location-specific encounter, and the Mirror Foundry through
+Loom Vault each contain an event that only their specialist creature can reveal.
+The floor restriction is validated as authored data and cannot leak into unrelated
+town or corruption event phases.
+
+### Compact Desktop Layout
+At 1280x720, the Contract Desk switches to compact requirement badges and hides
+the secondary room thumbnail so rewards, assignment state, actions, and all three
+context metrics remain unobstructed. The relic archive shows one full object per
+page at narrow widths. Expedition context orders the short relic-insight result
+before longer hazard prose, while companion cards retain their applicable counters.
+
+### Relic Archive
+A named relic recovered for the first time enters the guild's permanent archive,
+separate from the fungible relic resource spent on construction. Cataloguing any
+named relic from a floor grants a small, non-stacking risk reduction on later
+visits to that floor. The Journal shows the newest archived objects and the
+Expedition Desk names the active relic insight before a party commits. The archive
+is paged two objects at a time with visible Previous and Next controls, so every
+permanent discovery remains readable on a crowded late-campaign save.
 
 The tower should feel like a place of mounting unknowns, not a guaranteed reward fountain.
 

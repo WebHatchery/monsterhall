@@ -64,7 +64,15 @@ const DEEP_FLOOR_KEYS: [&str; 10] = [
     "first_design",
     "worldroot_gate",
 ];
-const PATRON_KEYS: [&str; 3] = ["curious_local", "caravan_captain", "tower_scholar"];
+const PATRON_KEYS: [&str; 7] = [
+    "curious_local",
+    "caravan_captain",
+    "tower_scholar",
+    "cartographer_syndicate",
+    "underworks_physician",
+    "bellwarden_delegation",
+    "ward_envoy",
+];
 
 pub(super) struct ArtAssets {
     room_atlas: Texture2D,
@@ -227,8 +235,8 @@ pub(super) fn draw_patron_art(archetype_id: &str, x: f32, y: f32, w: f32, h: f32
     with_art_assets(|assets| {
         draw_tile(
             &assets.patron_atlas,
-            3,
-            1,
+            4,
+            2,
             slot_for_key(&PATRON_KEYS, archetype_id),
             x,
             y,

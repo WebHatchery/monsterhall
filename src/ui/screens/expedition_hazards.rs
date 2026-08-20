@@ -58,16 +58,26 @@ pub(super) fn expedition_context_summary(
         )
     });
     let hazards = hazard_counter_summary(text, preview);
+    let insight = (preview.relic_insight_risk_relief > 0).then(|| {
+        fill_template(
+            &text.relic_insight_template,
+            &[("{relief}", preview.relic_insight_risk_relief.to_string())],
+        )
+    });
 
-    match (route, hazards) {
-        (Some(route), Some(hazards)) => Some(fill_template(
-            &text.expedition_context_template,
-            &[("{route}", route), ("{hazards}", hazards)],
-        )),
-        (Some(route), None) => Some(route),
-        (None, Some(hazards)) => Some(hazards),
-        (None, None) => None,
+    let mut parts = Vec::new();
+    if let Some(route) = route {
+        parts.push(route);
     }
+    // Permanent knowledge is short and economically actionable, so keep it
+    // before the longer per-counter explanation on compact browser layouts.
+    if let Some(insight) = insight {
+        parts.push(insight);
+    }
+    if let Some(hazards) = hazards {
+        parts.push(hazards);
+    }
+    (!parts.is_empty()).then(|| parts.join(" | "))
 }
 
 #[cfg(test)]

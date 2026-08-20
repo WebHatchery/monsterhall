@@ -1,7 +1,7 @@
 {
   "title": "Monsterhall",
-  "content_version": "1.39.0",
-  "save_version": 11,
+  "content_version": "1.46.0",
+  "save_version": 12,
   "input": {
     "primary_mode": "mouse",
     "keyboard_shortcuts_enabled": true,
@@ -162,6 +162,7 @@
     "hazard_tag_risk": 3,
     "survey_familiarity_relief": 1,
     "max_survey_familiarity_relief": 6,
+    "relic_insight_risk_relief": 2,
     "max_floor_difficulty": 160,
     "reward_threshold_depth_relief_pct": 60,
     "mission_focus_reward_relief_pct": 17,

@@ -31,8 +31,9 @@ pub use debt::{debt_intro_status, initialize_first_debt, pay_debt_now};
 pub(crate) use depth::{
     active_situation_guest_bonus, apply_monster_relationship_gain, complete_town_project_if_needed,
     contract_follow_up_request, contract_partial_success, expedition_depth_profile,
-    floor_roster_gate_report, room_depth_profile_for_town, start_town_situation_from_event,
-    tick_town_situations, upkeep_pressure_pct,
+    floor_roster_gate_report, monster_hazard_counter_labels, request_from_template,
+    room_depth_profile_for_town, start_town_situation_from_event, tick_town_situations,
+    upkeep_pressure_pct,
 };
 pub use depth::{hall_preparation_quality, monster_role};
 pub use guest::{

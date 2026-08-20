@@ -37,5 +37,26 @@ pub(super) fn relic_discovery_line(
     Some(relic.discovery_note.clone())
 }
 
+/// Records the selected named relic in the permanent archive and returns the
+/// same discovery prose used by the day log. Repeated finds still make a log
+/// entry but never duplicate the archive id.
+pub(super) fn record_relic_discovery(
+    data: &GameData,
+    town: &mut crate::state::PlayerTownState,
+    floor: &crate::data::TowerFloorData,
+    resolved_day: u32,
+) -> Option<String> {
+    let line = relic_discovery_line(data, floor, resolved_day)?;
+    if floor.relic_drop_ids.is_empty() {
+        return None;
+    }
+    let index = resolved_day as usize % floor.relic_drop_ids.len();
+    let relic_id = floor.relic_drop_ids.get(index)?;
+    if !town.discovered_relic_ids.contains(relic_id) {
+        town.discovered_relic_ids.push(relic_id.clone());
+    }
+    Some(line)
+}
+
 #[cfg(test)]
 mod tests;

@@ -38,6 +38,14 @@ settled.
 - [x] Add data-authored species, trait, and role counters for deep hazards.
 - [x] Show counter readiness and route-survey progress in the Expedition Desk.
 - [x] Add escalating supply costs so post-core expeditions consume town production.
+- [x] Preserve named relic discoveries in the Journal and feed their knowledge
+  back into repeat expeditions.
+- [x] Make the complete relic archive browsable with touch-first paging controls.
+- [x] Give each post-core request chain its own illustrated patron archetype.
+- [x] Show request-chain step, length, and next commission on the Contract Desk.
+- [x] Show each companion's applicable hazard counters on the Expedition Desk roster.
+- [x] Gate expedition events by floor and author encounters for floors 26-35.
+- [x] Verify and repair post-core contract, expedition, and archive layouts at 1280x720.
 
 ### Replace remaining procedural visuals
 

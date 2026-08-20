@@ -4,7 +4,7 @@ use crate::state::{CampaignFailureState, GameState};
 #[test]
 fn foreclosure_survives_a_save_round_trip() {
     let save = SaveData::new(
-        11,
+        12,
         GameState {
             current_day: 42,
             campaign_failure: Some(CampaignFailureState {
@@ -67,11 +67,11 @@ fn load_compatible_save_data_migrates_older_partial_save() {
         .expect("temp save should be writable");
 
     let (save_data, was_migrated) =
-        load_compatible_save_data(path.to_str().expect("temp path should be utf-8"), 10)
+        load_compatible_save_data(path.to_str().expect("temp path should be utf-8"), 12)
             .expect("older save should migrate");
 
     assert!(was_migrated);
-    assert_eq!(save_data.version, 10);
+    assert_eq!(save_data.version, 12);
     assert_eq!(save_data.game_state.current_day, 4);
     assert!(save_data
         .game_state
@@ -79,6 +79,7 @@ fn load_compatible_save_data_migrates_older_partial_save() {
         .constructed_building_ids
         .is_empty());
     assert!(!save_data.game_state.story_progress.first_special_guest_seen);
+    assert!(save_data.game_state.town.discovered_relic_ids.is_empty());
 
     let _ = std::fs::remove_file(path);
 }
@@ -118,7 +119,7 @@ fn load_compatible_save_data_renames_pre_rename_content_ids() {
     .expect("temp save should be writable");
 
     let (save_data, was_migrated) =
-        load_compatible_save_data(path.to_str().expect("temp path should be utf-8"), 10)
+        load_compatible_save_data(path.to_str().expect("temp path should be utf-8"), 12)
             .expect("pre-rename save should migrate");
 
     assert!(was_migrated);

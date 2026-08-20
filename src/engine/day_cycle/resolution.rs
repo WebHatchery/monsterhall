@@ -221,7 +221,9 @@ pub fn resolve_day(data: &GameData, game_state: &mut GameState) -> DayResolution
                 .iter()
                 .find(|entry| &entry.id == floor_id)
             {
-                if let Some(line) = relic_discovery_line(data, floor, resolved_day) {
+                if let Some(line) =
+                    record_relic_discovery(data, &mut game_state.town, floor, resolved_day)
+                {
                     summary.event_lines.push(line);
                 }
             }
@@ -507,14 +509,15 @@ pub fn resolve_day(data: &GameData, game_state: &mut GameState) -> DayResolution
                         1,
                         i32::from(expedition_succeeded == Some(true)),
                     );
-                    if let Some(mutation_text) = try_apply_mutation(data, monster) {
-                        summary.event_lines.push(mutation_text);
-                    }
-
-                    if let Some(event_text) =
-                        select_event_text(data, "expedition", "expedition_resolution", monster)
+                    // Resolve the encounter against the form that actually
+                    // walked the floor. A mutation earned on the return trip
+                    // must not retroactively change which species was there.
+                    if let Some(event_text) = select_expedition_event_text(data, monster, &floor.id)
                     {
                         summary.event_lines.push(event_text);
+                    }
+                    if let Some(mutation_text) = try_apply_mutation(data, monster) {
+                        summary.event_lines.push(mutation_text);
                     }
                 } else {
                     summary.event_lines.push(format!(

@@ -27,9 +27,19 @@ Playable management campaign with hatching, assignments, daily results, expediti
 
 - 16 recruitable monster species with authored girl and boy portraits.
 - 28 adventurer requests, including four reputation-gated multi-part request chains.
+- Request-chain cards show their current step and the next commission at the desk.
+- 7 illustrated patron archetypes, with a distinct patron for each deep request chain.
+- Deep contract, expedition, and archive layouts are verified at 1280x720 as well
+  as the full reference desktop resolution.
 - 35 tower floors with discoveries, hazards, route surveys, relics, and floor artwork.
+- Floors 26-35 have location-specific expedition encounters; the first four react
+  to their new specialist creatures.
 - Post-core expeditions require material supplies and reward teams that bring species,
-  traits, or roles suited to each floor's hazards.
+  traits, or roles suited to each floor's hazards; roster cards name each adventurer's
+  applicable counters before assignment.
+- Named relics enter a permanent Journal archive and provide a small familiarity
+  benefit when the guild returns to their source floor; every archived find remains
+  readable through visible Previous and Next controls.
 
 ## Documentation
 

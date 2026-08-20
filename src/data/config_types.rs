@@ -213,6 +213,9 @@ pub struct DayCycleConfigData {
     pub survey_familiarity_relief: i32,
     #[serde(default = "default_max_survey_familiarity_relief")]
     pub max_survey_familiarity_relief: i32,
+    /// Permanent floor knowledge earned by recovering one of its named relics.
+    #[serde(default = "default_relic_insight_risk_relief")]
+    pub relic_insight_risk_relief: i32,
     /// Difficulty past which a floor cannot be beaten by any realistic party, so
     /// authoring one is a content error rather than a hard floor.
     #[serde(default = "default_max_floor_difficulty")]
@@ -464,6 +467,10 @@ fn default_survey_familiarity_relief() -> i32 {
 
 fn default_max_survey_familiarity_relief() -> i32 {
     6
+}
+
+fn default_relic_insight_risk_relief() -> i32 {
+    2
 }
 
 fn default_max_floor_difficulty() -> u32 {

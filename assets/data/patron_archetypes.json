@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "archetypes": [
     {
       "id": "curious_local",
@@ -30,6 +30,46 @@
         "high_payout"
       ],
       "spawn_weight": 3
+    },
+    {
+      "id": "cartographer_syndicate",
+      "name": "Syndicate Cartographer",
+      "description": "Routewrights who turn impossible geometry into expensive commissions and expect maps that survive contact with the deep tower.",
+      "tags": [
+        "route_planning",
+        "deep_chain"
+      ],
+      "spawn_weight": 2
+    },
+    {
+      "id": "underworks_physician",
+      "name": "Underworks Physician",
+      "description": "Field healers building a practical medicine for delvers exposed to spores, living roots, and conditions no surface infirmary recognizes.",
+      "tags": [
+        "recovery",
+        "deep_chain"
+      ],
+      "spawn_weight": 2
+    },
+    {
+      "id": "bellwarden_delegation",
+      "name": "Bellwarden Delegate",
+      "description": "Resonance wardens who hear structural danger before stone moves and commission escorts through the tower's silent intervals.",
+      "tags": [
+        "hazard_handling",
+        "deep_chain"
+      ],
+      "spawn_weight": 2
+    },
+    {
+      "id": "ward_envoy",
+      "name": "Ward Envoy",
+      "description": "Diplomats who treat living wards as parties to an agreement and hire Monsterhall to repair the tower's oldest promises.",
+      "tags": [
+        "ward_mediation",
+        "deep_chain"
+      ],
+      "spawn_weight": 1
     }
   ]
 }

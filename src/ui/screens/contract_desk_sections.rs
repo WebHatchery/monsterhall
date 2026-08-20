@@ -2,7 +2,7 @@ use macroquad::prelude::{screen_height, screen_width};
 
 use crate::data::GameData;
 use crate::engine::ContractServiceOutcome;
-use crate::state::{CompanionState, ContractDeskState, ContractState, ContractStatus, GameState};
+use crate::state::{ContractDeskState, ContractStatus, GameState};
 use crate::ui::actions::UiAction;
 use crate::ui::art::{draw_guest_silhouette, draw_room_thumbnail};
 use crate::ui::chrome::{
@@ -15,6 +15,9 @@ use crate::ui::components::{
 use crate::ui::core::{draw_body_text, primary_button, secondary_button, utility_button};
 use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
+use crate::ui::screens::contract_candidate::blocked_candidate_summary;
+use crate::ui::screens::contract_chain::contract_chain_progress;
+use crate::ui::screens::contract_detail_layout::ContractDetailResponsiveLayout;
 use crate::ui::screens::roster_window::{draw_roster_pager, RosterWindow, ROSTER_COLUMNS};
 use crate::ui::theme;
 use crate::ui::view_models::{
@@ -37,76 +40,6 @@ fn compact_text(text: &str, max_len: usize) -> String {
             trimmed.truncate(index);
         }
         format!("{trimmed}...")
-    }
-}
-
-/// Why this candidate cannot take this contract, as short gap badges.
-///
-/// Covered five of the ten skills and three of the seven work-history
-/// categories — the same five-of-ten omission as the wage formula, the hatchery
-/// replacement score and the policy's service score, making this the fifth copy
-/// of that mistake. The caller only falls back to the engine's complete reason
-/// list when this returns *nothing*, so a candidate blocked by both a covered
-/// requirement and an uncovered one showed only the covered half: the player
-/// trained the skill the card named, came back, and she was still blocked.
-///
-/// Labels come from the engine rather than a third naming — `format_skill_name`
-/// and `work_history_label` are the same tables the refusal reasons and the day
-/// log use, so the desk cannot drift from them.
-fn blocked_candidate_summary(request: &ContractState, monster: &CompanionState) -> String {
-    let mut parts = Vec::new();
-    if monster.quality_rank < request.minimum_quality_rank.max(1) {
-        parts.push(format!(
-            "Star {}/{}",
-            monster.quality_rank.max(1),
-            request.minimum_quality_rank.max(1)
-        ));
-    }
-
-    let skills = &request.required_skill_thresholds;
-    for (skill_id, required, current) in [
-        ("scouting", skills.scouting, monster.skills.scouting),
-        ("guarding", skills.guarding, monster.skills.guarding),
-        (
-            "hospitality",
-            skills.hospitality,
-            monster.skills.hospitality,
-        ),
-        ("crafting", skills.crafting, monster.skills.crafting),
-        ("charm", skills.charm, monster.skills.charm),
-        ("recovery", skills.recovery, monster.skills.recovery),
-        ("bargaining", skills.bargaining, monster.skills.bargaining),
-        ("navigation", skills.navigation, monster.skills.navigation),
-        ("arcana", skills.arcana, monster.skills.arcana),
-        ("strength", skills.strength, monster.skills.strength),
-    ] {
-        push_requirement_gap(
-            &mut parts,
-            crate::engine::format_skill_name(skill_id),
-            current,
-            required,
-        );
-    }
-
-    let history = &request.required_work_history_thresholds;
-    let banked = &monster.work_history;
-    for category in crate::engine::WORK_HISTORY_IDS {
-        let required = crate::engine::required_work_history_value(history, category);
-        let current = crate::engine::work_history_value(banked, category);
-        push_requirement_gap(
-            &mut parts,
-            crate::engine::work_history_label(category),
-            current,
-            required,
-        );
-    }
-
-    parts.join(" | ")
-}
-
-fn push_requirement_gap(parts: &mut Vec<String>, label: &str, current: u32, required: u32) {
-    if required > 0 && current < required {
-        parts.push(format!("{label} {current}/{required}"));
     }
 }
 
@@ -285,7 +218,6 @@ pub(super) fn draw_no_requests_state(
         PanelTier::Primary,
         true,
     );
-
     let metric_y = 144.0;
     let metric_w = 136.0;
     draw_metric_tile(
@@ -334,13 +266,14 @@ pub(super) fn draw_selected_request_panel(
         PanelTier::Primary,
         true,
     );
+    let responsive = ContractDetailResponsiveLayout::new(layout.detail_w);
 
     let accepted_count = requests
         .iter()
         .filter(|entry| matches!(entry.status, ContractStatus::Accepted))
         .count()
         .to_string();
-    let metric_x = layout.detail_x + layout.detail_w - 360.0;
+    let metric_x = layout.detail_x + layout.detail_w - responsive.metric_offset;
     draw_metric_tile(
         metric_x,
         138.0,
@@ -389,11 +322,6 @@ pub(super) fn draw_selected_request_panel(
         24.0,
         theme::TEXT_STRONG,
     );
-    // One column, drawn top to bottom, spaced so nothing lands on anything
-    // else: name 134 (24px, descends to ~154), status badge 158 (28 tall),
-    // category 196, room 216, reward 236, penalty 256, deadline 276. The
-    // original had the name at 138 with the badge starting at 150 and the
-    // category at 180, so three of them overlapped.
     draw_inline_status(
         layout.detail_x + 150.0,
         158.0,
@@ -406,6 +334,33 @@ pub(super) fn draw_selected_request_panel(
             ContractStatus::Pending => theme::WARNING,
         },
     );
+    if let Some(chain) = contract_chain_progress(data, request) {
+        let label = if let Some(next_name) = chain.next_name {
+            fill_template(
+                &data.ui_text.contract_desk.chain_progress_template,
+                &[
+                    ("{step}", chain.step.to_string()),
+                    ("{total}", chain.total.to_string()),
+                    ("{next}", compact_text(&next_name, 28)),
+                ],
+            )
+        } else {
+            fill_template(
+                &data.ui_text.contract_desk.chain_final_template,
+                &[
+                    ("{step}", chain.step.to_string()),
+                    ("{total}", chain.total.to_string()),
+                ],
+            )
+        };
+        draw_inline_status(
+            layout.detail_x + 348.0,
+            158.0,
+            responsive.chain_width,
+            &label,
+            theme::INFO,
+        );
+    }
     draw_body_text(
         &room_name_by_id(data, &request.requested_room_id),
         layout.detail_x + 150.0,
@@ -421,17 +376,23 @@ pub(super) fn draw_selected_request_panel(
     // the guild half the booking when the hall falls short of it, and a bare
     // "6" cannot tell the player whether they are short.
     let hall_preparation = crate::engine::hall_preparation_quality(data, game_state);
+    let metadata = format!(
+        "{}: {} | {}: {} | {}: {}/{}",
+        data.ui_text.contract_desk.category_label,
+        request.category,
+        data.ui_text.contract_desk.patron_tier_label,
+        patron_tier,
+        data.ui_text.contract_desk.preparation_quality_label,
+        hall_preparation,
+        request.preparation_quality_required
+    );
+    let metadata = if responsive.compact {
+        compact_text(&metadata, 52)
+    } else {
+        metadata
+    };
     draw_body_text(
-        &format!(
-            "{}: {} | {}: {} | {}: {}/{}",
-            data.ui_text.contract_desk.category_label,
-            request.category,
-            data.ui_text.contract_desk.patron_tier_label,
-            patron_tier,
-            data.ui_text.contract_desk.preparation_quality_label,
-            hall_preparation,
-            request.preparation_quality_required
-        ),
+        &metadata,
         layout.detail_x + 150.0,
         196.0,
         13.0,
@@ -443,8 +404,14 @@ pub(super) fn draw_selected_request_panel(
             theme::TEXT_MUTED
         },
     );
+    let reward = format_resources_state(data, &request.reward);
+    let reward = if responsive.compact {
+        compact_text(&reward, 44)
+    } else {
+        reward
+    };
     draw_body_text(
-        &format_resources_state(data, &request.reward),
+        &reward,
         layout.detail_x + 150.0,
         236.0,
         15.0,
@@ -471,26 +438,27 @@ pub(super) fn draw_selected_request_panel(
         theme::TEXT_MUTED,
     );
 
+    let requirement_x = layout.detail_x + responsive.requirement_offset;
     draw_badge(
-        layout.detail_x + 344.0,
-        214.0,
-        148.0,
+        requirement_x,
+        responsive.requirement_y,
+        responsive.species_width,
         22.0,
         &guest_species_requirement_label(data, request),
         theme::PRIMARY,
     );
     draw_badge(
-        layout.detail_x + 500.0,
-        214.0,
-        180.0,
+        requirement_x + responsive.skill_offset(),
+        responsive.requirement_y,
+        responsive.skill_width,
         22.0,
         &guest_skill_requirement_label(data, &request.required_skill_thresholds),
         theme::INFO,
     );
     draw_badge(
-        layout.detail_x + 688.0,
-        214.0,
-        116.0,
+        requirement_x + responsive.quality_offset(),
+        responsive.requirement_y,
+        responsive.quality_width,
         22.0,
         &format!(
             "Min {}",
@@ -499,9 +467,9 @@ pub(super) fn draw_selected_request_panel(
         theme::WARNING,
     );
     draw_badge(
-        layout.detail_x + 344.0,
-        244.0,
-        336.0,
+        requirement_x,
+        responsive.history_y,
+        responsive.history_width,
         22.0,
         &guest_history_requirement_label(data, &request.required_work_history_thresholds),
         theme::WARNING,
@@ -512,10 +480,11 @@ pub(super) fn draw_selected_request_panel(
         .as_ref()
         .map(|monster_id| monster_name_by_id(game_state, monster_id))
         .unwrap_or_else(|| data.ui_text.common.none_label.clone());
+    let assigned_x = layout.detail_x + responsive.assigned_offset;
     draw_inline_status(
-        layout.detail_x + 344.0,
-        282.0,
-        336.0,
+        assigned_x,
+        responsive.assigned_y,
+        responsive.assigned_width,
         &format!(
             "{}: {assigned_label}",
             data.ui_text.contract_desk.assigned_label
@@ -527,25 +496,27 @@ pub(super) fn draw_selected_request_panel(
         },
     );
 
-    if let Some(room) = data
-        .guild_rooms
-        .rooms
-        .iter()
-        .find(|room| room.id == request.requested_room_id)
-    {
-        draw_room_thumbnail(
-            room,
-            layout.detail_x + layout.detail_w - 148.0,
-            126.0,
-            132.0,
-            92.0,
-        );
+    if !responsive.compact {
+        if let Some(room) = data
+            .guild_rooms
+            .rooms
+            .iter()
+            .find(|room| room.id == request.requested_room_id)
+        {
+            draw_room_thumbnail(
+                room,
+                layout.detail_x + layout.detail_w - 148.0,
+                126.0,
+                132.0,
+                92.0,
+            );
+        }
     }
 
     if request.assigned_monster_id.is_some()
         && utility_button(
             layout.detail_x + layout.detail_w - 180.0,
-            282.0,
+            responsive.actions_y,
             156.0,
             26.0,
             &data.ui_text.contract_desk.clear_assignment_button,
@@ -554,9 +525,15 @@ pub(super) fn draw_selected_request_panel(
         return Some(UiAction::ClearGuestAssignment(request.request_id.clone()));
     }
 
+    let decline_x = layout.detail_x + layout.detail_w
+        - if responsive.compact && request.assigned_monster_id.is_none() {
+            180.0
+        } else {
+            348.0
+        };
     if utility_button(
-        layout.detail_x + layout.detail_w - 348.0,
-        282.0,
+        decline_x,
+        responsive.actions_y,
         156.0,
         26.0,
         &data.ui_text.contract_desk.decline_contract_button,
@@ -566,9 +543,9 @@ pub(super) fn draw_selected_request_panel(
 
     if let Some(error_message) = last_error {
         draw_inline_error(
-            layout.detail_x + 344.0,
-            314.0,
-            layout.detail_w - 368.0,
+            assigned_x,
+            responsive.error_y,
+            (layout.detail_x + layout.detail_w - assigned_x - 24.0).max(120.0),
             error_message,
         );
     }
@@ -746,6 +723,3 @@ pub(super) fn draw_footer_actions(
         Some(UiAction::OpenContractDesk),
     )
 }
-
-#[cfg(test)]
-mod tests;

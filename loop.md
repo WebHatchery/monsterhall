@@ -12,7 +12,7 @@ debt milestones, guild rooms, buildings, eggs, mutations, events, and a 365-day 
 work. What the game is short on is **tower**: the thing the entire fiction is about is three floors
 deep and runs out before the debt chain does.
 
-Target: **a 25-floor tower** — **reached 2026-08-02**. Authored as five bands of five, each band a place with its own hazards,
+Target: **a 35-floor tower** — the original 25-floor target was reached 2026-08-02 and the post-core ten were reached 2026-08-20. Authored in bands, each a place with its own hazards,
 species, rewards, gate, and reasons to care — and the systems around it (missions, species, buildings,
 contracts, events, prose) grown to match. Build it so floor 26 is a data entry, not a refactor.
 
@@ -53,24 +53,24 @@ A floor with no inbound reference is invisible content. Wire it both ways.
 
 ---
 
-## Where the depth is thin (measured 2026-08-01)
+## Where the depth is thin (recounted 2026-08-20)
 
 Re-count these from the JSON each iteration rather than trusting the table.
 
 | Axis | Now | Target | Notes |
 |---|---|---|---|
-| **Tower floors** | **25** ✅ | **25** | **Target met.** All five bands authored, depths 1–25, difficulty 20→104 against a ceiling of 120. Every floor unlocks and is reached in a 365-day campaign; the guild's preferred destination is the Tower Core at the bottom. |
+| **Tower floors** | **35** ✅ | **35** | **Expanded target met.** Depths 1–35 run from difficulty 20→152 against a ceiling of 160. Every floor unlocks and is reached in the fixed 365-day campaign. Floors 26–35 add supply costs, counters, paintings, relics, encounters, and a route to the Worldroot Gate. |
 | Missions | **7** | 8–10 | The GDD's six are all written, plus `sealed_extraction`. **The harness cannot measure a mission** — see the ledger for 2026-08-02; mission work is verified by reading the probe's SCORE table, not by balance movement. |
-| Species | **12** | 14–18 | Four now hatch only below depth 16 (`wyrm_registrar`, `gargoyle_stairwarden`, `revenant_chorister`, `salamander_corekeeper`). Bands 1–3 still share the original eight. |
+| Species | **16** ✅ | 14–18 | Four post-core specialists join the earlier deep roster: mirror drake cartographer, mycelial apothecary, abyssal bellkeeper, and threadseer weaver. All sixteen have authored girl and boy portraits. |
 | Mutations | **9** | 10+ | Five chains, terminating in all four deep species since `golemkin_warden -> salamander_corekeeper` landed. **Read the mutation warning below before adding a tenth**, and note the new load-time rule: every route into a species with exits must be able to take one of them. |
-| Buildings | 12 | 20+ | Buildings are the only species/floor gate today, and **a new one is very hard to land** — see the ledger for 2026-08-02. |
+| Buildings | 13 | 20+ | Buildings gate facilities and some content; route surveys and roster requirements now carry most floor progression. |
 | Guild rooms | 4 | 7–8 | Four rooms for a 20-companion roster. |
-| Traits | **13** | 16+ | Traits drive contract fit and role assignment. |
-| Contracts | **16** | 25+ | Should reference named floors and deep species. Every species now has exactly one patron who asks for it by name. |
-| Events | 67 | — | Healthy. Deep-floor events are the gap, not event count. |
+| Traits | **17** ✅ | 16+ | Traits drive contract fit, role assignment, mutation routes, and deep hazard counters. |
+| Contracts | **28** ✅ | 25+ | Four illustrated patrons each commission a reputation- and depth-gated three-step post-core chain; the desk names step, length, and next request. |
+| Events | **83** | — | Every post-core floor has a floor-gated expedition encounter; the first four also require their specialist creature. |
 | Patron tiers | 3 | 4–5 | `patron_tiers.json`; upkeep bands already reference tier 4. |
-| Debt milestones | 7 | — | ~455 days of chain against 3 floors of tower. Mismatched, in the tower's favour to fix. |
-| Relic drops | **28 named** ✅ | named objects | `relics.json` gives every declared drop a name, description and discovery note, reported in the day log when found. Validated both ways: no unknown drop, no unfindable relic. Still no *patron* who wants one — that is the remaining half. |
+| Debt milestones | 7 | — | The final Founder's Due is 3.1M gold; ten day-365 seeds finish with zero foreclosures and a calibrated average debt gap of 91,232 gold. |
+| Relic drops | **38 named** ✅ | named objects | Every declared drop has a name, description and discovery note. First finds enter a permanent paged archive and teach non-stacking floor insight; references and findability validate both ways. |
 
 ### How the planner values a floor — read this before authoring one
 
@@ -177,7 +177,7 @@ These are the known hard blockers. Each is one iteration or less.
    tower. See the Ledger for the reward-threshold ceiling that band authoring must respect.
 4. ~~**`relic_bonus` hard-codes `floor.depth >= 3`.**~~ **Done 2026-08-01** — a floor yields relics
    when it declares `relic_drop_ids`, which also turns that dead field live.
-5. **Save compatibility.** `config.json` carries `save_version: 9` and `content_version: 1.9.0`.
+5. **Save compatibility.** `config.json` carries `save_version: 12` and `content_version: 1.46.0`.
    Any new state field must be `#[serde(default)]` and wired through `state/persistence.rs`, and
    `validate_game_state_references` (`engine/validation.rs`) must still accept old saves. Bump
    `content_version` when content lands; bump `save_version` only when the save shape actually changes.
@@ -1690,6 +1690,99 @@ Stop the loop and report if:
   35 floors.
   **Content total:** 16 species, 28 request templates, 35 floors, and 38 relics.
   `content_version` 1.39.0, floors 1.7.0, relics 1.1.0, UI text 1.10.0.
+
+- **2026-08-20 — the finds stop disappearing into the ledger.** A relic payout
+  used to add to one fungible number and print a discovery sentence, then forget
+  which object had actually come home. The town save now keeps a deduplicated
+  archive of named relic ids. The Journal shows the three newest finds with
+  their descriptions and a discovered/total count; successful repeat finds
+  remain spendable without duplicating the archive. Recovering any named relic
+  from a floor also grants a configured, non-stacking **2 risk relief** on later
+  visits, and the Expedition Desk names that insight beside route and party
+  counters. A capture-state archive verifies the long descriptions at 1080p.
+  Old saves default to an empty archive and migrate to `save_version` 12.
+  **Measured result:** the deterministic 365-day campaign catalogues 30 of 38
+  named relics, reaches all 35 floors, and still exercises both outcomes (274
+  expedition successes, 62 failures). The ten-seed economy remains inside its
+  calibrated final-debt band with zero foreclosures. `content_version` 1.40.0,
+  UI text 1.11.0.
+
+- **2026-08-20 — four chains get four faces.** The twelve new requests were
+  structurally distinct but visually borrowed the three opening patrons, so an
+  impossible-route commission and a ward treaty looked like more generic
+  caravan and scholar work. Added Syndicate Cartographer, Underworks Physician,
+  Bellwarden Delegate, and Ward Envoy archetypes, each with an original authored
+  portrait and one complete three-step chain. Expanded the patron atlas from
+  3x1 to 4x2, added catalogue-to-atlas coverage, and added a capture state that
+  opens the final Deep Concordat directly. That capture also exposed the long
+  reward line painting underneath requirement badges; wide layouts now reserve
+  a larger metadata column, with the narrow fallback unchanged.
+  **Content total:** 7 illustrated patron archetypes and 28 requests.
+  `content_version` 1.41.0, contracts 1.3.0, patrons 1.1.0.
+
+- **2026-08-20 — the desk admits a commission has a future.** Request chains
+  already generated their follow-ups, but nothing on the active card told the
+  player that a booking was step one of three, what would follow it, or that the
+  third was the finale. Added data-derived chain progress beside the request
+  status: intermediate cards name their next commission and final cards say so
+  explicitly. Standalone work carries no badge. The calculation follows the
+  authored links from the runtime `chain_depth`, so a future chain can be longer
+  than three without changing UI code. Verified in the Deep Concordat capture as
+  `Chain 3/3 | Final request`. `content_version` 1.42.0, UI text 1.12.0.
+
+- **2026-08-20 — the party cards answer the hazards.** The floor summary could say
+  that a Tension reading or Prism route was needed, but assembling that answer still
+  required memorizing which species, traits, and roles supplied it. Expedition roster
+  cards now derive and name every counter the companion can provide for the selected
+  floor. The rule reuses the engine's authoritative matching predicate, so preview
+  relief and UI advice cannot disagree. The deep-planning capture proves mixed full,
+  partial, and absent counter coverage on the same roster page. `content_version`
+  1.43.0, UI text 1.13.0.
+
+- **2026-08-20 — the last ten floors remember where the party is.** Expedition
+  event selection previously knew the companion but not the selected floor, so
+  authored prose could describe a species but never make one place behave unlike
+  another. Events can now declare validated `required_floor_ids`; context-free
+  selectors exclude them and expedition resolution supplies the actual floor.
+  Added one encounter to every floor from Mirror Foundry through Worldroot Gate.
+  The first four are species-specific, giving the mirror drake, mycelial apothecary,
+  abyssal bellkeeper, and threadseer a unique moment in the places built around
+  their abilities. Guards cover wrong-floor leakage, invalid event phases, all ten
+  floor mappings, and all four creature mappings. Event selection now also occurs
+  before a return-trip mutation, so the prose describes the form that actually
+  walked the floor. A deterministic Day Results capture resolves the Worldroot
+  Gate through the real action path and shows its knock in the event log.
+  **Final 365-day fixed run:** all 35 floors, 30/38 archived relics, 284 successful
+  and 49 failed expeditions. **Ten seeds:** zero foreclosures and missed payments,
+  average final-debt gap 91,232 gold (range -3,793 to 314,406), 272.2 successes,
+  53.6 failures, 61.9% room-income share, and 11.7 species represented. **Content
+  total:** 83 events. `content_version` 1.44.0, events 1.2.0.
+
+- **2026-08-20 — permanent finds remain readable.** The archive save remembered
+  every named relic but the Journal only rendered the newest three, leaving older
+  discoveries as an unexplained number in the title. Added a two-object archive
+  window with visible Previous and Next controls, a current/total page readout,
+  and phase-local page state that does not disturb the independently scrollable
+  campaign log. Unknown mod relics remain excluded before paging, and a partial
+  final page is covered. The crowded Journal capture shows 12 archived finds over
+  six pages without description or control overlap. `content_version` 1.45.0,
+  UI text 1.14.0.
+
+- **2026-08-20 — the deep desks fit a 1280 browser.** A compact-resolution sweep
+  found the final contract's reward, requirement badges, accepted-request metric,
+  room thumbnail, and action row occupying the same pixels. Extracted responsive
+  detail geometry into its own tested module: compact badges stack cleanly, the
+  secondary room thumbnail yields to the three metrics, and deliberately shortened
+  metadata uses ellipses instead of painting through another control. The narrow
+  Journal now pages one complete relic description at a time; the narrow Expedition
+  Desk places relic insight before the longer hazard explanation and retains counter
+  fit on companion cards. Captures of all three post-core screens were inspected at
+  1280x720. Responsive geometry and candidate-gap formatting now live in focused
+  modules, leaving `contract_desk_sections.rs` at 725 lines instead of 797.
+  **Final validation:** 212 passed, 1 ignored; clippy clean with warnings denied;
+  isolated fixed and ten-seed reports reproduce the recorded economy; Windows and
+  WebGL release packaging plus Preview deployment pass through `publish.ps1`.
+  `content_version` 1.46.0, UI text 1.15.0.
 
 ## Deferred (needs a new system or a decision; not for this loop)
 

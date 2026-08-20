@@ -30,6 +30,8 @@ pub struct ExpeditionPlanPreview {
     /// Authored deep-floor counters, with the selected party's live match
     /// state, so the planner can explain why the risk projection changed.
     pub hazard_countermeasures: Vec<HazardCountermeasureStatus>,
+    /// Permanent risk relief from a named relic previously recovered here.
+    pub relic_insight_risk_relief: i32,
     /// The nearest locked floor this run advances, when the selected floor is
     /// part of an authored survey chain.
     pub route_progress: Option<ExpeditionRouteProgressStatus>,

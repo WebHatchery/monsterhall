@@ -18,6 +18,7 @@ pub enum UiAction {
     OpenTownManagement,
     OpenHatcheryManagement,
     OpenJournal,
+    ShowRelicArchivePage(usize),
     OpenExpeditionPlanning,
     OpenMonsterProfile(String),
     SelectContractRequest(String),

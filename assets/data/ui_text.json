@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.15.0",
   "common": {
     "settings_button": "Settings",
     "return_to_town_button": "Guild Hall",
@@ -316,6 +316,8 @@
     "species_label": "Species",
     "penalty_gold_template": "Penalty: {gold} gold",
     "assigned_label": "Assigned",
+    "chain_progress_template": "Chain {step}/{total} | Next: {next}",
+    "chain_final_template": "Chain {step}/{total} | Final request",
     "context_gold_label": "Gold",
     "roster_label": "Roster",
     "context_accepted_requests_label": "Accepted Contracts",
@@ -410,7 +412,12 @@
     "recent_events_empty_message": "No journal entries have been recorded yet.",
     "scroll_up_message": "Scroll up for newer entries.",
     "scroll_down_message": "Scroll down for older entries.",
-    "log_trimmed_message": "The guild keeps its last {count} entries; older days have been let go."
+    "log_trimmed_message": "The guild keeps its last {count} entries; older days have been let go.",
+    "relic_archive_title_template": "Relic Archive {found}/{total}",
+    "relic_archive_empty_message": "No named relic has reached the archive yet. Successful relic runs add their finds here.",
+    "relic_archive_page_template": "Page {page}/{pages}",
+    "relic_archive_previous_button": "Previous",
+    "relic_archive_next_button": "Next"
   },
   "expedition_planning": {
     "title": "Expedition Planning",
@@ -447,7 +454,8 @@
     "hazard_counter_met_label": "met",
     "hazard_counter_open_label": "open",
     "route_progress_template": "Route to {floor}: {current}/{required} surveys (+{gain})",
-    "expedition_context_template": "{route} | {hazards}",
+    "relic_insight_template": "Relic insight: -{relief} risk",
+    "counter_fit_template": " | Counters {counters}",
     "success_chance_label": "Success Chance",
     "injury_risk_label": "Injury Risk",
     "party_condition_label": "Party Condition",

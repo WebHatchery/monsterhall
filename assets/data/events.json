@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "events": [
     {
       "id": "guild_job_soft_arrival",
@@ -1084,6 +1084,124 @@
       "text": "Another door shut from the inside, and no way through it that does not involve cutting. Whatever the tower seals, it seals with something on the far side of the seal.",
       "required_trait_ids": [],
       "required_species_ids": []
+    },
+    {
+      "id": "tower_mirror_foundry_second_route",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "The mirror drake maps the corridor reflected behind the party instead of the corridor beneath their feet. Her impossible route arrives at the same door twelve minutes earlier.",
+      "required_trait_ids": [],
+      "required_species_ids": [
+        "mirror_drake_cartographer"
+      ],
+      "required_floor_ids": [
+        "mirror_foundry"
+      ]
+    },
+    {
+      "id": "tower_pale_orchard_listening_medicine",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "In the Pale Orchard, the apothecary kneels among fruiting shelves and listens. One silver cap leans toward the injured delver before she reaches for it.",
+      "required_trait_ids": [],
+      "required_species_ids": [
+        "mycelial_apothecary"
+      ],
+      "required_floor_ids": [
+        "pale_orchard"
+      ]
+    },
+    {
+      "id": "tower_resonance_bridge_held_note",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "The bridge begins to sing itself apart. The bellkeeper answers with one low note and holds the fracture still until the last pack crosses.",
+      "required_trait_ids": [],
+      "required_species_ids": [
+        "abyssal_bellkeeper"
+      ],
+      "required_floor_ids": [
+        "resonance_bridge"
+      ]
+    },
+    {
+      "id": "tower_loom_vault_repaired_sentence",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "A ward in the Loom Vault has frayed halfway through a sentence. The threadseer supplies the missing word in silver silk, and the sealed stair remembers how to open.",
+      "required_trait_ids": [],
+      "required_species_ids": [
+        "threadseer_weaver"
+      ],
+      "required_floor_ids": [
+        "loom_vault"
+      ]
+    },
+    {
+      "id": "tower_inverted_belfry_upward_fall",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "A broken clapper falls upward through the Inverted Belfry. The party ties every loose tool down before the next silent peal decides that they are loose too.",
+      "required_trait_ids": [],
+      "required_species_ids": [],
+      "required_floor_ids": [
+        "inverted_belfry"
+      ]
+    },
+    {
+      "id": "tower_rootward_infirmary_patient_chart",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "The Rootward Infirmary has prepared a patient chart for every companion in the party. Each diagnosis is accurate, dated tomorrow, and signed in sap.",
+      "required_trait_ids": [],
+      "required_species_ids": [],
+      "required_floor_ids": [
+        "rootward_infirmary"
+      ]
+    },
+    {
+      "id": "tower_glass_tide_low_water",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "The Glass Tide withdraws without warning, exposing a road of dry reflections. In every one, the party is still standing where the water left them.",
+      "required_trait_ids": [],
+      "required_species_ids": [],
+      "required_floor_ids": [
+        "glass_tide"
+      ]
+    },
+    {
+      "id": "tower_buried_chorus_missing_voice",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "The Buried Chorus sings the guild roster from memory. Between two familiar names it leaves a careful silence for someone Monsterhall has not recruited yet.",
+      "required_trait_ids": [],
+      "required_species_ids": [],
+      "required_floor_ids": [
+        "buried_chorus"
+      ]
+    },
+    {
+      "id": "tower_first_design_revision",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "A silver line in the First Design shifts around the party's route. Far above, a corridor groans as the tower revises itself to match the drawing.",
+      "required_trait_ids": [],
+      "required_species_ids": [],
+      "required_floor_ids": [
+        "first_design"
+      ]
+    },
+    {
+      "id": "tower_worldroot_gate_knock",
+      "category": "expedition",
+      "phase": "expedition_resolution",
+      "text": "Someone knocks once from beyond the Worldroot Gate. The roots tighten, the relic keys turn warm, and every light in the party goes out in the same breath.",
+      "required_trait_ids": [],
+      "required_species_ids": [],
+      "required_floor_ids": [
+        "worldroot_gate"
+      ]
     }
   ]
 }

@@ -550,6 +550,8 @@ pub struct EventData {
     pub required_trait_ids: Vec<String>,
     pub required_species_ids: Vec<String>,
     #[serde(default)]
+    pub required_floor_ids: Vec<String>,
+    #[serde(default)]
     pub required_building_ids: Vec<String>,
     #[serde(default)]
     pub event_tags: Vec<String>,

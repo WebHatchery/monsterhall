@@ -74,7 +74,85 @@ impl Game {
         }
         if scene == "expedition_deep" {
             self.prepare_deep_expedition_capture();
+        } else if scene == "contracts_deep" {
+            self.prepare_deep_contract_capture();
+        } else if scene == "dayresults_deep" {
+            self.prepare_deep_results_capture();
         }
+    }
+
+    /// Resolves one Worldroot Gate run with its floor-specific event as the
+    /// only eligible prose. This keeps the capture deterministic while still
+    /// exercising the real assignment, resolution, and event-selection paths.
+    fn prepare_deep_results_capture(&mut self) {
+        let Some(data) = self.data.as_mut() else {
+            return;
+        };
+        let floor_id = "worldroot_gate".to_owned();
+        let floor_ids = data
+            .floors
+            .floors
+            .iter()
+            .map(|floor| floor.id.clone())
+            .collect::<Vec<_>>();
+        data.events
+            .events
+            .retain(|event| event.id == "tower_worldroot_gate_knock");
+
+        let Some(game_state) = self.game_state.as_mut() else {
+            return;
+        };
+        game_state.town.unlocked_floor_ids = floor_ids;
+        let Some(monster_id) = game_state.monsters.last().map(|monster| monster.id.clone()) else {
+            return;
+        };
+        if let Some(monster) = game_state
+            .monsters
+            .iter_mut()
+            .find(|monster| monster.id == monster_id)
+        {
+            monster.current_job = crate::state::CompanionJobState::Idle;
+        }
+
+        self.apply_action(UiAction::OpenExpeditionPlanning);
+        self.apply_action(UiAction::SelectExpeditionFloor(floor_id.clone()));
+        self.apply_action(UiAction::AssignMonsterToExpedition(monster_id, floor_id));
+        self.apply_action(UiAction::ResolveDay);
+    }
+
+    /// Puts the final request chain's own patron at the desk so atlas slots
+    /// beyond the original three are exercised by the screenshot harness.
+    fn prepare_deep_contract_capture(&mut self) {
+        let request = self.data.as_ref().and_then(|data| {
+            let game_state = self.game_state.as_ref()?;
+            let template = data
+                .contracts
+                .requests
+                .iter()
+                .find(|template| template.id == "deep_concordat")?;
+            Some(crate::engine::request_from_template(
+                data, game_state, template, 2,
+            ))
+        });
+        let Some(request) = request else {
+            return;
+        };
+        let request_id = request.request_id.clone();
+        if let Some(game_state) = self.game_state.as_mut() {
+            if !game_state
+                .town
+                .unlocked_room_ids
+                .contains(&request.requested_room_id)
+            {
+                game_state
+                    .town
+                    .unlocked_room_ids
+                    .push(request.requested_room_id.clone());
+            }
+            game_state.active_contracts = vec![request];
+        }
+        self.apply_action(UiAction::OpenContractDesk);
+        self.apply_action(UiAction::SelectContractRequest(request_id));
     }
 
     /// Opens the final authored floor with the campaign state needed to make
@@ -114,6 +192,7 @@ impl Game {
                 deep_floor_id,
             ));
         }
+        self.apply_action(UiAction::ShowRosterPage(2));
     }
 
     /// Pads the roster to the population cap, and the hatchery to more eggs than
@@ -213,6 +292,11 @@ impl Game {
         game_state.resources.arcane_residue = 120_248;
         game_state.resources.relics = 292;
         game_state.resources.tower_materials = 48_610;
+        let archive_start = data.relics.relics.len().saturating_sub(12);
+        game_state.town.discovered_relic_ids = data.relics.relics[archive_start..]
+            .iter()
+            .map(|relic| relic.id.clone())
+            .collect();
 
         // And the campaign log, which is the list in this game that grows
         // largest and was the last one no capture had ever seen full. It gains

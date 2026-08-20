@@ -340,6 +340,7 @@ pub(crate) fn calculate_expedition_plan(
                 matched: counter.matched,
             })
             .collect(),
+        relic_insight_risk_relief: depth_profile.relic_insight_risk_relief,
         route_progress: expedition_route_progress(data, game_state, floor, mission),
     }
 }

@@ -6,6 +6,30 @@ pub(super) fn select_event_text(
     phase: &str,
     monster: &CompanionState,
 ) -> Option<String> {
+    select_matching_event_text(data, category, phase, monster, None)
+}
+
+pub(super) fn select_expedition_event_text(
+    data: &GameData,
+    monster: &CompanionState,
+    floor_id: &str,
+) -> Option<String> {
+    select_matching_event_text(
+        data,
+        "expedition",
+        "expedition_resolution",
+        monster,
+        Some(floor_id),
+    )
+}
+
+fn select_matching_event_text(
+    data: &GameData,
+    category: &str,
+    phase: &str,
+    monster: &CompanionState,
+    floor_id: Option<&str>,
+) -> Option<String> {
     let matches = data
         .events
         .events
@@ -19,6 +43,13 @@ pub(super) fn select_event_text(
                     .all(|trait_id| monster.trait_ids.contains(trait_id))
                 && (event.required_species_ids.is_empty()
                     || event.required_species_ids.contains(&monster.species_id))
+                && floor_id.map_or_else(
+                    || event.required_floor_ids.is_empty(),
+                    |floor_id| {
+                        event.required_floor_ids.is_empty()
+                            || event.required_floor_ids.iter().any(|id| id == floor_id)
+                    },
+                )
         })
         .collect::<Vec<_>>();
 
@@ -29,6 +60,9 @@ pub(super) fn select_event_text(
         Some(matches[index].text.clone())
     }
 }
+
+#[cfg(test)]
+mod tests;
 
 pub(super) fn select_town_event_text(
     data: &GameData,

@@ -1,5 +1,5 @@
 {
-  "content_version": "1.39.0",
+  "content_version": "1.46.0",
   "rng_seed": 6840157140829518496,
   "simulation_days": 30,
   "starting_day": 1,
@@ -10,6 +10,10 @@
   "final_roster_size": 7,
   "final_buildings": 5,
   "final_unlocked_floors": 7,
+  "final_discovered_relic_ids": [
+    "unspent_lamp",
+    "molten_collar"
+  ],
   "final_stranded_floor_ids": [
     "threshold_ward"
   ],
@@ -2845,7 +2849,7 @@
         "Calia came back carrying 5 instability from Molten Baths.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Egg Hunt at Molten Baths for 5 gold, 1 materials, and 0 arcane residue.",
-        "The expedition succeeded at 77% odds (rolled 16).",
+        "The expedition succeeded at 78% odds (rolled 16).",
         "A collar of vent-glass is eased out of the rock intact.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "Vela absorbs enough tower residue to reform as a Residue Slime.",
@@ -3109,7 +3113,7 @@
         "Calia came back carrying 5 instability from Molten Baths.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Egg Hunt at Molten Baths for 5 gold, 1 materials, and 0 arcane residue.",
-        "The expedition succeeded at 77% odds (rolled 28).",
+        "The expedition succeeded at 78% odds (rolled 28).",
         "A collar of vent-glass is eased out of the rock intact.",
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
@@ -3383,8 +3387,8 @@
         "Prepared Egg Hunt at Molten Baths for 5 gold, 1 materials, and 0 arcane residue.",
         "The expedition failed at 78% odds (rolled 91); the party recovered only 20% salvage and learned no safe route.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
-        "Calia absorbs enough tower residue to reform as a Residue Slime.",
         "Below the auction hall a ward stands across a doorway, set from the far side. Whatever filed the tower's records did not intend them to leave.",
+        "Calia absorbs enough tower residue to reform as a Residue Slime.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "Zia absorbs enough tower residue to reform as a Residue Slime.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
@@ -3518,8 +3522,8 @@
         "Prepared Egg Hunt at Molten Baths for 5 gold, 1 materials, and 0 arcane residue.",
         "The expedition failed at 79% odds (rolled 85); the party recovered only 20% salvage and learned no safe route.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
-        "Sella absorbs enough tower residue to reform as a Residue Slime.",
         "The party comes back up carrying rather than hauling, and nobody says much on the stair. Whatever was retrieved is a great deal further along than anything the guild has found cold.",
+        "Sella absorbs enough tower residue to reform as a Residue Slime.",
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
         "Two eggs brought up from below the auction floor have gone cold and hard overnight in the open hatchery. Whatever they were, the guild will not find out without a warded room to keep them in."
@@ -3949,7 +3953,7 @@
         "Zia rested and came back steadier for tomorrow.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Relic Recovery at Molten Baths for 12 gold, 3 materials, and 1 arcane residue.",
-        "The expedition succeeded at 72% odds (rolled 46).",
+        "The expedition succeeded at 73% odds (rolled 46).",
         "A collar of vent-glass is eased out of the rock intact.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "A patron's list turns out to be accurate to the shelf. The party walks to the mark, lifts the one thing on the order, and walks back out past a great deal they were not paid to notice.",

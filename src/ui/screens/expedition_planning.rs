@@ -20,14 +20,12 @@ use crate::ui::screens::expedition_hazards::expedition_context_summary;
 use crate::ui::screens::expedition_planning_sections::{
     draw_floor_list, floor_row_capacity, FloorListWindow, MissionGrid, MISSION_BUTTON_H,
 };
+use crate::ui::screens::expedition_roster::expedition_species_label;
 use crate::ui::screens::roster_window::{
     draw_roster_pager, roster_panel_height, RosterWindow, ROSTER_COLUMNS,
 };
 use crate::ui::theme;
-use crate::ui::view_models::{
-    assignment_label, fill_template, monster_depth_role_label, monster_quality_label,
-    species_name_by_id,
-};
+use crate::ui::view_models::{assignment_label, fill_template, monster_depth_role_label};
 
 /// Top of the first floor row, just below the floors panel title.
 const FLOORS_FIRST_ROW_Y: f32 = 134.0;
@@ -636,11 +634,7 @@ pub fn draw_expedition_planning(
             } else {
                 assignment_label(data, &monster.current_job)
             };
-            let species_label = format!(
-                "{} | {}",
-                compact_text(&species_name_by_id(data, &monster.species_id), 18),
-                monster_quality_label(data, monster)
-            );
+            let species_label = expedition_species_label(data, selected_floor, monster);
             // This card carried one figure — her instability — on the screen
             // whose entire job is choosing who goes down the tower, and
             // instability is the one number a run does not turn on. Twenty

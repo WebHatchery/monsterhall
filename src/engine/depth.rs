@@ -34,6 +34,7 @@ pub(crate) struct ExpeditionDepthProfile {
     pub(crate) egg_grade_score: u32,
     pub(crate) corruption_pressure: u32,
     pub(crate) hazard_countermeasures: Vec<HazardCountermeasureMatch>,
+    pub(crate) relic_insight_risk_relief: i32,
 }
 
 #[derive(Debug, Clone)]
@@ -122,7 +123,29 @@ pub(crate) fn floor_hazard_risk(
         + floor.hazard_tags.len() as i32 * day_cycle.hazard_tag_risk
         + mission.hazard_risk_modifier_pct;
 
-    (raw_hazard - floor_familiarity_relief(data, game_state, floor)).max(0)
+    (raw_hazard
+        - floor_familiarity_relief(data, game_state, floor)
+        - floor_relic_insight_relief(data, game_state, floor))
+    .max(0)
+}
+
+/// A catalogued named relic turns one piece of the floor from mystery into
+/// precedent. Multiple drops from one floor do not stack: the archive teaches
+/// the route once, while its spendable relic payout remains repeatable.
+pub(crate) fn floor_relic_insight_relief(
+    data: &GameData,
+    game_state: &GameState,
+    floor: &TowerFloorData,
+) -> i32 {
+    if floor
+        .relic_drop_ids
+        .iter()
+        .any(|id| game_state.town.discovered_relic_ids.contains(id))
+    {
+        data.config.day_cycle.relic_insight_risk_relief.max(0)
+    } else {
+        0
+    }
 }
 
 /// How much the guild's survey notes take off a floor's hazard, capped so a
@@ -166,6 +189,7 @@ pub(crate) fn expedition_depth_profile(
         .unwrap_or_else(|| inferred_mission_role_bonus(data, mission, party));
     let project_bonus = town_project_count(data, game_state) as i32 * 2;
     let counter_report = hazard_counter_report(data, floor, party);
+    let relic_insight_risk_relief = floor_relic_insight_relief(data, game_state, floor);
     let hazard_risk = floor_hazard_risk(data, game_state, floor, mission)
         .saturating_sub(counter_report.risk_relief)
         .max(0);
@@ -204,6 +228,7 @@ pub(crate) fn expedition_depth_profile(
             + u32::from(mission.reward_focus == "residue") * 2
             + floor.depth / 2,
         hazard_countermeasures: counter_report.matches,
+        relic_insight_risk_relief,
     }
 }
 
@@ -216,17 +241,9 @@ fn hazard_counter_report(
         .hazard_countermeasures
         .iter()
         .map(|counter| {
-            let matched = party.iter().any(|monster| {
-                counter.species_ids.contains(&monster.species_id)
-                    || counter
-                        .trait_ids
-                        .iter()
-                        .any(|trait_id| monster.trait_ids.contains(trait_id))
-                    || counter
-                        .roles
-                        .iter()
-                        .any(|role| monster_role(data, monster) == *role)
-            });
+            let matched = party
+                .iter()
+                .any(|monster| monster_matches_hazard_counter(data, monster, counter));
             HazardCountermeasureMatch {
                 label: counter.label.clone(),
                 matched,
@@ -245,6 +262,35 @@ fn hazard_counter_report(
         risk_relief,
         matches,
     }
+}
+
+pub(crate) fn monster_hazard_counter_labels(
+    data: &GameData,
+    floor: &TowerFloorData,
+    monster: &CompanionState,
+) -> Vec<String> {
+    floor
+        .hazard_countermeasures
+        .iter()
+        .filter(|counter| monster_matches_hazard_counter(data, monster, counter))
+        .map(|counter| counter.label.clone())
+        .collect()
+}
+
+fn monster_matches_hazard_counter(
+    data: &GameData,
+    monster: &CompanionState,
+    counter: &crate::data::FloorHazardCountermeasureData,
+) -> bool {
+    counter.species_ids.contains(&monster.species_id)
+        || counter
+            .trait_ids
+            .iter()
+            .any(|trait_id| monster.trait_ids.contains(trait_id))
+        || counter
+            .roles
+            .iter()
+            .any(|role| monster_role(data, monster) == *role)
 }
 
 pub(crate) fn floor_roster_gate_report(
@@ -588,7 +634,7 @@ fn inferred_mission_role_bonus(
         .sum()
 }
 
-fn request_from_template(
+pub(crate) fn request_from_template(
     data: &GameData,
     game_state: &GameState,
     template: &ContractData,

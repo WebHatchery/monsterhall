@@ -71,6 +71,7 @@ pub fn validate_game_state_references(
             .map(|entry| entry.id.as_str()),
     );
     let event_ids = collect_ids(data.events.events.iter().map(|entry| entry.id.as_str()));
+    let relic_ids = collect_ids(data.relics.relics.iter().map(|entry| entry.id.as_str()));
     let monster_ids = collect_ids(game_state.monsters.iter().map(|entry| entry.id.as_str()));
 
     validate_reference_list(
@@ -97,6 +98,11 @@ pub fn validate_game_state_references(
         &game_state.town.patron_tiers,
         &patron_tier_ids,
         "save town.patron_tiers",
+    )?;
+    validate_reference_list(
+        &game_state.town.discovered_relic_ids,
+        &relic_ids,
+        "save town.discovered_relic_ids",
     )?;
 
     for situation in &game_state.town.active_situations {

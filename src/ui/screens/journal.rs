@@ -10,10 +10,13 @@ use crate::ui::chrome::{
 };
 use crate::ui::core::{
     draw_body_text, draw_body_text_in_box, draw_wrapped_lines_in_box, primary_button,
-    scaled_font_size, scaled_spacing,
+    scaled_font_size, scaled_spacing, secondary_button,
 };
 use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
+use crate::ui::screens::journal_relics::{
+    discovered_relic_count, relic_archive_lines, relic_archive_page_count, relic_archive_page_size,
+};
 use crate::ui::theme;
 use crate::ui::view_models::{
     action_from_action_hint, daily_priority_summary, fill_template, onboarding_lines,
@@ -35,6 +38,11 @@ pub fn draw_journal(
     let panel_gap = layout::SECTION_GAP;
     let left_panel_w = 448.0;
     let right_panel_w = content_width - left_panel_w - panel_gap;
+    let archive_w = 520.0_f32.min(right_panel_w * 0.42);
+    let guidance_w = right_panel_w - archive_w - panel_gap;
+    let guidance_x = left_margin + left_panel_w + panel_gap;
+    let archive_x = guidance_x + guidance_w + panel_gap;
+    let relics_per_page = relic_archive_page_size(archive_w);
     let footer_y = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
     let (_, log_y, _, log_h) = log_rect();
 
@@ -80,9 +88,9 @@ pub fn draw_journal(
     }
 
     draw_tier_panel(
-        left_margin + left_panel_w + panel_gap,
+        guidance_x,
         top_y,
-        right_panel_w,
+        guidance_w,
         upper_panel_h,
         Some(&ui.guidance_panel_title),
         PanelTier::Support,
@@ -90,13 +98,88 @@ pub fn draw_journal(
     );
     draw_wrapped_lines_in_box(
         &onboarding_lines(data, game_state),
-        left_margin + left_panel_w + panel_gap + layout::PANEL_PADDING,
+        guidance_x + layout::PANEL_PADDING,
         top_y + 52.0,
-        right_panel_w - layout::PANEL_PADDING * 2.0,
+        guidance_w - layout::PANEL_PADDING * 2.0,
         upper_panel_h - 72.0,
         16.0,
         theme::TEXT_BODY,
     );
+
+    let discovered_relic_count = discovered_relic_count(data, game_state);
+    let archive_pages = relic_archive_page_count(discovered_relic_count, relics_per_page);
+    let archive_page = journal_state
+        .relic_archive_page
+        .min(archive_pages.saturating_sub(1));
+    let relic_lines = relic_archive_lines(data, game_state, archive_page, relics_per_page);
+    let archive_title = fill_template(
+        &ui.relic_archive_title_template,
+        &[
+            ("{found}", discovered_relic_count.to_string()),
+            ("{total}", data.relics.relics.len().to_string()),
+        ],
+    );
+    draw_tier_panel(
+        archive_x,
+        top_y,
+        archive_w,
+        upper_panel_h,
+        Some(&archive_title),
+        PanelTier::Support,
+        false,
+    );
+    draw_wrapped_lines_in_box(
+        if relic_lines.is_empty() {
+            std::slice::from_ref(&ui.relic_archive_empty_message)
+        } else {
+            &relic_lines
+        },
+        archive_x + layout::PANEL_PADDING,
+        top_y + 52.0,
+        archive_w - layout::PANEL_PADDING * 2.0,
+        upper_panel_h - 98.0,
+        14.0,
+        theme::TEXT_BODY,
+    );
+    if discovered_relic_count > relics_per_page {
+        let pager_y = top_y + upper_panel_h - 38.0;
+        if archive_page > 0
+            && secondary_button(
+                archive_x + layout::PANEL_PADDING,
+                pager_y,
+                78.0,
+                26.0,
+                &ui.relic_archive_previous_button,
+            )
+        {
+            return Some(UiAction::ShowRelicArchivePage(archive_page - 1));
+        }
+        let page_label = fill_template(
+            &ui.relic_archive_page_template,
+            &[
+                ("{page}", (archive_page + 1).to_string()),
+                ("{pages}", archive_pages.to_string()),
+            ],
+        );
+        draw_body_text(
+            &page_label,
+            archive_x + archive_w * 0.5 - 34.0,
+            pager_y + 18.0,
+            13.0,
+            theme::TEXT_MUTED,
+        );
+        if archive_page + 1 < archive_pages
+            && secondary_button(
+                archive_x + archive_w - layout::PANEL_PADDING - 62.0,
+                pager_y,
+                62.0,
+                26.0,
+                &ui.relic_archive_next_button,
+            )
+        {
+            return Some(UiAction::ShowRelicArchivePage(archive_page + 1));
+        }
+    }
 
     draw_tier_panel(
         left_margin,

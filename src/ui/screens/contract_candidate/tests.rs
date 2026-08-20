@@ -1,8 +1,6 @@
 use super::*;
 use crate::state::{ContractHistoryRequirementState, ContractSkillRequirementState};
 
-/// The gap badges must name every requirement that is blocking, not the
-/// first five skills and first three histories.
 #[test]
 fn a_blocked_candidate_shows_every_requirement_she_is_short_of() {
     let request = ContractState {
@@ -42,8 +40,6 @@ fn a_blocked_candidate_shows_every_requirement_she_is_short_of() {
     }
 }
 
-/// And the labels are the engine's, so a badge cannot call a requirement one
-/// thing while the refusal reason calls it another.
 #[test]
 fn gap_badges_use_the_same_names_as_the_refusal_reasons() {
     for category in crate::engine::WORK_HISTORY_IDS {

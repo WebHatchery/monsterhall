@@ -287,6 +287,8 @@ pub struct ContractDeskUiText {
     pub species_label: String,
     pub penalty_gold_template: String,
     pub assigned_label: String,
+    pub chain_progress_template: String,
+    pub chain_final_template: String,
     pub context_gold_label: String,
     pub roster_label: String,
     pub context_accepted_requests_label: String,
@@ -389,6 +391,11 @@ pub struct JournalUiText {
     pub scroll_up_message: String,
     pub scroll_down_message: String,
     pub log_trimmed_message: String,
+    pub relic_archive_title_template: String,
+    pub relic_archive_empty_message: String,
+    pub relic_archive_page_template: String,
+    pub relic_archive_previous_button: String,
+    pub relic_archive_next_button: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -427,7 +434,8 @@ pub struct ExpeditionPlanningUiText {
     pub hazard_counter_met_label: String,
     pub hazard_counter_open_label: String,
     pub route_progress_template: String,
-    pub expedition_context_template: String,
+    pub relic_insight_template: String,
+    pub counter_fit_template: String,
     pub success_chance_label: String,
     pub injury_risk_label: String,
     pub party_condition_label: String,

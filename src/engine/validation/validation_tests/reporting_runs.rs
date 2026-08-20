@@ -206,6 +206,7 @@ pub(super) fn run_simulation_report(
         final_roster_size: game_state.monsters.len(),
         final_buildings: game_state.town.constructed_building_ids.len(),
         final_unlocked_floors: game_state.town.unlocked_floor_ids.len(),
+        final_discovered_relic_ids: game_state.town.discovered_relic_ids.clone(),
         final_stranded_floor_ids: super::super::super::depth::stranded_floor_ids(data, &game_state),
         final_active_contracts: game_state.active_contracts.len(),
         final_average_bond: average_bond(&game_state),

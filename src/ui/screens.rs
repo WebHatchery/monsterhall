@@ -8,12 +8,16 @@ use crate::state::{
 };
 use crate::ui::actions::UiAction;
 
+mod contract_candidate;
+mod contract_chain;
 mod contract_desk;
 mod contract_desk_sections;
+mod contract_detail_layout;
 mod day_results;
 mod expedition_hazards;
 mod expedition_planning;
 mod expedition_planning_sections;
+mod expedition_roster;
 mod guild_hall_management;
 mod guild_hall_management_sections;
 mod hatch_reveal;
@@ -21,6 +25,7 @@ mod hatchery_management;
 mod hatchery_management_sections;
 mod hatchery_replacement;
 mod journal;
+mod journal_relics;
 mod loading;
 mod main_menu;
 mod monster_profile;

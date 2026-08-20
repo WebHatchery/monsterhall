@@ -8,6 +8,7 @@ impl GameData {
         let IdIndex {
             trait_ids,
             building_ids,
+            floor_ids,
             species_ids,
             ..
         } = ids;
@@ -22,6 +23,19 @@ impl GameData {
                 species_ids,
                 &format!("event '{}'.required_species_ids", event.id),
             )?;
+            validate_reference_list(
+                &event.required_floor_ids,
+                floor_ids,
+                &format!("event '{}'.required_floor_ids", event.id),
+            )?;
+            if !event.required_floor_ids.is_empty()
+                && (event.category != "expedition" || event.phase != "expedition_resolution")
+            {
+                return Err(format!(
+                    "event '{}' requires floors but is not an expedition-resolution event.",
+                    event.id
+                ));
+            }
             validate_reference_list(
                 &event.required_building_ids,
                 building_ids,
@@ -88,6 +102,9 @@ impl GameData {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests;
 /// `event_tags` are a taxonomy, not a second gate — the progression they name is
 /// delivered by `required_building_ids` and `min_day`. That only stays true if
 /// the two agree, so a tag claiming lateness on an event nothing gates is a

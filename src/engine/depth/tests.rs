@@ -64,6 +64,26 @@ fn hazard_never_falls_below_zero() {
 }
 
 #[test]
+fn catalogued_floor_relic_grants_non_stacking_insight() {
+    let data = test_game_data();
+    let mut game_state = crate::engine::create_new_game_state(&data);
+    let floor = floor_named(&data, "handlers_vault");
+    assert!(floor.relic_drop_ids.len() > 1);
+
+    assert_eq!(floor_relic_insight_relief(&data, &game_state, floor), 0);
+    game_state
+        .town
+        .discovered_relic_ids
+        .extend(floor.relic_drop_ids.clone());
+
+    assert_eq!(
+        floor_relic_insight_relief(&data, &game_state, floor),
+        data.config.day_cycle.relic_insight_risk_relief,
+        "a floor's archive insight should apply once even if it holds multiple named relics"
+    );
+}
+
+#[test]
 fn authored_party_counter_reduces_deep_floor_danger() {
     let data = test_game_data();
     let game_state = crate::engine::create_new_game_state(&data);

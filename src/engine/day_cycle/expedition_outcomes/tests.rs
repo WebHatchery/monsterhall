@@ -14,6 +14,7 @@ fn a_failed_expedition_returns_only_salvage() {
         injury_risk_score: Some(4),
         party_effectiveness_pct: 100,
         hazard_countermeasures: Vec::new(),
+        relic_insight_risk_relief: 0,
         route_progress: None,
     };
 

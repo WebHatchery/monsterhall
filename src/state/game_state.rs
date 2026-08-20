@@ -208,11 +208,15 @@ impl HatchRevealState {
 #[derive(Debug, Clone)]
 pub struct JournalState {
     pub event_log_scroll: usize,
+    pub relic_archive_page: usize,
 }
 
 impl JournalState {
-    pub fn new(event_log_scroll: usize) -> Self {
-        Self { event_log_scroll }
+    pub fn new(event_log_scroll: usize, relic_archive_page: usize) -> Self {
+        Self {
+            event_log_scroll,
+            relic_archive_page,
+        }
     }
 }
 
@@ -357,6 +361,9 @@ pub struct PlayerTownState {
     #[serde(alias = "patron_tiers")]
     pub patron_tiers: Vec<String>,
     pub completed_project_ids: Vec<String>,
+    /// Named tower relics recovered at least once. The spendable relic resource
+    /// remains fungible; this is the permanent archive of discoveries.
+    pub discovered_relic_ids: Vec<String>,
     /// Survey progress per floor. A floor is surveyed by running expeditions on
     /// it, which is how the deeper floors open.
     #[serde(default)]

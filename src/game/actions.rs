@@ -19,6 +19,11 @@ impl Game {
             UiAction::OpenTownManagement => self.open_town_management(None),
             UiAction::OpenHatcheryManagement => self.open_hatchery_management(None),
             UiAction::OpenJournal => self.open_journal(None),
+            UiAction::ShowRelicArchivePage(page) => {
+                if let GamePhase::Journal(state) = &mut self.phase {
+                    state.relic_archive_page = page;
+                }
+            }
             UiAction::OpenExpeditionPlanning => self.open_expedition_planning(None, None, None),
             UiAction::OpenMonsterProfile(monster_id) => self.open_monster_profile(&monster_id),
             UiAction::SelectContractRequest(request_id) => {
@@ -699,7 +704,10 @@ impl Game {
                             ));
                     }
                     GamePhase::Journal(state) => {
-                        self.phase = GamePhase::Journal(JournalState::new(state.event_log_scroll));
+                        self.phase = GamePhase::Journal(JournalState::new(
+                            state.event_log_scroll,
+                            state.relic_archive_page,
+                        ));
                     }
                     GamePhase::GuildHallManagement(guild_jobs_state) => {
                         self.phase = GamePhase::GuildHallManagement(

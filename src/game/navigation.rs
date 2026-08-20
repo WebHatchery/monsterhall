@@ -389,8 +389,12 @@ impl Game {
             })
             .unwrap_or(0)
             .min(max_scroll);
+        let relic_archive_page = match &self.phase {
+            GamePhase::Journal(state) => state.relic_archive_page,
+            _ => 0,
+        };
 
-        self.phase = GamePhase::Journal(JournalState::new(event_log_scroll));
+        self.phase = GamePhase::Journal(JournalState::new(event_log_scroll, relic_archive_page));
         self.last_error = None;
     }
 

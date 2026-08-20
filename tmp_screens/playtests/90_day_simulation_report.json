@@ -1,15 +1,23 @@
 {
-  "content_version": "1.39.0",
+  "content_version": "1.46.0",
   "rng_seed": 6840157140829518564,
   "simulation_days": 90,
   "starting_day": 1,
   "ending_day": 91,
   "starting_active_contracts": 3,
   "opening_event_log_entries": 9,
-  "final_event_log_entries": 896,
+  "final_event_log_entries": 897,
   "final_roster_size": 14,
   "final_buildings": 9,
   "final_unlocked_floors": 11,
+  "final_discovered_relic_ids": [
+    "unspent_lamp",
+    "molten_collar",
+    "flue_scale",
+    "cast_fitting",
+    "pressure_seal",
+    "cinder_shell"
+  ],
   "final_stranded_floor_ids": [],
   "final_active_contracts": 6,
   "final_average_bond": 46.642857142857146,
@@ -81,10 +89,10 @@
   "total_expedition_failures": 7,
   "final_resources": {
     "gold": 32787,
-    "tower_materials": 2359,
+    "tower_materials": 2329,
     "eggs": 21,
-    "relics": 99,
-    "arcane_residue": 7849
+    "relics": 100,
+    "arcane_residue": 7854
   },
   "final_debt": {
     "active_milestone_id": "interest_crush_3",
@@ -116,17 +124,17 @@
     },
     "ending_resources": {
       "gold": 32787,
-      "tower_materials": 2359,
+      "tower_materials": 2329,
       "eggs": 21,
-      "relics": 99,
-      "arcane_residue": 7849
+      "relics": 100,
+      "arcane_residue": 7854
     },
     "net_change": {
       "gold": 32644,
-      "tower_materials": 2319,
+      "tower_materials": 2289,
       "eggs": 21,
-      "relics": 99,
-      "arcane_residue": 7830
+      "relics": 100,
+      "arcane_residue": 7835
     },
     "debt_gold_gap": -2213,
     "upkeep_shortfall_gold": 2710,
@@ -145,10 +153,10 @@
       "active_contracts": 3,
       "resources": {
         "gold": 1530,
-        "tower_materials": 624,
+        "tower_materials": 590,
         "eggs": 12,
-        "relics": 9,
-        "arcane_residue": 707
+        "relics": 10,
+        "arcane_residue": 712
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -182,10 +190,10 @@
       "active_contracts": 6,
       "resources": {
         "gold": 32787,
-        "tower_materials": 2359,
+        "tower_materials": 2329,
         "eggs": 21,
-        "relics": 99,
-        "arcane_residue": 7849
+        "relics": 100,
+        "arcane_residue": 7854
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -2481,7 +2489,7 @@
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Local Delver Contract was fulfilled by Rielle through the Common Room.",
         "Prepared Relic Recovery at Lamp Gallery for 12 gold, 3 materials, and 1 arcane residue.",
-        "The expedition succeeded at 72% odds (rolled 26).",
+        "The expedition succeeded at 73% odds (rolled 26).",
         "The party carries up a lamp that is still, impossibly, unspent.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "In the warm room the clutches are turned, evenly, on a schedule. Nobody sees who does it, but the ash is worn into a path around every nest.",
@@ -3011,7 +3019,7 @@
         "Iria handled Packroom Annex work. Skills: Recovery +1. History: recovery +1.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Egg Hunt at Molten Baths for 5 gold, 1 materials, and 0 arcane residue.",
-        "The expedition succeeded at 78% odds (rolled 44).",
+        "The expedition succeeded at 79% odds (rolled 44).",
         "A collar of vent-glass is eased out of the rock intact.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "Another door shut from the inside, and no way through it that does not involve cutting. Whatever the tower seals, it seals with something on the far side of the seal.",
@@ -3280,7 +3288,7 @@
         "Nori came back carrying 5 instability from Molten Baths.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Egg Hunt at Molten Baths for 5 gold, 1 materials, and 0 arcane residue.",
-        "The expedition succeeded at 76% odds (rolled 71).",
+        "The expedition succeeded at 77% odds (rolled 71).",
         "A collar of vent-glass is eased out of the rock intact.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
@@ -3425,8 +3433,8 @@
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
-        "Nori absorbs enough tower residue to reform as a Residue Slime.",
         "The ward is cut, the contents come out, and the ward goes back exactly as it was. The guild is getting good at leaving no evidence that anything was opened.",
+        "Nori absorbs enough tower residue to reform as a Residue Slime.",
         "Survey notes from the floors above chart a way down to Slagworks.",
         "The Recovery Lounge glows warm into the night as overworked companions unwind and trade notes about the next day's routes."
       ]
@@ -3556,7 +3564,7 @@
         "Nori handled Packroom Annex work. Skills: Recovery +1. History: recovery +1.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Resource Run at Flue Warrens for 3 gold, 0 materials, and 0 arcane residue.",
-        "The expedition failed at 67% odds (rolled 80); the party recovered only 20% salvage and learned no safe route.",
+        "The expedition failed at 68% odds (rolled 80); the party recovered only 20% salvage and learned no safe route.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "Someone is still keeping the catalogue. A niche recorded as full last trip is recorded as full again, in fresher ink.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
@@ -3612,10 +3620,10 @@
       },
       "special_event_gold_delta": 220,
       "special_event_count": 1,
-      "expedition_materials": 133,
-      "expedition_arcane_residue": 10,
+      "expedition_materials": 99,
+      "expedition_arcane_residue": 15,
       "expedition_eggs": 0,
-      "expedition_relics": 0,
+      "expedition_relics": 1,
       "expedition_successes": 1,
       "expedition_failures": 0,
       "expedition_opportunity": {
@@ -3661,10 +3669,10 @@
       },
       "resources": {
         "gold": 662,
-        "tower_materials": 381,
+        "tower_materials": 347,
         "eggs": 12,
-        "relics": 8,
-        "arcane_residue": 573
+        "relics": 9,
+        "arcane_residue": 578
       },
       "debt": {
         "active_milestone_id": "scrap_note_1",
@@ -3682,8 +3690,8 @@
         "Mira handled Common Room work. Skills: Scouting +1. History: scouting runs +1.",
         "Calia rested and came back steadier for tomorrow.",
         "Rielle rested and came back steadier for tomorrow.",
-        "Lumi returned from Slagworks with fresh loot.",
-        "Lumi came back carrying 6 instability from Slagworks.",
+        "Lumi returned from Flue Warrens with fresh loot.",
+        "Lumi came back carrying 6 instability from Flue Warrens.",
         "Melle absorbed 3 instability from the Packroom Annex.",
         "Melle worked the Packroom Annex as a hazard support tier 2 job for 277 gold, 3 materials, 55 arcane residue, and 3 prep quality.",
         "Melle handled Packroom Annex work. Skills: Charm +1. History: recovery +1.",
@@ -3692,11 +3700,12 @@
         "The Alchemy Bench finishes a clean stabilizer batch, selling the surplus to trusted patrons before dawn.",
         "Special event windfall: +220 gold.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
-        "Prepared Resource Run at Slagworks for 3 gold, 0 materials, and 0 arcane residue.",
-        "The expedition succeeded at 61% odds (rolled 54).",
+        "Prepared Resource Run at Flue Warrens for 3 gold, 0 materials, and 0 arcane residue.",
+        "The expedition succeeded at 66% odds (rolled 54).",
+        "A whole sheet of flue scale comes away without cracking.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
-        "Lumi absorbs enough tower residue to reform as a Residue Slime.",
         "Half the lots on the auction boards are still listed as unclaimed, with the reserve prices legible. Anyone holding the matching paperwork could simply go and collect.",
+        "Lumi absorbs enough tower residue to reform as a Residue Slime.",
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
         "Two eggs brought up from below the auction floor have gone cold and hard overnight in the open hatchery. Whatever they were, the guild will not find out without a warded room to keep them in."
@@ -3798,10 +3807,10 @@
       },
       "resources": {
         "gold": 1100,
-        "tower_materials": 381,
+        "tower_materials": 347,
         "eggs": 12,
-        "relics": 8,
-        "arcane_residue": 587
+        "relics": 9,
+        "arcane_residue": 592
       },
       "debt": {
         "active_milestone_id": "scrap_note_1",
@@ -3930,10 +3939,10 @@
       },
       "resources": {
         "gold": 1335,
-        "tower_materials": 624,
+        "tower_materials": 590,
         "eggs": 12,
-        "relics": 9,
-        "arcane_residue": 698
+        "relics": 10,
+        "arcane_residue": 703
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4078,10 +4087,10 @@
       },
       "resources": {
         "gold": 1530,
-        "tower_materials": 624,
+        "tower_materials": 590,
         "eggs": 12,
-        "relics": 9,
-        "arcane_residue": 707
+        "relics": 10,
+        "arcane_residue": 712
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4216,10 +4225,10 @@
       },
       "resources": {
         "gold": 310,
-        "tower_materials": 599,
+        "tower_materials": 565,
         "eggs": 12,
-        "relics": 10,
-        "arcane_residue": 693
+        "relics": 11,
+        "arcane_residue": 698
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4359,10 +4368,10 @@
       },
       "resources": {
         "gold": 435,
-        "tower_materials": 670,
+        "tower_materials": 636,
         "eggs": 14,
-        "relics": 11,
-        "arcane_residue": 782
+        "relics": 12,
+        "arcane_residue": 787
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4502,10 +4511,10 @@
       },
       "resources": {
         "gold": 143,
-        "tower_materials": 719,
+        "tower_materials": 685,
         "eggs": 16,
-        "relics": 12,
-        "arcane_residue": 795
+        "relics": 13,
+        "arcane_residue": 800
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4529,7 +4538,7 @@
         "Nori rested and came back steadier for tomorrow.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Egg Hunt at Molten Baths for 5 gold, 1 materials, and 0 arcane residue.",
-        "The expedition succeeded at 88% odds (rolled 54).",
+        "The expedition succeeded at 89% odds (rolled 54).",
         "A collar of vent-glass is eased out of the rock intact.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
         "The lowest air in the shaft is warm and moving, and it smells the way the hatchery does on a good morning.",
@@ -4641,10 +4650,10 @@
       },
       "resources": {
         "gold": 1095,
-        "tower_materials": 977,
+        "tower_materials": 943,
         "eggs": 16,
-        "relics": 15,
-        "arcane_residue": 917
+        "relics": 16,
+        "arcane_residue": 922
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4802,10 +4811,10 @@
       },
       "resources": {
         "gold": 2114,
-        "tower_materials": 978,
+        "tower_materials": 944,
         "eggs": 16,
-        "relics": 15,
-        "arcane_residue": 936
+        "relics": 16,
+        "arcane_residue": 941
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4947,10 +4956,10 @@
       },
       "resources": {
         "gold": 112,
-        "tower_materials": 865,
+        "tower_materials": 831,
         "eggs": 18,
-        "relics": 17,
-        "arcane_residue": 867
+        "relics": 18,
+        "arcane_residue": 872
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -4980,8 +4989,8 @@
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "The ward is cut, the contents come out, and the ward goes back exactly as it was. The guild is getting good at leaving no evidence that anything was opened.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
-        "Sella absorbs enough tower residue to reform as a Residue Slime.",
         "Below the auction hall a ward stands across a doorway, set from the far side. Whatever filed the tower's records did not intend them to leave.",
+        "Sella absorbs enough tower residue to reform as a Residue Slime.",
         "The Recovery Lounge glows warm into the night as overworked companions unwind and trade notes about the next day's routes."
       ]
     },
@@ -5090,10 +5099,10 @@
       },
       "resources": {
         "gold": 144,
-        "tower_materials": 894,
+        "tower_materials": 860,
         "eggs": 18,
-        "relics": 23,
-        "arcane_residue": 944
+        "relics": 24,
+        "arcane_residue": 949
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -5175,7 +5184,7 @@
       },
       "special_event_gold_delta": 0,
       "special_event_count": 0,
-      "expedition_materials": 210,
+      "expedition_materials": 212,
       "expedition_arcane_residue": 42,
       "expedition_eggs": 0,
       "expedition_relics": 3,
@@ -5233,10 +5242,10 @@
       },
       "resources": {
         "gold": 815,
-        "tower_materials": 1106,
+        "tower_materials": 1074,
         "eggs": 18,
-        "relics": 26,
-        "arcane_residue": 1056
+        "relics": 27,
+        "arcane_residue": 1061
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -5387,10 +5396,10 @@
       },
       "resources": {
         "gold": 2480,
-        "tower_materials": 1109,
+        "tower_materials": 1077,
         "eggs": 18,
-        "relics": 26,
-        "arcane_residue": 1203
+        "relics": 27,
+        "arcane_residue": 1208
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -5542,10 +5551,10 @@
       },
       "resources": {
         "gold": 0,
-        "tower_materials": 882,
+        "tower_materials": 850,
         "eggs": 21,
-        "relics": 24,
-        "arcane_residue": 1080
+        "relics": 25,
+        "arcane_residue": 1085
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -5679,10 +5688,10 @@
       },
       "resources": {
         "gold": 0,
-        "tower_materials": 892,
+        "tower_materials": 860,
         "eggs": 21,
-        "relics": 24,
-        "arcane_residue": 1085
+        "relics": 25,
+        "arcane_residue": 1090
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -5707,8 +5716,8 @@
         "Prepared Egg Hunt at Cinder Nursery for 0 gold, 1 materials, and 0 arcane residue.",
         "The expedition failed at 80% odds (rolled 97); the party recovered only 20% salvage and learned no safe route.",
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
+        "The party comes back up carrying rather than hauling, and nobody says much on the stair. Whatever was retrieved is a great deal further along than anything the guild has found cold.",
         "Lumi hardens around the tower's strange rhythm and reforms as a Golemkin Warden.",
-        "Something in the pens is still calling on a four-day-old schedule, patient and unhurried, as though it fully expects an answer. A retrieval would be a different kind of run from a nest sweep.",
         "The Recovery Lounge glows warm into the night as overworked companions unwind and trade notes about the next day's routes."
       ]
     },
@@ -5817,10 +5826,10 @@
       },
       "resources": {
         "gold": 1007,
-        "tower_materials": 968,
+        "tower_materials": 936,
         "eggs": 24,
-        "relics": 26,
-        "arcane_residue": 1260
+        "relics": 27,
+        "arcane_residue": 1265
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -5978,10 +5987,10 @@
       },
       "resources": {
         "gold": 1893,
-        "tower_materials": 972,
+        "tower_materials": 940,
         "eggs": 24,
-        "relics": 26,
-        "arcane_residue": 1350
+        "relics": 27,
+        "arcane_residue": 1355
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -6129,10 +6138,10 @@
       },
       "resources": {
         "gold": 3038,
-        "tower_materials": 976,
+        "tower_materials": 944,
         "eggs": 24,
-        "relics": 26,
-        "arcane_residue": 1442
+        "relics": 27,
+        "arcane_residue": 1447
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -6284,10 +6293,10 @@
       },
       "resources": {
         "gold": 3367,
-        "tower_materials": 977,
+        "tower_materials": 945,
         "eggs": 24,
-        "relics": 26,
-        "arcane_residue": 1461
+        "relics": 27,
+        "arcane_residue": 1466
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -6433,10 +6442,10 @@
       },
       "resources": {
         "gold": 0,
-        "tower_materials": 653,
+        "tower_materials": 621,
         "eggs": 27,
-        "relics": 23,
-        "arcane_residue": 1288
+        "relics": 24,
+        "arcane_residue": 1293
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -6571,10 +6580,10 @@
       },
       "resources": {
         "gold": 248,
-        "tower_materials": 660,
+        "tower_materials": 628,
         "eggs": 27,
-        "relics": 23,
-        "arcane_residue": 1353
+        "relics": 24,
+        "arcane_residue": 1358
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -6718,10 +6727,10 @@
       },
       "resources": {
         "gold": 1205,
-        "tower_materials": 665,
+        "tower_materials": 633,
         "eggs": 26,
-        "relics": 23,
-        "arcane_residue": 1444
+        "relics": 24,
+        "arcane_residue": 1449
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -6879,10 +6888,10 @@
       },
       "resources": {
         "gold": 1152,
-        "tower_materials": 716,
+        "tower_materials": 684,
         "eggs": 26,
-        "relics": 29,
-        "arcane_residue": 1570
+        "relics": 30,
+        "arcane_residue": 1575
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -7034,10 +7043,10 @@
       },
       "resources": {
         "gold": 1700,
-        "tower_materials": 717,
+        "tower_materials": 685,
         "eggs": 26,
-        "relics": 29,
-        "arcane_residue": 1594
+        "relics": 30,
+        "arcane_residue": 1599
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -7185,10 +7194,10 @@
       },
       "resources": {
         "gold": 1325,
-        "tower_materials": 764,
+        "tower_materials": 732,
         "eggs": 26,
-        "relics": 35,
-        "arcane_residue": 1685
+        "relics": 36,
+        "arcane_residue": 1690
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -7330,10 +7339,10 @@
       },
       "resources": {
         "gold": 772,
-        "tower_materials": 855,
+        "tower_materials": 823,
         "eggs": 26,
-        "relics": 41,
-        "arcane_residue": 1773
+        "relics": 42,
+        "arcane_residue": 1778
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -7478,10 +7487,10 @@
       },
       "resources": {
         "gold": 2916,
-        "tower_materials": 880,
+        "tower_materials": 848,
         "eggs": 26,
-        "relics": 41,
-        "arcane_residue": 1932
+        "relics": 42,
+        "arcane_residue": 1937
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -7640,10 +7649,10 @@
       },
       "resources": {
         "gold": 2519,
-        "tower_materials": 986,
+        "tower_materials": 954,
         "eggs": 25,
-        "relics": 44,
-        "arcane_residue": 2018
+        "relics": 45,
+        "arcane_residue": 2023
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -7672,7 +7681,7 @@
         "Suri came back carrying 7 instability from Boiler Cathedral.",
         "Local Delver Contract was fulfilled by Mira through the Common Room.",
         "Prepared Resource Run at Boiler Cathedral for 3 gold, 0 materials, and 0 arcane residue.",
-        "The expedition succeeded at 75% odds (rolled 68).",
+        "The expedition succeeded at 76% odds (rolled 68).",
         "A pressure seal is worked loose without venting what it held.",
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
@@ -7786,10 +7795,10 @@
       },
       "resources": {
         "gold": 3320,
-        "tower_materials": 987,
+        "tower_materials": 955,
         "eggs": 25,
-        "relics": 44,
-        "arcane_residue": 2087
+        "relics": 45,
+        "arcane_residue": 2092
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -7945,10 +7954,10 @@
       },
       "resources": {
         "gold": 2556,
-        "tower_materials": 993,
+        "tower_materials": 961,
         "eggs": 25,
-        "relics": 44,
-        "arcane_residue": 2156
+        "relics": 45,
+        "arcane_residue": 2161
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -8094,10 +8103,10 @@
       },
       "resources": {
         "gold": 3542,
-        "tower_materials": 1029,
+        "tower_materials": 997,
         "eggs": 25,
-        "relics": 50,
-        "arcane_residue": 2395
+        "relics": 51,
+        "arcane_residue": 2400
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -8254,10 +8263,10 @@
       },
       "resources": {
         "gold": 3205,
-        "tower_materials": 1030,
+        "tower_materials": 998,
         "eggs": 25,
-        "relics": 50,
-        "arcane_residue": 2415
+        "relics": 51,
+        "arcane_residue": 2420
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -8407,10 +8416,10 @@
       },
       "resources": {
         "gold": 3323,
-        "tower_materials": 1065,
+        "tower_materials": 1033,
         "eggs": 25,
-        "relics": 56,
-        "arcane_residue": 2577
+        "relics": 57,
+        "arcane_residue": 2582
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -8452,8 +8461,8 @@
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
-        "Suri hardens around the tower's strange rhythm and reforms as a Golemkin Warden.",
         "A patron's list turns out to be accurate to the shelf. The party walks to the mark, lifts the one thing on the order, and walks back out past a great deal they were not paid to notice.",
+        "Suri hardens around the tower's strange rhythm and reforms as a Golemkin Warden.",
         "Beneath the hall, the hatchery bubbles louder than usual. Something new wants to be born soon."
       ]
     },
@@ -8562,10 +8571,10 @@
       },
       "resources": {
         "gold": 3298,
-        "tower_materials": 1313,
+        "tower_materials": 1281,
         "eggs": 24,
-        "relics": 59,
-        "arcane_residue": 2698
+        "relics": 60,
+        "arcane_residue": 2703
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -8721,10 +8730,10 @@
       },
       "resources": {
         "gold": 3275,
-        "tower_materials": 1357,
+        "tower_materials": 1325,
         "eggs": 24,
-        "relics": 65,
-        "arcane_residue": 2842
+        "relics": 66,
+        "arcane_residue": 2847
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -8877,10 +8886,10 @@
       },
       "resources": {
         "gold": 3463,
-        "tower_materials": 1584,
+        "tower_materials": 1552,
         "eggs": 24,
-        "relics": 68,
-        "arcane_residue": 2963
+        "relics": 69,
+        "arcane_residue": 2968
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -9034,10 +9043,10 @@
       },
       "resources": {
         "gold": 2995,
-        "tower_materials": 1616,
+        "tower_materials": 1584,
         "eggs": 24,
-        "relics": 74,
-        "arcane_residue": 3050
+        "relics": 75,
+        "arcane_residue": 3055
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -9181,10 +9190,10 @@
       },
       "resources": {
         "gold": 2460,
-        "tower_materials": 1632,
+        "tower_materials": 1600,
         "eggs": 24,
-        "relics": 80,
-        "arcane_residue": 3214
+        "relics": 81,
+        "arcane_residue": 3219
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -9338,10 +9347,10 @@
       },
       "resources": {
         "gold": 4210,
-        "tower_materials": 1673,
+        "tower_materials": 1641,
         "eggs": 24,
-        "relics": 86,
-        "arcane_residue": 3462
+        "relics": 87,
+        "arcane_residue": 3467
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -9395,8 +9404,8 @@
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A nervous delver leaves the Common Room with clear route notes, a packed satchel, and more confidence than they arrived with.",
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
-        "Zia hardens around the tower's strange rhythm and reforms as a Golemkin Warden.",
         "Another door shut from the inside, and no way through it that does not involve cutting. Whatever the tower seals, it seals with something on the far side of the seal.",
+        "Zia hardens around the tower's strange rhythm and reforms as a Golemkin Warden.",
         "Beneath the hall, the hatchery bubbles louder than usual. Something new wants to be born soon."
       ]
     },
@@ -9505,10 +9514,10 @@
       },
       "resources": {
         "gold": 3533,
-        "tower_materials": 1715,
+        "tower_materials": 1683,
         "eggs": 23,
-        "relics": 92,
-        "arcane_residue": 3527
+        "relics": 93,
+        "arcane_residue": 3532
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -9653,10 +9662,10 @@
       },
       "resources": {
         "gold": 5718,
-        "tower_materials": 1729,
+        "tower_materials": 1697,
         "eggs": 23,
-        "relics": 92,
-        "arcane_residue": 3810
+        "relics": 93,
+        "arcane_residue": 3815
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -9823,10 +9832,10 @@
       },
       "resources": {
         "gold": 6091,
-        "tower_materials": 1732,
+        "tower_materials": 1700,
         "eggs": 23,
-        "relics": 92,
-        "arcane_residue": 3899
+        "relics": 93,
+        "arcane_residue": 3904
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -9978,10 +9987,10 @@
       },
       "resources": {
         "gold": 6603,
-        "tower_materials": 1733,
+        "tower_materials": 1701,
         "eggs": 23,
-        "relics": 92,
-        "arcane_residue": 3918
+        "relics": 93,
+        "arcane_residue": 3923
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -10076,7 +10085,7 @@
       },
       "special_event_gold_delta": 413,
       "special_event_count": 1,
-      "expedition_materials": 285,
+      "expedition_materials": 287,
       "expedition_arcane_residue": 57,
       "expedition_eggs": 0,
       "expedition_relics": 3,
@@ -10134,10 +10143,10 @@
       },
       "resources": {
         "gold": 7743,
-        "tower_materials": 2021,
+        "tower_materials": 1991,
         "eggs": 23,
-        "relics": 95,
-        "arcane_residue": 4130
+        "relics": 96,
+        "arcane_residue": 4135
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -10304,10 +10313,10 @@
       },
       "resources": {
         "gold": 8293,
-        "tower_materials": 2024,
+        "tower_materials": 1994,
         "eggs": 23,
-        "relics": 95,
-        "arcane_residue": 4220
+        "relics": 96,
+        "arcane_residue": 4225
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -10465,10 +10474,10 @@
       },
       "resources": {
         "gold": 8415,
-        "tower_materials": 2029,
+        "tower_materials": 1999,
         "eggs": 22,
-        "relics": 95,
-        "arcane_residue": 4341
+        "relics": 96,
+        "arcane_residue": 4346
       },
       "debt": {
         "active_milestone_id": "collector_visit_2",
@@ -10624,10 +10633,10 @@
       },
       "resources": {
         "gold": 7254,
-        "tower_materials": 2286,
+        "tower_materials": 2256,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 4470
+        "relics": 99,
+        "arcane_residue": 4475
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -10677,8 +10686,8 @@
         "The companion's pulse syncs with the tower's hidden rhythm and she comes back visibly more sensitive to its call.",
         "A door below the menagerie is locked from the inside, and the lock is the sort a keeper fits when the thing outside is the danger.",
         "The tower leaves a warm shimmer under slime skin, as if something beneath the surface wants out.",
-        "Oona absorbs enough tower residue to reform as a Residue Slime.",
         "Past the machinery the stonework changes: older, better cut, and not sized for anything that walks upright.",
+        "Oona absorbs enough tower residue to reform as a Residue Slime.",
         "Debt paid: Collector At The Gate settled for 1200 gold.",
         "Next debt milestone: Interest Crush due in 50 days.",
         "Beneath the hall, the hatchery bubbles louder than usual. Something new wants to be born soon."
@@ -10789,10 +10798,10 @@
       },
       "resources": {
         "gold": 8456,
-        "tower_materials": 2291,
+        "tower_materials": 2261,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 4691
+        "relics": 99,
+        "arcane_residue": 4696
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -10954,10 +10963,10 @@
       },
       "resources": {
         "gold": 10771,
-        "tower_materials": 2301,
+        "tower_materials": 2271,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 4997
+        "relics": 99,
+        "arcane_residue": 5002
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -11125,10 +11134,10 @@
       },
       "resources": {
         "gold": 11586,
-        "tower_materials": 2304,
+        "tower_materials": 2274,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 5089
+        "relics": 99,
+        "arcane_residue": 5094
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -11285,10 +11294,10 @@
       },
       "resources": {
         "gold": 13176,
-        "tower_materials": 2329,
+        "tower_materials": 2299,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 5250
+        "relics": 99,
+        "arcane_residue": 5255
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -11453,10 +11462,10 @@
       },
       "resources": {
         "gold": 15364,
-        "tower_materials": 2339,
+        "tower_materials": 2309,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 5557
+        "relics": 99,
+        "arcane_residue": 5562
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -11624,10 +11633,10 @@
       },
       "resources": {
         "gold": 16060,
-        "tower_materials": 2342,
+        "tower_materials": 2312,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 5647
+        "relics": 99,
+        "arcane_residue": 5652
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -11785,10 +11794,10 @@
       },
       "resources": {
         "gold": 16834,
-        "tower_materials": 2347,
+        "tower_materials": 2317,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 5805
+        "relics": 99,
+        "arcane_residue": 5810
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -11948,10 +11957,10 @@
       },
       "resources": {
         "gold": 18465,
-        "tower_materials": 2331,
+        "tower_materials": 2301,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 6096
+        "relics": 99,
+        "arcane_residue": 6101
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -12121,10 +12130,10 @@
       },
       "resources": {
         "gold": 19138,
-        "tower_materials": 2334,
+        "tower_materials": 2304,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 6185
+        "relics": 99,
+        "arcane_residue": 6190
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -12281,10 +12290,10 @@
       },
       "resources": {
         "gold": 20668,
-        "tower_materials": 2343,
+        "tower_materials": 2313,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 6424
+        "relics": 99,
+        "arcane_residue": 6429
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -12448,10 +12457,10 @@
       },
       "resources": {
         "gold": 22352,
-        "tower_materials": 2350,
+        "tower_materials": 2320,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 6658
+        "relics": 99,
+        "arcane_residue": 6663
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -12614,10 +12623,10 @@
       },
       "resources": {
         "gold": 23249,
-        "tower_materials": 2355,
+        "tower_materials": 2325,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 6816
+        "relics": 99,
+        "arcane_residue": 6821
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -12775,10 +12784,10 @@
       },
       "resources": {
         "gold": 24493,
-        "tower_materials": 2362,
+        "tower_materials": 2332,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 6986
+        "relics": 99,
+        "arcane_residue": 6991
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -12938,10 +12947,10 @@
       },
       "resources": {
         "gold": 26138,
-        "tower_materials": 2369,
+        "tower_materials": 2339,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 7220
+        "relics": 99,
+        "arcane_residue": 7225
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -13105,10 +13114,10 @@
       },
       "resources": {
         "gold": 26504,
-        "tower_materials": 2349,
+        "tower_materials": 2319,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 7362
+        "relics": 99,
+        "arcane_residue": 7367
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -13273,10 +13282,10 @@
       },
       "resources": {
         "gold": 28698,
-        "tower_materials": 2356,
+        "tower_materials": 2326,
         "eggs": 22,
-        "relics": 98,
-        "arcane_residue": 7551
+        "relics": 99,
+        "arcane_residue": 7556
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",
@@ -13439,10 +13448,10 @@
       },
       "resources": {
         "gold": 32787,
-        "tower_materials": 2359,
+        "tower_materials": 2329,
         "eggs": 21,
-        "relics": 99,
-        "arcane_residue": 7849
+        "relics": 100,
+        "arcane_residue": 7854
       },
       "debt": {
         "active_milestone_id": "interest_crush_3",

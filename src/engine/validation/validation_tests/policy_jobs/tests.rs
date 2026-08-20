@@ -31,6 +31,7 @@ fn frontier_value_counts_only_useful_survey_progress() {
         injury_risk_score: None,
         party_effectiveness_pct: 100,
         hazard_countermeasures: Vec::new(),
+        relic_insight_risk_relief: 0,
         route_progress: Some(crate::engine::ExpeditionRouteProgressStatus {
             next_floor_name: "The Next Floor".to_owned(),
             next_floor_depth: 26,

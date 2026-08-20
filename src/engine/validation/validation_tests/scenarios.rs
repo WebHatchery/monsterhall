@@ -1,22 +1,6 @@
 use super::*;
 
-#[test]
-fn invalid_expedition_mission_is_rejected_before_runtime_resolution() {
-    let data = test_game_data();
-    let mut game_state = crate::engine::create_new_game_state(&data);
-    game_state.active_expedition = Some(crate::state::ExpeditionState {
-        expedition_id: "expedition_001".to_owned(),
-        floor_id: "floor_1_slick_cellars".to_owned(),
-        mission_id: "missing_mission".to_owned(),
-        priority: crate::state::ExpeditionPriority::Balanced,
-        assigned_monster_ids: vec![],
-    });
-
-    let error = validate_game_state_references(&data, &game_state)
-        .expect_err("invalid mission should be rejected");
-
-    assert!(error.contains("unknown mission 'missing_mission'"));
-}
+mod reference_validation;
 
 /// The survey chain's unit tests all pass against synthetic floors, so they
 /// would keep passing if the hook in `resolve_day` were never reached. This runs
@@ -205,6 +189,7 @@ fn thirty_day_simulation_keeps_gameplay_state_valid() {
         final_roster_size: game_state.monsters.len(),
         final_buildings: game_state.town.constructed_building_ids.len(),
         final_unlocked_floors: game_state.town.unlocked_floor_ids.len(),
+        final_discovered_relic_ids: game_state.town.discovered_relic_ids.clone(),
         final_stranded_floor_ids: super::super::super::depth::stranded_floor_ids(
             &data,
             &game_state,
@@ -502,6 +487,10 @@ fn long_campaign_simulation_reports_stay_valid() {
                     report.final_stranded_floor_ids.is_empty(),
                     "365-day simulation stranded floors behind gates that can never be met: {:?}",
                     report.final_stranded_floor_ids
+                );
+                assert!(
+                    !report.final_discovered_relic_ids.is_empty(),
+                    "365-day expedition campaign should catalogue at least one named relic"
                 );
                 assert!(
                     report.total_expedition_successes > report.total_expedition_failures

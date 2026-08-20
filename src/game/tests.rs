@@ -55,6 +55,23 @@ fn game_through_the_opening() -> Game {
     game
 }
 
+#[test]
+fn journal_archive_page_action_preserves_log_position() {
+    let mut game = game_through_the_opening();
+    game.apply_action(UiAction::OpenJournal);
+    if let GamePhase::Journal(state) = &mut game.phase {
+        state.event_log_scroll = 7;
+    }
+
+    game.apply_action(UiAction::ShowRelicArchivePage(2));
+
+    let GamePhase::Journal(state) = &game.phase else {
+        panic!("archive paging should remain in the Journal");
+    };
+    assert_eq!(state.relic_archive_page, 2);
+    assert_eq!(state.event_log_scroll, 7);
+}
+
 /// The opening is a linear phase with no way to earn, so a step the player
 /// cannot afford is a permanent soft-lock on every new campaign. Driving it
 /// through the real actions checks the dispatch and the phase transitions
