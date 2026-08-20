@@ -2,6 +2,7 @@
 
 mod bootstrap;
 mod companion;
+mod contracts;
 mod day_cycle;
 mod debt;
 mod depth;
@@ -16,6 +17,7 @@ pub use companion::{
     required_work_history_value, species_of, species_stat_total, trait_stat_bonus,
     work_history_value, SKILL_IDS, WORK_HISTORY_IDS,
 };
+pub use contracts::request_from_template;
 pub use day_cycle::{
     assign_monster_to_expedition, assign_monster_to_idle, assign_monster_to_rest,
     assign_monster_to_room, charm_training_chance_pct, configure_expedition_plan, convert_egg,
@@ -30,10 +32,9 @@ pub use day_cycle::{ExpeditionRouteProgressStatus, HazardCountermeasureStatus};
 pub use debt::{debt_intro_status, initialize_first_debt, pay_debt_now};
 pub(crate) use depth::{
     active_situation_guest_bonus, apply_monster_relationship_gain, complete_town_project_if_needed,
-    contract_follow_up_request, contract_partial_success, expedition_depth_profile,
-    floor_roster_gate_report, monster_hazard_counter_labels, request_from_template,
-    room_depth_profile_for_town, start_town_situation_from_event, tick_town_situations,
-    upkeep_pressure_pct,
+    contract_partial_success, expedition_depth_profile, floor_roster_gate_report,
+    monster_hazard_counter_labels, room_depth_profile_for_town, start_town_situation_from_event,
+    tick_town_situations, upkeep_pressure_pct,
 };
 pub use depth::{hall_preparation_quality, monster_role};
 pub use guest::{

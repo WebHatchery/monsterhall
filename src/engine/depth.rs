@@ -1,8 +1,9 @@
-use crate::data::{ContractData, EventData, GameData, GuildRoomData, MissionData, TowerFloorData};
+use crate::data::{EventData, GameData, GuildRoomData, MissionData, TowerFloorData};
+#[cfg(test)]
+use crate::state::ContractStatus;
 use crate::state::{
-    CompanionJobState, CompanionState, ContractHistoryRequirementState,
-    ContractSkillRequirementState, ContractState, ContractStatus, ExpeditionPriority, GameState,
-    ResourcesState, TownSituationState,
+    CompanionJobState, CompanionState, ContractState, ExpeditionPriority, GameState,
+    TownSituationState,
 };
 
 mod roles;
@@ -420,39 +421,6 @@ pub(crate) fn contract_partial_success(
             >= template.partial_success_score
 }
 
-pub(crate) fn contract_follow_up_request(
-    data: &GameData,
-    game_state: &GameState,
-    completed_request: &ContractState,
-) -> Option<ContractState> {
-    let completed_template = data
-        .contracts
-        .requests
-        .iter()
-        .find(|template| template.id == completed_request.template_id)?;
-    let follow_up_id = completed_template.follow_up_request_id.as_deref()?;
-    if game_state
-        .live_contracts()
-        .any(|request| request.template_id == follow_up_id)
-    {
-        return None;
-    }
-    let template = data
-        .contracts
-        .requests
-        .iter()
-        .find(|template| template.id == follow_up_id)?;
-    if !super::guest::request_template_available(data, game_state, template) {
-        return None;
-    }
-    Some(request_from_template(
-        data,
-        game_state,
-        template,
-        completed_request.chain_depth + 1,
-    ))
-}
-
 /// What one companion's shift in this room adds to how prepared the hall is.
 ///
 /// The single formula, because it existed twice and the two copies had already
@@ -659,75 +627,6 @@ fn inferred_mission_role_bonus(
         .iter()
         .map(|monster| role_affinity(data, monster, role))
         .sum()
-}
-
-pub(crate) fn request_from_template(
-    data: &GameData,
-    game_state: &GameState,
-    template: &ContractData,
-    chain_depth: u32,
-) -> ContractState {
-    let archetype_name = data
-        .patron_archetypes
-        .archetypes
-        .iter()
-        .find(|archetype| archetype.id == template.archetype_id)
-        .map(|archetype| archetype.name.clone())
-        .unwrap_or_else(|| template.archetype_id.clone());
-    ContractState {
-        request_id: format!(
-            "contract_{:03}_chain_{chain_depth}",
-            game_state.current_day as usize * 10 + game_state.live_contract_count() + 1
-        ),
-        template_id: template.id.clone(),
-        category: template.category.clone(),
-        patron_tier_id: template.patron_tier_id.clone(),
-        guest_name: data
-            .story_events
-            .guest_name_template
-            .replace("{archetype}", &archetype_name),
-        archetype_id: template.archetype_id.clone(),
-        requested_room_id: template.requested_room_id.clone(),
-        required_species_ids: template.required_species_ids.clone(),
-        minimum_quality_rank: template.minimum_quality_rank,
-        required_skill_thresholds: ContractSkillRequirementState {
-            scouting: template.required_skill_thresholds.scouting,
-            guarding: template.required_skill_thresholds.guarding,
-            hospitality: template.required_skill_thresholds.hospitality,
-            crafting: template.required_skill_thresholds.crafting,
-            charm: template.required_skill_thresholds.charm,
-            recovery: template.required_skill_thresholds.recovery,
-            bargaining: template.required_skill_thresholds.bargaining,
-            navigation: template.required_skill_thresholds.navigation,
-            arcana: template.required_skill_thresholds.arcana,
-            strength: template.required_skill_thresholds.strength,
-        },
-        required_work_history_thresholds: ContractHistoryRequirementState {
-            scouting_runs: template.required_work_history_thresholds.scouting_runs,
-            guard_duties: template.required_work_history_thresholds.guard_duties,
-            hospitality_jobs: template.required_work_history_thresholds.hospitality_jobs,
-            craft_jobs: template.required_work_history_thresholds.craft_jobs,
-            contracts_completed: template
-                .required_work_history_thresholds
-                .contracts_completed,
-            recovery_shifts: template.required_work_history_thresholds.recovery_shifts,
-            hatchery_assists: template.required_work_history_thresholds.hatchery_assists,
-        },
-        reward: ResourcesState {
-            gold: template.reward.gold,
-            tower_materials: template.reward.tower_materials,
-            eggs: template.reward.eggs,
-            relics: template.reward.relics,
-            arcane_residue: template.reward.arcane_residue,
-        },
-        penalty_gold: template.penalty_gold,
-        deadline_day: game_state.current_day + template.deadline_days,
-        preparation_quality_required: template.preparation_quality_required,
-        preparation_quality_bonus: template.preparation_quality_bonus,
-        status: ContractStatus::Pending,
-        assigned_monster_id: None,
-        chain_depth,
-    }
 }
 
 /// Floors that can never open again, as distinct from floors nobody has walked

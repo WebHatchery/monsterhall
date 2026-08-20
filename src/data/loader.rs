@@ -2,10 +2,19 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 use macroquad_toolkit::data_loader::load_data;
+use macroquad_toolkit::data_loader::load_embedded_json_labeled;
 #[cfg(target_arch = "wasm32")]
 use serde::de::DeserializeOwned;
 
+use super::config_types::GameConfigData;
 use super::types::GameData;
+
+pub fn load_embedded_config() -> Result<GameConfigData, String> {
+    load_embedded_json_labeled(
+        "assets/data/config.json",
+        macroquad_toolkit::include_json_str!("../../assets/data/config.json"),
+    )
+}
 
 #[cfg(not(target_arch = "wasm32"))]
 pub async fn load_game_data() -> Result<GameData, String> {

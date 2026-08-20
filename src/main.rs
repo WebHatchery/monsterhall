@@ -3,7 +3,6 @@
 use macroquad::prelude::*;
 use macroquad_toolkit::capture;
 use macroquad_toolkit::colors::dark;
-use serde::Deserialize;
 
 mod data;
 mod engine;
@@ -11,39 +10,17 @@ mod game;
 mod state;
 mod ui;
 
+use data::load_embedded_config;
 use game::Game;
 
 const WINDOW_TITLE: &str = "Monsterhall";
-
-#[derive(Deserialize)]
-struct StartupConfig {
-    title: String,
-    display: StartupDisplayConfig,
-}
-
-#[derive(Deserialize)]
-struct StartupDisplayConfig {
-    start_fullscreen: bool,
-    default_resolution_id: String,
-    available_resolutions: Vec<StartupResolutionOption>,
-}
-
-#[derive(Deserialize)]
-struct StartupResolutionOption {
-    id: String,
-    width: u32,
-    height: u32,
-}
 
 fn window_conf() -> Conf {
     // Hand-built Conf means no automatic arming: without this the capture run
     // puts a full game window on the desktop for its whole duration.
     capture::headless::arm("MONSTERHALL");
 
-    let startup_config = serde_json::from_str::<StartupConfig>(
-        macroquad_toolkit::include_json_str!("../assets/data/config.json"),
-    )
-    .ok();
+    let startup_config = load_embedded_config().ok();
     let title = startup_config
         .as_ref()
         .map(|config| config.title.clone())
