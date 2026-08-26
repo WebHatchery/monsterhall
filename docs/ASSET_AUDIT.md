@@ -27,10 +27,14 @@ as source files.
 - The paired `rootbound_colossus` and `void_lantern` portrait files are
   byte-for-byte identical within each pair. The art owner should confirm whether
   reusing the same image for both variants is intentional.
-- Source images are large because they are embedded at authored resolution.
-  Sample lossless recompression saved 0–3%, so a bulk rewrite is not justified
-  before release. Package size should be reconsidered only after measuring the
-  new candidate; the embedded PNG payload is the dominant straightforward cost.
+- Source images are large because they are embedded at authored resolution. A
+  full-catalog lossless audit superseded the earlier small sample: 56 metadata-free
+  images were recompressed only when decoded mode, dimensions, and every pixel
+  hashed identically. Source payload fell from 127,193,598 to 121,669,462 bytes
+  (5,524,136 bytes). The one atlas carrying DPI, gamma, and sRGB chunks was left
+  unchanged, as was every file that did not shrink. The release executable fell
+  from 122,423,296 to 117,487,104 bytes and the zip from 118,828,605 to
+  114,346,118 bytes.
 - The release icon is derived from the title screen's eye-and-horns crest and
   contains 16, 24, 32, 48, 64, 128, and 256 pixel variants. It introduces no new
   visual subject, but still needs brand approval.

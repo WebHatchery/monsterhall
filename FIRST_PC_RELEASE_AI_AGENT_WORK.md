@@ -134,9 +134,10 @@ updates, shortcuts, and manually moved executables.
 - [x] Generate SHA-256 checksums and a machine-readable build manifest.
 - [x] Check package contents for accidental saves, settings, screenshots, test data,
   secrets, absolute paths, or developer-only files.
-- [x] Investigate reducing the approximately 119 MB executable/package. Lossless
-  recompression samples saved only 0–3%, so no risky bulk asset rewrite was made;
-  revisit only if the chosen store imposes a limit.
+- [x] Investigate reducing the approximately 119 MB executable/package. A
+  full-catalog pixel-hash audit found a safe lossless normalization missed by
+  the earlier sample. It reduced the executable by 4,936,192 bytes and the zip
+  by 4,482,487 bytes while preserving the sole metadata-bearing source.
 
 ### P0 — Publishing pipeline repair
 
@@ -214,7 +215,7 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
   cropping, repetition, readability, and fallback leakage.
 - [ ] Replace any remaining player-visible procedural silhouettes or generic visual
   stand-ins that the human art director rejects.
-- [ ] Normalize image compression and embedded texture size without visibly reducing
+- [x] Normalize image compression and embedded texture size without visibly reducing
   quality.
 - [ ] Add credits and attribution screens populated from human-verified ownership
   and license data.
