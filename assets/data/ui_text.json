@@ -1,5 +1,5 @@
 {
-  "version": "1.16.0",
+  "version": "1.17.0",
   "common": {
     "settings_button": "Settings",
     "return_to_town_button": "Guild Hall",
@@ -19,6 +19,8 @@
     "idle_button": "Idle",
     "none_label": "None",
     "unknown_label": "Unknown",
+    "skills_legend_label": "Skill codes",
+    "history_legend_label": "Work-history codes",
     "gold_unit": "gold",
     "materials_unit": "materials",
     "eggs_unit": "eggs",
@@ -201,7 +203,7 @@
     ],
     "onboarding_debt_lines": [
       "Debt is the pressure system. Watch the due date, then click Pay Debt when the full balance is available.",
-      "Contracts are the cleanest way to convert specialized companions into bigger payouts before a deadline hits.",
+      "Roster cards shorten skill names and Reputation to Rep. Click Profile for full names; click Contract Desk for larger specialist payouts.",
       "If debt is tightening, favor guaranteed income and accepted contracts over speculative expeditions."
     ],
     "onboarding_active_roster_lines": [

@@ -30,6 +30,20 @@ pub fn skill_code<'a>(data: &'a GameData, skill_id: &str) -> &'a str {
         .unwrap_or(&data.ui_text.common.unknown_label)
 }
 
+pub fn skill_code_legend(data: &GameData) -> String {
+    format!(
+        "{}: {}",
+        data.ui_text.common.skills_legend_label,
+        data.ui_text
+            .common
+            .skills
+            .iter()
+            .map(|entry| format!("{}={}", entry.code, entry.label))
+            .collect::<Vec<_>>()
+            .join(" · ")
+    )
+}
+
 /// The same list in compact codes, for the room card's badge.
 ///
 /// That badge is 168px in a row that exactly fills its 432, so full names
@@ -110,6 +124,27 @@ pub fn work_history_code<'a>(data: &'a GameData, category_id: &str) -> &'a str {
         .find(|entry| entry.id == category_id)
         .map(|entry| entry.code.as_str())
         .unwrap_or(&data.ui_text.common.unknown_label)
+}
+
+pub fn work_history_code_legend_lines(data: &GameData) -> Vec<String> {
+    data.ui_text
+        .common
+        .work_history
+        .chunks(4)
+        .enumerate()
+        .map(|(index, entries)| {
+            let entries = entries
+                .iter()
+                .map(|entry| format!("{}={}", entry.code, entry.label))
+                .collect::<Vec<_>>()
+                .join(" · ");
+            if index == 0 {
+                format!("{}: {entries}", data.ui_text.common.history_legend_label)
+            } else {
+                entries
+            }
+        })
+        .collect()
 }
 
 /// What a companion has actually banked.
@@ -250,3 +285,6 @@ pub fn opening_skill_gain_label(
         parts.join(" ")
     }
 }
+
+#[cfg(test)]
+mod tests;

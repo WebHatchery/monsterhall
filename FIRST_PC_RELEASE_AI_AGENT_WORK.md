@@ -72,7 +72,9 @@ fall back to copies embedded in the executable, closing a clean-package launch
 defect that the earlier six-second window check did not detect. The packaged
 action smoke now completes the opening, first assignment, first day, save/menu
 flow, relaunch/continue flow, settings, and exit, then renders late-game paging
-and replacement fixtures at three resolutions. The reachability run also fixed a full-board ordering defect that
+and replacement fixtures at three resolutions. The first-30-minute mouse trace,
+data-driven compact-code legends, and a consistent 1920x1080 candidate capture
+set with authored unique companion names are also complete. The reachability run also fixed a full-board ordering defect that
 could hide eligible late-game requests behind repeatable early work. The remaining
 unchecked work is either still technically incomplete or depends on the
 decisions/tests named beside it; unchecked items are not being represented as
@@ -174,11 +176,11 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
 
 ### P1 — Onboarding and usability pass
 
-- [ ] Trace the first 30 minutes action by action and remove unclear or dead-end
+- [x] Trace the first 30 minutes action by action and remove unclear or dead-end
   prompts.
 - [x] Ensure every tutorial instruction names the exact visible button or mouse
   gesture.
-- [ ] Add contextual explanations for the most compressed abbreviations and dense
+- [x] Add contextual explanations for the most compressed abbreviations and dense
   late-game values.
 - [ ] Review hit-target size, contrast, focus/hover state, truncation, scrolling,
   paging, and error placement on every screen.
@@ -225,7 +227,7 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
   notes.
 - [x] Draft storefront short/long descriptions, feature list, tags, FAQ, and content
   disclosures for human approval.
-- [ ] Capture consistent candidate screenshots without developer saves or misleading
+- [x] Capture consistent candidate screenshots without developer saves or misleading
   placeholder names such as repeated `Mira` entries.
 - [x] Create a trailer shot list and candidate copy; edit supplied footage if a human
   chooses to ship a trailer.

@@ -56,10 +56,10 @@ impl Game {
             "town" | "townoverview" => Some(UiAction::ReturnToTownOverview),
             "townmanagement" | "planner" => Some(UiAction::OpenTownManagement),
             "guildhall" | "guildjobs" => Some(UiAction::OpenGuildHallManagement),
-            "contracts" | "contractdesk" => Some(UiAction::OpenContractDesk),
-            "hatchery" => Some(UiAction::OpenHatcheryManagement),
+            "contracts" | "contractdesk" | "contracts_paged" => Some(UiAction::OpenContractDesk),
+            "hatchery" | "hatchery_replacement" => Some(UiAction::OpenHatcheryManagement),
             "expedition" => Some(UiAction::OpenExpeditionPlanning),
-            "journal" => Some(UiAction::OpenJournal),
+            "journal" | "journal_paged" => Some(UiAction::OpenJournal),
             "settings" => Some(UiAction::OpenSettings),
             "profile" => self
                 .game_state
@@ -275,6 +275,28 @@ impl Game {
                 copy.species_id = species.id.clone();
                 copy.stats = species.base_stats.clone();
                 copy.trait_ids = species.starting_traits.clone();
+                if let Some(pool) =
+                    data.monster_names.name_pools.iter().find(|pool| {
+                        pool.species_ids.contains(&species.id) && !pool.names.is_empty()
+                    })
+                {
+                    let preferred = (index / data.species.species.len()) % pool.names.len();
+                    if let Some(name) = pool
+                        .names
+                        .iter()
+                        .cycle()
+                        .skip(preferred)
+                        .take(pool.names.len())
+                        .find(|name| {
+                            !game_state
+                                .monsters
+                                .iter()
+                                .any(|monster| monster.name == name.as_str())
+                        })
+                    {
+                        copy.name = name.clone();
+                    }
+                }
             }
             // And a guild that has been worked. Every copy carried zero
             // fatigue, stress, injury and instability, so the condition badges,

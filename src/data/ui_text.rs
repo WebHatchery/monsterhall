@@ -58,6 +58,8 @@ pub struct CommonUiText {
     pub idle_button: String,
     pub none_label: String,
     pub unknown_label: String,
+    pub skills_legend_label: String,
+    pub history_legend_label: String,
     pub gold_unit: String,
     pub materials_unit: String,
     pub eggs_unit: String,

@@ -12,7 +12,9 @@ use crate::ui::chrome::{
 use crate::ui::components::{
     draw_badge, draw_character_card, draw_empty_state, draw_metric_tile, CharacterCardSpec,
 };
-use crate::ui::core::{draw_body_text, primary_button, secondary_button, utility_button};
+use crate::ui::core::{
+    draw_body_text, draw_body_text_in_box, primary_button, secondary_button, utility_button,
+};
 use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::screens::contract_candidate::blocked_candidate_summary;
@@ -24,7 +26,8 @@ use crate::ui::view_models::{
     companion_skill_summary, evaluate_guest_candidate, fill_template, format_resources_state,
     guest_history_requirement_label, guest_skill_requirement_label,
     guest_species_requirement_label, guest_status_label, monster_name_by_id, monster_quality_label,
-    quality_label, room_name_by_id, species_name_by_id, work_history_summary,
+    quality_label, room_name_by_id, skill_code_legend, species_name_by_id,
+    work_history_code_legend_lines, work_history_summary,
 };
 
 fn compact_text(text: &str, max_len: usize) -> String {
@@ -567,7 +570,7 @@ pub(super) fn draw_eligible_panel(
     let roster = RosterWindow::from_panel(
         game_state.monsters.len(),
         roster_page,
-        panel_h - 42.0,
+        panel_h - CANDIDATE_PANEL_CHROME_H,
         100.0,
         ROSTER_COLUMNS,
     );
@@ -605,6 +608,27 @@ pub(super) fn draw_eligible_panel(
         return None;
     }
 
+    draw_body_text_in_box(
+        &skill_code_legend(data),
+        layout.left_margin + layout::PANEL_PADDING,
+        layout.candidates_y + 35.0,
+        layout.content_width - layout::PANEL_PADDING * 2.0,
+        18.0,
+        12.0,
+        theme::TEXT_MUTED,
+    );
+    for (index, line) in work_history_code_legend_lines(data).iter().enumerate() {
+        draw_body_text_in_box(
+            line,
+            layout.left_margin + layout::PANEL_PADDING,
+            layout.candidates_y + 52.0 + index as f32 * 17.0,
+            layout.content_width - layout::PANEL_PADDING * 2.0,
+            18.0,
+            12.0,
+            theme::TEXT_MUTED,
+        );
+    }
+
     let card_w = (layout.content_width - layout::PANEL_PADDING * 2.0 - layout::SECTION_GAP) / 2.0;
     for (index, monster) in game_state
         .monsters
@@ -618,7 +642,7 @@ pub(super) fn draw_eligible_panel(
         let x = layout.left_margin
             + layout::PANEL_PADDING
             + col as f32 * (card_w + layout::SECTION_GAP);
-        let y = layout.candidates_y + 42.0 + row as f32 * 100.0;
+        let y = layout.candidates_y + CANDIDATE_CARD_START_Y + row as f32 * 100.0;
         let report = evaluate_guest_candidate(data, game_state, request, monster);
         // Three states, not two. A companion the booking refuses may still be
         // close enough to send for half, and drawing her as "Blocked" beside a
@@ -705,11 +729,14 @@ pub(super) fn draw_eligible_panel(
         &roster,
         game_state.monsters.len(),
         layout.left_margin + layout::PANEL_PADDING,
-        layout.candidates_y + 42.0 + roster.card_rows() as f32 * 100.0,
+        layout.candidates_y + CANDIDATE_CARD_START_Y + roster.card_rows() as f32 * 100.0,
         layout.content_width - layout::PANEL_PADDING * 2.0,
         UiAction::ShowRosterPage,
     )
 }
+
+const CANDIDATE_CARD_START_Y: f32 = 92.0;
+const CANDIDATE_PANEL_CHROME_H: f32 = CANDIDATE_CARD_START_Y + 8.0;
 
 pub(super) fn draw_footer_actions(
     data: &GameData,
