@@ -42,6 +42,18 @@ pub fn draw_settings_modal(
         None,
     );
     draw_body_text(
+        &format!(
+            "Monsterhall v{}  |  Content {}  |  Save format {}",
+            env!("CARGO_PKG_VERSION"),
+            data.config.content_version,
+            data.config.save_version
+        ),
+        panel_x + layout::PANEL_PADDING,
+        panel_y + 76.0,
+        14.0,
+        theme::TEXT_MUTED,
+    );
+    draw_body_text(
         &settings_text.display_heading,
         panel_x + layout::PANEL_PADDING,
         panel_y + 98.0,

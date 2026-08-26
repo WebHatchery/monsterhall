@@ -15,6 +15,7 @@ fn headless_game() -> Game {
         settings_status: None,
         pending_action: None,
         last_error: None,
+        pending_confirmation: None,
         now_seconds: 0.0,
     }
 }
@@ -287,4 +288,138 @@ fn hatchery_target_selection_reaches_the_existing_replacement_action() {
             .len(),
         cap
     );
+}
+
+#[test]
+fn releasing_a_companion_requires_the_same_visible_action_twice() {
+    let mut game = game_past_the_opening();
+    let monster_id = {
+        let state = game.game_state.as_mut().expect("campaign should exist");
+        let mut second = state.monsters[0].clone();
+        second.id = "monster_confirmation_test".to_owned();
+        second.name = "Confirmation Test".to_owned();
+        let id = second.id.clone();
+        state.monsters.push(second);
+        id
+    };
+
+    game.apply_action(UiAction::ReleaseMonster(monster_id.clone()));
+    assert!(game
+        .game_state
+        .as_ref()
+        .expect("campaign should remain")
+        .monsters
+        .iter()
+        .any(|monster| monster.id == monster_id));
+    assert!(game
+        .last_error
+        .as_deref()
+        .is_some_and(|message| { message.contains("Click Release again to confirm") }));
+
+    game.apply_action(UiAction::ReleaseMonster(monster_id.clone()));
+    assert!(!game
+        .game_state
+        .as_ref()
+        .expect("campaign should remain")
+        .monsters
+        .iter()
+        .any(|monster| monster.id == monster_id));
+}
+
+#[test]
+fn declining_an_offer_requires_the_same_visible_action_twice() {
+    let mut game = game_past_the_opening();
+    let request_id = game
+        .game_state
+        .as_ref()
+        .expect("campaign should exist")
+        .active_contracts
+        .first()
+        .expect("opening should seed requests")
+        .request_id
+        .clone();
+
+    game.apply_action(UiAction::DeclineContract(request_id.clone()));
+    let status_after_first = game
+        .game_state
+        .as_ref()
+        .expect("campaign should remain")
+        .active_contracts
+        .iter()
+        .find(|request| request.request_id == request_id)
+        .expect("offer should remain after first click")
+        .status
+        .clone();
+    assert!(matches!(
+        status_after_first,
+        crate::state::ContractStatus::Pending
+    ));
+    assert!(game
+        .last_error
+        .as_deref()
+        .is_some_and(|message| { message.contains("Click Decline Offer again to confirm") }));
+
+    game.apply_action(UiAction::DeclineContract(request_id.clone()));
+    assert!(!game
+        .game_state
+        .as_ref()
+        .expect("campaign should remain")
+        .active_contracts
+        .iter()
+        .any(|request| request.request_id == request_id));
+}
+
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn manual_save_and_autosave_share_the_durable_atomic_path() {
+    let path = std::env::temp_dir().join(format!(
+        "monsterhall_action_save_{}.json",
+        std::process::id()
+    ));
+    let backup = path.with_file_name(format!(
+        "{}.bak",
+        path.file_name()
+            .and_then(|name| name.to_str())
+            .expect("temp path should have a file name")
+    ));
+    let mut game = game_past_the_opening();
+    {
+        let data = game.data.as_mut().expect("test data should load");
+        data.config.persistence.native_save_path =
+            path.to_str().expect("temp path should be utf-8").to_owned();
+        data.config.persistence.autosave_enabled = true;
+    }
+
+    game.apply_action(UiAction::SaveGame);
+    assert!(game.last_error.is_none(), "manual save should succeed");
+    game.game_state
+        .as_mut()
+        .expect("campaign should exist")
+        .current_day = 22;
+    game.apply_action(UiAction::ResolveDay);
+    assert!(
+        game.last_error.is_none(),
+        "day-ending autosave should succeed"
+    );
+
+    let (saved, status) = crate::state::load_compatible_save_data(
+        path.to_str().expect("temp path should be utf-8"),
+        game.data
+            .as_ref()
+            .expect("test data should load")
+            .config
+            .save_version,
+    )
+    .expect("autosave should load");
+    assert_eq!(saved.game_state.current_day, 23);
+    assert!(!status.migrated_schema);
+    assert!(!status.imported_legacy_file);
+    assert!(!status.recovered_backup);
+    assert!(
+        backup.exists(),
+        "autosave should retain the manual generation"
+    );
+
+    let _ = std::fs::remove_file(path);
+    let _ = std::fs::remove_file(backup);
 }

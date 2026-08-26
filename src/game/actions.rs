@@ -7,6 +7,12 @@ mod hatching;
 
 impl Game {
     pub(super) fn apply_action(&mut self, action: UiAction) {
+        if !matches!(
+            &action,
+            UiAction::StartNewGame | UiAction::DeclineContract(_) | UiAction::ReleaseMonster(_)
+        ) {
+            self.pending_confirmation = None;
+        }
         match action {
             UiAction::StartNewGame => self.start_new_game(),
             UiAction::ContinueGame => self.continue_game(),
@@ -41,6 +47,28 @@ impl Game {
                 });
             }
             UiAction::DeclineContract(request_id) => {
+                if self.pending_confirmation
+                    != Some(PendingConfirmation::DeclineContract(request_id.clone()))
+                {
+                    let request_name = self
+                        .game_state
+                        .as_ref()
+                        .and_then(|state| {
+                            state
+                                .active_contracts
+                                .iter()
+                                .find(|request| request.request_id == request_id)
+                        })
+                        .map(|request| request.guest_name.as_str())
+                        .unwrap_or("this offer");
+                    self.last_error = Some(format!(
+                        "Declining {request_name} removes it from the contract desk. Click Decline Offer again to confirm."
+                    ));
+                    self.pending_confirmation =
+                        Some(PendingConfirmation::DeclineContract(request_id));
+                    return;
+                }
+                self.pending_confirmation = None;
                 self.with_game_state(|game_state, _| decline_contract(game_state, &request_id));
             }
             UiAction::SelectChamberEgg(egg_id) => {
@@ -150,6 +178,28 @@ impl Game {
                 });
             }
             UiAction::ReleaseMonster(monster_id) => {
+                if self.pending_confirmation
+                    != Some(PendingConfirmation::ReleaseMonster(monster_id.clone()))
+                {
+                    let monster_name = self
+                        .game_state
+                        .as_ref()
+                        .and_then(|state| {
+                            state
+                                .monsters
+                                .iter()
+                                .find(|monster| monster.id == monster_id)
+                        })
+                        .map(|monster| monster.name.as_str())
+                        .unwrap_or("this companion");
+                    self.last_error = Some(format!(
+                        "Releasing {monster_name} permanently removes their progress from this campaign. Click Release again to confirm."
+                    ));
+                    self.pending_confirmation =
+                        Some(PendingConfirmation::ReleaseMonster(monster_id));
+                    return;
+                }
+                self.pending_confirmation = None;
                 self.with_game_state(|game_state, _| {
                     release_monster(game_state, &monster_id).map(|_| ())
                 });

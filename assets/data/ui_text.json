@@ -1,5 +1,5 @@
 {
-  "version": "1.15.0",
+  "version": "1.16.0",
   "common": {
     "settings_button": "Settings",
     "return_to_town_button": "Guild Hall",
@@ -185,28 +185,28 @@
     "roster_panel_title": "Roster",
     "debt_panel_title": "Debt",
     "onboarding_empty_roster_lines": [
-      "1. Hatch a slime companion from Town Actions.",
-      "2. Assign them at the Guild Hall or Expedition Desk.",
-      "3. End the day to earn resources for the next companion, contract, or building."
+      "1. Click Hatchery, select an egg, then click its visible hatch action.",
+      "2. Click Guild Jobs or Expedition Desk, select a companion, then click Assign.",
+      "3. Click End Day to earn resources for the next companion, contract, or building."
     ],
     "onboarding_chamber_lines": [
-      "Use Hatchery Management to inspect each egg source and lock in the companion your guild needs most.",
+      "Click Hatchery to inspect each egg source and lock in the companion your guild needs most.",
       "Deeper floors improve the egg pool. Floor 1 feeds the slime line; deeper floors broaden the roster.",
       "Keep arcane residue and materials in reserve so the next strong egg can be finished immediately."
     ],
     "onboarding_room_setup_lines": [
-      "Build toward job coverage, not only raw income. Different rooms support different companion roles and contract fits.",
+      "Click Buildings and build toward job coverage, not only raw income. Different rooms support different companion roles and contract fits.",
       "Guild jobs grow companion skills and work history; tower support grows access, discoveries, and future hatchery options.",
       "A wider guild setup is what turns a mixed roster into reliable debt payment."
     ],
     "onboarding_debt_lines": [
-      "Debt is the pressure system. Watch the due date, not just today's gold total.",
+      "Debt is the pressure system. Watch the due date, then click Pay Debt when the full balance is available.",
       "Contracts are the cleanest way to convert specialized companions into bigger payouts before a deadline hits.",
       "If debt is tightening, favor guaranteed income and accepted contracts over speculative expeditions."
     ],
     "onboarding_active_roster_lines": [
       "Guild jobs build companion skills and work history while tower stats still drive expedition success.",
-      "Use Guild Hall for steady income and training, and Expedition Desk for eggs, materials, relics, and discoveries.",
+      "Click Guild Jobs for steady income and training, or Expedition Desk for eggs, materials, relics, and discoveries.",
       "Rest clears fatigue, stress and injury, and settles a little instability. Left to climb, instability opens strange species paths - resting her is how you hold one back."
     ],
     "resources_eggs_label": "Eggs",
@@ -364,7 +364,7 @@
     "selected_companion_label": "Selected Companion",
     "replacement_warnings_label": "Replacement Warnings",
     "replacement_selected_message": "Replacement target selected.",
-    "replacement_target_prompt": "Choose a companion to replace.",
+    "replacement_target_prompt": "Click a companion card to choose who the pending egg will permanently replace.",
     "replacement_phase_error": "Open Hatchery Management before choosing a replacement.",
     "replacement_selection_error": "Select this egg before choosing its replacement target.",
     "replacement_last_companion_warning": "Cannot replace the guild's last companion.",

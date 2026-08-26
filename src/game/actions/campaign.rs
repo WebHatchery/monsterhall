@@ -9,15 +9,16 @@ impl Game {
             return;
         };
 
-        const REPLACE_SAVE_CONFIRMATION: &str =
-            "A saved campaign exists. Click New Campaign again to replace it, or Continue Campaign to load it.";
+        const REPLACE_SAVE_CONFIRMATION: &str = "A saved campaign exists. Click New Campaign again to permanently replace it, or click Continue Campaign to keep it.";
         if save_exists(self.save_identifier())
-            && self.last_error.as_deref() != Some(REPLACE_SAVE_CONFIRMATION)
+            && self.pending_confirmation != Some(PendingConfirmation::ReplaceSave)
         {
             self.phase = GamePhase::MainMenu(MainMenuState::new(true));
             self.last_error = Some(REPLACE_SAVE_CONFIRMATION.to_owned());
+            self.pending_confirmation = Some(PendingConfirmation::ReplaceSave);
             return;
         }
+        self.pending_confirmation = None;
 
         let game_state = create_new_game_state(data);
         let save_data = SaveData::new(data.config.save_version, game_state.clone());
@@ -39,7 +40,7 @@ impl Game {
         };
 
         match load_compatible_save_data(self.save_identifier(), data.config.save_version) {
-            Ok((save_data, was_migrated)) => {
+            Ok((save_data, load_status)) => {
                 let opening_step = save_data.game_state.story_progress.opening_step;
                 let first_client_completed =
                     save_data.game_state.story_progress.first_client_completed;
@@ -58,7 +59,7 @@ impl Game {
                 } else {
                     GamePhase::OpeningChapter(OpeningChapterState::new(opening_step))
                 };
-                self.last_error = if was_migrated {
+                self.last_error = if load_status.migrated_schema {
                     let migrated_save = SaveData::new(data.config.save_version, loaded_game_state);
                     match save_game(self.save_identifier(), &migrated_save) {
                         Ok(()) => Some(format!(
@@ -70,6 +71,10 @@ impl Game {
                             message
                         )),
                     }
+                } else if load_status.recovered_backup {
+                    Some("The main save was damaged. Monsterhall restored the last valid backup and loaded it.".to_owned())
+                } else if load_status.imported_legacy_file {
+                    Some("Existing campaign moved to your Windows app-data folder and loaded. The original file was retained.".to_owned())
                 } else {
                     None
                 };

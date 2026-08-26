@@ -120,7 +120,17 @@ fn request_pressure_priority(
         .map(|archetype| archetype.spawn_weight)
         .unwrap_or(DEFAULT_SPAWN_WEIGHT);
 
-    base.saturating_mul(spawn_weight) / DEFAULT_SPAWN_WEIGHT
+    let weighted_base = base.saturating_mul(spawn_weight) / DEFAULT_SPAWN_WEIGHT;
+
+    // A full late-game desk used to rank only by room, reward, and patron
+    // frequency. The rare patrons who carry the final chains therefore sat
+    // permanently below six repeatable common offers: satisfying their depth,
+    // species, rank, and training gates still could not make them visible.
+    // Depth is progression, not rarity. Add it after the frequency weighting so
+    // newly reached work reaches the board while spawn weight continues to
+    // order patrons competing at roughly the same stage.
+    let progression_bonus = template.minimum_surveyed_depth.saturating_mul(20);
+    weighted_base.saturating_add(progression_bonus)
 }
 
 /// The weight a patron carries when the catalogue is silent, and the divisor

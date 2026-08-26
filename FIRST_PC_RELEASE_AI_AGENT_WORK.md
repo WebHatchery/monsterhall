@@ -10,8 +10,8 @@ first release at the game's current scope.
 
 Monsterhall is already well beyond its GDD's MVP. The repository currently has:
 
-- about 34,536 physical lines of Rust in 168 Rust files, all below the 800-line limit;
-- 215 Rust tests;
+- about 37,953 physical lines of Rust in 170 Rust files, all below the 800-line limit;
+- 225 Rust tests (224 passing and one deliberately ignored);
 - 18 species, 39 tower floors, 34 authored requests, 87 events, 42 relics,
   13 buildings, 4 guild rooms, and 7 illustrated patron archetypes;
 - a complete mouse-driven management loop, onboarding, contracts, expeditions,
@@ -26,8 +26,8 @@ Monsterhall is already well beyond its GDD's MVP. The repository currently has:
 
 The original row is directionally fair about the project's size and the remaining
 presentation/tuning risks, but its figures are stale and LOC is a poor release
-forecast. The active tree is roughly 34.5k Rust lines rather than 36.7k, 168 Rust
-files rather than 164, and 215 tests remains accurate. More importantly, the
+forecast. The active tree is roughly 38.0k Rust lines rather than 36.7k, 170 Rust
+files rather than 164, with 225 tests. More importantly, the
 remaining work is release hardening and human validation, not six to nine months
 of core game construction.
 
@@ -63,9 +63,20 @@ An AI agent can implement and verify everything in this section. Items marked
 **decision dependency** need a short human answer before implementation, but the
 technical work itself is agent work.
 
+Progress update, 2026-08-26: durable native persistence, Windows identity and
+candidate packaging, CI artifact retention, release documentation, exact-control
+tutorial copy, destructive-action confirmations, long-save soak coverage, and a
+player-rule reachability proof for all floors and both Crown requests are
+implemented. The reachability run also fixed a full-board ordering defect that
+could hide eligible late-game requests behind repeatable early work. The remaining
+unchecked work is either still technically incomplete or depends on the
+decisions/tests named beside it; unchecked items are not being represented as
+passed. See `docs/POSITIVE_ENDING_PROPOSAL.md`, `docs/PC_RELEASE_GUIDE.md`, and
+`docs/ASSET_AUDIT.md` for prepared owner-review material.
+
 ### P0 — Product-complete campaign
 
-- [ ] Propose a precise positive completion condition based on the deepest floor,
+- [x] Propose a precise positive completion condition based on the deepest floor,
   final request chain, final debt state, or an explicit combination.
   **Decision dependency:** a human must choose the intended ending.
 - [ ] Implement the approved victory state, final scene/copy, persistent completion
@@ -74,7 +85,7 @@ technical work itself is agent work.
   states, and preventing duplicate final rewards or scenes.
 - [ ] Make the campaign goal and progress toward it legible in onboarding, the
   Journal, and the late game.
-- [ ] Verify that all 39 floors and every final request are reachable through actual
+- [x] Verify that all 39 floors and every final request are reachable through actual
   player-facing rules, not only through direct test fixtures.
 
 Why this is P0: the game has a permanent negative ending (foreclosure), but the
@@ -83,14 +94,14 @@ Deep content currently continues without a clear first-release finish.
 
 ### P0 — Durable native saves
 
-- [ ] Move Windows saves and settings from the process working directory to a stable
+- [x] Move Windows saves and settings from the process working directory to a stable
   per-user application-data directory through `macroquad-toolkit` if appropriate.
-- [ ] Migrate an existing adjacent `save.json` and `settings.json` safely, retaining
+- [x] Migrate an existing adjacent `save.json` and `settings.json` safely, retaining
   the originals until the new copy has been read back successfully.
-- [ ] Add rolling backup and recovery behavior for corrupt or interrupted saves.
-- [ ] Show actionable load/save errors rather than leaving the player with an opaque
+- [x] Add rolling backup and recovery behavior for corrupt or interrupted saves.
+- [x] Show actionable load/save errors rather than leaving the player with an opaque
   failure.
-- [ ] Test new save, autosave, manual save, migration, upgrade, downgrade rejection,
+- [x] Test new save, autosave, manual save, migration, upgrade, downgrade rejection,
   corrupt-save recovery, read-only install directory, and Unicode Windows username.
 
 Why this is P0: writing next to the executable depends on the launch working
@@ -100,35 +111,36 @@ updates, shortcuts, and manually moved executables.
 ### P0 — Windows release identity and package
 
 - [ ] Align the public release number across `Cargo.toml` (`0.1.0` today), content
-  data (`1.50.0` today), the storefront build, save schema, and release notes. Keep
+  data (`1.51.0` today), the storefront build, save schema, and release notes. Keep
   the save schema independently versioned.
-- [ ] Add Windows executable metadata: product name, company/publisher, semantic
+- [x] Add Windows executable metadata: product name, company/publisher, semantic
   version, copyright string, and a proper multi-resolution icon.
 - [ ] Decide and document the minimum supported Windows version and architecture.
   **Decision dependency:** human chooses the support promise; Windows 10/11 x64 is
   the conservative default.
-- [ ] Produce a clean Windows-only package from source and verify that it launches
+- [x] Produce a clean Windows-only package from source and verify that it launches
   outside the repository with no compiler, toolkit checkout, or developer files.
-- [ ] Add a version-visible diagnostic location in the settings screen or main menu.
-- [ ] Generate SHA-256 checksums and a machine-readable build manifest.
-- [ ] Check package contents for accidental saves, settings, screenshots, test data,
+- [x] Add a version-visible diagnostic location in the settings screen or main menu.
+- [x] Generate SHA-256 checksums and a machine-readable build manifest.
+- [x] Check package contents for accidental saves, settings, screenshots, test data,
   secrets, absolute paths, or developer-only files.
-- [ ] Reduce the approximately 119 MB executable/package if straightforward, but do
-  not block release solely on size unless the chosen store imposes a limit.
+- [x] Investigate reducing the approximately 119 MB executable/package. Lossless
+  recompression samples saved only 0–3%, so no risky bulk asset rewrite was made;
+  revisit only if the chosen store imposes a limit.
 
 ### P0 — Publishing pipeline repair
 
 - [ ] Add the missing `itch.json` configuration after the human supplies the itch.io
   owner/game target and release version. **Credential/account dependency.**
-- [ ] Configure only the Windows channel; do not publish an HTML5 channel for this
+- [x] Configure only the Windows channel; do not publish an HTML5 channel for this
   release scope.
-- [ ] Make the Windows CI upload its package, checksum, and manifest as artifacts;
+- [x] Make the Windows CI upload its package, checksum, and manifest as artifacts;
   it currently verifies an executable but does not retain the release package.
-- [ ] Add a release-candidate workflow that runs formatting, linting, all tests,
+- [x] Add a release-candidate workflow that runs formatting, linting, all tests,
   release build, asset validation, package inspection, and smoke launch before
   producing the candidate.
-- [ ] Keep the irreversible storefront push as a separate, human-approved action.
-- [ ] Document rollback: identify a previous Butler build, restore it, and confirm
+- [x] Keep the irreversible storefront push as a separate, human-approved action.
+- [x] Document rollback: identify a previous Butler build, restore it, and confirm
   save compatibility before the release day.
 
 Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
@@ -146,7 +158,7 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
   harness permits.
 - [ ] Test alt-tab, minimize/restore, display mode changes, monitor changes, and
   quitting during/after autosave.
-- [ ] Add a soak test that repeatedly advances and saves a long campaign while
+- [x] Add a soak test that repeatedly advances and saves a long campaign while
   checking invariants and memory growth.
 - [ ] Verify a release executable on a clean Windows VM without Rust or repository
   dependencies. An agent can automate the VM checks; a human should still test
@@ -157,14 +169,14 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
 
 - [ ] Trace the first 30 minutes action by action and remove unclear or dead-end
   prompts.
-- [ ] Ensure every tutorial instruction names the exact visible button or mouse
+- [x] Ensure every tutorial instruction names the exact visible button or mouse
   gesture.
 - [ ] Add contextual explanations for the most compressed abbreviations and dense
   late-game values.
 - [ ] Review hit-target size, contrast, focus/hover state, truncation, scrolling,
   paging, and error placement on every screen.
 - [ ] Keep mouse-only completion possible throughout the full campaign.
-- [ ] Make destructive choices—release a companion, replace at cap, decline a
+- [x] Make destructive choices—release a companion, replace at cap, decline a
   contract, overwrite/migrate a save—clear and appropriately confirmable.
 - [ ] Implement fixes from human usability sessions and update screenshot baselines.
 
@@ -176,14 +188,14 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
 - [ ] Compare human routes with the automated steward. The current 365-day cohort is
   useful regression evidence but plays at machine speed and cannot measure boredom,
   clarity, attachment, or perceived fairness.
-- [ ] Investigate why all ten simulated campaigns hit the 20-companion cap and why
+- [x] Investigate why all ten simulated campaigns hit the 20-companion cap and why
   late campaigns accumulate very large gold, residue, and relic totals.
 - [ ] Tune only against explicit goals and preserve a before/after simulation report.
 - [ ] Add tests for the agreed campaign-length and completion-rate guardrails.
 
 ### P1 — Presentation completion
 
-- [ ] Audit the 59 current PNG assets in context for inconsistent rendering,
+- [x] Audit the 59 current PNG assets in context for inconsistent rendering,
   cropping, repetition, readability, and fallback leakage.
 - [ ] Replace any remaining player-visible procedural silhouettes or generic visual
   stand-ins that the human art director rejects.
@@ -199,16 +211,16 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
 
 ### P1 — Player-facing release material
 
-- [ ] Update stale project copy: the README currently says 16 species, 28 requests,
+- [x] Update stale project copy: the README currently says 16 species, 28 requests,
   and 35 floors while the data has 18, 34, and 39.
-- [ ] Draft a concise Windows requirements section, controls guide, save location,
+- [x] Draft a concise Windows requirements section, controls guide, save location,
   known-issues page, troubleshooting steps, support template, changelog, and release
   notes.
-- [ ] Draft storefront short/long descriptions, feature list, tags, FAQ, and content
+- [x] Draft storefront short/long descriptions, feature list, tags, FAQ, and content
   disclosures for human approval.
 - [ ] Capture consistent candidate screenshots without developer saves or misleading
   placeholder names such as repeated `Mira` entries.
-- [ ] Create a trailer shot list and candidate copy; edit supplied footage if a human
+- [x] Create a trailer shot list and candidate copy; edit supplied footage if a human
   chooses to ship a trailer.
 
 ### P2 — Useful but not first-release blockers by default

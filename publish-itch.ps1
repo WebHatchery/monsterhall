@@ -4,7 +4,7 @@
 
 param(
     [ValidateSet("all", "html5", "windows")]
-    [string]$Channel = "all",
+    [string]$Channel = "windows",
     [string]$ButlerPath = "",
     [string]$UserVersion = "",
     [switch]$Preview,
@@ -22,4 +22,3 @@ if (-not (Test-Path $rootPublisher)) {
 
 & $rootPublisher -ProjectDir $PSScriptRoot @PSBoundParameters
 if (-not $?) { exit 1 }
-

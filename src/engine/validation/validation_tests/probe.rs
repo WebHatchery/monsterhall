@@ -98,7 +98,7 @@ fn probe_floor_usage() {
                         p.projected_eggs,
                         p.projected_relics,
                         p.projected_materials,
-                        p.injury_risk_score.map_or(-1, |score| score),
+                        p.injury_risk_score.unwrap_or(-1),
                         p.success_score,
                         p.route_progress
                     ),

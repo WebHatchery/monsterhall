@@ -106,11 +106,12 @@ impl Game {
     }
 }
 
-pub(super) fn load_or_default_settings(data: &GameData) -> AppSettings {
-    let mut settings = None;
-    if settings_exist(settings_identifier_for_data(data)) {
-        settings = load_app_settings(settings_identifier_for_data(data)).ok();
-    }
+pub(super) fn load_or_default_settings(data: &GameData) -> (AppSettings, Option<String>) {
+    let settings_result = if settings_exist(settings_identifier_for_data(data)) {
+        Some(load_app_settings(settings_identifier_for_data(data)))
+    } else {
+        None
+    };
 
     let default_resolution = data
         .config
@@ -120,18 +121,41 @@ pub(super) fn load_or_default_settings(data: &GameData) -> AppSettings {
         .find(|resolution| resolution.id == data.config.display.default_resolution_id)
         .unwrap_or_else(|| &data.config.display.available_resolutions[0]);
 
-    let Some(settings) = settings else {
-        return AppSettings {
-            fullscreen: data.config.display.start_fullscreen,
-            resolution_id: default_resolution.id.clone(),
-            resolution_width: default_resolution.width,
-            resolution_height: default_resolution.height,
-        };
+    let settings = match settings_result {
+        Some(Ok(settings)) => settings,
+        Some(Err(error)) => {
+            return (
+                AppSettings {
+                    fullscreen: data.config.display.start_fullscreen,
+                    resolution_id: default_resolution.id.clone(),
+                    resolution_width: default_resolution.width,
+                    resolution_height: default_resolution.height,
+                },
+                Some(format!(
+                    "Settings could not be loaded, so safe display defaults are in use. {error}"
+                )),
+            );
+        }
+        None => {
+            return (
+                AppSettings {
+                    fullscreen: data.config.display.start_fullscreen,
+                    resolution_id: default_resolution.id.clone(),
+                    resolution_width: default_resolution.width,
+                    resolution_height: default_resolution.height,
+                },
+                None,
+            );
+        }
     };
-    reconcile_resolution_against(
-        settings,
-        &data.config.display.available_resolutions,
-        default_resolution,
+
+    (
+        reconcile_resolution_against(
+            settings,
+            &data.config.display.available_resolutions,
+            default_resolution,
+        ),
+        None,
     )
 }
 

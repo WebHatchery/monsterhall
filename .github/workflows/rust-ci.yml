@@ -155,3 +155,16 @@ jobs:
           if (-not (Test-Path $exePath -PathType Leaf)) {
             throw "Missing $exePath"
           }
+
+      - name: Package Windows build
+        run: .\scripts\build_release_candidate.ps1 -SkipChecks -SkipBuild
+
+      - name: Upload Windows package evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: monsterhall-windows-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            game/dist/monsterhall_windows.zip
+            game/dist/monsterhall_windows_sha256.txt
+            game/dist/monsterhall_windows_manifest.json

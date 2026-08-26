@@ -20,19 +20,20 @@ Build the only guild capable of surviving the tower by proving that monster comp
 ## Controls
 
 - Mouse: use the interface and make assignments.
+- Escape: open Settings as an optional shortcut; every required action also has a visible mouse control.
 
 ## Current Scope
 
 Playable management campaign with hatching, assignments, daily results, expeditions, contracts, debt progression, rooms, species, and events.
 
-- 16 recruitable monster species with authored girl and boy portraits.
-- 28 adventurer requests, including four reputation-gated multi-part request chains.
+- 18 recruitable monster species with authored girl and boy portraits.
+- 34 adventurer requests, including reputation-gated multi-part request chains.
 - Request-chain cards show their current step and the next commission at the desk.
 - 7 illustrated patron archetypes, with a distinct patron for each deep request chain.
 - Deep contract, expedition, and archive layouts are verified at 1280x720 as well
   as the full reference desktop resolution.
-- 35 tower floors with discoveries, hazards, route surveys, relics, and floor artwork.
-- Floors 26-35 have location-specific expedition encounters; the first four react
+- 39 tower floors with discoveries, hazards, route surveys, relics, and floor artwork.
+- Floors 26-39 have location-specific expedition encounters; the first four react
   to their new specialist creatures.
 - Post-core expeditions require material supplies and reward teams that bring species,
   traits, or roles suited to each floor's hazards; roster cards name each adventurer's
@@ -48,3 +49,13 @@ Playable management campaign with hatching, assignments, daily results, expediti
 - `docs/UI_THEME_SHEET.md` — palette, mood, and colour semantics.
 - `assets/images/README.md` — backdrop and icon-atlas asset notes.
 - `TODO.md` — open gameplay, UI, data, and art work.
+- `docs/PC_RELEASE_GUIDE.md` — Windows requirements, saves, troubleshooting, known issues, support, release notes, storefront draft, and rollback procedure.
+- `docs/ASSET_AUDIT.md` — release-candidate image inventory and presentation findings.
+
+## Windows saves
+
+Native saves and settings are stored per Windows user under
+`%LOCALAPPDATA%\WebHatchery\game_apps\monsterhall`. On first launch after the
+change, an older `save.json` or `settings.json` beside the executable is copied
+there and verified; the original is retained. The previous valid save is kept as
+`save.json.bak` and restored automatically if the primary save is damaged.

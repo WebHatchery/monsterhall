@@ -40,6 +40,13 @@ mod settings;
 
 use settings::{apply_display_settings, load_or_default_settings};
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum PendingConfirmation {
+    ReplaceSave,
+    DeclineContract(String),
+    ReleaseMonster(String),
+}
+
 fn town_building_group_id(category: &str) -> &str {
     match category {
         "project" | "prestige" => "projects",
@@ -56,6 +63,7 @@ pub struct Game {
     settings_status: Option<String>,
     pending_action: Option<UiAction>,
     last_error: Option<String>,
+    pending_confirmation: Option<PendingConfirmation>,
     /// Wall-clock seconds, sampled once per frame in `update`.
     ///
     /// `apply_action` used to call `get_time()` inline to stamp a hatch reveal,
@@ -73,16 +81,17 @@ impl Game {
         let data_result = load_game_data().await;
 
         let (data, app_settings, last_error) = match data_result {
-            Ok(loaded_data) => {
+            Ok(mut loaded_data) => {
+                configure_capture_persistence(&mut loaded_data);
                 loading_state.mark_ready();
-                let settings = load_or_default_settings(&loaded_data);
+                let (settings, settings_warning) = load_or_default_settings(&loaded_data);
                 // Saved display settings would override the fixed capture
                 // window (fullscreen/resolution), breaking deterministic
                 // screenshots — keep window_conf's size while capturing.
                 if !macroquad_toolkit::capture::capture_requested("MONSTERHALL") {
                     apply_display_settings(&settings);
                 }
-                (Some(loaded_data), Some(settings), None)
+                (Some(loaded_data), Some(settings), settings_warning)
             }
             Err(message) => {
                 loading_state.set_error(message.clone());
@@ -99,6 +108,7 @@ impl Game {
             settings_status: None,
             pending_action: None,
             last_error,
+            pending_confirmation: None,
             now_seconds: 0.0,
         }
     }
@@ -288,6 +298,30 @@ impl Game {
         };
 
         self.pending_action = overlay_action.or(base_action);
+    }
+}
+
+fn configure_capture_persistence(data: &mut GameData) {
+    if !macroquad_toolkit::capture::capture_requested("MONSTERHALL") {
+        return;
+    }
+    data.config.persistence.autosave_enabled = false;
+
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let process_id = std::process::id();
+        let save_path = std::env::var("MONSTERHALL_CAPTURE_SAVE_PATH")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|_| {
+                std::env::temp_dir().join(format!("monsterhall_capture_{process_id}_save.json"))
+            });
+        let settings_path = std::env::var("MONSTERHALL_CAPTURE_SETTINGS_PATH")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|_| {
+                std::env::temp_dir().join(format!("monsterhall_capture_{process_id}_settings.json"))
+            });
+        data.config.persistence.native_save_path = save_path.to_string_lossy().into_owned();
+        data.config.persistence.native_settings_path = settings_path.to_string_lossy().into_owned();
     }
 }
 

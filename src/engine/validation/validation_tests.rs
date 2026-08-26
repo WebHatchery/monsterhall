@@ -8,8 +8,9 @@ use super::*;
 use crate::engine::day_cycle;
 use crate::engine::{
     advance_opening_step, assign_monster_to_contract, assign_monster_to_expedition,
-    assign_monster_to_rest, assign_monster_to_room, build_first_room, configure_expedition_plan,
-    convert_egg, create_new_game_state, create_opening_egg, hatch_selected_egg,
+    assign_monster_to_idle, assign_monster_to_rest, assign_monster_to_room, build_first_room,
+    clear_contract_assignment, configure_expedition_plan, contract_service_outcome, convert_egg,
+    create_new_game_state, create_opening_egg, decline_contract, hatch_selected_egg,
     initialize_first_debt, preview_expedition_plan, purchase_building, refresh_contracts,
     replace_monster_with_selected_egg, resolve_day, resolve_first_client,
 };
@@ -68,6 +69,7 @@ mod reporting;
 mod reporting_roster;
 mod reporting_runs;
 mod scenarios;
+mod soak;
 
 use fixtures::*;
 use policy::*;

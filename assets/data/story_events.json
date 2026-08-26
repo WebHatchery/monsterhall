@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "opening_steps": [
     {
       "id": "camp",
@@ -7,7 +7,8 @@
       "body_lines": [
         "The tower has broken every ordinary expedition sent into it.",
         "You have inherited a ruined hall and a debt so large the creditors have stopped asking politely.",
-        "Monsterhall is not a business plan. It is the only chance left before they decide your life is worth less than the balance."
+        "Monsterhall is not a business plan. It is the only chance left before they decide your life is worth less than the balance.",
+        "Click Search The Ruins to begin."
       ],
       "primary_action_label": "Search The Ruins"
     },
@@ -17,7 +18,8 @@
       "body_lines": [
         "Behind a collapsed wall, old guild markings lead to a sealed hatchery room still warm with tower magic.",
         "The machinery is strange, but not hostile. It was built to care for something alive and bind it without breaking it.",
-        "You know enough old taming rites to understand what this means: monsters can survive the tower where hired delvers cannot."
+        "You know enough old taming rites to understand what this means: monsters can survive the tower where hired delvers cannot.",
+        "Click Open The Hatchery to continue."
       ],
       "primary_action_label": "Open The Hatchery"
     },
@@ -27,7 +29,8 @@
       "body_lines": [
         "A storage cradle unlocks and reveals a single translucent egg humming with residue from the shallow floors.",
         "When you lift it, a cracked brass thorn bites your thumb. One drop of blood falls across the shell and sinks into the glow.",
-        "The hatchery answers the bond. It is not treasure in the usual sense; it is a future worker, scout, guide, and companion."
+        "The hatchery answers the bond. It is not treasure in the usual sense; it is a future worker, scout, guide, and companion.",
+        "Click Take The Egg to continue."
       ],
       "primary_action_label": "Take The Egg"
     },
@@ -37,7 +40,8 @@
       "body_lines": [
         "The egg opens into a timid slime companion who studies the room with nervous curiosity.",
         "The blood-mark holds. She listens when you speak, trusts the taming signs, and does not lash out like the tower-born monsters in old execution reports.",
-        "If one monster can be guided, then the creditors have a reason to keep you alive long enough to pay."
+        "If one monster can be guided, then the creditors have a reason to keep you alive long enough to pay.",
+        "Click Welcome Her to add the companion to your roster."
       ],
       "primary_action_label": "Welcome Her"
     },
@@ -47,7 +51,8 @@
       "body_lines": [
         "One companion is a beginning, not a guild. You need a room where patrons can bring contracts and staff can work safely.",
         "It will cost materials and coin, but a real service room can turn strange talent into steady income.",
-        "Build the first guild room and make Monsterhall operational."
+        "Build the first guild room and make Monsterhall operational.",
+        "Click Build First Room to spend the displayed cost."
       ],
       "primary_action_label": "Build First Room"
     },
@@ -57,7 +62,8 @@
       "body_lines": [
         "A creditor's witness arrives with a nervous local delver and a simple job: recover residue from a passage too narrow and caustic for humans.",
         "Your slime companion is scared, but capable. This is exactly the kind of work Monsterhall was made to handle.",
-        "One fulfilled contract is enough to prove you can tame monsters, earn coin, and pay the debt instead of being buried under it."
+        "One fulfilled contract is enough to prove you can tame monsters, earn coin, and pay the debt instead of being buried under it.",
+        "Click Take First Contract to complete the opening job."
       ],
       "primary_action_label": "Take First Contract"
     }
