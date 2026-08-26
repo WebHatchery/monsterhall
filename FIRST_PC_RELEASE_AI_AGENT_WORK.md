@@ -188,7 +188,7 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
   gesture.
 - [x] Add contextual explanations for the most compressed abbreviations and dense
   late-game values.
-- [ ] Review hit-target size, contrast, focus/hover state, truncation, scrolling,
+- [x] Review hit-target size, contrast, focus/hover state, truncation, scrolling,
   paging, and error placement on every screen.
 - [ ] Keep mouse-only completion possible throughout the full campaign.
 - [x] Make destructive choices—release a companion, replace at cap, decline a
