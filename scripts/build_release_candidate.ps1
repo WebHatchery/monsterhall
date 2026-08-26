@@ -83,12 +83,43 @@ try {
             Stop-Process -Id $process.Id
             $process.WaitForExit()
 
+            $smokeSavePath = Join-Path $resolvedSmokeRoot "smoke_state\save.json"
+            $smokeSettingsPath = Join-Path $resolvedSmokeRoot "smoke_state\settings.json"
+            New-Item -ItemType Directory -Path (Split-Path $smokeSavePath -Parent) | Out-Null
+            Set-Item Env:MONSTERHALL_RELEASE_SMOKE_SAVE_PATH $smokeSavePath
+            Set-Item Env:MONSTERHALL_RELEASE_SMOKE_SETTINGS_PATH $smokeSettingsPath
+            try {
+                foreach ($stage in @("fresh", "resume")) {
+                    Set-Item Env:MONSTERHALL_RELEASE_SMOKE_STAGE $stage
+                    $smokeProcess = Start-Process -FilePath $exePath -WorkingDirectory $resolvedSmokeRoot -WindowStyle Hidden -PassThru
+                    if (-not $smokeProcess.WaitForExit(60000)) {
+                        Stop-Process -Id $smokeProcess.Id -Force
+                        throw "Packaged $stage action smoke timed out."
+                    }
+                    if ($smokeProcess.ExitCode -ne 0) {
+                        throw "Packaged $stage action smoke exited with code $($smokeProcess.ExitCode)."
+                    }
+                }
+            }
+            finally {
+                Remove-Item Env:MONSTERHALL_RELEASE_SMOKE_STAGE, Env:MONSTERHALL_RELEASE_SMOKE_SAVE_PATH, Env:MONSTERHALL_RELEASE_SMOKE_SETTINGS_PATH -ErrorAction SilentlyContinue
+            }
+            if (-not (Test-Path -LiteralPath $smokeSavePath -PathType Leaf)) {
+                throw "Packaged action smoke did not create its campaign save."
+            }
+            if (-not (Test-Path -LiteralPath $smokeSettingsPath -PathType Leaf)) {
+                throw "Packaged action smoke did not create its settings file."
+            }
+            if (Test-Path -LiteralPath (Join-Path $resolvedSmokeRoot "save.json")) {
+                throw "Packaged action smoke wrote a save beside the executable."
+            }
+
             $scenes = @(
                 "town_full",
-                "contracts_deep",
+                "contracts_paged_full",
                 "expedition_deep",
-                "journal_full",
-                "hatchery_full",
+                "journal_paged_full",
+                "hatchery_replacement_full",
                 "settings",
                 "dayresults_deep"
             )
@@ -137,7 +168,7 @@ try {
                     $captureCount++
                 }
             }
-            $smokeResult = "passed: launched outside repository for 6 seconds and rendered $captureCount packaged UI scenes"
+            $smokeResult = "passed: launched outside repository, completed opening/first assignment/end-day/save/menu, relaunched/continued/settings/exited, and rendered $captureCount packaged UI scenes"
         }
         finally {
             if (Test-Path -LiteralPath $resolvedSmokeRoot) {

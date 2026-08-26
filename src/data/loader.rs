@@ -1,10 +1,8 @@
 //! JSON-backed data loading for game content catalogs.
 
-#[cfg(not(target_arch = "wasm32"))]
-use macroquad_toolkit::data_loader::load_data;
-use macroquad_toolkit::data_loader::load_embedded_json_labeled;
-#[cfg(target_arch = "wasm32")]
-use serde::de::DeserializeOwned;
+use std::path::PathBuf;
+
+use macroquad_toolkit::data_loader::{load_embedded_json_labeled, load_json_with_fallback_sync};
 
 use super::config_types::GameConfigData;
 use super::types::GameData;
@@ -16,101 +14,98 @@ pub fn load_embedded_config() -> Result<GameConfigData, String> {
     )
 }
 
-#[cfg(not(target_arch = "wasm32"))]
 pub async fn load_game_data() -> Result<GameData, String> {
-    let data = GameData {
-        config: load_data("config").await?,
-        ui_text: load_data("ui_text").await?,
-        debt_milestones: load_data("debt_milestones").await?,
-        patron_archetypes: load_data("patron_archetypes").await?,
-        contracts: load_data("contracts").await?,
-        patron_tiers: load_data("patron_tiers").await?,
-        missions: load_data("missions").await?,
-        mutations: load_data("mutations").await?,
-        story_events: load_data("story_events").await?,
-        monster_names: load_data("monster_names").await?,
-        species: load_data("species").await?,
-        buildings: load_data("buildings").await?,
-        floors: load_data("floors").await?,
-        relics: load_data("relics").await?,
-        traits: load_data("traits").await?,
-        guild_rooms: load_data("guild_rooms").await?,
-        events: load_data("events").await?,
-    };
-
-    data.validate()?;
-    Ok(data)
+    load_game_data_from_sources()
 }
 
-#[cfg(target_arch = "wasm32")]
-pub async fn load_game_data() -> Result<GameData, String> {
+/// Load editable runtime catalogs when present, otherwise use the copies
+/// embedded in the executable. The shared toolkit owns the platform-specific
+/// source selection and diagnostics; this project owns its typed catalog.
+fn load_game_data_from_sources() -> Result<GameData, String> {
     let data = GameData {
-        config: parse_embedded(
-            "config.json",
+        config: load_json_with_fallback_sync(
+            "assets/data/config.json",
+            &[PathBuf::from("assets/data/config.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/config.json"),
         )?,
-        ui_text: parse_embedded(
-            "ui_text.json",
+        ui_text: load_json_with_fallback_sync(
+            "assets/data/ui_text.json",
+            &[PathBuf::from("assets/data/ui_text.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/ui_text.json"),
         )?,
-        debt_milestones: parse_embedded(
-            "debt_milestones.json",
+        debt_milestones: load_json_with_fallback_sync(
+            "assets/data/debt_milestones.json",
+            &[PathBuf::from("assets/data/debt_milestones.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/debt_milestones.json"),
         )?,
-        patron_archetypes: parse_embedded(
-            "patron_archetypes.json",
+        patron_archetypes: load_json_with_fallback_sync(
+            "assets/data/patron_archetypes.json",
+            &[PathBuf::from("assets/data/patron_archetypes.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/patron_archetypes.json"),
         )?,
-        contracts: parse_embedded(
-            "contracts.json",
+        contracts: load_json_with_fallback_sync(
+            "assets/data/contracts.json",
+            &[PathBuf::from("assets/data/contracts.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/contracts.json"),
         )?,
-        patron_tiers: parse_embedded(
-            "patron_tiers.json",
+        patron_tiers: load_json_with_fallback_sync(
+            "assets/data/patron_tiers.json",
+            &[PathBuf::from("assets/data/patron_tiers.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/patron_tiers.json"),
         )?,
-        missions: parse_embedded(
-            "missions.json",
+        missions: load_json_with_fallback_sync(
+            "assets/data/missions.json",
+            &[PathBuf::from("assets/data/missions.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/missions.json"),
         )?,
-        mutations: parse_embedded(
-            "mutations.json",
+        mutations: load_json_with_fallback_sync(
+            "assets/data/mutations.json",
+            &[PathBuf::from("assets/data/mutations.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/mutations.json"),
         )?,
-        story_events: parse_embedded(
-            "story_events.json",
+        story_events: load_json_with_fallback_sync(
+            "assets/data/story_events.json",
+            &[PathBuf::from("assets/data/story_events.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/story_events.json"),
         )?,
-        monster_names: parse_embedded(
-            "monster_names.json",
+        monster_names: load_json_with_fallback_sync(
+            "assets/data/monster_names.json",
+            &[PathBuf::from("assets/data/monster_names.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/monster_names.json"),
         )?,
-        species: parse_embedded(
-            "species.json",
+        species: load_json_with_fallback_sync(
+            "assets/data/species.json",
+            &[PathBuf::from("assets/data/species.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/species.json"),
         )?,
-        buildings: parse_embedded(
-            "buildings.json",
+        buildings: load_json_with_fallback_sync(
+            "assets/data/buildings.json",
+            &[PathBuf::from("assets/data/buildings.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/buildings.json"),
         )?,
-        floors: parse_embedded(
-            "floors.json",
+        floors: load_json_with_fallback_sync(
+            "assets/data/floors.json",
+            &[PathBuf::from("assets/data/floors.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/floors.json"),
         )?,
-        relics: parse_embedded(
-            "relics.json",
+        relics: load_json_with_fallback_sync(
+            "assets/data/relics.json",
+            &[PathBuf::from("assets/data/relics.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/relics.json"),
         )?,
-        traits: parse_embedded(
-            "traits.json",
+        traits: load_json_with_fallback_sync(
+            "assets/data/traits.json",
+            &[PathBuf::from("assets/data/traits.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/traits.json"),
         )?,
-        guild_rooms: parse_embedded(
-            "guild_rooms.json",
+        guild_rooms: load_json_with_fallback_sync(
+            "assets/data/guild_rooms.json",
+            &[PathBuf::from("assets/data/guild_rooms.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/guild_rooms.json"),
         )?,
-        events: parse_embedded(
-            "events.json",
+        events: load_json_with_fallback_sync(
+            "assets/data/events.json",
+            &[PathBuf::from("assets/data/events.json")],
             macroquad_toolkit::include_json_str!("../../assets/data/events.json"),
         )?,
     };
@@ -119,73 +114,11 @@ pub async fn load_game_data() -> Result<GameData, String> {
     Ok(data)
 }
 
-#[cfg(target_arch = "wasm32")]
-fn parse_embedded<T: DeserializeOwned>(label: &str, json: &str) -> Result<T, String> {
-    macroquad_toolkit::data_loader::load_embedded_json_labeled(label, json)
-}
-
 /// The shipped catalogs, parsed straight from `assets/data/`. Shared by every
 /// test that needs real content rather than a hand-built fixture.
 #[cfg(test)]
 pub(crate) fn test_game_data() -> GameData {
-    GameData {
-        config: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/config.json"
-        )),
-        ui_text: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/ui_text.json"
-        )),
-        debt_milestones: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/debt_milestones.json"
-        )),
-        patron_archetypes: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/patron_archetypes.json"
-        )),
-        contracts: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/contracts.json"
-        )),
-        patron_tiers: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/patron_tiers.json"
-        )),
-        missions: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/missions.json"
-        )),
-        mutations: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/mutations.json"
-        )),
-        story_events: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/story_events.json"
-        )),
-        monster_names: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/monster_names.json"
-        )),
-        species: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/species.json"
-        )),
-        buildings: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/buildings.json"
-        )),
-        floors: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/floors.json"
-        )),
-        relics: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/relics.json"
-        )),
-        traits: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/traits.json"
-        )),
-        guild_rooms: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/guild_rooms.json"
-        )),
-        events: parse_test_json(macroquad_toolkit::include_json_str!(
-            "../../assets/data/events.json"
-        )),
-    }
-}
-
-#[cfg(test)]
-fn parse_test_json<T: serde::de::DeserializeOwned>(json: &str) -> T {
-    serde_json::from_str(json).expect("test data should deserialize")
+    load_game_data_from_sources().expect("shipped game data should load")
 }
 
 #[cfg(test)]

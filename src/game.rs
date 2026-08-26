@@ -37,6 +37,8 @@ mod capture;
 mod input;
 mod navigation;
 mod settings;
+#[cfg(not(target_arch = "wasm32"))]
+mod smoke;
 
 use settings::{apply_display_settings, load_or_default_settings};
 
@@ -83,6 +85,8 @@ impl Game {
         let (data, app_settings, last_error) = match data_result {
             Ok(mut loaded_data) => {
                 configure_capture_persistence(&mut loaded_data);
+                #[cfg(not(target_arch = "wasm32"))]
+                configure_release_smoke_persistence(&mut loaded_data);
                 loading_state.mark_ready();
                 let (settings, settings_warning) = load_or_default_settings(&loaded_data);
                 // Saved display settings would override the fixed capture
@@ -323,6 +327,17 @@ fn configure_capture_persistence(data: &mut GameData) {
         data.config.persistence.native_save_path = save_path.to_string_lossy().into_owned();
         data.config.persistence.native_settings_path = settings_path.to_string_lossy().into_owned();
     }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn configure_release_smoke_persistence(data: &mut GameData) {
+    let Ok(save_path) = std::env::var("MONSTERHALL_RELEASE_SMOKE_SAVE_PATH") else {
+        return;
+    };
+    let settings_path = std::env::var("MONSTERHALL_RELEASE_SMOKE_SETTINGS_PATH")
+        .unwrap_or_else(|_| format!("{save_path}.settings.json"));
+    data.config.persistence.native_save_path = save_path;
+    data.config.persistence.native_settings_path = settings_path;
 }
 
 #[cfg(test)]

@@ -67,7 +67,12 @@ Progress update, 2026-08-26: durable native persistence, Windows identity and
 candidate packaging, CI artifact retention, release documentation, exact-control
 tutorial copy, destructive-action confirmations, long-save soak coverage, and a
 player-rule reachability proof for all floors and both Crown requests are
-implemented. The reachability run also fixed a full-board ordering defect that
+implemented. Native catalogs now retain their editable development sources but
+fall back to copies embedded in the executable, closing a clean-package launch
+defect that the earlier six-second window check did not detect. The packaged
+action smoke now completes the opening, first assignment, first day, save/menu
+flow, relaunch/continue flow, settings, and exit, then renders late-game paging
+and replacement fixtures at three resolutions. The reachability run also fixed a full-board ordering defect that
 could hide eligible late-game requests behind repeatable early work. The remaining
 unchecked work is either still technically incomplete or depends on the
 decisions/tests named beside it; unchecked items are not being represented as
@@ -148,11 +153,13 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
 
 ### P0 — Release QA automation
 
-- [ ] Add clean-start smoke coverage from the packaged executable: launch, new
+- [x] Add clean-start smoke coverage from the packaged executable: launch, new
   campaign, opening, first hatch, first assignment, end day, save, quit, relaunch,
   continue, settings, and exit.
 - [ ] Add a packaged late-game fixture and smoke the deepest floor, crowded roster,
   request paging, relic archive paging, replacement flow, and terminal states.
+  All named non-terminal fixtures are packaged and captured; terminal-state
+  fixtures remain coupled to the approved positive-ending implementation.
 - [ ] Run capture comparisons at 1280x720, 1600x900, and 1920x1080, fullscreen and
   windowed, including Windows DPI scaling at 100%, 125%, 150%, and 200% where the
   harness permits.

@@ -63,6 +63,15 @@ async fn main() {
 
     let mut game = Game::new().await;
 
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Ok(stage) = std::env::var("MONSTERHALL_RELEASE_SMOKE_STAGE") {
+        if let Err(message) = game.run_release_smoke(&stage) {
+            eprintln!("Monsterhall release smoke failed: {message}");
+            std::process::exit(1);
+        }
+        return;
+    }
+
     // Screenshot harness: when MONSTERHALL_CAPTURE_PATH is set, render
     // deterministic frames, write a PNG, and exit. MONSTERHALL_CAPTURE_SCENE
     // picks which screen to photograph — without it the boot flow lands on the

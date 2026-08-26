@@ -78,7 +78,36 @@ impl Game {
             self.prepare_deep_contract_capture();
         } else if scene == "dayresults_deep" {
             self.prepare_deep_results_capture();
+        } else if scene == "contracts_paged" {
+            self.apply_action(UiAction::ShowRosterPage(2));
+        } else if scene == "journal_paged" {
+            self.apply_action(UiAction::ShowRelicArchivePage(1));
+        } else if scene == "hatchery_replacement" {
+            self.prepare_replacement_capture();
         }
+    }
+
+    /// Opens the full-roster replacement chooser through its visible actions.
+    fn prepare_replacement_capture(&mut self) {
+        let selection = self.game_state.as_ref().and_then(|state| {
+            Some((
+                state.egg_inventory.first()?.id.clone(),
+                state
+                    .egg_inventory
+                    .first()?
+                    .possible_species_ids
+                    .first()?
+                    .clone(),
+                state.monsters.first()?.id.clone(),
+            ))
+        });
+        let Some((egg_id, species_id, monster_id)) = selection else {
+            return;
+        };
+        self.apply_action(UiAction::SelectHatchReplacementSpecies(species_id.clone()));
+        self.apply_action(UiAction::SelectHatchReplacement(
+            egg_id, species_id, monster_id,
+        ));
     }
 
     /// Resolves one Worldroot Gate run with its floor-specific event as the
