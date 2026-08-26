@@ -12,9 +12,9 @@ impl Game {
         match stage {
             "fresh" => self.run_fresh_release_smoke(),
             "resume" => self.run_resume_release_smoke(),
-            _ => Err(format!(
-                "Unknown release smoke stage '{stage}'; expected fresh or resume."
-            )),
+            "quit_after_autosave" => self.run_quit_after_autosave_smoke(),
+            "verify_quit" => self.run_verify_quit_smoke(),
+            _ => Err(format!("Unknown release smoke stage '{stage}'.")),
         }
     }
 
@@ -94,8 +94,37 @@ impl Game {
         if !self.is_settings_open {
             return Err("Settings action did not open the settings screen.".to_owned());
         }
-        self.persist_settings();
-        self.require_no_error("save settings")?;
+        let alternate_resolution = {
+            let current = self
+                .app_settings
+                .as_ref()
+                .map(|settings| settings.resolution_id.as_str())
+                .ok_or_else(|| "Settings state was not initialized.".to_owned())?;
+            self.data
+                .as_ref()
+                .and_then(|data| {
+                    data.config
+                        .display
+                        .available_resolutions
+                        .iter()
+                        .find(|resolution| resolution.id != current)
+                        .map(|resolution| resolution.id.clone())
+                })
+                .ok_or_else(|| "No alternate display resolution is configured.".to_owned())?
+        };
+        self.apply_action(UiAction::SetResolution(alternate_resolution.clone()));
+        self.require_no_error("change display resolution")?;
+        self.apply_action(UiAction::ToggleFullscreen(true));
+        self.require_no_error("enter fullscreen mode")?;
+        self.apply_action(UiAction::ToggleFullscreen(false));
+        self.require_no_error("return to windowed mode")?;
+        let settings = self
+            .app_settings
+            .as_ref()
+            .ok_or_else(|| "Display settings disappeared after changing mode.".to_owned())?;
+        if settings.resolution_id != alternate_resolution || settings.fullscreen {
+            return Err("Display mode changes were not retained in settings state.".to_owned());
+        }
         self.apply_action(UiAction::CloseSettings);
         self.apply_action(UiAction::SaveGame);
         self.require_no_error("manually save the campaign")?;
@@ -133,10 +162,76 @@ impl Game {
         if !self.is_settings_open {
             return Err("Settings could not be reopened after Continue.".to_owned());
         }
+        let resolution_ids = self
+            .data
+            .as_ref()
+            .map(|data| {
+                data.config
+                    .display
+                    .available_resolutions
+                    .iter()
+                    .map(|resolution| resolution.id.clone())
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
+        let settings = self
+            .app_settings
+            .as_ref()
+            .ok_or_else(|| "Continued process did not load display settings.".to_owned())?;
+        if settings.fullscreen
+            || settings.resolution_width == 0
+            || settings.resolution_height == 0
+            || !resolution_ids.contains(&settings.resolution_id)
+        {
+            return Err("Continued process did not restore a valid windowed mode.".to_owned());
+        }
+        for resolution_id in resolution_ids {
+            self.apply_action(UiAction::SetResolution(resolution_id));
+            self.require_no_error("cycle a configured display resolution")?;
+        }
         self.apply_action(UiAction::CloseSettings);
         self.apply_action(UiAction::ReturnToMainMenu);
         self.require_no_error("exit the resumed campaign to the menu")?;
         Ok(())
+    }
+
+    fn run_quit_after_autosave_smoke(&mut self) -> Result<(), String> {
+        self.apply_action(UiAction::ContinueGame);
+        self.require_no_error("continue before the autosave quit check")?;
+        let day_before = self
+            .game_state
+            .as_ref()
+            .map(|state| state.current_day)
+            .ok_or_else(|| "Quit check did not load a campaign.".to_owned())?;
+        self.apply_action(UiAction::ResolveDay);
+        self.require_no_error("resolve and autosave before quitting")?;
+        let day_after = self
+            .game_state
+            .as_ref()
+            .map(|state| state.current_day)
+            .ok_or_else(|| "Campaign disappeared after autosave.".to_owned())?;
+        if day_after != day_before.saturating_add(1) {
+            return Err("Autosave quit check did not advance exactly one day.".to_owned());
+        }
+        self.apply_action(UiAction::QuitGame);
+        Ok(())
+    }
+
+    fn run_verify_quit_smoke(&mut self) -> Result<(), String> {
+        self.apply_action(UiAction::ContinueGame);
+        self.require_no_error("reload after quitting immediately after autosave")?;
+        let day = self
+            .game_state
+            .as_ref()
+            .map(|state| state.current_day)
+            .ok_or_else(|| "Post-quit verification did not load a campaign.".to_owned())?;
+        if day < 3 {
+            return Err(format!(
+                "Post-quit Continue restored day {day}; expected the autosaved day."
+            ));
+        }
+        self.apply_action(UiAction::ReturnToMainMenu);
+        self.require_no_error("return to menu after post-quit verification")
     }
 
     fn require_no_error(&self, action: &str) -> Result<(), String> {

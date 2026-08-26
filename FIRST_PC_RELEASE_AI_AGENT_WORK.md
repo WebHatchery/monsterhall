@@ -74,7 +74,10 @@ action smoke now completes the opening, first assignment, first day, save/menu
 flow, relaunch/continue flow, settings, and exit, then renders late-game paging
 and replacement fixtures at three resolutions. The first-30-minute mouse trace,
 data-driven compact-code legends, and a consistent 1920x1080 candidate capture
-set with authored unique companion names are also complete. The reachability run also fixed a full-board ordering defect that
+set with authored unique companion names are also complete. Packaged compatibility
+smoke now minimizes/restores the native window, cycles every configured resolution
+and fullscreen/windowed mode, quits immediately after autosave, and proves the
+next process restores that autosaved day. The reachability run also fixed a full-board ordering defect that
 could hide eligible late-game requests behind repeatable early work. The remaining
 unchecked work is either still technically incomplete or depends on the
 decisions/tests named beside it; unchecked items are not being represented as
@@ -166,13 +169,16 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
   windowed, including Windows DPI scaling at 100%, 125%, 150%, and 200% where the
   harness permits.
 - [ ] Test alt-tab, minimize/restore, display mode changes, monitor changes, and
-  quitting during/after autosave.
+  quitting during/after autosave. Automated minimize/restore, display-mode
+  cycling, and quit-after-autosave recovery pass; alt-tab, interruption during
+  the synchronous atomic write, and physical multi-monitor changes remain manual
+  compatibility gates.
 - [x] Add a soak test that repeatedly advances and saves a long campaign while
   checking invariants and memory growth.
 - [ ] Verify a release executable on a clean Windows VM without Rust or repository
   dependencies. An agent can automate the VM checks; a human should still test
   physical PCs.
-- [ ] Turn every reproducible failure into a regression test where practical.
+- [x] Turn every reproducible failure into a regression test where practical.
 
 ### P1 — Onboarding and usability pass
 

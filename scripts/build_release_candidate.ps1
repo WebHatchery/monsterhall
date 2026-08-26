@@ -80,6 +80,31 @@ try {
             if ($process.HasExited) {
                 throw "Packaged executable exited during the six-second clean-directory smoke launch (exit $($process.ExitCode))."
             }
+            if (-not ("MonsterhallWindowProbe" -as [type])) {
+                Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class MonsterhallWindowProbe {
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr handle, int command);
+    [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr handle);
+}
+"@
+            }
+            $process.Refresh()
+            $windowHandle = $process.MainWindowHandle
+            if ($windowHandle -eq [IntPtr]::Zero) {
+                throw "Packaged executable did not expose a Windows game window."
+            }
+            [MonsterhallWindowProbe]::ShowWindow($windowHandle, 6) | Out-Null
+            Start-Sleep -Milliseconds 250
+            if (-not [MonsterhallWindowProbe]::IsIconic($windowHandle)) {
+                throw "Packaged executable did not minimize when Windows requested it."
+            }
+            [MonsterhallWindowProbe]::ShowWindow($windowHandle, 9) | Out-Null
+            Start-Sleep -Milliseconds 250
+            if ([MonsterhallWindowProbe]::IsIconic($windowHandle)) {
+                throw "Packaged executable did not restore after being minimized."
+            }
             Stop-Process -Id $process.Id
             $process.WaitForExit()
 
@@ -89,7 +114,7 @@ try {
             Set-Item Env:MONSTERHALL_RELEASE_SMOKE_SAVE_PATH $smokeSavePath
             Set-Item Env:MONSTERHALL_RELEASE_SMOKE_SETTINGS_PATH $smokeSettingsPath
             try {
-                foreach ($stage in @("fresh", "resume")) {
+                foreach ($stage in @("fresh", "resume", "quit_after_autosave", "verify_quit")) {
                     Set-Item Env:MONSTERHALL_RELEASE_SMOKE_STAGE $stage
                     $smokeProcess = Start-Process -FilePath $exePath -WorkingDirectory $resolvedSmokeRoot -WindowStyle Hidden -PassThru
                     if (-not $smokeProcess.WaitForExit(60000)) {
@@ -168,7 +193,7 @@ try {
                     $captureCount++
                 }
             }
-            $smokeResult = "passed: launched outside repository, completed opening/first assignment/end-day/save/menu, relaunched/continued/settings/exited, and rendered $captureCount packaged UI scenes"
+            $smokeResult = "passed: launched/minimized/restored outside repository, completed opening/first assignment/end-day/save/menu, relaunched/continued/cycled display modes, quit after autosave/reloaded, and rendered $captureCount packaged UI scenes"
         }
         finally {
             if (Test-Path -LiteralPath $resolvedSmokeRoot) {
