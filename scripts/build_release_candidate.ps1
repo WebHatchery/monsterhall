@@ -114,7 +114,7 @@ public static class MonsterhallWindowProbe {
             Set-Item Env:MONSTERHALL_RELEASE_SMOKE_SAVE_PATH $smokeSavePath
             Set-Item Env:MONSTERHALL_RELEASE_SMOKE_SETTINGS_PATH $smokeSettingsPath
             try {
-                foreach ($stage in @("fresh", "resume", "quit_after_autosave", "verify_quit")) {
+                foreach ($stage in @("fresh", "resume", "quit_after_autosave", "verify_quit", "positive_ending", "verify_positive_ending")) {
                     Set-Item Env:MONSTERHALL_RELEASE_SMOKE_STAGE $stage
                     $smokeProcess = Start-Process -FilePath $exePath -WorkingDirectory $resolvedSmokeRoot -WindowStyle Hidden -PassThru
                     if (-not $smokeProcess.WaitForExit(60000)) {
@@ -147,6 +147,10 @@ public static class MonsterhallWindowProbe {
                 "hatchery_replacement_full",
                 "settings",
                 "dayresults_deep"
+                "campaign_ending"
+                "campaign_credits"
+                "campaign_complete_journal"
+                "campaign_complete_menu"
             )
             $captureCount = 0
             foreach ($resolution in @(
@@ -193,7 +197,7 @@ public static class MonsterhallWindowProbe {
                     $captureCount++
                 }
             }
-            $smokeResult = "passed: launched/minimized/restored outside repository, completed opening/first assignment/end-day/save/menu, relaunched/continued/cycled display modes, quit after autosave/reloaded, and rendered $captureCount packaged UI scenes"
+            $smokeResult = "passed: launched/minimized/restored outside repository, completed opening/first assignment/end-day/save/menu, relaunched/continued/cycled display modes, quit after autosave/reloaded, completed/reloaded/continued the positive ending, and rendered $captureCount packaged UI scenes"
         }
         finally {
             if (Test-Path -LiteralPath $resolvedSmokeRoot) {

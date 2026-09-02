@@ -45,12 +45,13 @@ candidate, reviewed against deterministic captures at 1280x720, 1600x900, and
 | Companion Profile | Full identity, skills, condition, traits, assignment, Release | Profile expands roster shorthand; release requires the same visible control twice and cannot empty the roster. |
 | Journal | Priority route, guidance, event-log scroll, relic paging | Long-log rendering only allocates visible rows; the log states when its authored retention bound has trimmed older entries. |
 | Day Results | Continue To Town | Work, upkeep, contract, expedition, debt, event, and roster sections use bounded panels and state when additional lines were omitted. |
+| Campaign Ending | Continue the Hall, Main Menu, Credits | The one-time ending, Crown Seed reward, credits transition, continued-play route, and completed-save label are exercised by packaged smoke and captures. |
 | Settings | Fullscreen/windowed, all resolutions, Save, Main Menu, Quit, Close | The packaged four-process smoke persists every configured mode and reloads after quitting immediately after autosave. |
 
 ## Capture evidence
 
-The release-candidate builder renders seven dense scenes at each of the three
-desktop sizes (21 packaged captures). The retained candidate set in
+The release-candidate builder renders eleven dense and terminal scenes at each
+of the three desktop sizes (33 packaged captures). The retained candidate set in
 `docs/verification/` covers a crowded town, paged contracts, deep expedition,
 paged relic archive, and full-roster replacement at 1920x1080; the Contract Desk
 legend was additionally inspected at 1280x720 before the retained candidate was

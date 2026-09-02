@@ -93,14 +93,13 @@ passed. See `docs/POSITIVE_ENDING_PROPOSAL.md`, `docs/PC_RELEASE_GUIDE.md`, and
   flag, continue-after-ending behavior, and a visible return-to-menu path.
 - [x] Add tests for winning, losing through foreclosure, saving/loading both terminal
   states, and preventing duplicate final rewards or scenes.
-- [ ] Make the campaign goal and progress toward it legible in onboarding, the
+- [x] Make the campaign goal and progress toward it legible in onboarding, the
   Journal, and the late game.
 - [x] Verify that all 39 floors and every final request are reachable through actual
   player-facing rules, not only through direct test fixtures.
 
-Why this is P0: the game has a permanent negative ending (foreclosure), but the
-audit found no equivalent positive campaign completion state or credits/end card.
-Deep content currently continues without a clear first-release finish.
+The opening now names the four-part finish, the Journal keeps its durable
+checklist, and late-game priority copy routes to the nearest unfinished part.
 
 ### P0 — Durable native saves
 
@@ -164,8 +163,9 @@ Why this is P0: `publish-itch.ps1 -Status` currently fails because the promised
   continue, settings, and exit.
 - [ ] Add a packaged late-game fixture and smoke the deepest floor, crowded roster,
   request paging, relic archive paging, replacement flow, and terminal states.
-  All named non-terminal fixtures are packaged and captured; terminal-state
-  fixtures remain coupled to the approved positive-ending implementation.
+  All named non-terminal fixtures and the positive ending, credits, completed
+  Journal, and completed-save menu are packaged and captured. A packaged
+  foreclosure fixture remains to close the plural terminal-state check.
 - [ ] Run capture comparisons at 1280x720, 1600x900, and 1920x1080, fullscreen and
   windowed, including Windows DPI scaling at 100%, 125%, 150%, and 200% where the
   harness permits.

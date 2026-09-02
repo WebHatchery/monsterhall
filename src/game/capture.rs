@@ -52,6 +52,26 @@ impl Game {
             None => scene,
         };
 
+        if matches!(
+            scene,
+            "campaign_ending"
+                | "campaign_credits"
+                | "campaign_complete_journal"
+                | "campaign_complete_menu"
+        ) {
+            self.prepare_completed_campaign_capture();
+            match scene {
+                "campaign_credits" => self.apply_action(UiAction::OpenCredits),
+                "campaign_complete_journal" => {
+                    self.apply_action(UiAction::ContinueTheHall);
+                    self.apply_action(UiAction::OpenJournal);
+                }
+                "campaign_complete_menu" => self.apply_action(UiAction::ReturnToMainMenu),
+                _ => {}
+            }
+            return;
+        }
+
         let action = match scene {
             "town" | "townoverview" => Some(UiAction::ReturnToTownOverview),
             "townmanagement" | "planner" => Some(UiAction::OpenTownManagement),
@@ -84,6 +104,31 @@ impl Game {
             self.apply_action(UiAction::ShowRelicArchivePage(1));
         } else if scene == "hatchery_replacement" {
             self.prepare_replacement_capture();
+        }
+    }
+
+    /// Seeds all four authored finish conditions, then enters the ending through
+    /// the same one-shot engine transition used by a resolved player action.
+    fn prepare_completed_campaign_capture(&mut self) {
+        let Some(game_state) = self.game_state.as_mut() else {
+            return;
+        };
+        game_state.current_day = 217;
+        game_state.debt = None;
+        game_state
+            .town
+            .floor_surveys
+            .push(crate::state::FloorSurveyState {
+                floor_id: "crown_of_the_worldroot".to_owned(),
+                surveys: 1,
+            });
+        game_state.story_progress.completed_contract_template_ids = vec![
+            "crown_opening_audience".to_owned(),
+            "fourfold_anchor_protocol".to_owned(),
+        ];
+        game_state.story_progress.paid_debt_milestone_ids = vec!["founders_due_7".to_owned()];
+        if crate::engine::try_complete_campaign(game_state, 217) {
+            self.phase = GamePhase::CampaignEnding;
         }
     }
 

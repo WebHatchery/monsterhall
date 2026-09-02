@@ -14,6 +14,8 @@ impl Game {
             "resume" => self.run_resume_release_smoke(),
             "quit_after_autosave" => self.run_quit_after_autosave_smoke(),
             "verify_quit" => self.run_verify_quit_smoke(),
+            "positive_ending" => self.run_positive_ending_release_smoke(),
+            "verify_positive_ending" => self.run_verify_positive_ending_smoke(),
             _ => Err(format!("Unknown release smoke stage '{stage}'.")),
         }
     }
@@ -232,6 +234,128 @@ impl Game {
         }
         self.apply_action(UiAction::ReturnToMainMenu);
         self.require_no_error("return to menu after post-quit verification")
+    }
+
+    fn run_positive_ending_release_smoke(&mut self) -> Result<(), String> {
+        self.apply_action(UiAction::ContinueGame);
+        self.require_no_error("continue before the positive-ending check")?;
+        let final_milestone = self
+            .data
+            .as_ref()
+            .and_then(|data| {
+                data.debt_milestones
+                    .milestones
+                    .iter()
+                    .find(|milestone| milestone.id == "founders_due_7")
+            })
+            .cloned()
+            .ok_or_else(|| "Final debt milestone is missing.".to_owned())?;
+        let state = self
+            .game_state
+            .as_mut()
+            .ok_or_else(|| "Positive-ending check has no campaign.".to_owned())?;
+        state.current_day = 217;
+        state
+            .town
+            .floor_surveys
+            .push(crate::state::FloorSurveyState {
+                floor_id: "crown_of_the_worldroot".to_owned(),
+                surveys: 1,
+            });
+        state.story_progress.completed_contract_template_ids = vec![
+            "crown_opening_audience".to_owned(),
+            "fourfold_anchor_protocol".to_owned(),
+        ];
+        state.resources.gold = final_milestone.amount_due;
+        state.debt = Some(crate::state::DebtState {
+            active_milestone_id: final_milestone.id,
+            current_balance_due: final_milestone.amount_due,
+            days_until_due: 1,
+            ..crate::state::DebtState::default()
+        });
+
+        self.apply_action(UiAction::PayDebtNow);
+        self.require_no_error("pay the final debt and complete the campaign")?;
+        if !matches!(self.phase, GamePhase::CampaignEnding) {
+            return Err("Final payment did not open the positive ending.".to_owned());
+        }
+        self.apply_action(UiAction::OpenCredits);
+        if !matches!(self.phase, GamePhase::Credits) {
+            return Err("Ending Credits did not open the credits screen.".to_owned());
+        }
+        self.apply_action(UiAction::ReturnToEnding);
+        self.apply_action(UiAction::ContinueTheHall);
+        if !matches!(self.phase, GamePhase::TownOverview(_)) {
+            return Err("Continue the Hall did not return to town.".to_owned());
+        }
+
+        let (log_count, reward_count, day_before) = self
+            .game_state
+            .as_ref()
+            .map(|state| {
+                (
+                    state
+                        .event_log
+                        .iter()
+                        .filter(|line| line.contains("Hall Beyond the Crown"))
+                        .count(),
+                    state
+                        .town
+                        .discovered_relic_ids
+                        .iter()
+                        .filter(|id| id.as_str() == "crown_seed")
+                        .count(),
+                    state.current_day,
+                )
+            })
+            .ok_or_else(|| "Completed campaign disappeared.".to_owned())?;
+        self.apply_action(UiAction::ResolveDay);
+        self.require_no_error("continue one day after the positive ending")?;
+        let state = self
+            .game_state
+            .as_ref()
+            .ok_or_else(|| "Post-ending day lost the campaign.".to_owned())?;
+        if state.current_day != day_before.saturating_add(1)
+            || state
+                .event_log
+                .iter()
+                .filter(|line| line.contains("Hall Beyond the Crown"))
+                .count()
+                != log_count
+            || state
+                .town
+                .discovered_relic_ids
+                .iter()
+                .filter(|id| id.as_str() == "crown_seed")
+                .count()
+                != reward_count
+        {
+            return Err("Continued play replayed or damaged the positive ending.".to_owned());
+        }
+        self.apply_action(UiAction::ReturnToMainMenu);
+        self.require_no_error("save the completed campaign at the main menu")
+    }
+
+    fn run_verify_positive_ending_smoke(&mut self) -> Result<(), String> {
+        self.apply_action(UiAction::ContinueGame);
+        self.require_no_error("reload the completed campaign")?;
+        if !matches!(self.phase, GamePhase::TownOverview(_))
+            || self
+                .game_state
+                .as_ref()
+                .and_then(|state| state.campaign_completion.as_ref())
+                .is_none()
+        {
+            return Err("Completed save did not reload into continued play.".to_owned());
+        }
+        self.apply_action(UiAction::ReturnToMainMenu);
+        let GamePhase::MainMenu(menu) = &self.phase else {
+            return Err("Completed campaign did not return to the main menu.".to_owned());
+        };
+        if !menu.campaign_complete {
+            return Err("Main menu did not mark the save Campaign Complete.".to_owned());
+        }
+        Ok(())
     }
 
     fn require_no_error(&self, action: &str) -> Result<(), String> {
