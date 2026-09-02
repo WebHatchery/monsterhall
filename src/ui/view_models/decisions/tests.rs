@@ -57,11 +57,16 @@ fn simulated_opening_completion_records_journal_history_after_first_client() {
     refresh_contracts(&data, &mut game_state).expect("contracts should refresh");
 
     let guidance = onboarding_lines(&data, &game_state);
+    let priority = daily_priority_summary(&data, &game_state);
 
     assert!(game_state.story_progress.first_client_completed);
     assert!(game_state.debt.is_some());
     assert!(!game_state.active_contracts.is_empty());
     assert!(guidance.iter().any(|line| line.contains("Debt")));
+    assert_eq!(
+        priority.title, data.ui_text.town_overview.priority_early_tower_title,
+        "fresh contract offers must not send the opening priority past floor 3"
+    );
     assert!(game_state
         .event_log
         .iter()
@@ -143,6 +148,46 @@ fn a_full_guild_stops_being_told_to_grow_the_roster() {
     assert_eq!(
         daily_priority_summary(&data, &game_state).title,
         data.ui_text.town_overview.priority_eggs_title
+    );
+}
+
+#[test]
+fn a_new_guild_is_pointed_to_floor_three_instead_of_the_crown() {
+    let data = test_game_data();
+    let mut game_state = create_new_game_state(&data);
+    game_state.monsters = vec![crate::state::CompanionState {
+        quality_rank: 1,
+        ..Default::default()
+    }];
+
+    let priority = daily_priority_summary(&data, &game_state);
+
+    assert_eq!(
+        priority.title,
+        data.ui_text.town_overview.priority_early_tower_title
+    );
+    assert!(matches!(
+        action_from_action_hint(&data, &priority.action_hint),
+        crate::ui::actions::UiAction::OpenExpeditionPlanning
+    ));
+}
+
+#[test]
+fn the_crown_only_becomes_todays_priority_once_its_floor_is_open() {
+    let data = test_game_data();
+    let mut game_state = create_new_game_state(&data);
+    game_state.monsters = vec![crate::state::CompanionState {
+        quality_rank: 1,
+        ..Default::default()
+    }];
+    game_state
+        .town
+        .unlocked_floor_ids
+        .push(crate::engine::CROWN_FLOOR_ID.to_owned());
+
+    assert_eq!(
+        daily_priority_summary(&data, &game_state).title,
+        data.ui_text.town_overview.priority_crown_title
     );
 }
 

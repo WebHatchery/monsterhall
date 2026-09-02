@@ -80,8 +80,34 @@ pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyP
         };
     }
 
+    let early_tower_is_open =
+        data.floors.floors.iter().any(|floor| {
+            floor.depth >= 3 && game_state.town.unlocked_floor_ids.contains(&floor.id)
+        });
+    if !early_tower_is_open {
+        return DailyPrioritySummary {
+            title: data
+                .ui_text
+                .town_overview
+                .priority_early_tower_title
+                .clone(),
+            detail: data
+                .ui_text
+                .town_overview
+                .priority_early_tower_detail
+                .clone(),
+            action_hint: data.ui_text.common.expedition_desk_button.clone(),
+            color: theme::INFO,
+        };
+    }
+
     let requirements = crate::engine::campaign_requirements(game_state);
-    if !requirements.crown_expedition_succeeded {
+    let crown_is_open = game_state
+        .town
+        .unlocked_floor_ids
+        .iter()
+        .any(|floor_id| floor_id == crate::engine::CROWN_FLOOR_ID);
+    if !requirements.crown_expedition_succeeded && crown_is_open {
         return DailyPrioritySummary {
             title: data.ui_text.town_overview.priority_crown_title.clone(),
             detail: data.ui_text.town_overview.priority_crown_detail.clone(),
@@ -89,7 +115,7 @@ pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyP
             color: theme::INFO,
         };
     }
-    if !requirements.cartographer_request_completed {
+    if requirements.crown_expedition_succeeded && !requirements.cartographer_request_completed {
         return DailyPrioritySummary {
             title: data
                 .ui_text
@@ -105,7 +131,7 @@ pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyP
             color: theme::POSITIVE,
         };
     }
-    if !requirements.bellwarden_request_completed {
+    if requirements.crown_expedition_succeeded && !requirements.bellwarden_request_completed {
         return DailyPrioritySummary {
             title: data.ui_text.town_overview.priority_bellwarden_title.clone(),
             detail: data
@@ -117,7 +143,7 @@ pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyP
             color: theme::POSITIVE,
         };
     }
-    if !requirements.final_debt_paid {
+    if requirements.crown_expedition_succeeded && !requirements.final_debt_paid {
         return DailyPrioritySummary {
             title: data.ui_text.town_overview.priority_final_debt_title.clone(),
             detail: data

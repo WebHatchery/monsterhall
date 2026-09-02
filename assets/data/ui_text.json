@@ -181,6 +181,8 @@
     "priority_foreclosed_detail": "The creditors have ended this campaign. You can still review the guild and its journal, but the calendar cannot advance.",
     "priority_campaign_complete_title": "The Hall Beyond the Crown",
     "priority_campaign_complete_detail": "Campaign complete. Monsterhall is yours, and the road through the Crown remains open for continued play.",
+    "priority_early_tower_title": "Reach floor 3",
+    "priority_early_tower_detail": "Send successful expeditions through the early tower until the Lamp Gallery on floor 3 opens.",
     "priority_crown_title": "Prove the Crown route",
     "priority_crown_detail": "Complete a successful expedition to the Crown of the Worldroot on floor 39.",
     "priority_cartographer_title": "Answer the final cartographer request",

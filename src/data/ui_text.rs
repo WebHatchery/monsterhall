@@ -160,6 +160,8 @@ pub struct TownOverviewUiText {
     pub priority_foreclosed_detail: String,
     pub priority_campaign_complete_title: String,
     pub priority_campaign_complete_detail: String,
+    pub priority_early_tower_title: String,
+    pub priority_early_tower_detail: String,
     pub priority_crown_title: String,
     pub priority_crown_detail: String,
     pub priority_cartographer_title: String,
