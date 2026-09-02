@@ -8,11 +8,13 @@ use crate::state::{
 };
 use crate::ui::actions::UiAction;
 
+mod campaign_ending;
 mod contract_candidate;
 mod contract_chain;
 mod contract_desk;
 mod contract_desk_sections;
 mod contract_detail_layout;
+mod credits;
 mod day_results;
 mod expedition_hazards;
 mod expedition_planning;
@@ -38,6 +40,8 @@ mod town_overview_footer;
 mod town_overview_roster;
 mod town_overview_sections;
 
+pub use campaign_ending::draw_campaign_ending;
+pub use credits::draw_credits;
 pub use day_results::draw_day_results;
 pub use loading::draw_loading_screen;
 pub use main_menu::draw_main_menu;

@@ -471,6 +471,8 @@ impl Game {
             }
             GamePhase::HatchReveal(state) => GamePhase::HatchReveal(state.clone()),
             GamePhase::DayResults(state) => GamePhase::DayResults(state.clone()),
+            GamePhase::CampaignEnding => GamePhase::CampaignEnding,
+            GamePhase::Credits => GamePhase::Credits,
         };
     }
 }

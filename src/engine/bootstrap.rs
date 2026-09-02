@@ -70,6 +70,7 @@ pub fn create_new_game_state(data: &GameData) -> GameState {
         egg_inventory: Vec::new(),
         debt: None,
         campaign_failure: None,
+        campaign_completion: None,
         active_contracts: Vec::new(),
         monsters,
         active_expedition: None,
@@ -82,6 +83,8 @@ pub fn create_new_game_state(data: &GameData) -> GameState {
             first_client_completed: false,
             first_creditor_visit_seen: false,
             first_special_guest_seen: false,
+            completed_contract_template_ids: Vec::new(),
+            paid_debt_milestone_ids: Vec::new(),
         },
         event_log: vec!["The ruined keep stirs back to life above the tower.".to_owned()],
     }

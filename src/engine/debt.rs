@@ -121,6 +121,7 @@ pub fn pay_debt_now(data: &GameData, game_state: &mut GameState) -> Result<(), S
         DebtResolution::PaidOnTime
     });
     debt.resolved_milestone_ids.push(milestone.id.clone());
+    record_paid_milestone(game_state, &milestone.id);
     game_state.event_log.push(story_text(
         &data.story_events.debt_paid_event_template,
         &[
@@ -175,6 +176,9 @@ pub fn resolve_debt_cycle(
     event_lines: &mut Vec<String>,
     roster_updates: &mut Vec<String>,
 ) {
+    if game_state.campaign_completion.is_some() {
+        return;
+    }
     let Some(mut debt) = game_state.debt.clone() else {
         return;
     };
@@ -218,6 +222,7 @@ pub fn resolve_debt_cycle(
             DebtResolution::PaidOnTime
         });
         debt.resolved_milestone_ids.push(milestone.id.clone());
+        record_paid_milestone(game_state, &milestone.id);
         debt_updates.push(story_text(
             &data.story_events.debt_paid_update_template,
             &[
@@ -361,6 +366,20 @@ pub fn resolve_debt_cycle(
             ],
         ));
         game_state.debt = Some(debt);
+    }
+}
+
+fn record_paid_milestone(game_state: &mut GameState, milestone_id: &str) {
+    if !game_state
+        .story_progress
+        .paid_debt_milestone_ids
+        .iter()
+        .any(|id| id == milestone_id)
+    {
+        game_state
+            .story_progress
+            .paid_debt_milestone_ids
+            .push(milestone_id.to_owned());
     }
 }
 

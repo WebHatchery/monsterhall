@@ -19,6 +19,8 @@ pub enum GamePhase {
     ExpeditionPlanning(ExpeditionPlanningState),
     HatchReveal(HatchRevealState),
     DayResults(DayResultsState),
+    CampaignEnding,
+    Credits,
 }
 
 #[derive(Debug, Clone)]
@@ -49,11 +51,15 @@ impl LoadingState {
 #[derive(Debug, Clone)]
 pub struct MainMenuState {
     pub has_save_file: bool,
+    pub campaign_complete: bool,
 }
 
 impl MainMenuState {
-    pub fn new(has_save_file: bool) -> Self {
-        Self { has_save_file }
+    pub fn with_campaign_status(has_save_file: bool, campaign_complete: bool) -> Self {
+        Self {
+            has_save_file,
+            campaign_complete,
+        }
     }
 }
 
@@ -90,6 +96,8 @@ pub struct StoryProgressState {
     pub first_client_completed: bool,
     pub first_creditor_visit_seen: bool,
     pub first_special_guest_seen: bool,
+    pub completed_contract_template_ids: Vec<String>,
+    pub paid_debt_milestone_ids: Vec<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -461,6 +469,12 @@ pub struct CampaignFailureState {
     pub reason: String,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
+#[serde(default)]
+pub struct CampaignCompletionState {
+    pub day: u32,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct ContractSkillRequirementState {
@@ -687,6 +701,9 @@ pub struct GameState {
     /// A terminal campaign outcome. Once set, the day-cycle guard refuses to
     /// advance the calendar, and serde preserves it across saves.
     pub campaign_failure: Option<CampaignFailureState>,
+    /// The positive campaign finish. Play may continue after it, but the
+    /// ceremony and reward are granted only while this is `None`.
+    pub campaign_completion: Option<CampaignCompletionState>,
     #[serde(alias = "active_contracts")]
     pub active_contracts: Vec<ContractState>,
     pub monsters: Vec<CompanionState>,

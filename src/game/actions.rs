@@ -250,6 +250,13 @@ impl Game {
                 self.phase =
                     GamePhase::TownOverview(TownOverviewState::new("A new day begins in the keep"));
             }
+            UiAction::ContinueTheHall => {
+                self.phase = GamePhase::TownOverview(TownOverviewState::new(
+                    "The road beyond the Crown remains open",
+                ));
+            }
+            UiAction::OpenCredits => self.phase = GamePhase::Credits,
+            UiAction::ReturnToEnding => self.phase = GamePhase::CampaignEnding,
         }
     }
 }

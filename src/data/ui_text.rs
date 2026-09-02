@@ -16,6 +16,8 @@ pub struct UiTextData {
     pub journal: JournalUiText,
     pub expedition_planning: ExpeditionPlanningUiText,
     pub day_results: DayResultsUiText,
+    pub campaign_ending: CampaignEndingUiText,
+    pub credits: CreditsUiText,
     pub settings: SettingsUiText,
 }
 
@@ -127,6 +129,7 @@ pub struct MainMenuUiText {
     pub panel_title: String,
     pub new_campaign_button: String,
     pub continue_campaign_button: String,
+    pub campaign_complete_continue_button: String,
     pub no_save_message: String,
 }
 
@@ -155,6 +158,16 @@ pub struct TownOverviewUiText {
     pub priority_debt_detail_template: String,
     pub priority_foreclosed_title: String,
     pub priority_foreclosed_detail: String,
+    pub priority_campaign_complete_title: String,
+    pub priority_campaign_complete_detail: String,
+    pub priority_crown_title: String,
+    pub priority_crown_detail: String,
+    pub priority_cartographer_title: String,
+    pub priority_cartographer_detail: String,
+    pub priority_bellwarden_title: String,
+    pub priority_bellwarden_detail: String,
+    pub priority_final_debt_title: String,
+    pub priority_final_debt_detail: String,
     pub foreclosed_end_day_label: String,
     pub priority_guests_title: String,
     pub priority_guests_detail: String,
@@ -398,6 +411,33 @@ pub struct JournalUiText {
     pub relic_archive_page_template: String,
     pub relic_archive_previous_button: String,
     pub relic_archive_next_button: String,
+    pub campaign_progress_title: String,
+    pub campaign_completion_template: String,
+    pub campaign_incomplete_label: String,
+    pub campaign_complete_label: String,
+    pub crown_requirement_label: String,
+    pub cartographer_requirement_label: String,
+    pub bellwarden_requirement_label: String,
+    pub debt_requirement_label: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CampaignEndingUiText {
+    pub title: String,
+    pub scene_copy: String,
+    pub completion_day_template: String,
+    pub reward_message: String,
+    pub continue_button: String,
+    pub main_menu_button: String,
+    pub credits_button: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CreditsUiText {
+    pub title: String,
+    pub subtitle: String,
+    pub lines: Vec<String>,
+    pub return_button: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

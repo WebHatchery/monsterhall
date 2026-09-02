@@ -80,6 +80,17 @@ fn load_compatible_save_data_migrates_older_partial_save() {
         .is_empty());
     assert!(!save_data.game_state.story_progress.first_special_guest_seen);
     assert!(save_data.game_state.town.discovered_relic_ids.is_empty());
+    assert!(save_data.game_state.campaign_completion.is_none());
+    assert!(save_data
+        .game_state
+        .story_progress
+        .completed_contract_template_ids
+        .is_empty());
+    assert!(save_data
+        .game_state
+        .story_progress
+        .paid_debt_milestone_ids
+        .is_empty());
 
     let _ = std::fs::remove_file(path);
 }

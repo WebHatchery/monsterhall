@@ -758,4 +758,9 @@ fn a_completed_contract_counts_its_follow_up_as_generated() {
         "repeat_client_confidence"
     );
     assert_eq!(game_state.active_contracts[0].chain_depth, 1);
+    assert!(game_state
+        .story_progress
+        .completed_contract_template_ids
+        .iter()
+        .any(|id| id == "starter_slime_bedding"));
 }

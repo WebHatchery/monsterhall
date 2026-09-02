@@ -14,6 +14,23 @@ pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyP
         };
     }
 
+    if game_state.campaign_completion.is_some() {
+        return DailyPrioritySummary {
+            title: data
+                .ui_text
+                .town_overview
+                .priority_campaign_complete_title
+                .clone(),
+            detail: data
+                .ui_text
+                .town_overview
+                .priority_campaign_complete_detail
+                .clone(),
+            action_hint: data.ui_text.common.journal_button.clone(),
+            color: theme::POSITIVE,
+        };
+    }
+
     if game_state.monsters.is_empty() {
         return DailyPrioritySummary {
             title: data.ui_text.town_overview.priority_no_roster_title.clone(),
@@ -63,6 +80,56 @@ pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyP
         };
     }
 
+    let requirements = crate::engine::campaign_requirements(game_state);
+    if !requirements.crown_expedition_succeeded {
+        return DailyPrioritySummary {
+            title: data.ui_text.town_overview.priority_crown_title.clone(),
+            detail: data.ui_text.town_overview.priority_crown_detail.clone(),
+            action_hint: data.ui_text.common.expedition_desk_button.clone(),
+            color: theme::INFO,
+        };
+    }
+    if !requirements.cartographer_request_completed {
+        return DailyPrioritySummary {
+            title: data
+                .ui_text
+                .town_overview
+                .priority_cartographer_title
+                .clone(),
+            detail: data
+                .ui_text
+                .town_overview
+                .priority_cartographer_detail
+                .clone(),
+            action_hint: data.ui_text.common.guest_desk_button.clone(),
+            color: theme::POSITIVE,
+        };
+    }
+    if !requirements.bellwarden_request_completed {
+        return DailyPrioritySummary {
+            title: data.ui_text.town_overview.priority_bellwarden_title.clone(),
+            detail: data
+                .ui_text
+                .town_overview
+                .priority_bellwarden_detail
+                .clone(),
+            action_hint: data.ui_text.common.guest_desk_button.clone(),
+            color: theme::POSITIVE,
+        };
+    }
+    if !requirements.final_debt_paid {
+        return DailyPrioritySummary {
+            title: data.ui_text.town_overview.priority_final_debt_title.clone(),
+            detail: data
+                .ui_text
+                .town_overview
+                .priority_final_debt_detail
+                .clone(),
+            action_hint: data.ui_text.common.guild_jobs_button.clone(),
+            color: theme::WARNING,
+        };
+    }
+
     if game_state.active_contracts.iter().any(|request| {
         matches!(
             request.status,
@@ -83,6 +150,48 @@ pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyP
         action_hint: data.ui_text.common.town_planner_button.clone(),
         color: theme::PRIMARY,
     }
+}
+
+pub fn campaign_progress_lines(data: &GameData, game_state: &GameState) -> Vec<String> {
+    let ui = &data.ui_text.journal;
+    let requirements = crate::engine::campaign_requirements(game_state);
+    let status = |complete: bool| {
+        if complete {
+            ui.campaign_complete_label.as_str()
+        } else {
+            ui.campaign_incomplete_label.as_str()
+        }
+    };
+    let mut lines = Vec::with_capacity(5);
+    if let Some(completion) = &game_state.campaign_completion {
+        lines.push(fill_template(
+            &ui.campaign_completion_template,
+            &[("{day}", completion.day.to_string())],
+        ));
+    }
+    lines.extend([
+        format!(
+            "{} — {}",
+            status(requirements.crown_expedition_succeeded),
+            ui.crown_requirement_label
+        ),
+        format!(
+            "{} — {}",
+            status(requirements.cartographer_request_completed),
+            ui.cartographer_requirement_label
+        ),
+        format!(
+            "{} — {}",
+            status(requirements.bellwarden_request_completed),
+            ui.bellwarden_requirement_label
+        ),
+        format!(
+            "{} — {}",
+            status(requirements.final_debt_paid),
+            ui.debt_requirement_label
+        ),
+    ]);
+    lines
 }
 
 pub fn action_from_action_hint(data: &GameData, action_hint: &str) -> UiAction {

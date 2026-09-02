@@ -116,6 +116,7 @@ impl Game {
                     None
                 }
             }
+            GamePhase::CampaignEnding | GamePhase::Credits => None,
         };
 
         if shortcut_action.is_some() {
@@ -126,8 +127,7 @@ impl Game {
     pub(super) fn update_phase(&mut self) {
         if let GamePhase::Loading(loading_state) = &self.phase {
             if loading_state.is_ready && self.data.is_some() {
-                let has_save_file = save_exists(self.save_identifier());
-                self.phase = GamePhase::MainMenu(MainMenuState::new(has_save_file));
+                self.phase = GamePhase::MainMenu(self.main_menu_state());
             }
         }
     }

@@ -390,6 +390,16 @@ pub fn resolve_contracts(
                     }
                 }
                 request.status = ContractStatus::Completed;
+                if !game_state
+                    .story_progress
+                    .completed_contract_template_ids
+                    .contains(&request.template_id)
+                {
+                    game_state
+                        .story_progress
+                        .completed_contract_template_ids
+                        .push(request.template_id.clone());
+                }
                 resolved_contracts.push(request);
                 report.completed += 1;
             }

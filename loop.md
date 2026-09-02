@@ -285,7 +285,7 @@ Tick off anything this closed in `TODO.md`. Keep both lists tight — this file 
   contracts are *contracts* (never "guest requests"). The one-way migration map lives in
   `state/persistence.rs` (`RENAMED_CONTENT_IDS`) — **it is history, not a naming reference.** Author
   new ids in the current fiction, and make a new id read the same as the name the player sees.
-- **Never write anything under `D:\xampp\htdocs`** — it is a publish target only.
+- **Never write anything under `\\wsl.localhost\Ubuntu\home\kalai\dev`** — it is a publish target only.
 - Art is mostly placeholder (`TODO.md`): only backdrops and one icon atlas exist. New species carry a
   `portrait_key`; expect it to render as placeholder and don't block on art.
 

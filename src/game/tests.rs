@@ -8,7 +8,7 @@ fn headless_game() -> Game {
     data.config.persistence.autosave_enabled = false;
     Game {
         data: Some(data),
-        phase: GamePhase::MainMenu(MainMenuState::new(false)),
+        phase: GamePhase::MainMenu(MainMenuState::with_campaign_status(false, false)),
         game_state: None,
         app_settings: None,
         is_settings_open: false,
@@ -419,6 +419,101 @@ fn manual_save_and_autosave_share_the_durable_atomic_path() {
         backup.exists(),
         "autosave should retain the manual generation"
     );
+
+    let _ = std::fs::remove_file(path);
+    let _ = std::fs::remove_file(backup);
+}
+
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn final_payment_opens_and_autosaves_the_ending_then_continue_paths_work() {
+    let path = std::env::temp_dir().join(format!(
+        "monsterhall_positive_ending_{}.json",
+        std::process::id()
+    ));
+    let backup = path.with_file_name(format!(
+        "{}.bak",
+        path.file_name()
+            .and_then(|name| name.to_str())
+            .expect("temp path should have a file name")
+    ));
+    let mut game = game_past_the_opening();
+    let final_milestone = game
+        .data
+        .as_ref()
+        .expect("test data")
+        .debt_milestones
+        .milestones
+        .iter()
+        .find(|milestone| milestone.id == "founders_due_7")
+        .expect("final debt milestone")
+        .clone();
+    {
+        let data = game.data.as_mut().expect("test data");
+        data.config.persistence.native_save_path =
+            path.to_str().expect("temp path should be utf-8").to_owned();
+        data.config.persistence.autosave_enabled = true;
+        let state = game.game_state.as_mut().expect("campaign");
+        state.current_day = 217;
+        state
+            .town
+            .floor_surveys
+            .push(crate::state::FloorSurveyState {
+                floor_id: "crown_of_the_worldroot".to_owned(),
+                surveys: 1,
+            });
+        state.story_progress.completed_contract_template_ids = vec![
+            "crown_opening_audience".to_owned(),
+            "fourfold_anchor_protocol".to_owned(),
+        ];
+        state.resources.gold = final_milestone.amount_due;
+        state.debt = Some(crate::state::DebtState {
+            active_milestone_id: final_milestone.id,
+            current_balance_due: final_milestone.amount_due,
+            days_until_due: 1,
+            ..crate::state::DebtState::default()
+        });
+    }
+
+    game.apply_action(UiAction::PayDebtNow);
+    assert!(matches!(game.phase, GamePhase::CampaignEnding));
+    let (saved, _) = crate::state::load_compatible_save_data(
+        path.to_str().expect("temp path should be utf-8"),
+        game.data.as_ref().expect("test data").config.save_version,
+    )
+    .expect("ending autosave should load");
+    assert_eq!(
+        saved
+            .game_state
+            .campaign_completion
+            .as_ref()
+            .map(|end| end.day),
+        Some(217)
+    );
+
+    game.apply_action(UiAction::OpenCredits);
+    assert!(matches!(game.phase, GamePhase::Credits));
+    game.apply_action(UiAction::ReturnToEnding);
+    assert!(matches!(game.phase, GamePhase::CampaignEnding));
+    game.apply_action(UiAction::ContinueTheHall);
+    assert!(matches!(game.phase, GamePhase::TownOverview(_)));
+    game.apply_action(UiAction::ReturnToMainMenu);
+    let GamePhase::MainMenu(menu) = &game.phase else {
+        panic!("return should open the main menu");
+    };
+    assert!(menu.campaign_complete);
+
+    game.game_state = None;
+    let disk_menu = game.main_menu_state();
+    assert!(disk_menu.campaign_complete);
+    game.phase = GamePhase::MainMenu(disk_menu);
+    game.apply_action(UiAction::ContinueGame);
+    assert!(matches!(game.phase, GamePhase::TownOverview(_)));
+    assert!(game
+        .game_state
+        .as_ref()
+        .and_then(|state| state.campaign_completion.as_ref())
+        .is_some());
 
     let _ = std::fs::remove_file(path);
     let _ = std::fs::remove_file(backup);

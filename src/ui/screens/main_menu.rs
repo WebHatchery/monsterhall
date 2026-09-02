@@ -40,12 +40,17 @@ pub fn draw_main_menu(
     }
 
     if main_menu_state.has_save_file {
+        let continue_label = if main_menu_state.campaign_complete {
+            &main_menu_text.campaign_complete_continue_button
+        } else {
+            &main_menu_text.continue_campaign_button
+        };
         if secondary_button(
             button_x,
             continue_button_y,
             button_width,
             button_height,
-            &main_menu_text.continue_campaign_button,
+            continue_label,
         ) {
             return Some(UiAction::ContinueGame);
         }

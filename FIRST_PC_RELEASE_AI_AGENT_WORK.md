@@ -89,9 +89,9 @@ passed. See `docs/POSITIVE_ENDING_PROPOSAL.md`, `docs/PC_RELEASE_GUIDE.md`, and
 - [x] Propose a precise positive completion condition based on the deepest floor,
   final request chain, final debt state, or an explicit combination.
   **Decision dependency:** a human must choose the intended ending.
-- [ ] Implement the approved victory state, final scene/copy, persistent completion
+- [x] Implement the approved victory state, final scene/copy, persistent completion
   flag, continue-after-ending behavior, and a visible return-to-menu path.
-- [ ] Add tests for winning, losing through foreclosure, saving/loading both terminal
+- [x] Add tests for winning, losing through foreclosure, saving/loading both terminal
   states, and preventing duplicate final rewards or scenes.
 - [ ] Make the campaign goal and progress toward it legible in onboarding, the
   Journal, and the late game.

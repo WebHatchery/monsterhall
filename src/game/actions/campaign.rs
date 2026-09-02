@@ -13,7 +13,7 @@ impl Game {
         if save_exists(self.save_identifier())
             && self.pending_confirmation != Some(PendingConfirmation::ReplaceSave)
         {
-            self.phase = GamePhase::MainMenu(MainMenuState::new(true));
+            self.phase = GamePhase::MainMenu(self.main_menu_state());
             self.last_error = Some(REPLACE_SAVE_CONFIRMATION.to_owned());
             self.pending_confirmation = Some(PendingConfirmation::ReplaceSave);
             return;
@@ -131,7 +131,7 @@ impl Game {
 
         self.is_settings_open = false;
         self.settings_status = None;
-        self.phase = GamePhase::MainMenu(MainMenuState::new(save_exists(self.save_identifier())));
+        self.phase = GamePhase::MainMenu(self.main_menu_state());
     }
 
     pub(super) fn autosave_game_state(&mut self) {
@@ -177,7 +177,13 @@ impl Game {
         }
 
         let summary = resolve_day(data, game_state);
-        self.phase = GamePhase::DayResults(DayResultsState::new(summary));
+        let completion_day = summary.resolved_day;
+        let completed = try_complete_campaign(game_state, completion_day);
+        self.phase = if completed {
+            GamePhase::CampaignEnding
+        } else {
+            GamePhase::DayResults(DayResultsState::new(summary))
+        };
         self.last_error = None;
         self.autosave_game_state();
     }
@@ -310,11 +316,39 @@ impl Game {
                     }
                     _ => {}
                 }
+                self.finish_campaign_if_ready();
                 self.autosave_game_state();
             }
             Err(message) => {
                 self.last_error = Some(message);
             }
         }
+    }
+
+    fn finish_campaign_if_ready(&mut self) -> bool {
+        let Some(game_state) = self.game_state.as_mut() else {
+            return false;
+        };
+        let completion_day = game_state.current_day;
+        let completed = try_complete_campaign(game_state, completion_day);
+        if completed {
+            self.phase = GamePhase::CampaignEnding;
+        }
+        completed
+    }
+
+    pub(crate) fn main_menu_state(&self) -> MainMenuState {
+        let has_save_file = save_exists(self.save_identifier());
+        let campaign_complete = self
+            .game_state
+            .as_ref()
+            .is_some_and(|state| state.campaign_completion.is_some())
+            || (has_save_file
+                && self.data.as_ref().is_some_and(|data| {
+                    load_compatible_save_data(self.save_identifier(), data.config.save_version)
+                        .ok()
+                        .is_some_and(|(save, _)| save.game_state.campaign_completion.is_some())
+                }));
+        MainMenuState::with_campaign_status(has_save_file, campaign_complete)
     }
 }

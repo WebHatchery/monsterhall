@@ -19,7 +19,8 @@ use crate::ui::screens::journal_relics::{
 };
 use crate::ui::theme;
 use crate::ui::view_models::{
-    action_from_action_hint, daily_priority_summary, fill_template, onboarding_lines,
+    action_from_action_hint, campaign_progress_lines, daily_priority_summary, fill_template,
+    onboarding_lines,
 };
 
 pub fn draw_journal(
@@ -52,6 +53,17 @@ pub fn draw_journal(
     draw_screen_header(&ui.title, &ui.subtitle);
 
     let priority = daily_priority_summary(data, game_state);
+    let (guidance_title, guidance_lines) = if game_state.story_progress.first_client_completed {
+        (
+            ui.campaign_progress_title.as_str(),
+            campaign_progress_lines(data, game_state),
+        )
+    } else {
+        (
+            ui.guidance_panel_title.as_str(),
+            onboarding_lines(data, game_state),
+        )
+    };
     draw_tier_panel(
         left_margin,
         top_y,
@@ -92,12 +104,12 @@ pub fn draw_journal(
         top_y,
         guidance_w,
         upper_panel_h,
-        Some(&ui.guidance_panel_title),
+        Some(guidance_title),
         PanelTier::Support,
         false,
     );
     draw_wrapped_lines_in_box(
-        &onboarding_lines(data, game_state),
+        &guidance_lines,
         guidance_x + layout::PANEL_PADDING,
         top_y + 52.0,
         guidance_w - layout::PANEL_PADDING * 2.0,

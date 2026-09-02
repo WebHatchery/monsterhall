@@ -1,6 +1,7 @@
 # Positive Campaign Ending Proposal
 
-Decision status: release-owner approval required before implementation.
+Implementation status: implemented on 2026-09-02 following the explicit request
+to implement this proposal.
 
 ## Recommended finish line: The Hall Beyond the Crown
 
@@ -48,7 +49,7 @@ Use a ceremonial, non-balance-breaking reward: add a permanent event-log entry
 and `crown_seed` discovery if not already present, but no large fungible resource
 payout. The existing final request and debt rewards already pay for the work.
 
-## Required tests after approval
+## Implemented test coverage
 
 - Each condition alone and every three-of-four combination does not win.
 - Completing the fourth condition wins once, records the day, and autosaves.
@@ -60,8 +61,9 @@ payout. The existing final request and debt rewards already pay for the work.
   the owner explicitly chooses that post-ending rule.
 - Both positive completion and foreclosure survive save migration and round-trip.
 
-## Decision requested
+## Implementation record
 
-Approve this four-part condition and continue-after-ending behavior, or provide
-the exact conditions to add/remove. Also approve/revise the title, scene copy,
-one-time reward, and whether completed campaigns remain immune to foreclosure.
+The four-part condition, title, scene copy, one-time Crown Seed reward,
+continue-after-ending behavior, and post-ending foreclosure immunity are now in
+the game. Final release approval of the complete credits/attribution wording
+remains tracked separately in `CREDITS_AND_LICENSE_REVIEW.md`.

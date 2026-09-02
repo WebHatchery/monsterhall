@@ -56,4 +56,7 @@ pub enum UiAction {
     ContinueAfterHatch,
     ResolveDay,
     ContinueAfterResults,
+    ContinueTheHall,
+    OpenCredits,
+    ReturnToEnding,
 }

@@ -115,6 +115,7 @@ fn removing_last_monster_clears_expedition() {
         egg_inventory: Vec::new(),
         debt: None,
         campaign_failure: None,
+        campaign_completion: None,
         active_contracts: Vec::new(),
         monsters: vec![test_monster(Vec::new())],
         active_expedition: Some(ExpeditionState {
@@ -133,6 +134,8 @@ fn removing_last_monster_clears_expedition() {
             first_client_completed: true,
             first_creditor_visit_seen: false,
             first_special_guest_seen: false,
+            completed_contract_template_ids: Vec::new(),
+            paid_debt_milestone_ids: Vec::new(),
         },
         event_log: Vec::new(),
     };
@@ -171,6 +174,7 @@ fn release_monster_clears_assignments_without_emptying_roster() {
         egg_inventory: Vec::new(),
         debt: None,
         campaign_failure: None,
+        campaign_completion: None,
         active_contracts: vec![ContractState {
             request_id: "contract_001".to_owned(),
             status: ContractStatus::Accepted,
@@ -283,6 +287,7 @@ fn incubating_and_hatching_use_egg_inventory() {
         egg_inventory: Vec::new(),
         debt: None,
         campaign_failure: None,
+        campaign_completion: None,
         active_contracts: Vec::new(),
         monsters: Vec::new(),
         active_expedition: None,
@@ -295,6 +300,8 @@ fn incubating_and_hatching_use_egg_inventory() {
             first_client_completed: false,
             first_creditor_visit_seen: false,
             first_special_guest_seen: false,
+            completed_contract_template_ids: Vec::new(),
+            paid_debt_milestone_ids: Vec::new(),
         },
         event_log: Vec::new(),
     };

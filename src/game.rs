@@ -15,7 +15,7 @@ use crate::engine::{
     clear_contract_assignment, configure_expedition_plan, convert_egg, create_new_game_state,
     debt_intro_status, decline_contract, hatch_selected_egg, initialize_first_debt, pay_debt_now,
     purchase_building, reconcile_game_state_after_load, refresh_contracts, release_monster,
-    replace_monster_with_selected_egg, resolve_day, resolve_first_client,
+    replace_monster_with_selected_egg, resolve_day, resolve_first_client, try_complete_campaign,
     validate_game_state_references,
 };
 use crate::state::{
@@ -26,8 +26,9 @@ use crate::state::{
     OpeningChapterState, OpeningChapterStep, SaveData, TownManagementState, TownOverviewState,
 };
 use crate::ui::{
-    draw_contract_desk, draw_day_results, draw_expedition_planning, draw_guild_hall_management,
-    draw_hatch_reveal, draw_hatchery_management, draw_journal, draw_loading_screen, draw_main_menu,
+    draw_campaign_ending, draw_contract_desk, draw_credits, draw_day_results,
+    draw_expedition_planning, draw_guild_hall_management, draw_hatch_reveal,
+    draw_hatchery_management, draw_journal, draw_loading_screen, draw_main_menu,
     draw_monster_profile, draw_opening_chapter, draw_settings_modal, draw_town_management,
     draw_town_overview, UiAction,
 };
@@ -274,6 +275,19 @@ impl Game {
                 };
 
                 draw_day_results(data, results_state, self.last_error.as_deref())
+            }
+            GamePhase::CampaignEnding => {
+                let (Some(data), Some(game_state)) = (self.data.as_ref(), self.game_state.as_ref())
+                else {
+                    return;
+                };
+                draw_campaign_ending(data, game_state)
+            }
+            GamePhase::Credits => {
+                let Some(data) = self.data.as_ref() else {
+                    return;
+                };
+                draw_credits(data)
             }
         };
 

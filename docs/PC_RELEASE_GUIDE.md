@@ -174,8 +174,9 @@ above, with a rolling backup.
 **Does it have sound or music?** The current candidate is silent; final wording
 requires creative approval.
 
-**Can I continue after the ending?** The positive ending behavior is not yet
-approved and must not be advertised before implementation.
+**Can I continue after the ending?** Yes. After The Hall Beyond the Crown, choose
+Continue the Hall to return to Town Overview. The completion scene and Crown
+Seed reward do not repeat.
 
 ### Content disclosures draft
 

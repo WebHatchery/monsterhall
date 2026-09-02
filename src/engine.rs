@@ -1,6 +1,7 @@
 //! Stateless business logic services.
 
 mod bootstrap;
+mod campaign;
 mod companion;
 mod contracts;
 mod day_cycle;
@@ -11,6 +12,7 @@ mod opening;
 mod validation;
 
 pub use bootstrap::create_new_game_state;
+pub use campaign::{campaign_requirements, try_complete_campaign};
 pub use companion::{
     companion_effectiveness, companion_skill_total, companion_skill_value, effective_stats,
     progression_skill_value, progression_work_history_value, required_skill_value,

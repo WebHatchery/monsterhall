@@ -1,5 +1,5 @@
 {
-  "version": "1.17.0",
+  "version": "1.18.0",
   "common": {
     "settings_button": "Settings",
     "return_to_town_button": "Guild Hall",
@@ -154,6 +154,7 @@
     "panel_title": "Start Your Campaign",
     "new_campaign_button": "New Campaign",
     "continue_campaign_button": "Continue Campaign",
+    "campaign_complete_continue_button": "Continue Campaign — Campaign Complete",
     "no_save_message": "No campaign save was found yet."
   },
   "opening": {
@@ -178,6 +179,16 @@
     "priority_debt_detail_template": "{gold} gold is due in {days} day(s). Favor reliable guild work and contract fulfilment over speculative tower runs.",
     "priority_foreclosed_title": "Monsterhall has been foreclosed",
     "priority_foreclosed_detail": "The creditors have ended this campaign. You can still review the guild and its journal, but the calendar cannot advance.",
+    "priority_campaign_complete_title": "The Hall Beyond the Crown",
+    "priority_campaign_complete_detail": "Campaign complete. Monsterhall is yours, and the road through the Crown remains open for continued play.",
+    "priority_crown_title": "Prove the Crown route",
+    "priority_crown_detail": "Complete a successful expedition to the Crown of the Worldroot on floor 39.",
+    "priority_cartographer_title": "Answer the final cartographer request",
+    "priority_cartographer_detail": "Complete Crown Opening Audience, the ward-envoy's final public test of the route.",
+    "priority_bellwarden_title": "Complete the fourfold anchor",
+    "priority_bellwarden_detail": "Complete Fourfold Anchor Protocol, the bellwarden's final request for the hall.",
+    "priority_final_debt_title": "Pay the Founder's Due",
+    "priority_final_debt_detail": "Pay Founder's Due VII and clear the final balance so Monsterhall owns its future.",
     "foreclosed_end_day_label": "Foreclosed",
     "priority_guests_title": "Turn contracts into pay",
     "priority_guests_detail": "Contract work is active. Match the best companion to the request before the deadline burns value.",
@@ -419,7 +430,15 @@
     "relic_archive_empty_message": "No named relic has reached the archive yet. Successful relic runs add their finds here.",
     "relic_archive_page_template": "Page {page}/{pages}",
     "relic_archive_previous_button": "Previous",
-    "relic_archive_next_button": "Next"
+    "relic_archive_next_button": "Next",
+    "campaign_progress_title": "The Hall Beyond the Crown",
+    "campaign_completion_template": "Campaign completed on day {day}.",
+    "campaign_incomplete_label": "OPEN",
+    "campaign_complete_label": "DONE",
+    "crown_requirement_label": "Successful floor 39 Crown expedition",
+    "cartographer_requirement_label": "Crown Opening Audience completed",
+    "bellwarden_requirement_label": "Fourfold Anchor Protocol completed",
+    "debt_requirement_label": "Founder's Due VII paid; no debt remains"
   },
   "expedition_planning": {
     "title": "Expedition Planning",
@@ -495,6 +514,25 @@
     "expedition_prep_shortfall_label": "Prep Shortfall",
     "special_events_template": "Special Events: {count} ({gold} gold)",
     "contract_offers_template": "Offers: {generated} received, {rejected} turned away"
+  },
+  "campaign_ending": {
+    "title": "The Hall Beyond the Crown",
+    "scene_copy": "The last note is paid. The Crown answers without closing. At the foot of the impossible tower, Monsterhall no longer borrows its right to exist — it has become the reason the road remains open.",
+    "completion_day_template": "Campaign completed on day {day}",
+    "reward_message": "The Worldroot Crown Seed has been added to the Relic Archive.",
+    "continue_button": "Continue the Hall",
+    "main_menu_button": "Return to Main Menu",
+    "credits_button": "Credits"
+  },
+  "credits": {
+    "title": "Credits & Attributions",
+    "subtitle": "Monsterhall was built by WebHatchery with open-source Rust tools.",
+    "lines": [
+      "Design, programming, writing, art direction, and publishing: WebHatchery",
+      "Built with Rust, macroquad, macroquad-toolkit, serde, and serde_json.",
+      "Thank you for keeping the road beyond the Crown open."
+    ],
+    "return_button": "Return to Ending"
   },
   "settings": {
     "panel_title": "Settings",

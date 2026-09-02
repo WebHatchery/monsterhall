@@ -36,11 +36,11 @@ The release owner should record these answers in the project before RC1.
 
 ### Creative finish line
 
-- [ ] Choose the positive campaign ending. The code currently has a permanent
-  foreclosure loss but no equivalent victory/end card. Decide what constitutes
-  success: deepest floor, final request, debt resolution, or a named combination.
-- [ ] Approve the ending text, tone, art direction, credits transition, and whether
-  the player may continue after victory.
+- [x] Choose the positive campaign ending. The Hall Beyond the Crown now requires
+  a successful floor-39 expedition, both final specialist requests, and payment
+  of Founder's Due VII with no debt remaining.
+- [ ] Approve final art direction and exact credits/attribution wording. The ending
+  text, credits transition, and continue-after-victory behavior are implemented.
 - [ ] Set a target first-playthrough length and acceptable ranges for failure,
   repetition, roster churn, and late-game surplus.
 - [ ] Decide whether a silent release is an intentional aesthetic choice. There are

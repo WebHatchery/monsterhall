@@ -44,8 +44,8 @@ mod decisions;
 mod progression_labels;
 
 pub use decisions::{
-    action_from_action_hint, building_decision_summary, daily_priority_summary,
-    monster_role_summary, projects_status_line, worker_decision_summary,
+    action_from_action_hint, building_decision_summary, campaign_progress_lines,
+    daily_priority_summary, monster_role_summary, projects_status_line, worker_decision_summary,
 };
 pub use progression_labels::{
     companion_skill_summary, history_gain_chance_label_from_progress,
