@@ -2,6 +2,34 @@ use super::*;
 use crate::state::{CampaignFailureState, GameState};
 
 #[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn future_primary_survives_valid_backup_and_failed_save() {
+    let path = std::env::temp_dir().join(format!(
+        "monsterhall_future_protection_{}.json",
+        std::process::id()
+    ));
+    let key = path.to_str().unwrap();
+    let backup = backup_path(&path);
+    let current = SaveData::new(12, GameState::default());
+    std::fs::write(&backup, serde_json::to_string(&current).unwrap()).unwrap();
+    let future = r#"{"version":99,"game_state":{"current_day":4}}"#;
+    std::fs::write(&path, future).unwrap();
+    assert!(load_compatible_save_data(key, 12).is_err());
+    assert!(save_game(key, &current).is_err());
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), future);
+    std::fs::remove_file(path).unwrap();
+    std::fs::remove_file(backup).unwrap();
+}
+
+#[test]
+fn legacy_validation_rejects_schema_before_copying() {
+    assert!(validate_raw(r#"{"version":99}"#, Some(12)).is_err());
+    assert!(validate_raw(r#"{"version":12,"game_state":"invalid"}"#, Some(12)).is_err());
+    let save = SaveData::new(12, GameState::default());
+    assert!(validate_raw(&serde_json::to_string(&save).unwrap(), Some(12)).is_ok());
+}
+
+#[test]
 fn foreclosure_survives_a_save_round_trip() {
     let save = SaveData::new(
         12,
@@ -278,7 +306,7 @@ fn legacy_import_verifies_copy_and_retains_read_only_original() {
     permissions.set_readonly(true);
     std::fs::set_permissions(&legacy, permissions).expect("legacy should become read-only");
 
-    let copied = import_legacy_file(&legacy, &destination).expect("import should succeed");
+    let copied = import_legacy_file(&legacy, &destination, None).expect("import should succeed");
 
     assert!(legacy.exists(), "the legacy original must be retained");
     assert_eq!(

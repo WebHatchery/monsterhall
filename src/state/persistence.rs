@@ -3,10 +3,6 @@
 use crate::state::{AppSettings, SaveData};
 use serde::{de::DeserializeOwned, Serialize};
 
-#[cfg(target_arch = "wasm32")]
-const TOOLKIT_GAME_NAME: &str = "monsterhall";
-
-#[cfg(not(target_arch = "wasm32"))]
 const TOOLKIT_GAME_NAME: &str = "monsterhall";
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -66,7 +62,8 @@ pub fn load_compatible_save_data(
     save_key: &str,
     current_save_version: u32,
 ) -> Result<(SaveData, SaveLoadStatus), String> {
-    let (serialized, mut status) = load_raw_json_with_recovery(save_key)?;
+    let (serialized, mut status) =
+        load_raw_json_with_recovery(save_key, Some(current_save_version as u64))?;
     let on_disk_version = macroquad_toolkit::persistence::peek_version_from_str(&serialized)?
         .and_then(|version| version.parse::<u32>().ok())
         .unwrap_or_default();
@@ -137,26 +134,32 @@ fn save_json<T: Serialize>(save_key: &str, value: &T) -> Result<(), String> {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn save_json<T: Serialize>(save_key: &str, value: &T) -> Result<(), String> {
+    use macroquad_toolkit::persistence::{BackupChain, FileSaveStore};
     let path = native_path(save_key)?;
-    preserve_valid_backup(&path)?;
-    macroquad_toolkit::persistence::save_json_atomic(&path, value).map_err(|error| {
-        format!(
-            "Could not save to '{}': {error}. Check that your Windows account can write to the app-data folder and that the disk has free space.",
-            path.display()
-        )
-    })
+    let raw = serde_json::to_string(value).map_err(|error| error.to_string())?;
+    let new_value: serde_json::Value =
+        serde_json::from_str(&raw).map_err(|error| error.to_string())?;
+    let maximum_version = new_value.get("version").and_then(|v| v.as_u64());
+    BackupChain::new(
+        path.to_string_lossy(),
+        vec![backup_path(&path).to_string_lossy().into_owned()],
+    )
+    .save(&mut FileSaveStore, &raw, |raw| {
+        validate_raw(raw, maximum_version)
+    })?;
+    Ok(())
 }
 
 #[cfg(target_arch = "wasm32")]
 fn load_json<T: DeserializeOwned>(save_key: &str) -> Result<T, String> {
-    let serialized = load_raw_json(save_key)?;
+    let (serialized, _) = load_raw_json_with_recovery(save_key, None)?;
     serde_json::from_str(&serialized)
         .map_err(|error| format!("Failed to parse browser save key {save_key}: {error}"))
 }
 
 #[cfg(not(target_arch = "wasm32"))]
 fn load_json<T: DeserializeOwned>(save_key: &str) -> Result<T, String> {
-    let (serialized, _) = load_raw_json_with_recovery(save_key)?;
+    let (serialized, _) = load_raw_json_with_recovery(save_key, None)?;
     serde_json::from_str(&serialized).map_err(|error| {
         format!(
             "Could not parse settings '{}': {error}",
@@ -167,33 +170,21 @@ fn load_json<T: DeserializeOwned>(save_key: &str) -> Result<T, String> {
 
 #[cfg(target_arch = "wasm32")]
 fn load_raw_json(save_key: &str) -> Result<String, String> {
-    let serialized = macroquad_toolkit::persistence::load_string_key(TOOLKIT_GAME_NAME, save_key)
-        .or_else(|_| load_legacy_raw_browser_save(save_key))
-        .map_err(|error| format!("Failed to load browser save key {save_key}: {error}"))?;
-    if serialized.trim().is_empty() {
-        return Err(format!("No browser save found for key '{save_key}'."));
-    }
-    Ok(serialized)
+    macroquad_toolkit::persistence::load_string_key(TOOLKIT_GAME_NAME, save_key).or_else(|_| {
+        macroquad_toolkit::wasm_storage::storage_get(save_key)
+            .ok_or_else(|| "No legacy save".into())
+    })
 }
-
-#[cfg(target_arch = "wasm32")]
-fn load_legacy_raw_browser_save(save_key: &str) -> Result<String, String> {
-    let serialized = macroquad_toolkit::wasm_storage::storage_get(save_key)
-        .ok_or_else(|| format!("No legacy browser save found for key '{save_key}'."))?;
-    if serialized.trim().is_empty() {
-        return Err(format!(
-            "No legacy browser save found for key '{save_key}'."
-        ));
-    }
-
-    let _ =
-        macroquad_toolkit::persistence::save_string_key(TOOLKIT_GAME_NAME, save_key, &serialized);
-    Ok(serialized)
-}
-
 #[cfg(not(target_arch = "wasm32"))]
 fn load_raw_json(save_key: &str) -> Result<String, String> {
-    load_raw_json_with_recovery(save_key).map(|(serialized, _)| serialized)
+    use macroquad_toolkit::persistence::{FileSaveStore, RawSaveStore};
+    let path = native_path(save_key)?;
+    for candidate in [&path, &backup_path(&path), &legacy_path(save_key)] {
+        if let Some(raw) = FileSaveStore.read(&candidate.to_string_lossy())? {
+            return Ok(raw);
+        }
+    }
+    Err(format!("No save found for {save_key}"))
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -253,108 +244,99 @@ fn display_native_path(save_key: &str) -> String {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn preserve_valid_backup(path: &std::path::Path) -> Result<(), String> {
-    // A surviving backup with a missing primary is recovery material, not a
-    // reason to prevent the next save. Leave it in place until a valid primary
-    // exists to rotate on a later generation.
-    if !path.exists() {
-        return Ok(());
-    }
-    let current = std::fs::read_to_string(path)
-        .map_err(|error| format!("Could not read existing save '{}': {error}", path.display()))?;
-    if serde_json::from_str::<serde_json::Value>(&current).is_err() {
-        return Ok(());
-    }
-    let backup = backup_path(path);
-    macroquad_toolkit::persistence::save_string_atomic(&backup, &current).map_err(|error| {
-        format!(
-            "Could not update save backup '{}': {error}",
-            backup.display()
-        )
-    })
-}
-
-#[cfg(not(target_arch = "wasm32"))]
-fn load_raw_json_with_recovery(save_key: &str) -> Result<(String, SaveLoadStatus), String> {
+fn load_raw_json_with_recovery(
+    save_key: &str,
+    maximum_version: Option<u64>,
+) -> Result<(String, SaveLoadStatus), String> {
+    use macroquad_toolkit::persistence::{BackupChain, FileSaveStore, RawSaveStore, SaveSource};
     let path = native_path(save_key)?;
-    let mut status = SaveLoadStatus::default();
-
-    if !path.exists() {
-        let backup = backup_path(&path);
-        let legacy = legacy_path(save_key);
-        // Prefer the newest app-data generation over the older adjacent import.
-        // Falling through lets the recovery branch below validate and restore
-        // the backup exactly as it would for a corrupt primary.
-        if !backup.exists() && legacy != path && legacy.exists() {
-            let copied = import_legacy_file(&legacy, &path)?;
-            status.imported_legacy_file = true;
-            return Ok((copied, status));
-        }
-    }
-
-    match std::fs::read_to_string(&path) {
-        Ok(serialized) if serde_json::from_str::<serde_json::Value>(&serialized).is_ok() => {
-            Ok((serialized, status))
-        }
-        Ok(_) | Err(_) => {
-            let backup = backup_path(&path);
-            let recovered = std::fs::read_to_string(&backup).map_err(|backup_error| {
-                format!(
-                    "Could not load save '{}', and backup '{}' was unavailable: {backup_error}. Restore the .bak file manually or start a new campaign.",
-                    path.display(),
-                    backup.display()
-                )
-            })?;
-            serde_json::from_str::<serde_json::Value>(&recovered).map_err(|backup_error| {
-                format!(
-                    "Save '{}' and backup '{}' are both corrupt: {backup_error}. Preserve both files before starting a new campaign.",
-                    path.display(),
-                    backup.display()
-                )
-            })?;
-            macroquad_toolkit::persistence::save_string_atomic(&path, &recovered).map_err(
-                |error| {
-                    format!(
-                        "Backup '{}' is readable but could not be restored to '{}': {error}",
-                        backup.display(),
-                        path.display()
-                    )
+    let backup = backup_path(&path);
+    let legacy = legacy_path(save_key);
+    if !path.exists() && !backup.exists() && legacy != path && legacy.exists() {
+        return import_legacy_file(&legacy, &path, maximum_version).map(|raw| {
+            (
+                raw,
+                SaveLoadStatus {
+                    imported_legacy_file: true,
+                    ..SaveLoadStatus::default()
                 },
-            )?;
-            status.recovered_backup = true;
-            Ok((recovered, status))
+            )
+        });
+    }
+    let primary = path.to_string_lossy().into_owned();
+    if let (Some(raw), Some(maximum)) = (FileSaveStore.read(&primary)?, maximum_version) {
+        if let Ok(value) = serde_json::from_str::<serde_json::Value>(&raw) {
+            if let Some(found) = value.get("version").and_then(|v| v.as_u64()) {
+                if found > maximum {
+                    return Err(format!(
+                        "Save version {found} is newer than supported version {maximum}."
+                    ));
+                }
+            }
         }
     }
+    let chain = BackupChain::new(&primary, vec![backup.to_string_lossy().into_owned()]);
+    let recovered = chain
+        .recover(&FileSaveStore, |raw| {
+            validate_raw(raw, maximum_version)?;
+            Ok(raw.to_owned())
+        })
+        .map_err(|issues| {
+            issues
+                .into_iter()
+                .map(|issue| format!("{}: {}", issue.key, issue.error))
+                .collect::<Vec<_>>()
+                .join("; ")
+                + ". Preserve both files before starting a new campaign."
+        })?;
+    let recovered_backup = matches!(recovered.source, SaveSource::Backup(_));
+    if recovered_backup {
+        FileSaveStore.write(&primary, &recovered.value)?;
+    }
+    Ok((
+        recovered.value,
+        SaveLoadStatus {
+            recovered_backup,
+            ..SaveLoadStatus::default()
+        },
+    ))
 }
 
+fn validate_raw(raw: &str, maximum_version: Option<u64>) -> Result<(), String> {
+    let value: serde_json::Value = serde_json::from_str(raw).map_err(|error| error.to_string())?;
+    if let (Some(found), Some(maximum)) = (
+        value.get("version").and_then(|v| v.as_u64()),
+        maximum_version,
+    ) {
+        if found > maximum {
+            return Err(format!(
+                "Save version {found} is newer than supported version {maximum}."
+            ));
+        }
+    }
+    if maximum_version.is_some() {
+        let migrated = migrate_renamed_content_ids(raw);
+        serde_json::from_str::<SaveData>(&migrated).map_err(|error| error.to_string())?;
+    }
+    Ok(())
+}
 #[cfg(not(target_arch = "wasm32"))]
 fn import_legacy_file(
     legacy: &std::path::Path,
     destination: &std::path::Path,
+    maximum_version: Option<u64>,
 ) -> Result<String, String> {
-    let serialized = std::fs::read_to_string(legacy)
-        .map_err(|error| format!("Could not read legacy save '{}': {error}", legacy.display()))?;
-    serde_json::from_str::<serde_json::Value>(&serialized).map_err(|error| {
-        format!(
-            "Legacy save '{}' is not valid JSON: {error}",
-            legacy.display()
-        )
+    use macroquad_toolkit::persistence::{load_with_legacy_keys, FileSaveStore, RawSaveStore};
+    let primary = destination.to_string_lossy();
+    let legacy_key = legacy.to_string_lossy();
+    let imported = load_with_legacy_keys(&mut FileSaveStore, &primary, &[&legacy_key], |raw| {
+        validate_raw(raw, maximum_version)?;
+        Ok(raw.to_owned())
     })?;
-    macroquad_toolkit::persistence::save_string_atomic(destination, &serialized).map_err(
-        |error| {
-            format!(
-                "Could not migrate '{}' to '{}': {error}. The original was retained.",
-                legacy.display(),
-                destination.display()
-            )
-        },
-    )?;
-    let copied = std::fs::read_to_string(destination).map_err(|error| {
-        format!(
-            "Could not verify migrated save '{}': {error}",
-            destination.display()
-        )
-    })?;
+    let serialized = imported.value;
+    let copied = FileSaveStore
+        .read(&primary)?
+        .ok_or("Imported save disappeared")?;
     if copied != serialized {
         return Err(format!(
             "Migrated save verification failed for '{}'. The original was retained.",
@@ -365,8 +347,35 @@ fn import_legacy_file(
 }
 
 #[cfg(target_arch = "wasm32")]
-fn load_raw_json_with_recovery(save_key: &str) -> Result<(String, SaveLoadStatus), String> {
-    load_raw_json(save_key).map(|serialized| (serialized, SaveLoadStatus::default()))
+fn load_raw_json_with_recovery(
+    save_key: &str,
+    maximum_version: Option<u64>,
+) -> Result<(String, SaveLoadStatus), String> {
+    macroquad_toolkit::persistence::load_string_key_with_legacy(
+        TOOLKIT_GAME_NAME,
+        save_key,
+        &[save_key],
+        |raw| {
+            validate_raw(raw, maximum_version)?;
+            if maximum_version.is_none() {
+                serde_json::from_str::<AppSettings>(raw).map_err(|error| error.to_string())?;
+            }
+            Ok(raw.to_owned())
+        },
+    )
+    .map(|imported| {
+        let imported_legacy_file = matches!(
+            imported.source,
+            macroquad_toolkit::persistence::LegacySource::Imported(_)
+        );
+        (
+            imported.value,
+            SaveLoadStatus {
+                imported_legacy_file,
+                ..SaveLoadStatus::default()
+            },
+        )
+    })
 }
 
 #[cfg(test)]

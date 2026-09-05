@@ -1,0 +1,73 @@
+
+running 233 tests
+....................................................................................... 87/233
+....................................i.................................................. 174/233
+......................................................test engine::validation::validation_tests::scenarios::multi_seed_365_simulation_summary_reports_variance has been running for over 60 seconds
+test engine::validation::validation_tests::scenarios::running_expeditions_records_survey_progress_on_the_real_day_cycle has been running for over 60 seconds
+test engine::validation::validation_tests::scenarios::thirty_day_policy_averages_about_six_companions has been running for over 60 seconds
+test engine::validation::validation_tests::scenarios::thirty_day_simulation_keeps_gameplay_state_valid has been running for over 60 seconds
+test engine::validation::validation_tests::soak::long_campaign_repeated_save_soak_stays_valid_and_bounded has been running for over 60 seconds
+.....
+test result: ok. 232 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 114.20s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+    Checking macroquad-toolkit v0.1.0 (D:\WebHatchery\RustGames\macroquad-toolkit)
+    Checking monsterhall v0.1.0 (D:\WebHatchery\RustGames\monsterhall)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 4.31s
+=== MONSTERHALL Publisher ===
+Game: monsterhall
+Package: monsterhall
+Project Roost slug: rust_monsterhall
+Target: Preview -> \\wsl.localhost\Ubuntu\home\kalai\dev\games\monsterhall
+
+[1/5] Building Windows release...
+   Compiling macroquad-toolkit v0.1.0 (D:\WebHatchery\RustGames\macroquad-toolkit)
+   Compiling monsterhall v0.1.0 (D:\WebHatchery\RustGames\monsterhall)
+    Finished `release` profile [optimized] target(s) in 59.37s
+Windows build complete!
+[2/5] Packaging Windows build...
+  Registered assets: 0 file(s)
+Windows package created!
+[3/5] Building WebGL release...
+   Compiling monsterhall v0.1.0 (D:\WebHatchery\RustGames\monsterhall)
+    Finished `release` profile [optimized] target(s) in 38.32s
+WebGL build complete!
+[4/5] Packaging WebGL build...
+  Registered assets: 0 file(s)
+  Copied: catalog_thumbnail.png
+WebGL package created!
+
+[5/5] Deploying to Preview...
+  Copied: catalog_thumbnail.png
+  Copied: index.html
+  Copied: monsterhall.wasm
+  Copied: monsterhall_windows.zip
+  Copied: catalog_thumbnail.png
+Deployed to: \\wsl.localhost\Ubuntu\home\kalai\dev\games\monsterhall
+Project Roost recorded rust_monsterhall publish to preview in 1 tracker(s)
+Catalog updated: refreshed timestamps for monsterhall.
+Catalog synced to local games root: \\wsl.localhost\Ubuntu\home\kalai\dev\games
+
+=== Complete ===
+Deploy: \\wsl.localhost\Ubuntu\home\kalai\dev\games\monsterhall
+
+Options: -SkipBuild, -WebGLOnly, -WindowsOnly, -DeployOnly, -Production (-p), -FTP, -DryRun
