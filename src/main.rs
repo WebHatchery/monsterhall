@@ -1,17 +1,8 @@
-#![allow(clippy::too_many_arguments)]
-
 use macroquad::prelude::*;
 use macroquad_toolkit::capture;
 use macroquad_toolkit::colors::dark;
 
-mod data;
-mod engine;
-mod game;
-mod state;
-mod ui;
-
-use data::load_embedded_config;
-use game::Game;
+use monsterhall::{data::load_embedded_config, Game};
 
 const WINDOW_TITLE: &str = "Monsterhall";
 
