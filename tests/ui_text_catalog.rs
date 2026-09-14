@@ -175,6 +175,8 @@ fn audited_sources_do_not_add_player_facing_literals() {
         "src/ui/screens/hatchery_replacement.rs",
         "src/ui/screens/guild_hall_management_sections.rs",
         "src/ui/screens/guild_hall_worker_cards.rs",
+        "src/ui/mobile.rs",
+        "src/ui/mobile_intro.rs",
         "src/ui/view_models.rs",
     ];
     let mut bypasses = Vec::new();

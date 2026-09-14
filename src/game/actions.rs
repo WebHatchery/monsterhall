@@ -32,6 +32,24 @@ impl Game {
                     state.relic_archive_page = page;
                 }
             }
+            UiAction::ShowHatcheryInventoryPage(page) => {
+                if let (GamePhase::HatcheryManagement(state), Some(game_state)) =
+                    (&mut self.phase, self.game_state.as_ref())
+                {
+                    let visible_rows = crate::ui::hatchery_management_layout().egg_rows_visible();
+                    let max_page = game_state.egg_inventory.len().saturating_sub(visible_rows);
+                    state.inventory_scroll = page.min(max_page);
+                }
+            }
+            UiAction::ShowJournalPage(page) => {
+                if let (GamePhase::Journal(state), Some(game_state)) =
+                    (&mut self.phase, self.game_state.as_ref())
+                {
+                    let visible_rows = crate::ui::journal_visible_rows();
+                    let max_page = game_state.event_log.len().saturating_sub(visible_rows);
+                    state.event_log_scroll = page.min(max_page);
+                }
+            }
             UiAction::OpenExpeditionPlanning => self.open_expedition_planning(None, None, None),
             UiAction::OpenMonsterProfile(monster_id) => self.open_monster_profile(&monster_id),
             UiAction::SelectContractRequest(request_id) => {

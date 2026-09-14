@@ -43,6 +43,9 @@ pub struct RoleUiText {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameFlowUiText {
     pub data_unavailable_message: String,
+    pub mobile_loading_message: String,
+    pub mobile_menu_subtitle: String,
+    pub mobile_settings_subtitle: String,
     pub unknown_resolution_template: String,
     pub settings_load_failed_template: String,
     pub no_campaign_active_message: String,
@@ -420,6 +423,8 @@ pub struct HatcheryManagementUiText {
     pub review_required_message: String,
     pub scroll_up_message: String,
     pub scroll_down_message: String,
+    pub scroll_previous_button: String,
+    pub scroll_next_button: String,
     pub unknown_outcome_message: String,
     pub replace_button: String,
     pub sell_button: String,
@@ -482,6 +487,8 @@ pub struct JournalUiText {
     pub recent_events_empty_message: String,
     pub scroll_up_message: String,
     pub scroll_down_message: String,
+    pub scroll_newer_button: String,
+    pub scroll_older_button: String,
     pub log_trimmed_message: String,
     pub relic_archive_title_template: String,
     pub relic_archive_empty_message: String,

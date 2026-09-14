@@ -244,6 +244,17 @@ pub fn draw_journal(
             14.0,
             theme::TEXT_MUTED,
         );
+        if secondary_button(
+            left_margin + content_width - layout::PANEL_PADDING - 96.0,
+            log_y + 14.0,
+            96.0,
+            26.0,
+            &ui.scroll_newer_button,
+        ) {
+            return Some(UiAction::ShowJournalPage(
+                start_index.saturating_sub(visible_rows),
+            ));
+        }
     }
     if start_index < max_scroll {
         draw_body_text(
@@ -253,6 +264,17 @@ pub fn draw_journal(
             14.0,
             theme::TEXT_MUTED,
         );
+        if secondary_button(
+            left_margin + content_width - layout::PANEL_PADDING - 96.0,
+            log_y + log_h - 38.0,
+            96.0,
+            26.0,
+            &ui.scroll_older_button,
+        ) {
+            return Some(UiAction::ShowJournalPage(
+                (start_index + visible_rows).min(max_scroll),
+            ));
+        }
     } else if game_state.event_log.len() >= data.config.persistence.max_event_log_entries
         && data.config.persistence.max_event_log_entries > 0
     {

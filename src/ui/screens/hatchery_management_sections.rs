@@ -309,6 +309,17 @@ pub(super) fn draw_inventory_panel(
             13.0,
             theme::TEXT_MUTED,
         );
+        if secondary_button(
+            layout.left_margin + layout.inventory_w - 112.0,
+            layout.content_y + 10.0,
+            96.0,
+            24.0,
+            &chamber_text.scroll_previous_button,
+        ) {
+            return Some(UiAction::ShowHatcheryInventoryPage(
+                start_index.saturating_sub(1),
+            ));
+        }
     }
     if start_index < max_scroll {
         draw_body_text(
@@ -318,6 +329,15 @@ pub(super) fn draw_inventory_panel(
             13.0,
             theme::TEXT_MUTED,
         );
+        if secondary_button(
+            layout.left_margin + layout.inventory_w - 112.0,
+            layout.content_y + layout.content_h - 34.0,
+            96.0,
+            24.0,
+            &chamber_text.scroll_next_button,
+        ) {
+            return Some(UiAction::ShowHatcheryInventoryPage(start_index + 1));
+        }
     }
 
     None

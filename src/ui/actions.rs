@@ -19,6 +19,8 @@ pub enum UiAction {
     OpenHatcheryManagement,
     OpenJournal,
     ShowRelicArchivePage(usize),
+    ShowHatcheryInventoryPage(usize),
+    ShowJournalPage(usize),
     OpenExpeditionPlanning,
     OpenMonsterProfile(String),
     SelectContractRequest(String),

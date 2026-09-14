@@ -19,8 +19,8 @@ Build the only guild capable of surviving the tower by proving that monster comp
 
 ## Controls
 
-- Mouse: use the interface and make assignments.
-- Escape: open Settings as an optional shortcut; every required action also has a visible mouse control.
+- Tap or click: use the visible interface and make assignments, page lists, and recover from errors.
+- Escape: open Settings as an optional shortcut; every required action also has a visible control.
 
 ## Current Scope
 

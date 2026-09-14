@@ -1,6 +1,7 @@
 //! Internal town overview footer module.
 
 use macroquad::prelude::*;
+use macroquad_toolkit::input::was_clicked;
 
 use crate::data::GameData;
 use crate::state::GameState;
@@ -92,7 +93,7 @@ fn draw_footer_tile(
     let (mouse_x, mouse_y) = mouse_position();
     let hovered = mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h;
     let pressed = hovered && is_mouse_button_down(MouseButton::Left);
-    let clicked = !disabled && hovered && is_mouse_button_pressed(MouseButton::Left);
+    let clicked = !disabled && was_clicked(x, y, w, h);
     let is_end_day = matches!(action, UiAction::ResolveDay);
     let accent = if highlighted {
         theme::GOLD

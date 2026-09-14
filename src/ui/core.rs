@@ -1,6 +1,7 @@
 //! Shared UI drawing helpers.
 
 use macroquad::prelude::*;
+use macroquad_toolkit::input::was_clicked;
 use macroquad_toolkit::ui::{
     draw_text_block_ex, draw_text_centered_in_box, measure_text_size, ButtonStyle, TextStyle,
 };
@@ -144,7 +145,7 @@ fn button_rect(x: f32, y: f32, w: f32, h: f32, style: &ButtonStyle) -> bool {
     let (mouse_x, mouse_y) = mouse_position();
     let hovered = mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h;
     let pressed = hovered && is_mouse_button_down(MouseButton::Left);
-    let clicked = hovered && is_mouse_button_pressed(MouseButton::Left);
+    let clicked = was_clicked(x, y, w, h);
     let fill = if pressed {
         style.pressed
     } else if hovered {

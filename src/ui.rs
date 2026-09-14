@@ -12,6 +12,7 @@ mod components;
 mod core;
 mod feedback;
 mod layout;
+mod mobile;
 pub mod screens;
 pub mod theme;
 pub mod view_models;
@@ -25,3 +26,4 @@ pub use screens::{
     draw_town_overview,
 };
 pub use screens::{hatchery_management_layout, journal_log_rect, journal_visible_rows};
+pub use mobile::draw_mobile_phase;

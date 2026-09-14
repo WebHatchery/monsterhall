@@ -7,7 +7,7 @@ candidate, reviewed against deterministic captures at 1280x720, 1600x900, and
 ## Cross-screen findings
 
 - All actions required by the opening and repeatable management loop have visible
-  click targets. Keyboard shortcuts are supplementary and are not named as the
+  tap/click targets. Keyboard shortcuts are supplementary and are not named as the
   required route in player-facing copy.
 - Primary, secondary, and utility buttons share normal, hover, pressed, border,
   text, and disabled colors. The pointer hit rectangle matches the complete
@@ -25,8 +25,8 @@ candidate, reviewed against deterministic captures at 1280x720, 1600x900, and
   inventory, Journal log, and relic archive. Page calculations clamp after a
   collection shrinks and never land on an empty out-of-range page.
 - The smallest dense assignment buttons are 24 pixels high with at least a
-  six-pixel separation in the fixed desktop layouts. This is usable for the
-  declared mouse-first Windows release but is not being claimed as a 44-pixel
+  six-pixel separation in the fixed desktop layouts. The controls are visible
+  to touch and pointer users, but this is not being claimed as a 44-pixel
   mobile touch target or keyboard-focus implementation.
 
 ## Screen-by-screen review
@@ -40,10 +40,10 @@ candidate, reviewed against deterministic captures at 1280x720, 1600x900, and
 | Buildings | Category and building selection, Build, destination guidance | Prerequisite, affordability, build-limit, unlock, and repeatable-project status are distinct. |
 | Guild Jobs | Room selection and Assign/Rest/Idle | Worker paging, projected output, training focus, work-history odds, and assignment errors remain inside their panels. |
 | Contract Desk | Offer selection, Assign, Clear Assignment, Decline | Full/half/refused outcomes are distinct; missing requirements use full names; adjacent legends expand every compact code. |
-| Hatchery | Inventory scroll, egg review, hatch/conversion, replacement | Full-roster replacement names lost progress, blocked assignments, and the selected target before mutation. |
+| Hatchery | Visible Earlier/Later paging, egg review, hatch/conversion, replacement | Full-roster replacement names lost progress, blocked assignments, and the selected target before mutation. |
 | Expedition Desk | Floor/mission/priority selection and Assign/Rest/Idle | Floor and roster paging reach the deepest route; costs, chance, injury, route surveys, relic insight, and hazard counters remain visible together. |
 | Companion Profile | Full identity, skills, condition, traits, assignment, Release | Profile expands roster shorthand; release requires the same visible control twice and cannot empty the roster. |
-| Journal | Priority route, guidance, event-log scroll, relic paging | Long-log rendering only allocates visible rows; the log states when its authored retention bound has trimmed older entries. |
+| Journal | Priority route, guidance, visible Newer/Older event-log paging, relic paging | Long-log rendering only allocates visible rows; the log states when its authored retention bound has trimmed older entries. |
 | Day Results | Continue To Town | Work, upkeep, contract, expedition, debt, event, and roster sections use bounded panels and state when additional lines were omitted. |
 | Campaign Ending | Continue the Hall, Main Menu, Credits | The one-time ending, Crown Seed reward, credits transition, continued-play route, and completed-save label are exercised by packaged smoke and captures. |
 | Settings | Fullscreen/windowed, all resolutions, Save, Main Menu, Quit, Close | The packaged four-process smoke persists every configured mode and reloads after quitting immediately after autosave. |
@@ -63,3 +63,9 @@ windowed layout and exercises fullscreen mode transitions, but it does not prove
 physical-monitor DPI behavior, OS-level alt-tab/sleep, or multi-monitor placement.
 Those remain explicit compatibility tests for the release owner rather than
 being inferred from screenshots.
+
+The narrow-viewport capture pass also exercises the compact touch renderer at
+390x844. It keeps the required navigation, hatchery action, settings entry, and
+Journal Older/Newer paging controls visible in
+`docs/verification/ui_hatchery_mobile.png` and
+`docs/verification/ui_journal_mobile.png`.

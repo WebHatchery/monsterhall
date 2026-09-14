@@ -7,7 +7,7 @@ required** are proposals, not final promises.
 
 - Platform: Windows 10 or Windows 11, 64-bit (**owner approval required**).
 - Distribution: portable Windows zip on itch.io (**owner approval required**).
-- Input: mouse-first; keyboard shortcuts are optional and never required.
+- Input: visible tap/click controls; keyboard shortcuts are optional and never required.
 - Display: 1280x720 minimum, with authored layouts at 1280x720, 1600x900, and
   1920x1080. Windowed and fullscreen modes are available.
 - Language: English only (**owner approval required**).
@@ -22,9 +22,9 @@ evidence must not be turned into invented hardware requirements.
 
 ## Controls
 
-Every campaign action is available through a visible button or direct mouse
-gesture. Click buttons and cards to navigate, assign companions, choose tower
-plans, manage eggs, page through lists, save, return to the main menu, and quit.
+Every campaign action is available through a visible tap/click control. Tap or
+click buttons and cards to navigate, assign companions, choose tower plans,
+manage eggs, page through lists, save, return to the main menu, and quit.
 Use the visible Previous and Next controls for paged archives and rosters.
 
 Escape opens Settings as an optional shortcut. No keyboard command is required
@@ -135,7 +135,7 @@ all 39 floors.
 
 ### Long description
 
-Monsterhall is a mouse-first fantasy management game about turning an abandoned
+Monsterhall is a tap/click-friendly fantasy management game about turning an abandoned
 outpost into the only guild capable of making a cursed tower practical.
 
 Each day is a choice between dependable work and dangerous growth. Train a
@@ -154,17 +154,17 @@ the next decision.
 - 39 illustrated tower floors with hazards, surveys, encounters, and relics.
 - 34 authored requests, including multi-part patron chains.
 - Guild work, contracts, expeditions, hatching, recovery, buildings, and debt.
-- Mouse-only campaign play with visible paging and recovery controls.
+- Tap/click campaign play with visible paging and recovery controls.
 - Offline single-player play and durable local saves.
 
 ### Suggested tags
 
 Management, Strategy, Fantasy, Simulation, Resource Management, Singleplayer,
-Mouse Only, Offline.
+Offline, Touch-Friendly, Mouse-Compatible.
 
 ### FAQ
 
-**Is a keyboard required?** No. All required actions have visible mouse controls.
+**Is a keyboard required?** No. All required actions have visible tap/click controls.
 
 **Is the game online?** No. The current build is offline and single-player.
 

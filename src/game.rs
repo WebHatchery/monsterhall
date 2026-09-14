@@ -2,7 +2,8 @@
 
 use macroquad::{
     prelude::{
-        is_key_down, is_key_pressed, is_mouse_button_pressed, mouse_position, mouse_wheel, KeyCode,
+        is_key_down, is_key_pressed, is_mouse_button_released, mouse_position, mouse_wheel,
+        screen_width, KeyCode,
         MouseButton,
     },
     window::{request_new_screen_size, set_fullscreen},
@@ -29,8 +30,8 @@ use crate::ui::{
     draw_campaign_ending, draw_contract_desk, draw_credits, draw_day_results,
     draw_expedition_planning, draw_guild_hall_management, draw_hatch_reveal,
     draw_hatchery_management, draw_journal, draw_loading_screen, draw_main_menu,
-    draw_monster_profile, draw_opening_chapter, draw_settings_modal, draw_town_management,
-    draw_town_overview, UiAction,
+    draw_mobile_phase, draw_monster_profile, draw_opening_chapter, draw_settings_modal,
+    draw_town_management, draw_town_overview, UiAction,
 };
 
 mod actions;
@@ -178,7 +179,7 @@ impl Game {
 
     pub fn update(&mut self) {
         self.now_seconds = macroquad::time::get_time();
-        if self.last_error.is_some() && is_mouse_button_pressed(MouseButton::Left) {
+        if self.last_error.is_some() && is_mouse_button_released(MouseButton::Left) {
             self.last_error = None;
         }
 
@@ -193,7 +194,22 @@ impl Game {
     }
 
     pub fn draw(&mut self) {
-        let base_action = match &self.phase {
+        let compact_view = screen_width() < 720.0;
+        let base_action = if compact_view {
+            draw_mobile_phase(
+                self.data.as_ref(),
+                &self.phase,
+                self.game_state.as_ref(),
+                self.last_error.as_deref(),
+                self.is_settings_open,
+                self.app_settings.as_ref(),
+                self.settings_status.as_deref(),
+                cfg!(not(target_arch = "wasm32")),
+                self.game_state.is_some()
+                    && !matches!(self.phase, GamePhase::MainMenu(_) | GamePhase::Loading(_)),
+            )
+        } else {
+            match &self.phase {
             GamePhase::Loading(loading_state) => draw_loading_screen(
                 loading_state,
                 "Boot",
@@ -347,9 +363,10 @@ impl Game {
                 };
                 draw_credits(data)
             }
+            }
         };
 
-        let overlay_action = if self.is_settings_open {
+        let overlay_action = if self.is_settings_open && !compact_view {
             if let (Some(data), Some(app_settings)) =
                 (self.data.as_ref(), self.app_settings.as_ref())
             {

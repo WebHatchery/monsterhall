@@ -1,6 +1,7 @@
 //! Organic panel surfaces and action controls for the town overview.
 
 use macroquad::prelude::*;
+use macroquad_toolkit::input::was_clicked;
 
 use crate::ui::art::{draw_ui_icon, icon_for_metric_label};
 use crate::ui::core::{draw_body_text, draw_body_text_in_box};
@@ -60,7 +61,7 @@ pub fn draw_organic_stage_panel(x: f32, y: f32, w: f32, h: f32, title: &str, acc
 }
 
 pub(super) fn draw_banner_label(x: f32, y: f32, max_w: f32, label: &str, accent: Color) {
-    let banner_w = (label.len() as f32 * 8.4 + 54.0).clamp(118.0, max_w);
+    let banner_w = (label.len() as f32 * 8.4 + 54.0).clamp(64.0, max_w.max(64.0));
     let fill = Color::new(theme::PANEL_2.r, theme::PANEL_2.g, theme::PANEL_2.b, 0.76);
 
     draw_rectangle(x + 11.0, y + 1.0, banner_w - 22.0, 24.0, fill);
@@ -181,7 +182,7 @@ pub(super) fn draw_organic_button(
     let (mouse_x, mouse_y) = mouse_position();
     let hovered = mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h;
     let pressed = hovered && is_mouse_button_down(MouseButton::Left);
-    let clicked = hovered && is_mouse_button_pressed(MouseButton::Left);
+    let clicked = was_clicked(x, y, w, h);
     let base = if primary {
         theme::PRIMARY
     } else {

@@ -4,7 +4,7 @@
     "text": "Playable",
     "class": "playable"
   },
-  "controls_hint": "Mouse-first play. Click the canvas to begin.",
+  "controls_hint": "Tap or click the canvas to begin.",
   "canvas_rendering": "pixelated",
   "about": [
     "Found a monster guild, recruit strange companions, and send teams into a cursed tower for treasure, relics, and secrets."
@@ -12,7 +12,7 @@
   "extra_sections": [
     {
       "heading": "Play Style",
-      "body": "<p>The interface is designed to be fully playable with a mouse. Keyboard shortcuts may exist, but they are not required and are not shown in the interface.</p>"
+      "body": "<p>The interface is designed for visible tap or click controls, including list paging and recovery. Keyboard shortcuts may exist, but they are optional.</p>"
     }
   ],
   "details": [

@@ -1,6 +1,7 @@
 //! Shared screen chrome such as headers, utility bars, and footers.
 
 use macroquad::prelude::*;
+use macroquad_toolkit::input::was_clicked;
 
 use crate::data::GameData;
 use crate::ui::actions::UiAction;
@@ -88,7 +89,7 @@ fn draw_ragged_panel_surface(
 }
 
 fn draw_ribbon_label(x: f32, y: f32, max_w: f32, title: &str, accent: Color) {
-    let banner_w = (title.len() as f32 * 8.6 + 56.0).clamp(118.0, max_w);
+    let banner_w = (title.len() as f32 * 8.6 + 56.0).clamp(64.0, max_w.max(64.0));
     let fill = Color::new(theme::PANEL_2.r, theme::PANEL_2.g, theme::PANEL_2.b, 0.82);
 
     draw_rectangle(x + 14.0, y, banner_w - 30.0, 28.0, fill);
@@ -316,7 +317,7 @@ fn draw_footer_tile(
     let (mouse_x, mouse_y) = mouse_position();
     let hovered = mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h;
     let pressed = hovered && is_mouse_button_down(MouseButton::Left);
-    let clicked = hovered && is_mouse_button_pressed(MouseButton::Left);
+    let clicked = was_clicked(x, y, w, h);
     let is_end_day = matches!(action, UiAction::ResolveDay);
     let accent = if primary {
         theme::GOLD

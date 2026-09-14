@@ -1,7 +1,7 @@
-# First 30-Minute Mouse-Only Trace
+# First 30-Minute Tap/Click Trace
 
 Audit date: 2026-08-26. Scope: a clean Windows campaign through the opening and
-the first repeatable days, using only visible click targets.
+the first repeatable days, using only visible tap/click targets.
 
 ## Action trace
 
@@ -27,7 +27,7 @@ the first repeatable days, using only visible click targets.
 ## Findings and changes
 
 - Every mandatory opening instruction names its exact visible button, and every
-  step has a mouse route. The packaged action smoke executes steps 1–10, 13–14,
+  step has a tap/click route. The packaged action smoke executes steps 1–10, 13–14,
   and 16 against the extracted executable, then relaunches and continues the
   same save.
 - The first-day guidance previously used `Rep` and two-character skill/history
