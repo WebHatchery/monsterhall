@@ -1,3 +1,5 @@
+//! Internal town management module.
+
 use macroquad::prelude::{screen_height, screen_width};
 
 use crate::data::GameData;

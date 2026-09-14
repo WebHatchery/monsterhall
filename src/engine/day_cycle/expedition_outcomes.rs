@@ -1,3 +1,5 @@
+//! Internal expedition outcomes module.
+
 use super::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

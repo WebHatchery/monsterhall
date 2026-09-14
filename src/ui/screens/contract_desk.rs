@@ -1,11 +1,14 @@
+//! Internal contract desk module.
+
 use crate::data::GameData;
 use crate::state::{ContractDeskState, GameState};
 use crate::ui::actions::UiAction;
 use crate::ui::art::{draw_backdrop, BackdropKind};
 
+use super::contract_desk_candidates::draw_eligible_panel;
 use super::contract_desk_sections::{
-    draw_eligible_panel, draw_footer_actions, draw_header, draw_no_requests_state,
-    draw_requests_panel, draw_selected_request_panel, selected_request, ContractDeskLayout,
+    draw_footer_actions, draw_header, draw_no_requests_state, draw_requests_panel,
+    draw_selected_request_panel, selected_request, ContractDeskLayout,
 };
 
 pub fn draw_contract_desk(

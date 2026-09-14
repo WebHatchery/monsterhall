@@ -1,3 +1,5 @@
+//! Internal town overview module.
+
 use crate::data::GameData;
 use crate::state::{GameState, TownOverviewState};
 use crate::ui::actions::UiAction;

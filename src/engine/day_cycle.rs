@@ -30,6 +30,7 @@ pub mod progression;
 pub mod random;
 pub mod relics;
 pub mod resolution;
+mod resolution_log;
 pub mod surveys;
 pub mod types;
 pub mod upkeep;

@@ -1,3 +1,5 @@
+//! Internal previews module.
+
 use super::*;
 
 pub fn effective_population_cap(data: &GameData, game_state: &GameState) -> usize {

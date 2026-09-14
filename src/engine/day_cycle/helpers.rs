@@ -1,3 +1,5 @@
+//! Internal helpers module.
+
 use super::*;
 use crate::data::SpeciesData;
 

@@ -1,3 +1,5 @@
+//! Internal input module.
+
 use macroquad::time::get_time;
 
 use super::*;

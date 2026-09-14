@@ -1,3 +1,5 @@
+//! Internal town overview footer module.
+
 use macroquad::prelude::*;
 
 use crate::data::GameData;

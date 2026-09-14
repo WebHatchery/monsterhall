@@ -1,3 +1,5 @@
+//! Internal journal relics module.
+
 use crate::data::GameData;
 use crate::state::GameState;
 

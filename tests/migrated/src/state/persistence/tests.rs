@@ -290,6 +290,8 @@ fn corrupt_primary_and_backup_report_both_paths() {
 
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
+// The fixture intentionally toggles read-only permissions to exercise the
+// legacy import path on Windows.
 #[allow(clippy::permissions_set_readonly_false)]
 fn legacy_import_verifies_copy_and_retains_read_only_original() {
     let root =

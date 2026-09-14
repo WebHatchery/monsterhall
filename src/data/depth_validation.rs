@@ -1,3 +1,5 @@
+//! Internal depth validation module.
+
 use std::collections::HashSet;
 
 use super::types::GameData;

@@ -1,3 +1,5 @@
+//! Internal contract detail layout module.
+
 /// Responsive geometry for the selected-contract metadata block.
 ///
 /// The 1920px layout has room for generous requirement badges. At 1280px the

@@ -1,3 +1,5 @@
+//! Internal hatch reveal module.
+
 use macroquad::prelude::*;
 use macroquad::time::get_time;
 use macroquad_toolkit::math::ease_out_cubic;

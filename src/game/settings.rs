@@ -1,3 +1,5 @@
+//! Internal settings module.
+
 use super::*;
 use crate::data::ResolutionOptionData;
 

@@ -1,3 +1,5 @@
+//! Internal contract candidate module.
+
 use crate::state::{CompanionState, ContractState};
 
 /// Why this candidate cannot take this contract, as short gap badges.

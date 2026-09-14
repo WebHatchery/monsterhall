@@ -1,3 +1,5 @@
+//! Internal actions module.
+
 use super::*;
 
 /// Whether this companion is already committed to a booking that resolves today.

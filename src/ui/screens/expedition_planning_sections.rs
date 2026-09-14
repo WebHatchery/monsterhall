@@ -89,6 +89,8 @@ pub fn floor_row_capacity(panel_y: f32, panel_h: f32, first_row_y: f32) -> usize
 
 /// Draws the floor rows plus, when the tower outgrows the panel, a pager.
 /// Returns the selection intent for whichever control was pressed.
+// The explicit geometry arguments keep this reusable list renderer independent
+// from a particular screen layout.
 #[allow(clippy::too_many_arguments)]
 pub fn draw_floor_list(
     floors: &[&TowerFloorData],

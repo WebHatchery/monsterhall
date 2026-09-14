@@ -1,3 +1,5 @@
+//! Internal day results module.
+
 use macroquad::prelude::{draw_rectangle, screen_height, screen_width, Color};
 
 use crate::data::GameData;

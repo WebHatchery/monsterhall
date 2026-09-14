@@ -1,3 +1,5 @@
+//! Internal art helpers module.
+
 use std::cell::RefCell;
 
 use macroquad::prelude::*;

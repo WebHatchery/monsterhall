@@ -1,3 +1,5 @@
+//! Internal expedition roster module.
+
 use crate::data::{GameData, TowerFloorData};
 use crate::state::CompanionState;
 use crate::ui::view_models::{fill_template, monster_quality_label, species_name_by_id};

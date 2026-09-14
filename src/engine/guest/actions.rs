@@ -1,3 +1,5 @@
+//! Internal actions module.
+
 use super::*;
 
 pub fn assign_monster_to_contract(

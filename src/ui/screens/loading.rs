@@ -1,3 +1,5 @@
+//! Internal loading module.
+
 use crate::state::LoadingState;
 use crate::ui::actions::UiAction;
 use crate::ui::chrome::{draw_inline_status, draw_tier_panel, PanelTier};

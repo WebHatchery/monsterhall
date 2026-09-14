@@ -1,3 +1,5 @@
+//! Internal contract chain module.
+
 use crate::data::GameData;
 use crate::state::ContractState;
 

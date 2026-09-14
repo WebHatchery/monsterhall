@@ -1,3 +1,5 @@
+//! Internal decisions module.
+
 use super::*;
 
 pub fn daily_priority_summary(data: &GameData, game_state: &GameState) -> DailyPrioritySummary {

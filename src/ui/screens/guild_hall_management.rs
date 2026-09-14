@@ -1,3 +1,5 @@
+//! Internal guild hall management module.
+
 use crate::data::GameData;
 use crate::state::{GameState, GuildHallManagementState};
 use crate::ui::actions::UiAction;

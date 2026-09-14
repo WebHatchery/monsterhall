@@ -1,3 +1,5 @@
+//! Internal settings module.
+
 use macroquad::prelude::{screen_height, screen_width};
 use macroquad_toolkit::ui::full_screen_overlay;
 

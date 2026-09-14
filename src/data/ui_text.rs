@@ -1,3 +1,5 @@
+//! Internal ui text module.
+
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

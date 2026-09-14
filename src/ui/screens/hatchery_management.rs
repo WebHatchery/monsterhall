@@ -1,12 +1,14 @@
+//! Internal hatchery management module.
+
 use crate::data::GameData;
 use crate::state::{GameState, HatcheryManagementState};
 use crate::ui::actions::UiAction;
 use crate::ui::art::{draw_backdrop, BackdropKind};
 
 use super::hatchery_management_sections::{
-    draw_footer, draw_header, draw_inventory_panel, draw_selected_egg_panel, draw_status_panel,
-    HatcheryManagementLayout,
+    draw_footer, draw_header, draw_inventory_panel, draw_status_panel, HatcheryManagementLayout,
 };
+use super::hatchery_management_detail::draw_selected_egg_panel;
 
 pub fn draw_hatchery_management(
     data: &GameData,

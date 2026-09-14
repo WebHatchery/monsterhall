@@ -1,3 +1,5 @@
+//! Internal expedition supplies module.
+
 use crate::data::{MissionData, ResourceAmountData, TowerFloorData};
 use crate::state::{CompanionJobState, DayResolutionSummary, GameState};
 

@@ -1,3 +1,5 @@
+//! Internal validation module.
+
 use std::collections::HashSet;
 
 use super::config_types::*;

@@ -1,3 +1,5 @@
+//! Internal modifiers module.
+
 use super::*;
 
 pub fn collect_building_modifiers(

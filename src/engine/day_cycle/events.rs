@@ -1,3 +1,5 @@
+//! Internal events module.
+
 use super::*;
 
 pub fn select_event_text(

@@ -1,3 +1,5 @@
+//! Internal eggs module.
+
 use super::*;
 
 pub fn create_opening_egg(game_state: &mut GameState, species_id: &str) {

@@ -1,3 +1,5 @@
+//! Internal validation helpers module.
+
 use super::types::StoryEventCatalogData;
 
 pub(super) fn validate_story_event_text_fields(

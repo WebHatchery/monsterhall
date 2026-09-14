@@ -1,3 +1,5 @@
+//! Monsterhall desktop and WebGL entry point.
+
 use macroquad::prelude::*;
 use macroquad_toolkit::capture;
 use macroquad_toolkit::colors::dark;

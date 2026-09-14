@@ -1,3 +1,5 @@
+//! Internal main menu module.
+
 use macroquad::prelude::{screen_height, screen_width};
 
 use crate::data::UiTextData;

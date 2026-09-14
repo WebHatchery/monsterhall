@@ -522,6 +522,8 @@ pub fn species_name_by_id(data: &GameData, species_id: &str) -> String {
         .unwrap_or_else(|| species_id.to_owned())
 }
 
+// Kept as a public compatibility helper for callers that need the authored
+// portrait key even when no screen currently displays it directly.
 #[allow(dead_code)]
 pub fn species_portrait_key_by_id(data: &GameData, species_id: &str) -> String {
     data.species

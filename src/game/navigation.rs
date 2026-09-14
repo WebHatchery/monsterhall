@@ -1,3 +1,5 @@
+//! Internal navigation module.
+
 use std::collections::HashSet;
 
 use crate::state::{HatchRevealReturn, HatchRevealState};

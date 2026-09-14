@@ -1,3 +1,5 @@
+//! Internal expedition hazards module.
+
 use crate::data::ExpeditionPlanningUiText;
 use crate::engine::ExpeditionPlanPreview;
 use crate::ui::view_models::fill_template;

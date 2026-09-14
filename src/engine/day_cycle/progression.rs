@@ -1,3 +1,5 @@
+//! Internal progression module.
+
 use super::*;
 
 /// What a day in this room leaves on the companion.

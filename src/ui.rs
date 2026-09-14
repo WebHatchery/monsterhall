@@ -5,6 +5,7 @@ pub mod art;
 pub mod art_assets;
 pub mod art_helpers;
 pub mod art_portraits;
+mod art_portrait_rendering;
 mod art_thumbnails;
 mod chrome;
 mod components;

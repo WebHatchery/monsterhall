@@ -1,3 +1,5 @@
+//! Internal types module.
+
 use serde::{Deserialize, Serialize};
 
 use super::config_types::{

@@ -1,4 +1,4 @@
-//! Immediate-mode UI screens. All actions are mouse-clickable.
+//! Immediate-mode UI screens. Actions expose visible touch/click controls.
 
 use crate::data::GameData;
 use crate::state::{
@@ -12,18 +12,24 @@ pub mod campaign_ending;
 pub mod contract_candidate;
 pub mod contract_chain;
 mod contract_desk;
+mod contract_desk_candidates;
 mod contract_desk_sections;
 pub mod contract_detail_layout;
 mod credits;
 mod day_results;
 pub mod expedition_hazards;
 pub mod expedition_planning;
+mod expedition_planning_layout;
+mod expedition_planning_team;
+mod expedition_planning_view;
 pub mod expedition_planning_sections;
 pub mod expedition_roster;
 mod guild_hall_management;
 mod guild_hall_management_sections;
+mod guild_hall_worker_cards;
 mod hatch_reveal;
 mod hatchery_management;
+mod hatchery_management_detail;
 mod hatchery_management_sections;
 mod hatchery_replacement;
 mod journal;
@@ -31,12 +37,14 @@ pub mod journal_relics;
 mod loading;
 mod main_menu;
 pub mod monster_profile;
+mod monster_profile_stats;
 pub mod opening;
 pub mod roster_window;
 mod settings;
 mod town_management;
 mod town_overview;
 mod town_overview_footer;
+mod town_overview_panels;
 mod town_overview_roster;
 pub mod town_overview_sections;
 
@@ -141,6 +149,8 @@ pub fn draw_journal(
     journal::draw_journal(data, journal_state, game_state, last_error)
 }
 
+// This facade preserves the settings renderer's explicit platform/status
+// inputs, which keeps the modal independent from global game state.
 #[allow(clippy::too_many_arguments)]
 pub fn draw_settings_modal(
     data: &GameData,

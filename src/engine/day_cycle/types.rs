@@ -1,3 +1,5 @@
+//! Internal types module.
+
 #[derive(Debug, Clone)]
 pub struct GuildJobPreview {
     pub success_score: i32,
