@@ -1,20 +1,25 @@
 //! Campaign lifecycle, persistence, and day-resolution actions.
 
 use super::*;
+use crate::ui::view_models::fill_template;
 
 impl Game {
     pub(super) fn start_new_game(&mut self) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
 
-        const REPLACE_SAVE_CONFIRMATION: &str = "A saved campaign exists. Click New Campaign again to permanently replace it, or click Continue Campaign to keep it.";
         if save_exists(self.save_identifier())
             && self.pending_confirmation != Some(PendingConfirmation::ReplaceSave)
         {
             self.phase = GamePhase::MainMenu(self.main_menu_state());
-            self.last_error = Some(REPLACE_SAVE_CONFIRMATION.to_owned());
+            self.last_error = Some(
+                data.ui_text
+                    .game_flow
+                    .replace_save_confirmation_message
+                    .clone(),
+            );
             self.pending_confirmation = Some(PendingConfirmation::ReplaceSave);
             return;
         }
@@ -35,7 +40,7 @@ impl Game {
 
     pub(super) fn continue_game(&mut self) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
 
@@ -50,31 +55,36 @@ impl Game {
                 // reference check would wave it through unrepaired.
                 reconcile_game_state_after_load(data, &mut loaded_game_state);
                 if let Err(message) = validate_game_state_references(data, &loaded_game_state) {
-                    self.last_error = Some(format!("Save data is no longer compatible: {message}"));
+                    self.last_error = Some(fill_template(
+                        &data.ui_text.game_flow.save_incompatible_template,
+                        &[("{message}", message)],
+                    ));
                     return;
                 }
                 self.game_state = Some(loaded_game_state.clone());
                 self.phase = if first_client_completed {
-                    GamePhase::TownOverview(TownOverviewState::new("Campaign loaded from save"))
+                    GamePhase::TownOverview(TownOverviewState::new(
+                        &data.ui_text.game_flow.campaign_loaded_message,
+                    ))
                 } else {
                     GamePhase::OpeningChapter(OpeningChapterState::new(opening_step))
                 };
                 self.last_error = if load_status.migrated_schema {
                     let migrated_save = SaveData::new(data.config.save_version, loaded_game_state);
                     match save_game(self.save_identifier(), &migrated_save) {
-                        Ok(()) => Some(format!(
-                            "Older save migrated to version {} and loaded.",
-                            data.config.save_version
+                        Ok(()) => Some(fill_template(
+                            &data.ui_text.game_flow.older_save_migrated_template,
+                            &[("{version}", data.config.save_version.to_string())],
                         )),
-                        Err(message) => Some(format!(
-                            "Save loaded, but failed to persist migrated version: {}",
-                            message
+                        Err(message) => Some(fill_template(
+                            &data.ui_text.game_flow.save_migration_failed_template,
+                            &[("{message}", message)],
                         )),
                     }
                 } else if load_status.recovered_backup {
-                    Some("The main save was damaged. Monsterhall restored the last valid backup and loaded it.".to_owned())
+                    Some(data.ui_text.game_flow.recovered_backup_message.clone())
                 } else if load_status.imported_legacy_file {
-                    Some("Existing campaign moved to your Windows app-data folder and loaded. The original file was retained.".to_owned())
+                    Some(data.ui_text.game_flow.imported_legacy_message.clone())
                 } else {
                     None
                 };
@@ -82,9 +92,12 @@ impl Game {
             Err(message) => {
                 let version_message = peek_save_version(self.save_identifier()).ok().flatten().map(
                     |saved_version| {
-                        format!(
-                            "Save version {} is newer than supported save version {}. Start a new campaign for this build.",
-                            saved_version, data.config.save_version
+                        fill_template(
+                            &data.ui_text.game_flow.newer_save_version_template,
+                            &[
+                                ("{saved}", saved_version.to_string()),
+                                ("{supported}", data.config.save_version.to_string()),
+                            ],
                         )
                     },
                 );
@@ -95,24 +108,25 @@ impl Game {
 
     pub(super) fn persist_game_state(&mut self) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
 
         let Some(game_state) = self.game_state.clone() else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = Some(data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
         let save_data = SaveData::new(data.config.save_version, game_state);
+        let saved_status = data.ui_text.game_flow.campaign_saved_status_message.clone();
         match save_game(self.save_identifier(), &save_data) {
             Ok(()) => {
                 self.last_error = None;
-                self.settings_status = Some("Campaign saved.".to_owned());
-                self.apply_phase_status("Campaign saved");
+                self.settings_status = Some(data.ui_text.game_flow.campaign_saved_message.clone());
+                self.apply_phase_status(&saved_status);
             }
             Err(message) => {
-                self.settings_status = Some("Save failed.".to_owned());
+                self.settings_status = Some(data.ui_text.game_flow.save_failed_message.clone());
                 self.last_error = Some(message);
             }
         }
@@ -154,12 +168,12 @@ impl Game {
 
     pub(super) fn resolve_active_day(&mut self) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
 
         let Some(game_state) = &mut self.game_state else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = Some(data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -169,10 +183,7 @@ impl Game {
         }
 
         if game_state.monsters.is_empty() {
-            self.last_error = Some(
-                "Hatch a monster companion before ending the day. A campaign cannot progress with an empty roster."
-                    .to_owned(),
-            );
+            self.last_error = Some(data.ui_text.game_flow.empty_roster_end_day_message.clone());
             return;
         }
 
@@ -197,9 +208,10 @@ impl Game {
         #[cfg(target_arch = "wasm32")]
         {
             self.is_settings_open = false;
-            self.last_error = Some(
-                "Quit Game is not available in browser builds. Close the tab instead.".to_owned(),
-            );
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.browser_quit_message.clone());
         }
     }
 
@@ -208,11 +220,11 @@ impl Game {
         F: FnOnce(&mut GameState, &GameData) -> Result<(), String>,
     {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
         let Some(game_state) = &mut self.game_state else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = Some(data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -222,7 +234,7 @@ impl Game {
                 match &self.phase {
                     GamePhase::TownOverview(state) => {
                         self.phase = GamePhase::TownOverview(TownOverviewState::with_roster_page(
-                            "Assignments updated",
+                            &data.ui_text.game_flow.assignments_updated_message,
                             state.roster_page,
                         ));
                     }
@@ -230,7 +242,7 @@ impl Game {
                         self.phase = GamePhase::TownManagement(TownManagementState::with_group(
                             town_state.selected_building_id.clone(),
                             town_state.selected_group_id.clone(),
-                            "Town plan updated",
+                            &data.ui_text.game_flow.town_plan_updated_message,
                         ));
                     }
                     GamePhase::ContractDesk(guest_state) => {
@@ -259,7 +271,7 @@ impl Game {
                         };
                         self.phase = GamePhase::ContractDesk(ContractDeskState::with_roster_page(
                             selected_request_id,
-                            "Contract assignments updated",
+                            &data.ui_text.game_flow.contract_assignments_updated_message,
                             roster_page,
                         ));
                     }
@@ -284,7 +296,7 @@ impl Game {
                         self.phase =
                             GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
                                 selected_egg_id,
-                                "Hatchery workflow updated",
+                                &data.ui_text.game_flow.hatchery_workflow_updated_message,
                                 inventory_scroll,
                             ));
                     }
@@ -298,7 +310,7 @@ impl Game {
                         self.phase = GamePhase::GuildHallManagement(
                             GuildHallManagementState::with_roster_page(
                                 guild_jobs_state.selected_room_id.clone(),
-                                "Guild assignments updated",
+                                &data.ui_text.game_flow.guild_assignments_updated_message,
                                 guild_jobs_state.roster_page,
                             ),
                         );
@@ -309,7 +321,7 @@ impl Game {
                                 expedition_state.selected_floor_id.clone(),
                                 expedition_state.selected_mission_id.clone(),
                                 expedition_state.priority.clone(),
-                                "Expedition team updated",
+                                &data.ui_text.game_flow.expedition_team_updated_message,
                                 expedition_state.roster_page,
                             ),
                         );

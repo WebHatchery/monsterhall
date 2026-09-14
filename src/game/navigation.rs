@@ -3,13 +3,14 @@
 use std::collections::HashSet;
 
 use crate::state::{HatchRevealReturn, HatchRevealState};
+use crate::ui::view_models::fill_template;
 
 use super::*;
 
 impl Game {
     pub(super) fn open_guild_hall_management(&mut self, room_override: Option<String>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -21,7 +22,7 @@ impl Game {
             .or_else(|| game_state.town.unlocked_room_ids.first().cloned());
 
         let Some(selected_room_id) = selected_room_id else {
-            self.last_error = Some("No guild rooms are unlocked.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_guild_rooms_message.clone());
             return;
         };
 
@@ -29,9 +30,14 @@ impl Game {
             GamePhase::GuildHallManagement(state) => state.roster_page,
             _ => 0,
         };
+        let status_message = self
+            .data
+            .as_ref()
+            .map(|data| data.ui_text.game_flow.room_plan_ready_message.clone())
+            .unwrap_or_default();
         self.phase = GamePhase::GuildHallManagement(GuildHallManagementState::with_roster_page(
             selected_room_id,
-            "Room plan ready",
+            &status_message,
             roster_page,
         ));
         self.last_error = None;
@@ -43,7 +49,7 @@ impl Game {
             .as_ref()
             .map(|state| state.story_progress.opening_step)
         else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -152,7 +158,7 @@ impl Game {
 
     pub(super) fn open_town_management(&mut self, building_override: Option<String>) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
 
@@ -169,7 +175,7 @@ impl Game {
             });
 
         let Some(selected_building_id) = selected_building_id else {
-            self.last_error = Some("No buildings are defined.".to_owned());
+            self.last_error = Some(data.ui_text.game_flow.no_buildings_message.clone());
             return;
         };
 
@@ -189,14 +195,14 @@ impl Game {
         self.phase = GamePhase::TownManagement(TownManagementState::with_group(
             selected_building_id,
             selected_group_id,
-            "Town growth review",
+            data.ui_text.game_flow.town_growth_review_message.as_str(),
         ));
         self.last_error = None;
     }
 
     pub(super) fn open_town_management_group(&mut self, group_id: String) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
 
@@ -209,14 +215,14 @@ impl Game {
             .map(|building| building.id.clone());
 
         let Some(selected_building_id) = selected_building_id else {
-            self.last_error = Some("No buildings are defined.".to_owned());
+            self.last_error = Some(data.ui_text.game_flow.no_buildings_message.clone());
             return;
         };
 
         self.phase = GamePhase::TownManagement(TownManagementState::with_group(
             selected_building_id,
             group_id,
-            "Town growth review",
+            data.ui_text.game_flow.town_growth_review_message.as_str(),
         ));
         self.last_error = None;
     }
@@ -238,7 +244,7 @@ impl Game {
 
     pub(super) fn open_contract_desk(&mut self, request_override: Option<String>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -258,9 +264,14 @@ impl Game {
             GamePhase::ContractDesk(state) => state.roster_page,
             _ => 0,
         };
+        let status_message = self
+            .data
+            .as_ref()
+            .map(|data| data.ui_text.game_flow.contract_desk_ready_message.clone())
+            .unwrap_or_default();
         self.phase = GamePhase::ContractDesk(ContractDeskState::with_roster_page(
             selected_request_id,
-            "Contract desk ready",
+            &status_message,
             roster_page,
         ));
         self.last_error = None;
@@ -273,11 +284,11 @@ impl Game {
         priority_override: Option<ExpeditionPriority>,
     ) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = None;
             return;
         };
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -289,7 +300,7 @@ impl Game {
             .or_else(|| game_state.town.unlocked_floor_ids.first().cloned());
 
         let Some(selected_floor_id) = selected_floor_id else {
-            self.last_error = Some("No expedition floors are unlocked.".to_owned());
+            self.last_error = Some(data.ui_text.game_flow.no_expedition_floors_message.clone());
             return;
         };
 
@@ -299,7 +310,10 @@ impl Game {
             .iter()
             .find(|floor| floor.id == selected_floor_id)
         else {
-            self.last_error = Some(format!("Unknown floor id '{}'.", selected_floor_id));
+            self.last_error = Some(fill_template(
+                &data.ui_text.game_flow.unknown_floor_template,
+                &[("{floor}", selected_floor_id.clone())],
+            ));
             return;
         };
 
@@ -312,7 +326,10 @@ impl Game {
             .or_else(|| selected_floor.mission_ids.first().cloned());
 
         let Some(selected_mission_id) = selected_mission_id else {
-            self.last_error = Some(format!("Floor '{}' has no missions.", selected_floor.name));
+            self.last_error = Some(fill_template(
+                &data.ui_text.game_flow.floor_no_missions_template,
+                &[("{floor}", selected_floor.name.clone())],
+            ));
             return;
         };
 
@@ -345,7 +362,7 @@ impl Game {
             selected_floor_id,
             selected_mission_id,
             priority,
-            "Plan expedition",
+            data.ui_text.game_flow.plan_expedition_message.as_str(),
             roster_page,
         ));
         self.last_error = None;
@@ -353,7 +370,7 @@ impl Game {
 
     pub(super) fn open_hatchery_management(&mut self, egg_override: Option<String>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -369,9 +386,14 @@ impl Game {
             .filter(|egg_id| game_state.egg_inventory.iter().any(|egg| egg.id == *egg_id))
             .or_else(|| game_state.egg_inventory.first().map(|egg| egg.id.clone()));
 
+        let status_message = self
+            .data
+            .as_ref()
+            .map(|data| data.ui_text.game_flow.hatchery_inventory_review_message.clone())
+            .unwrap_or_default();
         self.phase = GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
             selected_egg_id,
-            "Hatchery inventory review",
+            &status_message,
             inventory_scroll,
         ));
         self.last_error = None;
@@ -379,7 +401,7 @@ impl Game {
 
     pub(super) fn open_journal(&mut self, scroll_override: Option<usize>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -402,7 +424,7 @@ impl Game {
 
     pub(super) fn open_monster_profile(&mut self, monster_id: &str) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = Some("No campaign is active.".to_owned());
+            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -411,13 +433,28 @@ impl Game {
             .iter()
             .find(|monster| monster.id == monster_id)
         else {
-            self.last_error = Some(format!("Unknown monster id '{monster_id}'."));
+            self.last_error = self.data.as_ref().map(|data| {
+                fill_template(
+                    &data.ui_text.game_flow.unknown_monster_template,
+                    &[("{monster}", monster_id.to_owned())],
+                )
+            });
             return;
         };
 
+        let status_message = self
+            .data
+            .as_ref()
+            .map(|data| {
+                fill_template(
+                    &data.ui_text.game_flow.inspecting_monster_template,
+                    &[("{monster}", monster.name.clone())],
+                )
+            })
+            .unwrap_or_default();
         self.phase = GamePhase::MonsterProfile(MonsterProfileState::new(
             monster.id.clone(),
-            &format!("Inspecting {}", monster.name),
+            &status_message,
         ));
         self.last_error = None;
     }

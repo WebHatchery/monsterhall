@@ -360,9 +360,14 @@ pub fn evaluate_guest_candidate(
 /// the third copy of the three-star ladder found in this codebase, and the
 /// first one on the player's side of it.
 pub fn quality_label(data: &GameData, quality_rank: u8) -> String {
-    format!(
-        "{} star",
-        quality_rank.clamp(1, crate::engine::max_quality_rank(&data.config.day_cycle))
+    fill_template(
+        &data.ui_text.common.quality_template,
+        &[(
+            "{value}",
+            quality_rank
+                .clamp(1, crate::engine::max_quality_rank(&data.config.day_cycle))
+                .to_string(),
+        )],
     )
 }
 
@@ -418,15 +423,15 @@ pub fn egg_grade_label<'a>(egg: &crate::state::EggState, data: &'a GameData) -> 
 pub fn monster_depth_role_label(
     data: &GameData,
     monster: &crate::state::CompanionState,
-) -> &'static str {
-    match crate::engine::monster_role(data, monster) {
-        "corruption_adept" => "instability adept",
-        "hatchery_specialist" => "hatchery specialist",
-        "performer" => "performer",
-        "delver" => "delver",
-        "comfort" => "comfort specialist",
-        _ => "versatile",
-    }
+) -> String {
+    let role_id = crate::engine::monster_role(data, monster);
+    data.ui_text
+        .common
+        .monster_roles
+        .iter()
+        .find(|role| role.id == role_id)
+        .map(|role| role.label.clone())
+        .unwrap_or_else(|| data.ui_text.common.unknown_label.clone())
 }
 
 pub fn egg_outcome_count_label(data: &GameData, egg: &crate::state::EggState) -> String {

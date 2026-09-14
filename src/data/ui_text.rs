@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 pub struct UiTextData {
     pub version: String,
     pub common: CommonUiText,
+    pub game_flow: GameFlowUiText,
     pub main_menu: MainMenuUiText,
     pub opening: OpeningUiText,
     pub town_overview: TownOverviewUiText,
@@ -29,6 +30,62 @@ pub struct WorkHistoryUiText {
     pub id: String,
     pub label: String,
     pub code: String,
+}
+
+/// A player-facing role label keyed by the engine's stable role id.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RoleUiText {
+    pub id: String,
+    pub label: String,
+}
+
+/// Runtime status, error, confirmation, and transition copy outside screens.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GameFlowUiText {
+    pub data_unavailable_message: String,
+    pub unknown_resolution_template: String,
+    pub settings_load_failed_template: String,
+    pub no_campaign_active_message: String,
+    pub no_guild_rooms_message: String,
+    pub room_plan_ready_message: String,
+    pub no_buildings_message: String,
+    pub town_growth_review_message: String,
+    pub contract_desk_ready_message: String,
+    pub no_expedition_floors_message: String,
+    pub unknown_floor_template: String,
+    pub floor_no_missions_template: String,
+    pub plan_expedition_message: String,
+    pub hatchery_inventory_review_message: String,
+    pub unknown_monster_template: String,
+    pub inspecting_monster_template: String,
+    pub unknown_offer_label: String,
+    pub unknown_companion_label: String,
+    pub back_in_town_message: String,
+    pub decline_contract_confirmation_template: String,
+    pub release_monster_confirmation_template: String,
+    pub roster_updated_message: String,
+    pub debt_payment_sent_message: String,
+    pub new_day_message: String,
+    pub road_open_message: String,
+    pub replace_save_confirmation_message: String,
+    pub save_incompatible_template: String,
+    pub campaign_loaded_message: String,
+    pub older_save_migrated_template: String,
+    pub save_migration_failed_template: String,
+    pub recovered_backup_message: String,
+    pub imported_legacy_message: String,
+    pub newer_save_version_template: String,
+    pub campaign_saved_message: String,
+    pub campaign_saved_status_message: String,
+    pub save_failed_message: String,
+    pub empty_roster_end_day_message: String,
+    pub browser_quit_message: String,
+    pub assignments_updated_message: String,
+    pub town_plan_updated_message: String,
+    pub contract_assignments_updated_message: String,
+    pub hatchery_workflow_updated_message: String,
+    pub guild_assignments_updated_message: String,
+    pub expedition_team_updated_message: String,
 }
 
 /// A skill's player-facing name and the short code compact lines use.
@@ -103,6 +160,8 @@ pub struct CommonUiText {
     /// categories — was the one on the line that reports a companion's banked
     /// work.
     pub work_history: Vec<WorkHistoryUiText>,
+    pub quality_template: String,
+    pub monster_roles: Vec<RoleUiText>,
     pub egg_grade_origin_label: String,
     pub egg_grade_common_label: String,
     pub egg_grade_unusual_label: String,
@@ -188,6 +247,18 @@ pub struct TownOverviewUiText {
     pub resources_eggs_label: String,
     pub resources_relics_label: String,
     pub resources_arcane_residue_label: String,
+    pub resources_gold_label: String,
+    pub resources_materials_label: String,
+    pub resources_debt_label: String,
+    pub debt_clear_label: String,
+    pub priority_route_template: String,
+    pub upkeep_band_template: String,
+    pub upkeep_band_with_tiers_template: String,
+    pub upkeep_breakdown_template: String,
+    pub debt_payment_on_time_suffix: String,
+    pub debt_payment_late_suffix: String,
+    pub debt_payment_missed_suffix: String,
+    pub pay_debt_button: String,
     pub monster_profile_button: String,
 }
 
@@ -281,6 +352,8 @@ pub struct GuildHallManagementUiText {
     pub no_room_selected_title: String,
     pub empty_bucket_title: String,
     pub empty_bucket_detail: String,
+    pub no_workers_assigned_message: String,
+    pub projected_output_template: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -428,6 +501,7 @@ pub struct JournalUiText {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CampaignEndingUiText {
     pub title: String,
+    pub subtitle: String,
     pub scene_copy: String,
     pub completion_day_template: String,
     pub reward_message: String,

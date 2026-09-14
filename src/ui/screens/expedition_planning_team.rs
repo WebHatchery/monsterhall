@@ -104,7 +104,7 @@ pub(super) fn draw_expedition_team(
             let key_value = fill_template(
                 &expedition_text.party_stats_template,
                 &[
-                    ("{role}", monster_depth_role_label(data, monster).to_owned()),
+                    ("{role}", monster_depth_role_label(data, monster)),
                     ("{power}", stats.power.to_string()),
                     ("{endurance}", stats.endurance.to_string()),
                     ("{instinct}", stats.instinct.to_string()),

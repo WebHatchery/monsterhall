@@ -12,7 +12,7 @@ use crate::ui::core::{draw_body_text, draw_body_text_in_box};
 use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::theme;
-use crate::ui::view_models::{action_from_action_hint, daily_priority_summary};
+use crate::ui::view_models::{action_from_action_hint, daily_priority_summary, fill_template};
 
 use super::town_overview_panels::{
     draw_banner_label, draw_organic_button, draw_resource_cell,
@@ -206,9 +206,12 @@ pub fn draw_priority_panel(
         layout.priority_y + 142.0,
         layout.priority_width - layout::PANEL_PADDING * 2.0,
         30.0,
-        &format!(
-            "{} | Priority route: {}",
-            town_state.status_message, priority.action_hint
+        &fill_template(
+            &data.ui_text.town_overview.priority_route_template,
+            &[
+                ("{status}", town_state.status_message.clone()),
+                ("{route}", priority.action_hint.clone()),
+            ],
         ),
         priority.color,
     );
@@ -257,22 +260,28 @@ pub fn draw_summary_strip(
 
     if layout.compact_height {
         let debt_value = if game_state.campaign_failure.is_some() {
-            "Foreclosed".to_owned()
+            data.ui_text.town_overview.foreclosed_end_day_label.clone()
         } else {
             game_state
                 .debt
                 .as_ref()
                 .map(|debt| format!("{} in {}d", debt.current_balance_due, debt.days_until_due))
-                .unwrap_or_else(|| "Clear".to_owned())
+                .unwrap_or_else(|| data.ui_text.town_overview.debt_clear_label.clone())
         };
         let upkeep = preview_upkeep(data, game_state);
         let compact_summary = format!(
-            "Gold {}   Materials {}\nEggs {}   Relics {}\nResidue {}   Debt {}\nNext upkeep {}g",
+            "{} {}   {} {}\n{} {}   {} {}\n{} {}   {} {}\nNext upkeep {}g",
+            data.ui_text.town_overview.resources_gold_label,
             game_state.resources.gold,
+            data.ui_text.town_overview.resources_materials_label,
             game_state.resources.tower_materials,
+            data.ui_text.town_overview.resources_eggs_label,
             game_state.resources.eggs,
+            data.ui_text.town_overview.resources_relics_label,
             game_state.resources.relics,
+            data.ui_text.town_overview.resources_arcane_residue_label,
             game_state.resources.arcane_residue,
+            data.ui_text.town_overview.resources_debt_label,
             debt_value,
             upkeep.total_gold
         );
@@ -289,23 +298,23 @@ pub fn draw_summary_strip(
     }
 
     let due_value = if game_state.campaign_failure.is_some() {
-        "Foreclosed".to_owned()
+        data.ui_text.town_overview.foreclosed_end_day_label.clone()
     } else {
         game_state
             .debt
             .as_ref()
             .map(|debt| format!("{} in {}d", debt.current_balance_due, debt.days_until_due))
-            .unwrap_or_else(|| "Clear".to_owned())
+            .unwrap_or_else(|| data.ui_text.town_overview.debt_clear_label.clone())
     };
     let debt_color = debt_tile_color(game_state);
     let metrics = [
         (
-            "Gold",
+            &data.ui_text.town_overview.resources_gold_label,
             game_state.resources.gold.to_string(),
             theme::POSITIVE,
         ),
         (
-            "Materials",
+            &data.ui_text.town_overview.resources_materials_label,
             game_state.resources.tower_materials.to_string(),
             theme::INFO,
         ),
@@ -324,7 +333,11 @@ pub fn draw_summary_strip(
             game_state.resources.arcane_residue.to_string(),
             theme::DANGER,
         ),
-        ("Debt", due_value, debt_color),
+        (
+            &data.ui_text.town_overview.resources_debt_label,
+            due_value,
+            debt_color,
+        ),
     ];
     let tile_gap = 12.0;
     let tile_w = (layout.summary_width - layout::PANEL_PADDING * 2.0 - tile_gap * 2.0) / 3.0;
@@ -353,24 +366,32 @@ pub fn draw_summary_strip(
     // used to print "4 patron tiers" there against a catalogue holding three, so
     // the player was reading a threshold they could never reach.
     let band_clause = match upkeep.active_band_min_patron_tiers {
-        Some(tiers) => format!(
-            "Band {} companions / {tiers} patron tiers",
-            upkeep.active_band_min_companions
+        Some(tiers) => fill_template(
+            &data.ui_text.town_overview.upkeep_band_with_tiers_template,
+            &[
+                ("{companions}", upkeep.active_band_min_companions.to_string()),
+                ("{tiers}", tiers.to_string()),
+            ],
         ),
-        None => format!("Band {} companions", upkeep.active_band_min_companions),
+        None => fill_template(
+            &data.ui_text.town_overview.upkeep_band_template,
+            &[("{companions}", upkeep.active_band_min_companions.to_string())],
+        ),
     };
     draw_body_text_in_box(
-        &format!(
-            "Next upkeep {}g: wages {}, supplies {}, repairs {}. {}. Companion {}g (+{}), building {}g (+{}).",
-            upkeep.total_gold,
-            upkeep.wage_gold,
-            upkeep.cleaning_gold,
-            upkeep.maintenance_gold,
-            band_clause,
-            upkeep.next_companion_total_gold,
-            upkeep.next_companion_delta_gold,
-            upkeep.next_building_total_gold,
-            upkeep.next_building_delta_gold
+        &fill_template(
+            &data.ui_text.town_overview.upkeep_breakdown_template,
+            &[
+                ("{total}", upkeep.total_gold.to_string()),
+                ("{wages}", upkeep.wage_gold.to_string()),
+                ("{supplies}", upkeep.cleaning_gold.to_string()),
+                ("{repairs}", upkeep.maintenance_gold.to_string()),
+                ("{band}", band_clause),
+                ("{companion_total}", upkeep.next_companion_total_gold.to_string()),
+                ("{companion_delta}", upkeep.next_companion_delta_gold.to_string()),
+                ("{building_total}", upkeep.next_building_total_gold.to_string()),
+                ("{building_delta}", upkeep.next_building_delta_gold.to_string()),
+            ],
         ),
         layout.summary_x + layout::PANEL_PADDING,
         layout.priority_y + 172.0,
@@ -385,9 +406,15 @@ pub fn draw_summary_strip(
     // around arrived with no account of how it got there.
     if let Some(debt) = game_state.debt.as_ref() {
         let history = match debt.last_resolution {
-            Some(crate::state::DebtResolution::PaidOnTime) => " (last payment on time)",
-            Some(crate::state::DebtResolution::PaidLate) => " (last payment late)",
-            Some(crate::state::DebtResolution::Missed) => " (last payment missed)",
+            Some(crate::state::DebtResolution::PaidOnTime) => {
+                data.ui_text.town_overview.debt_payment_on_time_suffix.as_str()
+            }
+            Some(crate::state::DebtResolution::PaidLate) => {
+                data.ui_text.town_overview.debt_payment_late_suffix.as_str()
+            }
+            Some(crate::state::DebtResolution::Missed) => {
+                data.ui_text.town_overview.debt_payment_missed_suffix.as_str()
+            }
             None => "",
         };
         draw_body_text_in_box(
@@ -414,7 +441,7 @@ pub fn draw_summary_strip(
             layout.priority_y + 166.0,
             debt_button_w,
             28.0,
-            "Pay Debt",
+            &data.ui_text.town_overview.pay_debt_button,
             theme::WARNING,
             false,
         )

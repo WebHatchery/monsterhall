@@ -1,6 +1,7 @@
 //! Dispatches visible UI actions to focused game-action modules.
 
 use super::*;
+use crate::ui::view_models::fill_template;
 
 mod campaign;
 mod hatching;
@@ -60,10 +61,18 @@ impl Game {
                                 .find(|request| request.request_id == request_id)
                         })
                         .map(|request| request.guest_name.as_str())
-                        .unwrap_or("this offer");
-                    self.last_error = Some(format!(
-                        "Declining {request_name} removes it from the contract desk. Click Decline Offer again to confirm."
-                    ));
+                        .unwrap_or_else(|| {
+                            self.data
+                                .as_ref()
+                                .map(|data| data.ui_text.game_flow.unknown_offer_label.as_str())
+                                .unwrap_or_default()
+                        });
+                    self.last_error = self.data.as_ref().map(|data| {
+                        fill_template(
+                            &data.ui_text.game_flow.decline_contract_confirmation_template,
+                            &[("{request}", request_name.to_owned())],
+                        )
+                    });
                     self.pending_confirmation =
                         Some(PendingConfirmation::DeclineContract(request_id));
                     return;
@@ -72,12 +81,19 @@ impl Game {
                 self.with_game_state(|game_state, _| decline_contract(game_state, &request_id));
             }
             UiAction::SelectChamberEgg(egg_id) => {
-                if egg_id.is_empty() {
-                    if let GamePhase::HatcheryManagement(state) = &self.phase {
-                        self.phase =
-                            GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
+                    if egg_id.is_empty() {
+                        if let GamePhase::HatcheryManagement(state) = &self.phase {
+                            let status_message = self
+                                .data
+                                .as_ref()
+                                .map(|data| {
+                                    data.ui_text.game_flow.hatchery_inventory_review_message.clone()
+                                })
+                                .unwrap_or_default();
+                            self.phase =
+                                GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
                                 None,
-                                "Hatchery inventory review",
+                                &status_message,
                                 state.inventory_scroll,
                             ));
                         self.last_error = None;
@@ -93,7 +109,12 @@ impl Game {
                 self.select_hatch_replacement(&egg_id, &species_id, &monster_id);
             }
             UiAction::ReturnToTownOverview => {
-                self.phase = GamePhase::TownOverview(TownOverviewState::new("Back in town"));
+                let status = self
+                    .data
+                    .as_ref()
+                    .map(|data| data.ui_text.game_flow.back_in_town_message.clone())
+                    .unwrap_or_default();
+                self.phase = GamePhase::TownOverview(TownOverviewState::new(&status));
             }
             UiAction::SelectGuildRoom(room_id) => self.open_guild_hall_management(Some(room_id)),
             UiAction::SelectTownBuilding(building_id) => {
@@ -141,19 +162,29 @@ impl Game {
                                     data.floors.floors.iter().find(|entry| entry.id == floor_id)
                                 else {
                                     return self.last_error =
-                                        Some(format!("Unknown floor id '{floor_id}'."));
+                                        Some(fill_template(
+                                            &data.ui_text.game_flow.unknown_floor_template,
+                                            &[("{floor}", floor_id.clone())],
+                                        ));
                                 };
 
                                 let Some(mission_id) = floor.mission_ids.first().cloned() else {
                                     return self.last_error =
-                                        Some(format!("Floor '{}' has no missions.", floor.name));
+                                        Some(fill_template(
+                                            &data.ui_text.game_flow.floor_no_missions_template,
+                                            &[("{floor}", floor.name.clone())],
+                                        ));
                                 };
 
                                 Ok((mission_id, ExpeditionPriority::Balanced))
                             }
                         }
                     } else {
-                        Err("Game data is not available.".to_owned())
+                        Err(self
+                            .data
+                            .as_ref()
+                            .map(|data| data.ui_text.game_flow.data_unavailable_message.clone())
+                            .unwrap_or_default())
                     };
 
                 let Ok((mission_id, priority)) = selection else {
@@ -191,10 +222,18 @@ impl Game {
                                 .find(|monster| monster.id == monster_id)
                         })
                         .map(|monster| monster.name.as_str())
-                        .unwrap_or("this companion");
-                    self.last_error = Some(format!(
-                        "Releasing {monster_name} permanently removes their progress from this campaign. Click Release again to confirm."
-                    ));
+                        .unwrap_or_else(|| {
+                            self.data
+                                .as_ref()
+                                .map(|data| data.ui_text.game_flow.unknown_companion_label.as_str())
+                                .unwrap_or_default()
+                        });
+                    self.last_error = self.data.as_ref().map(|data| {
+                        fill_template(
+                            &data.ui_text.game_flow.release_monster_confirmation_template,
+                            &[("{monster}", monster_name.to_owned())],
+                        )
+                    });
                     self.pending_confirmation =
                         Some(PendingConfirmation::ReleaseMonster(monster_id));
                     return;
@@ -213,7 +252,11 @@ impl Game {
                         _ => 0,
                     };
                     self.phase = GamePhase::TownOverview(TownOverviewState::with_roster_page(
-                        "Roster updated",
+                        &self
+                            .data
+                            .as_ref()
+                            .map(|data| data.ui_text.game_flow.roster_updated_message.clone())
+                            .unwrap_or_default(),
                         roster_page,
                     ));
                 }
@@ -226,7 +269,12 @@ impl Game {
             UiAction::PayDebtNow => {
                 self.with_game_state(|game_state, data| pay_debt_now(data, game_state));
                 if self.last_error.is_none() {
-                    self.apply_phase_status("Debt payment sent");
+                    let status = self
+                        .data
+                        .as_ref()
+                        .map(|data| data.ui_text.game_flow.debt_payment_sent_message.clone())
+                        .unwrap_or_default();
+                    self.apply_phase_status(&status);
                 }
             }
             UiAction::HatchSelectedEgg(egg_id, species_id_override) => {
@@ -248,12 +296,21 @@ impl Game {
             UiAction::ResolveDay => self.resolve_active_day(),
             UiAction::ContinueAfterResults => {
                 self.phase =
-                    GamePhase::TownOverview(TownOverviewState::new("A new day begins in the keep"));
+                    GamePhase::TownOverview(TownOverviewState::new(
+                        &self
+                            .data
+                            .as_ref()
+                            .map(|data| data.ui_text.game_flow.new_day_message.clone())
+                            .unwrap_or_default(),
+                    ));
             }
             UiAction::ContinueTheHall => {
-                self.phase = GamePhase::TownOverview(TownOverviewState::new(
-                    "The road beyond the Crown remains open",
-                ));
+                let status = self
+                    .data
+                    .as_ref()
+                    .map(|data| data.ui_text.game_flow.road_open_message.clone())
+                    .unwrap_or_default();
+                self.phase = GamePhase::TownOverview(TownOverviewState::new(&status));
             }
             UiAction::OpenCredits => self.phase = GamePhase::Credits,
             UiAction::ReturnToEnding => self.phase = GamePhase::CampaignEnding,

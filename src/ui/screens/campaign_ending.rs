@@ -14,7 +14,7 @@ use crate::ui::view_models::fill_template;
 pub fn draw_campaign_ending(data: &GameData, game_state: &GameState) -> Option<UiAction> {
     draw_backdrop(BackdropKind::Results);
     let ui = &data.ui_text.campaign_ending;
-    draw_screen_header(&ui.title, "Monsterhall's campaign is complete.");
+    draw_screen_header(&ui.title, &ui.subtitle);
 
     let panel_w = 920.0_f32.min(screen_width() - 96.0);
     let panel_h = 420.0_f32.min(screen_height() - 260.0);

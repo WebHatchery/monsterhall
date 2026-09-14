@@ -148,25 +148,48 @@ fn looks_like_catalogue_bypass(literal: &str) -> bool {
 }
 
 #[test]
-fn audited_screens_do_not_add_player_facing_literals() {
+fn audited_sources_do_not_add_player_facing_literals() {
     let root = manifest_dir();
-    let screen_paths = [
-        "expedition_planning.rs",
-        "expedition_planning_sections.rs",
-        "town_management.rs",
-        "monster_profile.rs",
-        "hatch_reveal.rs",
-        "hatchery_management_sections.rs",
-        "hatchery_replacement.rs",
+    let source_paths = [
+        "src/game/actions.rs",
+        "src/game/actions/campaign.rs",
+        "src/game/navigation.rs",
+        "src/game/settings.rs",
+        "src/ui/screens/campaign_ending.rs",
+        "src/ui/screens/contract_desk.rs",
+        "src/ui/screens/contract_desk_sections.rs",
+        "src/ui/screens/contract_desk_candidates.rs",
+        "src/ui/screens/expedition_planning.rs",
+        "src/ui/screens/expedition_planning_layout.rs",
+        "src/ui/screens/expedition_planning_team.rs",
+        "src/ui/screens/expedition_planning_view.rs",
+        "src/ui/screens/expedition_planning_sections.rs",
+        "src/ui/screens/town_management.rs",
+        "src/ui/screens/town_overview_sections.rs",
+        "src/ui/screens/town_overview_panels.rs",
+        "src/ui/screens/monster_profile.rs",
+        "src/ui/screens/monster_profile_stats.rs",
+        "src/ui/screens/hatch_reveal.rs",
+        "src/ui/screens/hatchery_management_sections.rs",
+        "src/ui/screens/hatchery_management_detail.rs",
+        "src/ui/screens/hatchery_replacement.rs",
+        "src/ui/screens/guild_hall_management_sections.rs",
+        "src/ui/screens/guild_hall_worker_cards.rs",
+        "src/ui/view_models.rs",
     ];
     let mut bypasses = Vec::new();
 
-    for file_name in screen_paths {
-        let path = root.join("src/ui/screens").join(file_name);
+    for relative_path in source_paths {
+        let path = root.join(relative_path);
         let source = fs::read_to_string(&path).expect("audited UI screen should be readable");
         for literal in string_literals_without_comments(&source) {
+            // This is an invariant used only to explain an impossible internal
+            // state; it is not shown to players and cannot be catalogued.
+            if literal == "game data" {
+                continue;
+            }
             if looks_like_catalogue_bypass(&literal) {
-                bypasses.push(format!("{file_name}: {literal:?}"));
+                bypasses.push(format!("{relative_path}: {literal:?}"));
             }
         }
     }

@@ -309,7 +309,7 @@ fn every_role_the_engine_assigns_has_its_own_label() {
         monster.skills.charm = charm_skill;
         let role = monsterhall::engine::monster_role(&data, &monster);
         let label = monster_depth_role_label(&data, &monster);
-        if let Some(previous) = seen.insert(role, label) {
+        if let Some(previous) = seen.insert(role, label.clone()) {
             assert_eq!(
                 previous, label,
                 "role '{role}' produced two different labels"

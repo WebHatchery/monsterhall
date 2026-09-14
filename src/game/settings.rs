@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::data::ResolutionOptionData;
+use crate::ui::view_models::fill_template;
 
 impl Game {
     pub(super) fn update_fullscreen(&mut self, fullscreen: bool) {
@@ -17,7 +18,10 @@ impl Game {
 
     pub(super) fn update_resolution(&mut self, resolution_id: &str) {
         let Some(data) = self.data.as_ref() else {
-            self.last_error = Some("Game data is not available.".to_owned());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.data_unavailable_message.clone());
             return;
         };
         let Some(settings) = &mut self.app_settings else {
@@ -31,7 +35,10 @@ impl Game {
             .iter()
             .find(|entry| entry.id == resolution_id)
         else {
-            self.last_error = Some(format!("Unknown resolution '{resolution_id}'."));
+            self.last_error = Some(fill_template(
+                &data.ui_text.game_flow.unknown_resolution_template,
+                &[("{resolution}", resolution_id.to_owned())],
+            ));
             return;
         };
 
@@ -133,8 +140,9 @@ pub(super) fn load_or_default_settings(data: &GameData) -> (AppSettings, Option<
                     resolution_width: default_resolution.width,
                     resolution_height: default_resolution.height,
                 },
-                Some(format!(
-                    "Settings could not be loaded, so safe display defaults are in use. {error}"
+                Some(fill_template(
+                    &data.ui_text.game_flow.settings_load_failed_template,
+                    &[("{error}", error)],
                 )),
             );
         }

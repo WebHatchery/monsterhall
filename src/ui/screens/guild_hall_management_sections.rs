@@ -19,7 +19,8 @@ use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::theme;
 use crate::ui::view_models::{
-    history_gain_chance_label_from_progress, primary_skill_label, trained_skill_codes_label,
+    fill_template, history_gain_chance_label_from_progress, primary_skill_label,
+    trained_skill_codes_label,
 };
 
 use super::guild_hall_worker_cards::draw_worker_cards;
@@ -285,13 +286,21 @@ pub(super) fn draw_selected_room_panel(
         (layout.detail_w - 286.0).min(432.0),
         24.0,
         &if assigned_workers.is_empty() {
-            "No workers assigned".to_owned()
+            data.ui_text
+                .guild_hall_management
+                .no_workers_assigned_message
+                .clone()
         } else {
-            format!(
-                "Projected {} gold / {} residue | Focus {}",
-                projected_gold,
-                projected_residue,
-                primary_skill_label(data, &selected_room.trained_skill_ids)
+            fill_template(
+                &data.ui_text.guild_hall_management.projected_output_template,
+                &[
+                    ("{gold}", projected_gold.to_string()),
+                    ("{residue}", projected_residue.to_string()),
+                    (
+                        "{focus}",
+                        primary_skill_label(data, &selected_room.trained_skill_ids).to_owned(),
+                    ),
+                ],
             )
         },
         if assigned_workers.is_empty() {
