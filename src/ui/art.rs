@@ -92,7 +92,6 @@ impl UiIcon {
     ///
     /// Test-only: nothing at play time needs to walk the set, but the checks
     /// that keep the two descriptions honest do.
-    #[cfg(test)]
     pub const ALL: &[UiIcon] = &[
         UiIcon::ResourceGold,
         UiIcon::ResourceMaterials,
@@ -480,7 +479,7 @@ pub fn draw_species_portrait(
     }
 }
 
-pub(crate) fn portrait_key_for_species<'a>(
+pub fn portrait_key_for_species<'a>(
     data: &'a GameData,
     species_id: &str,
 ) -> Option<&'a str> {
@@ -493,12 +492,12 @@ pub(crate) fn portrait_key_for_species<'a>(
 
 /// Keeps the presentation variant stable across every screen and save/load cycle
 /// without changing gameplay state or species eligibility.
-pub(crate) fn portrait_variant_for_id(companion_id: &str) -> bool {
+pub fn portrait_variant_for_id(companion_id: &str) -> bool {
     hash_str(companion_id).is_multiple_of(2)
 }
 
 /// One of the four trailing limbs a lamia or golemkin portrait draws.
-pub(crate) struct PortraitLimb {
+pub struct PortraitLimb {
     pub start_x: f32,
     pub start_y: f32,
     pub end_x: f32,
@@ -514,7 +513,7 @@ pub(crate) struct PortraitLimb {
 /// roster card. Every golemkin and lamia on the Town Overview drew a line
 /// straight through her own skills and bond. No capture could show it until the
 /// harness stopped filling the roster with twenty of one species.
-pub(crate) fn trailing_limbs(x: f32, y: f32, w: f32, h: f32, seed: u32) -> Vec<PortraitLimb> {
+pub fn trailing_limbs(x: f32, y: f32, w: f32, h: f32, seed: u32) -> Vec<PortraitLimb> {
     let inset = w * 0.08;
     let inside = |value: f32| value.clamp(x + inset, x + w - inset);
     (0..4)
@@ -574,7 +573,7 @@ pub fn draw_trait_icons(data: &GameData, trait_ids: &[String], x: f32, y: f32, w
 /// How hard a condition meter is biting, which is the whole reason the badges
 /// are on the card the Rest button lives on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum ConditionTone {
+pub enum ConditionTone {
     /// Inside its allowance: costing the guild nothing yet.
     Calm,
     /// Past its allowance, so it is taking output off everything she does.
@@ -585,7 +584,7 @@ pub(crate) enum ConditionTone {
 
 /// Read from the authored allowances rather than a threshold invented here, so
 /// the badge turns at exactly the point the engine starts charging her for it.
-pub(crate) fn condition_tone(value: u32, allowance: u32, max_meter: u32) -> ConditionTone {
+pub fn condition_tone(value: u32, allowance: u32, max_meter: u32) -> ConditionTone {
     if max_meter > 0 && value >= max_meter {
         ConditionTone::Spent
     } else if value > allowance {
@@ -669,6 +668,3 @@ pub fn draw_condition_badges(data: &GameData, monster: &CompanionState, x: f32, 
         );
     }
 }
-
-#[cfg(test)]
-mod tests;

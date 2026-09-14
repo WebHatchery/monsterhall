@@ -13,7 +13,7 @@ use super::*;
 /// 100 means rested. Damage past each allowance costs effectiveness at its own
 /// rate — injury bites hardest and starts immediately, fatigue is the gentlest
 /// and the easiest to sleep off.
-pub(crate) fn companion_effectiveness_pct(
+pub fn companion_effectiveness_pct(
     config: &DayCycleConfigData,
     monster: &CompanionState,
 ) -> u32 {
@@ -38,7 +38,7 @@ pub(crate) fn companion_effectiveness_pct(
 
 /// Average effectiveness across an expedition party, so a preview can quote one
 /// number for the group. An empty party is nominally fresh.
-pub(crate) fn party_effectiveness_pct(
+pub fn party_effectiveness_pct(
     config: &DayCycleConfigData,
     monsters: &[&CompanionState],
 ) -> u32 {
@@ -55,12 +55,12 @@ pub(crate) fn party_effectiveness_pct(
 
 /// Scale a yield by an effectiveness percentage without overflowing on the
 /// large gold figures the rank ladder produces.
-pub(crate) fn scale_by_effectiveness(value: u32, effectiveness_pct: u32) -> u32 {
+pub fn scale_by_effectiveness(value: u32, effectiveness_pct: u32) -> u32 {
     u32::try_from(u64::from(value) * u64::from(effectiveness_pct) / 100).unwrap_or(u32::MAX)
 }
 
 /// Signed variant for reputation and score contributions, which can be negative.
-pub(crate) fn scale_signed_by_effectiveness(value: i32, effectiveness_pct: u32) -> i32 {
+pub fn scale_signed_by_effectiveness(value: i32, effectiveness_pct: u32) -> i32 {
     i32::try_from(i64::from(value) * i64::from(effectiveness_pct) / 100).unwrap_or(value)
 }
 
@@ -69,7 +69,7 @@ pub(crate) fn scale_signed_by_effectiveness(value: i32, effectiveness_pct: u32) 
 /// Fatigue and stress used to climb without limit because only the Resting
 /// assignment took them down. Now that the meters are read, an unbounded one
 /// means a companion is written off permanently by a bad fortnight.
-pub(crate) fn clamp_condition_meters(config: &DayCycleConfigData, monster: &mut CompanionState) {
+pub fn clamp_condition_meters(config: &DayCycleConfigData, monster: &mut CompanionState) {
     let ceiling = config.condition_effects.max_meter;
     monster.fatigue = monster.fatigue.min(ceiling);
     monster.stress = monster.stress.min(ceiling);

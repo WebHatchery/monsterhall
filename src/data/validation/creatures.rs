@@ -153,7 +153,7 @@ impl GameData {
     /// mutation's `granted_trait_ids` on top of what she already carries, so
     /// traits accumulate along a lineage and a companion's set depends on the
     /// whole route that brought her there, not on her current species.
-    fn reachable_trait_states(&self) -> Vec<(String, Vec<String>)> {
+    pub fn reachable_trait_states(&self) -> Vec<(String, Vec<String>)> {
         let mut reachable: Vec<(String, Vec<String>)> = self
             .species
             .species
@@ -281,7 +281,7 @@ impl GameData {
     ///
     /// A species with no exits at all is fine — that is a terminal form, and
     /// four of them are deliberate.
-    fn validate_mutation_exits_are_satisfiable(
+    pub fn validate_mutation_exits_are_satisfiable(
         &self,
         reachable: &[(String, Vec<String>)],
     ) -> Result<(), String> {
@@ -320,7 +320,7 @@ impl GameData {
     /// at 190. A porter-descended golemkin carries the traits for both, so the
     /// order they are authored in is the whole difference between her turning to
     /// stone and her going down to the clutches.
-    fn validate_mutation_exits_are_ordered(
+    pub fn validate_mutation_exits_are_ordered(
         &self,
         reachable: &[(String, Vec<String>)],
     ) -> Result<(), String> {
@@ -394,6 +394,3 @@ fn sorted(traits: &[String]) -> Vec<String> {
     sorted.dedup();
     sorted
 }
-
-#[cfg(test)]
-mod tests;

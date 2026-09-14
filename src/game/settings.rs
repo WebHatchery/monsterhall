@@ -167,7 +167,7 @@ pub(super) fn load_or_default_settings(data: &GameData) -> (AppSettings, Option<
 /// highlights nothing, so the player cannot tell which mode is live.
 ///
 /// Both fall back to the configured default rather than being trusted.
-fn reconcile_resolution_against(
+pub fn reconcile_resolution_against(
     mut settings: AppSettings,
     available: &[ResolutionOptionData],
     default_resolution: &ResolutionOptionData,
@@ -211,6 +211,3 @@ pub(super) fn settings_identifier_for_data(data: &GameData) -> &str {
         data.config.persistence.native_settings_path.as_str()
     }
 }
-
-#[cfg(test)]
-mod tests;

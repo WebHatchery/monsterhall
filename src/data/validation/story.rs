@@ -351,6 +351,3 @@ impl GameData {
         Ok(())
     }
 }
-
-#[cfg(test)]
-mod tests;

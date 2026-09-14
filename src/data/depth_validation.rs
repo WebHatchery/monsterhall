@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use super::types::GameData;
 
-pub(super) fn validate_depth_systems(data: &GameData) -> Result<(), String> {
+pub fn validate_depth_systems(data: &GameData) -> Result<(), String> {
     let building_ids = id_set(
         data.buildings
             .buildings
@@ -144,11 +144,11 @@ fn validate_known_ids(
 
 /// The niches a guild room can have. `room_depth_profile_for_town` matches on
 /// exactly these; anything else falls through to a generic bias.
-const ROOM_NICHES: [&str; 4] = ["comfort", "performance", "hatchery", "corruption"];
+pub const ROOM_NICHES: [&str; 4] = ["comfort", "performance", "hatchery", "corruption"];
 
 /// The roles `monster_role` can return. `role_affinity` compares against exactly
 /// these, and a companion who matches none is charged the off-role penalty.
-const COMPANION_ROLES: [&str; 6] = [
+pub const COMPANION_ROLES: [&str; 6] = [
     "corruption_adept",
     "hatchery_specialist",
     "performer",
@@ -197,6 +197,3 @@ where
 {
     ids.collect()
 }
-
-#[cfg(test)]
-mod tests;

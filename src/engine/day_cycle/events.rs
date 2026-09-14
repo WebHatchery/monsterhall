@@ -1,6 +1,6 @@
 use super::*;
 
-pub(super) fn select_event_text(
+pub fn select_event_text(
     data: &GameData,
     category: &str,
     phase: &str,
@@ -9,7 +9,7 @@ pub(super) fn select_event_text(
     select_matching_event_text(data, category, phase, monster, None)
 }
 
-pub(super) fn select_expedition_event_text(
+pub fn select_expedition_event_text(
     data: &GameData,
     monster: &CompanionState,
     floor_id: &str,
@@ -61,10 +61,7 @@ fn select_matching_event_text(
     }
 }
 
-#[cfg(test)]
-mod tests;
-
-pub(super) fn select_town_event_text(
+pub fn select_town_event_text(
     data: &GameData,
     monsters: &[CompanionState],
 ) -> Option<String> {
@@ -97,7 +94,7 @@ pub(super) fn select_town_event_text(
     }
 }
 
-pub(super) fn select_special_event<'a>(
+pub fn select_special_event<'a>(
     data: &'a GameData,
     game_state: &GameState,
 ) -> Option<&'a crate::data::EventData> {

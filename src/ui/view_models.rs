@@ -40,8 +40,8 @@ pub struct MonsterRoleSummary {
     pub best_next_use: String,
 }
 
-mod decisions;
-mod progression_labels;
+pub mod decisions;
+pub mod progression_labels;
 
 pub use decisions::{
     action_from_action_hint, building_decision_summary, campaign_progress_lines,
@@ -582,6 +582,3 @@ pub fn onboarding_lines(data: &GameData, game_state: &GameState) -> Vec<String> 
         .onboarding_active_roster_lines
         .clone()
 }
-
-#[cfg(test)]
-mod tests;

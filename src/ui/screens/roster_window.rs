@@ -26,25 +26,25 @@ use crate::ui::theme;
 
 /// Companion cards per row in the two assignment panels. The Town Overview
 /// roster strip is three across and passes its own.
-pub(super) const ROSTER_COLUMNS: usize = 2;
+pub const ROSTER_COLUMNS: usize = 2;
 const PAGER_BUTTON_W: f32 = 46.0;
-pub(super) const PAGER_ROW_H: f32 = 26.0;
+pub const PAGER_ROW_H: f32 = 26.0;
 /// Vertical room a panel must keep clear for a pager it draws.
-pub(super) const PAGER_RESERVE_H: f32 = PAGER_ROW_H + 8.0;
+pub const PAGER_RESERVE_H: f32 = PAGER_ROW_H + 8.0;
 
 /// Which slice of the roster a card panel is showing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct RosterWindow {
+pub struct RosterWindow {
     /// Index of the first companion drawn.
-    pub(super) first_index: usize,
+    pub first_index: usize,
     /// How many companions are drawn.
-    pub(super) visible_count: usize,
+    pub visible_count: usize,
     /// Cards on a full page. Also the step the pager moves by.
-    pub(super) page_size: usize,
+    pub page_size: usize,
     /// The page actually being shown, after clamping.
-    pub(super) page: usize,
+    pub page: usize,
     /// How many pages the roster needs.
-    pub(super) page_count: usize,
+    pub page_count: usize,
     /// Cards per row, so `card_rows` and the panel height agree with the grid
     /// the caller actually draws.
     columns: usize,
@@ -54,7 +54,7 @@ impl RosterWindow {
     /// `row_capacity` is how many card rows the caller has room to draw, with
     /// space for the pager already taken out — see [`Self::from_panel`], which
     /// is what every screen should use.
-    pub(super) fn new(roster_len: usize, page: usize, row_capacity: usize, columns: usize) -> Self {
+    pub fn new(roster_len: usize, page: usize, row_capacity: usize, columns: usize) -> Self {
         let row_capacity = row_capacity.max(1);
         let columns = columns.max(1);
         let full_capacity = row_capacity * columns;
@@ -95,7 +95,7 @@ impl RosterWindow {
     ///
     /// The reserve only applies when a pager is actually drawn, so a guild that
     /// fits still uses every row.
-    pub(super) fn from_panel(
+    pub fn from_panel(
         roster_len: usize,
         page: usize,
         usable_h: f32,
@@ -112,13 +112,13 @@ impl RosterWindow {
         Self::new(roster_len, page, rows(usable_h - PAGER_RESERVE_H), columns)
     }
 
-    pub(super) fn needs_pager(&self) -> bool {
+    pub fn needs_pager(&self) -> bool {
         self.page_count > 1
     }
 
     /// Rows of cards actually drawn, so the caller can size its panel and place
     /// the pager underneath them.
-    pub(super) fn card_rows(&self) -> usize {
+    pub fn card_rows(&self) -> usize {
         self.visible_count.div_ceil(self.columns)
     }
 
@@ -135,7 +135,7 @@ impl RosterWindow {
 ///
 /// `make_action` keeps this shared between the two screens, which carry their
 /// page on different phase states.
-pub(super) fn draw_roster_pager(
+pub fn draw_roster_pager(
     window: &RosterWindow,
     roster_len: usize,
     x: f32,
@@ -182,7 +182,7 @@ pub(super) fn draw_roster_pager(
 
 /// Height a roster panel needs for `window`, including the pager row when one is
 /// drawn. `header_h` is everything above the first card.
-pub(super) fn roster_panel_height(window: &RosterWindow, header_h: f32, card_row_h: f32) -> f32 {
+pub fn roster_panel_height(window: &RosterWindow, header_h: f32, card_row_h: f32) -> f32 {
     let cards = window.card_rows().max(1) as f32 * card_row_h;
     let pager = if window.needs_pager() {
         PAGER_RESERVE_H
@@ -191,6 +191,3 @@ pub(super) fn roster_panel_height(window: &RosterWindow, header_h: f32, card_row
     };
     header_h + cards + pager
 }
-
-#[cfg(test)]
-mod tests;

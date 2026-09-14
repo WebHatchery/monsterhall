@@ -1,7 +1,7 @@
 use super::*;
 use crate::data::SpeciesData;
 
-pub(super) fn find_monster_mut<'a>(
+pub fn find_monster_mut<'a>(
     game_state: &'a mut GameState,
     monster_id: &str,
 ) -> Result<&'a mut CompanionState, String> {
@@ -12,7 +12,7 @@ pub(super) fn find_monster_mut<'a>(
         .ok_or_else(|| format!("Unknown monster id '{monster_id}'."))
 }
 
-pub(super) fn can_afford(
+pub fn can_afford(
     resources: &crate::state::ResourcesState,
     cost: &ResourceAmountData,
 ) -> bool {
@@ -23,7 +23,7 @@ pub(super) fn can_afford(
         && resources.arcane_residue >= cost.arcane_residue
 }
 
-pub(super) fn spend_resources(
+pub fn spend_resources(
     resources: &mut crate::state::ResourcesState,
     cost: &ResourceAmountData,
 ) {
@@ -61,7 +61,7 @@ pub fn max_quality_rank(day_cycle: &DayCycleConfigData) -> u8 {
 }
 
 /// What an adventuring party pays for an escort of this calibre.
-pub(super) fn quality_income_multiplier_pct(
+pub fn quality_income_multiplier_pct(
     day_cycle: &DayCycleConfigData,
     quality_rank: u8,
 ) -> u32 {
@@ -70,13 +70,13 @@ pub(super) fn quality_income_multiplier_pct(
 
 /// What the guild pays that escort. Trails the income curve on purpose: a
 /// stronger roster is still worth having, just not for free.
-pub(super) fn quality_wage_multiplier_pct(day_cycle: &DayCycleConfigData, quality_rank: u8) -> u32 {
+pub fn quality_wage_multiplier_pct(day_cycle: &DayCycleConfigData, quality_rank: u8) -> u32 {
     rank_multiplier_pct(&day_cycle.quality_wage_multipliers_pct, quality_rank)
 }
 
 /// What a rank-indexed payout curve pays this rank, holding at the last entry
 /// rather than falling to zero if the ladder ever outgrows the curve.
-pub(super) fn rank_payout(curve: &[u32], quality_rank: u8) -> u32 {
+pub fn rank_payout(curve: &[u32], quality_rank: u8) -> u32 {
     let index = usize::from(quality_rank.max(1)) - 1;
     curve
         .get(index)
@@ -103,7 +103,7 @@ fn rank_multiplier_pct(curve: &[u32], quality_rank: u8) -> u32 {
 /// 3/2/5/2 cost — mutating up was free power. That is why the simulated guild
 /// funnelled almost its whole roster into one late species and never wanted a
 /// low tier again: nothing on the ledger said the strong ones were expensive.
-pub(super) fn companion_daily_wage(
+pub fn companion_daily_wage(
     day_cycle: &DayCycleConfigData,
     species: Option<&SpeciesData>,
     monster: &CompanionState,
@@ -128,7 +128,7 @@ pub(super) fn companion_daily_wage(
         .saturating_add(species_wage)
 }
 
-pub(super) fn next_monster_id(game_state: &GameState) -> String {
+pub fn next_monster_id(game_state: &GameState) -> String {
     let next_number = game_state
         .monsters
         .iter()
@@ -140,7 +140,7 @@ pub(super) fn next_monster_id(game_state: &GameState) -> String {
     format!("monster_{next_number:03}")
 }
 
-pub(super) fn next_egg_id(game_state: &GameState) -> String {
+pub fn next_egg_id(game_state: &GameState) -> String {
     let next_number = game_state
         .egg_inventory
         .iter()
@@ -152,7 +152,7 @@ pub(super) fn next_egg_id(game_state: &GameState) -> String {
     format!("egg_{next_number:03}")
 }
 
-pub(super) fn unlock_building_content(
+pub fn unlock_building_content(
     town: &mut crate::state::PlayerTownState,
     building: &BuildingData,
 ) {
@@ -170,7 +170,7 @@ pub(super) fn unlock_building_content(
     }
 }
 
-pub(super) fn add_missing_ids(target: &mut Vec<String>, source: &[String]) {
+pub fn add_missing_ids(target: &mut Vec<String>, source: &[String]) {
     for value in source {
         if !target.contains(value) {
             target.push(value.clone());

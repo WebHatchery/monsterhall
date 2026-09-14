@@ -285,6 +285,3 @@ pub fn opening_skill_gain_label(
         parts.join(" ")
     }
 }
-
-#[cfg(test)]
-mod tests;

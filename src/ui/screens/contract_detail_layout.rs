@@ -5,27 +5,27 @@
 /// rewards and action buttons. Keeping the alternate geometry together makes
 /// every row switch at the same breakpoint.
 #[derive(Debug, Clone, Copy)]
-pub(super) struct ContractDetailResponsiveLayout {
-    pub(super) compact: bool,
-    pub(super) metric_offset: f32,
-    pub(super) chain_width: f32,
-    pub(super) requirement_offset: f32,
-    pub(super) requirement_y: f32,
-    pub(super) species_width: f32,
-    pub(super) skill_width: f32,
-    pub(super) quality_width: f32,
-    pub(super) badge_gap: f32,
-    pub(super) history_y: f32,
-    pub(super) history_width: f32,
-    pub(super) assigned_offset: f32,
-    pub(super) assigned_y: f32,
-    pub(super) assigned_width: f32,
-    pub(super) actions_y: f32,
-    pub(super) error_y: f32,
+pub struct ContractDetailResponsiveLayout {
+    pub compact: bool,
+    pub metric_offset: f32,
+    pub chain_width: f32,
+    pub requirement_offset: f32,
+    pub requirement_y: f32,
+    pub species_width: f32,
+    pub skill_width: f32,
+    pub quality_width: f32,
+    pub badge_gap: f32,
+    pub history_y: f32,
+    pub history_width: f32,
+    pub assigned_offset: f32,
+    pub assigned_y: f32,
+    pub assigned_width: f32,
+    pub actions_y: f32,
+    pub error_y: f32,
 }
 
 impl ContractDetailResponsiveLayout {
-    pub(super) fn new(detail_width: f32) -> Self {
+    pub fn new(detail_width: f32) -> Self {
         let compact = detail_width < 1_050.0;
         Self {
             compact,
@@ -47,14 +47,11 @@ impl ContractDetailResponsiveLayout {
         }
     }
 
-    pub(super) fn skill_offset(self) -> f32 {
+    pub fn skill_offset(self) -> f32 {
         self.species_width + self.badge_gap
     }
 
-    pub(super) fn quality_offset(self) -> f32 {
+    pub fn quality_offset(self) -> f32 {
         self.skill_offset() + self.skill_width + self.badge_gap
     }
 }
-
-#[cfg(test)]
-mod tests;

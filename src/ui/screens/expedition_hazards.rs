@@ -2,7 +2,7 @@ use crate::data::ExpeditionPlanningUiText;
 use crate::engine::ExpeditionPlanPreview;
 use crate::ui::view_models::fill_template;
 
-fn hazard_counter_summary(
+pub fn hazard_counter_summary(
     text: &ExpeditionPlanningUiText,
     preview: &ExpeditionPlanPreview,
 ) -> Option<String> {
@@ -42,7 +42,7 @@ fn hazard_counter_summary(
     ))
 }
 
-pub(super) fn expedition_context_summary(
+pub fn expedition_context_summary(
     text: &ExpeditionPlanningUiText,
     preview: &ExpeditionPlanPreview,
 ) -> Option<String> {
@@ -98,6 +98,3 @@ pub(super) fn expedition_context_summary(
     }
     (!parts.is_empty()).then(|| parts.join(" | "))
 }
-
-#[cfg(test)]
-mod tests;

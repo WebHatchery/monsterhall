@@ -298,6 +298,3 @@ where
 {
     ids.collect()
 }
-
-#[cfg(test)]
-mod validation_tests;

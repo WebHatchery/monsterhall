@@ -5,7 +5,7 @@ use crate::state::{CompanionState, ContractState};
 /// Every skill and work-history axis comes from the engine's authoritative
 /// naming/value tables, so the desk cannot hide a second blocker behind the
 /// first one it happens to recognize.
-pub(super) fn blocked_candidate_summary(
+pub fn blocked_candidate_summary(
     request: &ContractState,
     monster: &CompanionState,
 ) -> String {
@@ -62,6 +62,3 @@ fn push_requirement_gap(parts: &mut Vec<String>, label: &str, current: u32, requ
         parts.push(format!("{label} {current}/{required}"));
     }
 }
-
-#[cfg(test)]
-mod tests;

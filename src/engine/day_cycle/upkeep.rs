@@ -12,7 +12,7 @@
 use super::*;
 
 /// Total daily wage bill for a roster.
-pub(super) fn roster_wage_bill(data: &GameData, monsters: &[CompanionState]) -> u32 {
+pub fn roster_wage_bill(data: &GameData, monsters: &[CompanionState]) -> u32 {
     monsters
         .iter()
         .map(|monster| {
@@ -35,7 +35,7 @@ fn entry_level_wage(data: &GameData) -> u32 {
         .div_ceil(100)
 }
 
-pub(super) fn upkeep_forecast_for_roster(
+pub fn upkeep_forecast_for_roster(
     data: &GameData,
     constructed_building_ids: &[String],
     monsters: &[CompanionState],
@@ -155,7 +155,7 @@ fn split_building_upkeep(building_upkeep_gold: u32) -> (u32, u32) {
     (cleaning, building_upkeep_gold.saturating_sub(cleaning))
 }
 
-pub(super) fn active_upkeep_band(
+pub fn active_upkeep_band(
     data: &GameData,
     companion_count: usize,
     patron_tier_count: usize,
@@ -181,7 +181,7 @@ pub(super) fn active_upkeep_band(
         })
 }
 
-pub(super) fn scale_upkeep(value: u32, multiplier_pct: u32) -> u32 {
+pub fn scale_upkeep(value: u32, multiplier_pct: u32) -> u32 {
     if value == 0 {
         0
     } else {
@@ -189,7 +189,7 @@ pub(super) fn scale_upkeep(value: u32, multiplier_pct: u32) -> u32 {
     }
 }
 
-pub(super) fn building_maintenance_gold(
+pub fn building_maintenance_gold(
     data: &GameData,
     building: &crate::data::BuildingData,
 ) -> u32 {
@@ -205,6 +205,3 @@ pub(super) fn building_maintenance_gold(
 
     (building.cost.gold / divisor).max(1)
 }
-
-#[cfg(test)]
-mod tests;

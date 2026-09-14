@@ -113,7 +113,7 @@ pub fn request_from_template(
     }
 }
 
-pub(crate) fn request_template_available(
+pub fn request_template_available(
     data: &GameData,
     game_state: &GameState,
     template: &ContractData,

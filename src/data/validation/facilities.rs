@@ -334,6 +334,3 @@ fn visit_building_prerequisites<'a>(
     visit_states.insert(building_id, 2);
     Ok(())
 }
-
-#[cfg(test)]
-mod tests;

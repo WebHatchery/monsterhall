@@ -14,7 +14,7 @@ thread_local! {
     static THREAD_RNG: RefCell<Option<RandGenerator>> = const { RefCell::new(None) };
 }
 
-pub(super) fn gen_range<T>(low: T, high: T) -> T
+pub fn gen_range<T>(low: T, high: T) -> T
 where
     T: RandomRange,
 {
@@ -27,8 +27,7 @@ where
     })
 }
 
-#[cfg(test)]
-pub(crate) fn seed_simulation_rng(seed: u64) {
+pub fn seed_simulation_rng(seed: u64) {
     let generator = RandGenerator::new();
     generator.srand(seed);
     THREAD_RNG.with(|slot| {
@@ -36,8 +35,7 @@ pub(crate) fn seed_simulation_rng(seed: u64) {
     });
 }
 
-#[cfg(test)]
-pub(crate) fn clear_simulation_rng() {
+pub fn clear_simulation_rng() {
     THREAD_RNG.with(|slot| {
         slot.replace(None);
     });

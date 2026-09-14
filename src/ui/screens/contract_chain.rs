@@ -2,16 +2,16 @@ use crate::data::GameData;
 use crate::state::ContractState;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct ContractChainProgress {
-    pub(super) step: u32,
-    pub(super) total: u32,
-    pub(super) next_name: Option<String>,
+pub struct ContractChainProgress {
+    pub step: u32,
+    pub total: u32,
+    pub next_name: Option<String>,
 }
 
 /// Derives a request's visible chain position from its runtime depth and the
 /// catalogue's forward links. Standalone requests return `None`; the final
 /// request remains identifiable because its non-zero depth survives the link.
-pub(super) fn contract_chain_progress(
+pub fn contract_chain_progress(
     data: &GameData,
     request: &ContractState,
 ) -> Option<ContractChainProgress> {
@@ -53,6 +53,3 @@ pub(super) fn contract_chain_progress(
         next_name,
     })
 }
-
-#[cfg(test)]
-mod tests;

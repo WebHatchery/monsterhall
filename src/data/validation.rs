@@ -4,12 +4,12 @@ use super::config_types::*;
 use super::depth_validation::validate_depth_systems;
 use super::types::*;
 
-mod config;
-mod creatures;
-mod events;
-mod facilities;
+pub mod config;
+pub mod creatures;
+pub mod events;
+pub mod facilities;
 mod ids;
-mod story;
+pub mod story;
 
 /// Ids collected once up front and shared across the validation passes.
 struct IdIndex<'a> {
@@ -78,7 +78,7 @@ impl<'a> IdIndex<'a> {
 }
 
 impl GameData {
-    pub(super) fn validate(&self) -> Result<(), String> {
+    pub fn validate(&self) -> Result<(), String> {
         self.validate_config()?;
         self.validate_unique_id_domains()?;
 

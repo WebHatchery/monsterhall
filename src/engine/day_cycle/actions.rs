@@ -427,7 +427,7 @@ pub fn convert_egg(
     }
 }
 
-pub(super) fn hatch_species_from_ready_egg(
+pub fn hatch_species_from_ready_egg(
     data: &GameData,
     game_state: &mut GameState,
     species: &crate::data::SpeciesData,
@@ -577,6 +577,3 @@ fn remove_monster_for_roster_change(
 
     Ok(monster)
 }
-
-#[cfg(test)]
-mod tests;

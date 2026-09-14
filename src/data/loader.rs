@@ -15,13 +15,14 @@ pub fn load_embedded_config() -> Result<GameConfigData, String> {
 }
 
 pub async fn load_game_data() -> Result<GameData, String> {
-    load_game_data_from_sources()
+    load_game_data_sync()
 }
 
 /// Load editable runtime catalogs when present, otherwise use the copies
 /// embedded in the executable. The shared toolkit owns the platform-specific
 /// source selection and diagnostics; this project owns its typed catalog.
-fn load_game_data_from_sources() -> Result<GameData, String> {
+/// Load the full data catalogue synchronously for native tools and tests.
+pub fn load_game_data_sync() -> Result<GameData, String> {
     let data = GameData {
         config: load_json_with_fallback_sync(
             "assets/data/config.json",
@@ -113,13 +114,3 @@ fn load_game_data_from_sources() -> Result<GameData, String> {
     data.validate()?;
     Ok(data)
 }
-
-/// The shipped catalogs, parsed straight from `assets/data/`. Shared by every
-/// test that needs real content rather than a hand-built fixture.
-#[cfg(test)]
-pub(crate) fn test_game_data() -> GameData {
-    load_game_data_from_sources().expect("shipped game data should load")
-}
-
-#[cfg(test)]
-mod tests;

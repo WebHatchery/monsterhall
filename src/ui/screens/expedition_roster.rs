@@ -2,7 +2,7 @@ use crate::data::{GameData, TowerFloorData};
 use crate::state::CompanionState;
 use crate::ui::view_models::{fill_template, monster_quality_label, species_name_by_id};
 
-pub(super) fn expedition_species_label(
+pub fn expedition_species_label(
     data: &GameData,
     floor: &TowerFloorData,
     monster: &CompanionState,
@@ -34,6 +34,3 @@ fn compact_text(text: &str, max_len: usize) -> String {
         )
     }
 }
-
-#[cfg(test)]
-mod tests;

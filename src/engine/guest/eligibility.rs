@@ -181,7 +181,7 @@ fn append_skill_requirement_reasons(
 ///
 /// Kept as one table so the seven categories are named in one place; the day
 /// log's own summary of the same work is checked against it by test.
-pub(super) const WORK_HISTORY_LABELS: [(&str, &str); 7] = [
+pub const WORK_HISTORY_LABELS: [(&str, &str); 7] = [
     ("scouting_runs", "Scouting Runs"),
     ("guard_duties", "Guard Duties"),
     ("hospitality_jobs", "Hospitality Shifts"),

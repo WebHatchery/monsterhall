@@ -54,7 +54,7 @@ pub fn monster_role(data: &GameData, monster: &CompanionState) -> &'static str {
     }
 }
 
-pub(crate) fn role_affinity(data: &GameData, monster: &CompanionState, role: &str) -> i32 {
+pub fn role_affinity(data: &GameData, monster: &CompanionState, role: &str) -> i32 {
     if role.is_empty() {
         return 0;
     }
@@ -96,6 +96,3 @@ fn off_role_penalty(data: &GameData, monster: &CompanionState) -> i32 {
     let span = ceiling - floor;
     affinity.off_role_penalty_max * above_floor as i32 / span as i32
 }
-
-#[cfg(test)]
-mod tests;

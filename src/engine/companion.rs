@@ -245,6 +245,3 @@ pub fn required_skill_value(
 pub fn companion_effectiveness(data: &GameData, monster: &CompanionState) -> u32 {
     crate::engine::day_cycle::companion_effectiveness_pct(&data.config.day_cycle, monster)
 }
-
-#[cfg(test)]
-mod tests;

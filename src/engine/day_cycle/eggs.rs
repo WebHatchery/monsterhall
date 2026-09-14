@@ -18,7 +18,6 @@ pub fn sync_egg_resource_count(game_state: &mut GameState) {
     game_state.resources.eggs = game_state.egg_inventory.len() as u32;
 }
 
-#[cfg(test)]
 pub fn raw_egg_count_for_species(game_state: &GameState, species_id: &str) -> usize {
     game_state
         .egg_inventory
@@ -30,7 +29,6 @@ pub fn raw_egg_count_for_species(game_state: &GameState, species_id: &str) -> us
         .count()
 }
 
-#[cfg(test)]
 pub fn ready_egg_count_for_species(game_state: &GameState, species_id: &str) -> usize {
     game_state
         .egg_inventory
@@ -45,7 +43,7 @@ pub fn ready_egg_count_for_species(game_state: &GameState, species_id: &str) -> 
         .count()
 }
 
-pub(super) fn add_floor_egg_rewards(
+pub fn add_floor_egg_rewards(
     game_state: &mut GameState,
     floor_id: &str,
     egg_species_entries: &[EggSpeciesEntryData],
@@ -82,7 +80,7 @@ pub(super) fn add_floor_egg_rewards(
     sync_egg_resource_count(game_state);
 }
 
-pub(super) fn choose_weighted_floor_egg_species(
+pub fn choose_weighted_floor_egg_species(
     egg_species_entries: &[EggSpeciesEntryData],
 ) -> String {
     let total_weight = egg_species_entries
@@ -104,7 +102,7 @@ pub(super) fn choose_weighted_floor_egg_species(
         .unwrap_or_else(|| "slime_companion".to_owned())
 }
 
-pub(super) fn prepare_raw_egg_for_species(
+pub fn prepare_raw_egg_for_species(
     game_state: &mut GameState,
     egg_index: usize,
     species_id: &str,
@@ -122,14 +120,14 @@ pub(super) fn prepare_raw_egg_for_species(
     Ok(())
 }
 
-pub(super) fn find_raw_egg_index(game_state: &GameState, species_id: &str) -> Option<usize> {
+pub fn find_raw_egg_index(game_state: &GameState, species_id: &str) -> Option<usize> {
     game_state.egg_inventory.iter().position(|egg| {
         egg.incubation_state == EggIncubationState::Raw
             && egg.possible_species_ids.iter().any(|id| id == species_id)
     })
 }
 
-pub(super) fn find_ready_egg_index(game_state: &GameState, species_id: &str) -> Option<usize> {
+pub fn find_ready_egg_index(game_state: &GameState, species_id: &str) -> Option<usize> {
     game_state.egg_inventory.iter().position(|egg| {
         egg.incubation_state == EggIncubationState::ReadyToHatch
             && egg
@@ -139,7 +137,7 @@ pub(super) fn find_ready_egg_index(game_state: &GameState, species_id: &str) -> 
     })
 }
 
-pub(super) fn remove_monster_from_expedition(game_state: &mut GameState, monster_id: &str) {
+pub fn remove_monster_from_expedition(game_state: &mut GameState, monster_id: &str) {
     if let Some(expedition) = &mut game_state.active_expedition {
         expedition
             .assigned_monster_ids
@@ -150,7 +148,7 @@ pub(super) fn remove_monster_from_expedition(game_state: &mut GameState, monster
     }
 }
 
-pub(super) fn pick_hatched_monster_name(
+pub fn pick_hatched_monster_name(
     data: &GameData,
     game_state: &GameState,
     species_id: &str,

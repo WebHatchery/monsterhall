@@ -1,7 +1,7 @@
 //! Runtime state, explicit phases, and persistence.
 
 mod game_state;
-mod persistence;
+pub mod persistence;
 
 pub use game_state::{
     AppSettings, CampaignCompletionState, CampaignFailureState, CompanionJobState,

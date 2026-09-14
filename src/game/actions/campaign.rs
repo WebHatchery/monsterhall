@@ -337,7 +337,7 @@ impl Game {
         completed
     }
 
-    pub(crate) fn main_menu_state(&self) -> MainMenuState {
+    pub fn main_menu_state(&self) -> MainMenuState {
         let has_save_file = save_exists(self.save_identifier());
         let campaign_complete = self
             .game_state

@@ -1,15 +1,15 @@
 //! Stateless business logic services.
 
-mod bootstrap;
-mod campaign;
-mod companion;
-mod contracts;
-mod day_cycle;
-mod debt;
-mod depth;
-mod guest;
-mod opening;
-mod validation;
+pub mod bootstrap;
+pub mod campaign;
+pub mod companion;
+pub mod contracts;
+pub mod day_cycle;
+pub mod debt;
+pub mod depth;
+pub mod guest;
+pub mod opening;
+pub mod validation;
 
 pub use bootstrap::create_new_game_state;
 pub use campaign::{campaign_requirements, try_complete_campaign, CROWN_FLOOR_ID};
@@ -29,10 +29,9 @@ pub use day_cycle::{
     preview_upkeep, purchase_building, release_monster, replace_monster_with_selected_egg,
     resolve_day, ExpeditionPlanPreview,
 };
-#[allow(unused_imports)]
 pub use day_cycle::{ExpeditionRouteProgressStatus, HazardCountermeasureStatus};
 pub use debt::{debt_intro_status, initialize_first_debt, pay_debt_now};
-pub(crate) use depth::{
+pub use depth::{
     active_situation_guest_bonus, apply_monster_relationship_gain, complete_town_project_if_needed,
     contract_partial_success, expedition_depth_profile, floor_roster_gate_report,
     monster_hazard_counter_labels, room_depth_profile_for_town, start_town_situation_from_event,

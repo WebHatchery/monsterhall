@@ -4,7 +4,7 @@ use crate::state::GameState;
 /// Most recently catalogued named relics, newest first. Unknown ids from a mod
 /// or removed content are skipped instead of turning the Journal into an error
 /// screen; save validation still reports them during normal loading.
-pub(super) fn relic_archive_lines(
+pub fn relic_archive_lines(
     data: &GameData,
     game_state: &GameState,
     page: usize,
@@ -22,7 +22,7 @@ pub(super) fn relic_archive_lines(
         .collect()
 }
 
-pub(super) fn discovered_relic_count(data: &GameData, game_state: &GameState) -> usize {
+pub fn discovered_relic_count(data: &GameData, game_state: &GameState) -> usize {
     game_state
         .town
         .discovered_relic_ids
@@ -31,17 +31,14 @@ pub(super) fn discovered_relic_count(data: &GameData, game_state: &GameState) ->
         .count()
 }
 
-pub(super) fn relic_archive_page_count(discovered: usize, page_size: usize) -> usize {
+pub fn relic_archive_page_count(discovered: usize, page_size: usize) -> usize {
     discovered.max(1).div_ceil(page_size.max(1))
 }
 
-pub(super) fn relic_archive_page_size(panel_width: f32) -> usize {
+pub fn relic_archive_page_size(panel_width: f32) -> usize {
     if panel_width < 400.0 {
         1
     } else {
         2
     }
 }
-
-#[cfg(test)]
-mod tests;

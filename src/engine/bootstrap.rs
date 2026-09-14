@@ -135,6 +135,3 @@ fn collect_unlocked_species_ids(data: &GameData) -> Vec<String> {
 
     unlocked_species_ids
 }
-
-#[cfg(test)]
-mod tests;

@@ -37,7 +37,7 @@ mod actions;
 mod capture;
 mod input;
 mod navigation;
-mod settings;
+pub mod settings;
 #[cfg(not(target_arch = "wasm32"))]
 mod smoke;
 
@@ -79,6 +79,64 @@ pub struct Game {
 }
 
 impl Game {
+    /// Build a coordinator around already-loaded data.
+    ///
+    /// The binary uses [`Game::new`] so startup can await the runtime loader;
+    /// integration tests and headless tools use this seam to inject validated
+    /// data without opening a window or touching a save file.
+    pub fn from_data(data: GameData) -> Self {
+        Self {
+            data: Some(data),
+            phase: GamePhase::Loading(LoadingState::new("Bootstrapping data catalogs")),
+            game_state: None,
+            app_settings: None,
+            is_settings_open: false,
+            settings_status: None,
+            pending_action: None,
+            last_error: None,
+            pending_confirmation: None,
+            now_seconds: 0.0,
+        }
+    }
+
+    /// Dispatch an action as the UI layer would after drawing a frame.
+    pub fn dispatch_action(&mut self, action: UiAction) {
+        self.apply_action(action);
+    }
+
+    pub fn data(&self) -> Option<&GameData> {
+        self.data.as_ref()
+    }
+
+    pub fn data_mut(&mut self) -> Option<&mut GameData> {
+        self.data.as_mut()
+    }
+
+    pub fn phase(&self) -> &GamePhase {
+        &self.phase
+    }
+
+    pub fn phase_mut(&mut self) -> &mut GamePhase {
+        &mut self.phase
+    }
+
+    pub fn game_state(&self) -> Option<&GameState> {
+        self.game_state.as_ref()
+    }
+
+    pub fn game_state_mut(&mut self) -> &mut Option<GameState> {
+        &mut self.game_state
+    }
+
+    pub fn last_error(&self) -> Option<&str> {
+        self.last_error.as_deref()
+    }
+
+    /// Clear the transient status error after a headless action sequence.
+    pub fn clear_last_error(&mut self) {
+        self.last_error = None;
+    }
+
     pub async fn new() -> Self {
         let mut loading_state = LoadingState::new("Bootstrapping data catalogs");
         let data_result = load_game_data().await;
@@ -353,6 +411,3 @@ fn configure_release_smoke_persistence(data: &mut GameData) {
     data.config.persistence.native_save_path = save_path;
     data.config.persistence.native_settings_path = settings_path;
 }
-
-#[cfg(test)]
-mod tests;

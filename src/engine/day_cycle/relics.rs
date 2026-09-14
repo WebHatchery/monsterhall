@@ -19,7 +19,7 @@ use super::*;
 /// Returns `None` when the floor declares none, or the id has no catalogue entry
 /// — the latter cannot happen in shipped data, which load-time validation
 /// enforces in both directions, but a save or a mod could still ask.
-pub(super) fn relic_discovery_line(
+pub fn relic_discovery_line(
     data: &GameData,
     floor: &crate::data::TowerFloorData,
     resolved_day: u32,
@@ -40,7 +40,7 @@ pub(super) fn relic_discovery_line(
 /// Records the selected named relic in the permanent archive and returns the
 /// same discovery prose used by the day log. Repeated finds still make a log
 /// entry but never duplicate the archive id.
-pub(super) fn record_relic_discovery(
+pub fn record_relic_discovery(
     data: &GameData,
     town: &mut crate::state::PlayerTownState,
     floor: &crate::data::TowerFloorData,
@@ -57,6 +57,3 @@ pub(super) fn record_relic_discovery(
     }
     Some(line)
 }
-
-#[cfg(test)]
-mod tests;

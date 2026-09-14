@@ -18,7 +18,7 @@ fn story_text(template: &str, replacements: &[(&str, String)]) -> String {
     output
 }
 
-fn total_scheduled_debt(data: &GameData) -> u32 {
+pub fn total_scheduled_debt(data: &GameData) -> u32 {
     data.debt_milestones
         .milestones
         .iter()
@@ -382,6 +382,3 @@ fn record_paid_milestone(game_state: &mut GameState, milestone_id: &str) {
             .push(milestone_id.to_owned());
     }
 }
-
-#[cfg(test)]
-mod tests;

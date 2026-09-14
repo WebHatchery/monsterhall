@@ -22,8 +22,7 @@ macro_rules! portrait_pair {
 
 macro_rules! portrait_catalog {
     ($($key:literal),+ $(,)?) => {
-        #[cfg(test)]
-        pub(super) const PORTRAIT_KEYS: &[&str] = &[$($key),+];
+        pub const PORTRAIT_KEYS: &[&str] = &[$($key),+];
 
         pub(super) fn load_portraits() -> Vec<(&'static str, Texture2D, Texture2D)> {
             vec![$(portrait_pair!($key)),+]
@@ -51,6 +50,3 @@ portrait_catalog!(
     "void_lantern_portrait",
     "rootbound_colossus_portrait",
 );
-
-#[cfg(test)]
-mod tests;

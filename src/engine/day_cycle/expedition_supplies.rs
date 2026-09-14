@@ -23,7 +23,7 @@ pub fn expedition_prep_cost(floor: &TowerFloorData, mission: &MissionData) -> Re
     }
 }
 
-pub(super) fn apply_expedition_prep_cost(
+pub fn apply_expedition_prep_cost(
     game_state: &mut GameState,
     summary: &mut DayResolutionSummary,
     floor: &TowerFloorData,
@@ -76,6 +76,3 @@ pub(super) fn apply_expedition_prep_cost(
         ));
     }
 }
-
-#[cfg(test)]
-mod tests;

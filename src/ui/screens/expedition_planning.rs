@@ -163,7 +163,7 @@ fn risk_color(score: Option<i32>) -> Color {
 /// header of the Expedition Desk — which opens with no party every single time —
 /// was permanently red. Banded against the authored ceiling instead, so a
 /// shallow floor reads shallow.
-fn floor_difficulty_color(data: &GameData, difficulty: u32) -> Color {
+pub fn floor_difficulty_color(data: &GameData, difficulty: u32) -> Color {
     let ceiling = data.config.day_cycle.max_floor_difficulty.max(1);
     if difficulty * 3 >= ceiling * 2 {
         theme::DANGER
@@ -181,7 +181,7 @@ fn floor_difficulty_color(data: &GameData, difficulty: u32) -> Color {
 /// the run, and `min_effectiveness_pct` is the floor it cannot fall past — the
 /// same calm / strained / spent rule the roster badges and the profile tiles
 /// use for the meters underneath it.
-fn party_condition_color(data: &GameData, effectiveness_pct: u32) -> Color {
+pub fn party_condition_color(data: &GameData, effectiveness_pct: u32) -> Color {
     let floor = data
         .config
         .day_cycle
@@ -775,6 +775,3 @@ pub fn draw_expedition_planning(
 
     None
 }
-
-#[cfg(test)]
-mod tests;

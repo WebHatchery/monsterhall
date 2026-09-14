@@ -6,7 +6,7 @@ use super::*;
 /// outright and give every other tier-3 room 1 by side effect, which meant a
 /// room's exposure to the tower followed its price rather than its purpose, and
 /// a new corruption room would have had to be tier 3 to be dangerous at all.
-pub(super) fn guild_job_instability_gain(
+pub fn guild_job_instability_gain(
     room: &crate::data::GuildRoomData,
     monster: &CompanionState,
 ) -> u32 {
@@ -23,7 +23,7 @@ pub(super) fn guild_job_instability_gain(
     gain
 }
 
-pub(crate) fn apply_guild_job_progression(
+pub fn apply_guild_job_progression(
     monster: &mut CompanionState,
     room: &crate::data::GuildRoomData,
     is_guest_booking: bool,
@@ -96,7 +96,7 @@ pub(crate) fn apply_guild_job_progression(
 /// in their tooltip and the aggregate has always summed it, but nothing read the
 /// sum, so a Nursery Habitat trained exactly as much charm as an empty lot. It
 /// is percentage points on the room's own odds.
-pub(super) fn should_gain_charm(
+pub fn should_gain_charm(
     room: &crate::data::GuildRoomData,
     gains: &crate::data::CompanionWorkHistoryProgressionData,
     is_guest_booking: bool,
@@ -132,7 +132,7 @@ pub fn charm_training_chance_pct(room: &crate::data::GuildRoomData, is_guest_boo
     }
 }
 
-pub(super) fn skill_ids_from_work_history_gains(
+pub fn skill_ids_from_work_history_gains(
     gains: &crate::data::CompanionWorkHistoryProgressionData,
 ) -> Vec<String> {
     let mut skill_ids = Vec::new();
@@ -169,7 +169,7 @@ pub(super) fn skill_ids_from_work_history_gains(
     skill_ids
 }
 
-pub(super) fn apply_work_history_gains(
+pub fn apply_work_history_gains(
     history: &mut CompanionWorkHistoryState,
     gains: &crate::data::CompanionWorkHistoryProgressionData,
 ) {
@@ -195,7 +195,7 @@ pub(super) fn apply_work_history_gains(
 /// The odds live in `guild_rooms.json` now — they used to be a `match` on room
 /// id here, which is why the guild-hall preview could only quote the ceiling.
 /// Categories are rolled in the field order of `CompanionWorkHistoryProgressionData`.
-pub(super) fn roll_work_history_gains(
+pub fn roll_work_history_gains(
     room: &crate::data::GuildRoomData,
 ) -> crate::data::CompanionWorkHistoryProgressionData {
     let max = &room.work_history_gains;
@@ -215,7 +215,7 @@ pub(super) fn roll_work_history_gains(
 /// A category the room cannot bank, or never banks, costs no randomness — the
 /// RNG stream has to stay exactly as long as it was when these odds were a
 /// hardcoded `match`, or every seeded simulation shifts underneath us.
-pub(super) fn roll_binary_gain(max_gain: u32, chance_pct: u32) -> u32 {
+pub fn roll_binary_gain(max_gain: u32, chance_pct: u32) -> u32 {
     if max_gain == 0 || chance_pct == 0 {
         return 0;
     }
@@ -227,7 +227,7 @@ pub(super) fn roll_binary_gain(max_gain: u32, chance_pct: u32) -> u32 {
     }
 }
 
-pub(super) fn summarize_work_history_gains(
+pub fn summarize_work_history_gains(
     gains: &crate::data::CompanionWorkHistoryProgressionData,
 ) -> String {
     let mut parts = Vec::new();
@@ -264,7 +264,7 @@ pub(super) fn summarize_work_history_gains(
     }
 }
 
-pub(super) fn increment_skill(skills: &mut CompanionSkillState, skill_id: &str, gain: u32) -> bool {
+pub fn increment_skill(skills: &mut CompanionSkillState, skill_id: &str, gain: u32) -> bool {
     match skill_id {
         "scouting" => {
             skills.scouting = skills.scouting.saturating_add(gain);
@@ -310,7 +310,7 @@ pub(super) fn increment_skill(skills: &mut CompanionSkillState, skill_id: &str, 
     }
 }
 
-pub(super) fn companion_skill_value(skills: &CompanionSkillState, skill_id: &str) -> u32 {
+pub fn companion_skill_value(skills: &CompanionSkillState, skill_id: &str) -> u32 {
     match skill_id {
         "scouting" => skills.scouting,
         "guarding" => skills.guarding,
@@ -342,7 +342,7 @@ pub fn format_skill_name(skill_id: &str) -> &'static str {
     }
 }
 
-pub(super) fn expedition_corruption_gain(
+pub fn expedition_corruption_gain(
     floor: &crate::data::TowerFloorData,
     mission: &crate::data::MissionData,
     monster: &CompanionState,
@@ -366,7 +366,7 @@ pub(super) fn expedition_corruption_gain(
     gain
 }
 
-pub(super) fn try_apply_mutation(data: &GameData, monster: &mut CompanionState) -> Option<String> {
+pub fn try_apply_mutation(data: &GameData, monster: &mut CompanionState) -> Option<String> {
     let mutation = data.mutations.mutations.iter().find(|mutation| {
         mutation.source_species_id == monster.species_id
             && monster.corruption >= mutation.minimum_corruption
@@ -405,7 +405,7 @@ pub(super) fn try_apply_mutation(data: &GameData, monster: &mut CompanionState) 
     )
 }
 
-pub(super) fn add_missing_traits(target: &mut Vec<String>, source: &[String]) {
+pub fn add_missing_traits(target: &mut Vec<String>, source: &[String]) {
     for trait_id in source {
         if !target.contains(trait_id) {
             target.push(trait_id.clone());

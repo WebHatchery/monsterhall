@@ -103,8 +103,6 @@ impl GameData {
     }
 }
 
-#[cfg(test)]
-mod tests;
 /// `event_tags` are a taxonomy, not a second gate — the progression they name is
 /// delivered by `required_building_ids` and `min_day`. That only stays true if
 /// the two agree, so a tag claiming lateness on an event nothing gates is a

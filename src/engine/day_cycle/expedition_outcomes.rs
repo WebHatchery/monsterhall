@@ -1,14 +1,14 @@
 use super::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct RealizedExpeditionRewards {
-    pub(super) materials: u32,
-    pub(super) arcane_residue: u32,
-    pub(super) eggs: u32,
-    pub(super) relics: u32,
+pub struct RealizedExpeditionRewards {
+    pub materials: u32,
+    pub arcane_residue: u32,
+    pub eggs: u32,
+    pub relics: u32,
 }
 
-pub(super) fn realized_expedition_rewards(
+pub fn realized_expedition_rewards(
     data: &GameData,
     preview: &ExpeditionPlanPreview,
     succeeded: bool,
@@ -30,13 +30,10 @@ pub(super) fn realized_expedition_rewards(
     }
 }
 
-pub(super) fn expedition_condition_cost_pct(data: &GameData, priority: &ExpeditionPriority) -> u32 {
+pub fn expedition_condition_cost_pct(data: &GameData, priority: &ExpeditionPriority) -> u32 {
     if matches!(priority, ExpeditionPriority::RecoveryFocused) {
         data.config.day_cycle.recovery_focused_condition_cost_pct
     } else {
         100
     }
 }
-
-#[cfg(test)]
-mod tests;

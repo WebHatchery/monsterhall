@@ -444,7 +444,7 @@ fn draw_best_use_panel(
 /// stats, so it holds this many chips and no more.
 const SKILL_CHIP_COLUMNS: usize = 4;
 const SKILL_CHIP_ROWS: usize = 3;
-const SKILL_CHIP_SLOTS: usize = SKILL_CHIP_COLUMNS * SKILL_CHIP_ROWS;
+pub const SKILL_CHIP_SLOTS: usize = SKILL_CHIP_COLUMNS * SKILL_CHIP_ROWS;
 
 /// What a companion has learned, plus her bond.
 ///
@@ -624,7 +624,7 @@ fn draw_profile_chip(x: f32, y: f32, w: f32, h: f32, label: &str, value: &str, c
 /// Which meter a tile is showing, so a call site names the meter instead of
 /// passing a number.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum ConditionMeter {
+pub enum ConditionMeter {
     Fatigue,
     Stress,
     Injury,
@@ -642,7 +642,7 @@ enum ConditionMeter {
 ///
 /// The allowance is looked up from the meter rather than passed in, so a future
 /// tile cannot quietly bring its own number back.
-fn condition_color(effects: &ConditionEffectData, meter: ConditionMeter, value: u32) -> Color {
+pub fn condition_color(effects: &ConditionEffectData, meter: ConditionMeter, value: u32) -> Color {
     let allowance = match meter {
         ConditionMeter::Fatigue => effects.fatigue_allowance,
         ConditionMeter::Stress => effects.stress_allowance,
@@ -654,6 +654,3 @@ fn condition_color(effects: &ConditionEffectData, meter: ConditionMeter, value: 
         crate::ui::art::ConditionTone::Spent => theme::DANGER,
     }
 }
-
-#[cfg(test)]
-mod tests;

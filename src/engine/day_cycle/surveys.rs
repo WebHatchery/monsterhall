@@ -12,7 +12,7 @@ use crate::state::FloorSurveyState;
 /// Records one successful expedition against `floor_id`, worth the mission's
 /// `survey_value`. Failed runs do not call this: reaching a floor is not the
 /// same as bringing home a route the next party can trust.
-pub(super) fn record_floor_survey(town: &mut PlayerTownState, floor_id: &str, survey_value: u32) {
+pub fn record_floor_survey(town: &mut PlayerTownState, floor_id: &str, survey_value: u32) {
     if survey_value == 0 {
         return;
     }
@@ -33,7 +33,7 @@ pub(super) fn record_floor_survey(town: &mut PlayerTownState, floor_id: &str, su
 /// Records the survey a finished expedition earned, worth whatever its mission
 /// is worth. An unknown mission still counts for the default single point — the
 /// party walked the floor either way.
-pub(super) fn record_expedition_survey(
+pub fn record_expedition_survey(
     data: &GameData,
     town: &mut PlayerTownState,
     expedition: &ExpeditionState,
@@ -49,7 +49,7 @@ pub(super) fn record_expedition_survey(
     record_floor_survey(town, floor_id, survey_value);
 }
 
-pub(super) fn survey_count(town: &PlayerTownState, floor_id: &str) -> u32 {
+pub fn survey_count(town: &PlayerTownState, floor_id: &str) -> u32 {
     town.floor_surveys
         .iter()
         .find(|entry| entry.floor_id == floor_id)
@@ -60,7 +60,7 @@ pub(super) fn survey_count(town: &PlayerTownState, floor_id: &str) -> u32 {
 /// True when every prerequisite floor is surveyed deeply enough and every
 /// required building stands. Floors with no survey prerequisites are never
 /// chain-unlocked by this path — a building's `unlocks.floor_ids` opens those.
-fn chain_unlock_is_satisfied(
+    pub fn chain_unlock_is_satisfied(
     data: &GameData,
     town: &PlayerTownState,
     floor: &crate::data::TowerFloorData,
@@ -86,7 +86,7 @@ fn chain_unlock_is_satisfied(
 /// day's destination. Without this a shallow floor that is never the best choice
 /// stalls every floor beneath it forever — the chain is serial, and the planner
 /// only ever picks the single most valuable run available.
-fn route_survey_count(data: &GameData, town: &PlayerTownState, floor_id: &str) -> u32 {
+pub fn route_survey_count(data: &GameData, town: &PlayerTownState, floor_id: &str) -> u32 {
     let Some(required_depth) = data
         .floors
         .floors
@@ -109,7 +109,7 @@ fn route_survey_count(data: &GameData, town: &PlayerTownState, floor_id: &str) -
 /// Opens every floor whose survey chain is now satisfied. Swept once per day so
 /// it catches both the run that finished the survey and the building raised
 /// afterwards. Returns one log line per floor opened.
-pub(super) fn unlock_surveyed_floors(data: &GameData, town: &mut PlayerTownState) -> Vec<String> {
+pub fn unlock_surveyed_floors(data: &GameData, town: &mut PlayerTownState) -> Vec<String> {
     let mut opened = Vec::new();
     for floor in &data.floors.floors {
         if town.unlocked_floor_ids.contains(&floor.id) {
@@ -126,6 +126,3 @@ pub(super) fn unlock_surveyed_floors(data: &GameData, town: &mut PlayerTownState
     }
     opened
 }
-
-#[cfg(test)]
-mod tests;

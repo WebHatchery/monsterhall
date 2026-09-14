@@ -77,6 +77,3 @@ pub fn try_complete_campaign(game_state: &mut GameState, completion_day: u32) ->
     game_state.event_log.push(COMPLETION_LOG_ENTRY.to_owned());
     true
 }
-
-#[cfg(test)]
-mod tests;

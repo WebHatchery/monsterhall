@@ -17,25 +17,22 @@ use crate::state::{
     ExpeditionState, GameState, PlayerTownState,
 };
 
-mod actions;
-mod condition;
-mod eggs;
-mod events;
-mod expedition_outcomes;
-mod expedition_supplies;
-mod helpers;
-mod modifiers;
-mod previews;
-mod progression;
-pub(crate) mod random;
-mod relics;
-mod resolution;
-mod surveys;
-mod types;
-mod upkeep;
-
-#[cfg(test)]
-mod tests;
+pub mod actions;
+pub mod condition;
+pub mod eggs;
+pub mod events;
+pub mod expedition_outcomes;
+pub mod expedition_supplies;
+pub mod helpers;
+pub mod modifiers;
+pub mod previews;
+pub mod progression;
+pub mod random;
+pub mod relics;
+pub mod resolution;
+pub mod surveys;
+pub mod types;
+pub mod upkeep;
 
 use condition::*;
 use eggs::*;
@@ -61,7 +58,6 @@ pub use actions::{
 };
 pub(crate) use condition::{companion_effectiveness_pct, scale_by_effectiveness};
 pub use eggs::{create_opening_egg, sync_egg_resource_count};
-#[cfg(test)]
 pub use eggs::{raw_egg_count_for_species, ready_egg_count_for_species};
 pub use expedition_supplies::expedition_prep_cost;
 pub use helpers::{egg_quality_rank, max_quality_rank};

@@ -14,7 +14,7 @@ use crate::ui::view_models::{action_from_action_hint, daily_priority_summary};
 
 use super::town_overview_footer::{draw_town_overview_footer, icon_for_footer_action};
 
-pub(super) struct TownOverviewLayout {
+pub struct TownOverviewLayout {
     pub left_margin: f32,
     pub content_width: f32,
     pub priority_y: f32,
@@ -28,7 +28,7 @@ pub(super) struct TownOverviewLayout {
 }
 
 impl TownOverviewLayout {
-    pub(super) fn new(_game_state: &GameState) -> Self {
+    pub fn new(_game_state: &GameState) -> Self {
         let left_margin = layout::OUTER_MARGIN;
         let content_width = screen_width() - left_margin * 2.0;
         let compact_height = screen_height() < 560.0;
@@ -59,7 +59,7 @@ impl TownOverviewLayout {
     }
 }
 
-pub(super) fn draw_organic_panel(
+pub fn draw_organic_panel(
     x: f32,
     y: f32,
     w: f32,
@@ -146,7 +146,7 @@ pub(super) fn draw_organic_panel(
     }
 }
 
-pub(super) fn draw_organic_stage_panel(x: f32, y: f32, w: f32, h: f32, title: &str, accent: Color) {
+pub fn draw_organic_stage_panel(x: f32, y: f32, w: f32, h: f32, title: &str, accent: Color) {
     let fill = Color::new(theme::PANEL_0.r, theme::PANEL_0.g, theme::PANEL_0.b, 0.56);
     let shadow = Color::new(0.02, 0.01, 0.025, 0.46);
     let border = Color::new(accent.r, accent.g, accent.b, 0.64);
@@ -227,7 +227,7 @@ fn draw_banner_label(x: f32, y: f32, max_w: f32, label: &str, accent: Color) {
     draw_body_text(label, x + 26.0, y + 17.0, 13.0, theme::TEXT_MUTED);
 }
 
-pub(super) fn draw_organic_status(x: f32, y: f32, w: f32, h: f32, text: &str, accent: Color) {
+pub fn draw_organic_status(x: f32, y: f32, w: f32, h: f32, text: &str, accent: Color) {
     let fill = Color::new(theme::PANEL_1.r, theme::PANEL_1.g, theme::PANEL_1.b, 0.72);
     draw_rectangle(x + 6.0, y, w - 12.0, h, fill);
     draw_triangle(
@@ -309,7 +309,7 @@ fn draw_resource_cell(x: f32, y: f32, w: f32, h: f32, label: &str, value: &str, 
     draw_body_text(value, x + 50.0, y + 40.0, 20.0, theme::TEXT_STRONG);
 }
 
-pub(super) fn draw_organic_button(
+pub fn draw_organic_button(
     x: f32,
     y: f32,
     w: f32,
@@ -379,7 +379,7 @@ pub(super) fn draw_organic_button(
     clicked
 }
 
-pub(super) fn draw_header(data: &GameData, _layout: &TownOverviewLayout) -> Option<UiAction> {
+pub fn draw_header(data: &GameData, _layout: &TownOverviewLayout) -> Option<UiAction> {
     if let Some(action) = draw_top_utility_bar(&data.ui_text.common.settings_button) {
         return Some(action);
     }
@@ -387,7 +387,7 @@ pub(super) fn draw_header(data: &GameData, _layout: &TownOverviewLayout) -> Opti
     None
 }
 
-pub(super) fn draw_priority_panel(
+pub fn draw_priority_panel(
     data: &GameData,
     town_state: &TownOverviewState,
     game_state: &GameState,
@@ -451,7 +451,7 @@ pub(super) fn draw_priority_panel(
 /// payment is *at risk*, and that is a fact about the purse: the guild can
 /// clear it now (and the Pay Debt button beside it says so), or it cannot and
 /// the day it falls due is the day it is missed.
-fn debt_tile_color(game_state: &GameState) -> Color {
+pub fn debt_tile_color(game_state: &GameState) -> Color {
     if game_state.campaign_failure.is_some() {
         return theme::DANGER;
     }
@@ -467,7 +467,7 @@ fn debt_tile_color(game_state: &GameState) -> Color {
     }
 }
 
-pub(super) fn draw_summary_strip(
+pub fn draw_summary_strip(
     data: &GameData,
     game_state: &GameState,
     layout: &TownOverviewLayout,
@@ -652,7 +652,7 @@ pub(super) fn draw_summary_strip(
     None
 }
 
-pub(super) fn draw_footer_actions(
+pub fn draw_footer_actions(
     data: &GameData,
     game_state: &GameState,
     layout: &TownOverviewLayout,
@@ -666,7 +666,7 @@ pub(super) fn draw_footer_actions(
     )
 }
 
-pub(super) fn draw_error_panel(layout: &TownOverviewLayout, last_error: Option<&str>) {
+pub fn draw_error_panel(layout: &TownOverviewLayout, last_error: Option<&str>) {
     if let Some(error_message) = last_error {
         draw_inline_error(
             layout.left_margin,
@@ -676,6 +676,3 @@ pub(super) fn draw_error_panel(layout: &TownOverviewLayout, last_error: Option<&
         );
     }
 }
-
-#[cfg(test)]
-mod tests;

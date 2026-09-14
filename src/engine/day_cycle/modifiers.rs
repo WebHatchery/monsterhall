@@ -1,6 +1,6 @@
 use super::*;
 
-pub(super) fn collect_building_modifiers(
+pub fn collect_building_modifiers(
     data: &GameData,
     game_state: &GameState,
 ) -> BuildingAggregate {
@@ -28,11 +28,11 @@ pub(super) fn collect_building_modifiers(
 
 /// The town's standing contribution to charm lessons, for callers outside this
 /// module that cannot cheaply build the whole aggregate.
-pub(crate) fn charm_training_bonus(data: &GameData, game_state: &GameState) -> i32 {
+pub fn charm_training_bonus(data: &GameData, game_state: &GameState) -> i32 {
     collect_building_modifiers(data, game_state).charm_training_flat
 }
 
-pub(super) fn collect_trait_modifiers(data: &GameData, monster: &CompanionState) -> TraitAggregate {
+pub fn collect_trait_modifiers(data: &GameData, monster: &CompanionState) -> TraitAggregate {
     let mut aggregate = TraitAggregate::default();
 
     for trait_id in &monster.trait_ids {
@@ -58,7 +58,7 @@ pub(super) fn collect_trait_modifiers(data: &GameData, monster: &CompanionState)
 /// booked by the best clientele she actually qualifies for — not by the room's
 /// grandest patron at a discount. Only when she meets none of the room's
 /// clientele does she work understrength, at a reduced fee.
-pub(super) fn active_patron_tier_for_room<'a>(
+pub fn active_patron_tier_for_room<'a>(
     data: &'a GameData,
     town: &PlayerTownState,
     room: &'a crate::data::GuildRoomData,
@@ -86,20 +86,20 @@ pub(super) fn active_patron_tier_for_room<'a>(
 }
 
 #[derive(Default)]
-pub(super) struct TraitAggregate {
-    pub(super) guild_income_pct: i32,
-    pub(super) expedition_success_pct: i32,
-    pub(super) injury_risk_pct: i32,
-    pub(super) stress_change_flat: i32,
+pub struct TraitAggregate {
+    pub guild_income_pct: i32,
+    pub expedition_success_pct: i32,
+    pub injury_risk_pct: i32,
+    pub stress_change_flat: i32,
 }
 
 #[derive(Default)]
-pub(super) struct BuildingAggregate {
-    pub(super) guild_income_pct: i32,
-    pub(super) expedition_success_pct: i32,
-    pub(super) egg_discovery_flat: i32,
-    pub(super) injury_recovery_flat: i32,
-    pub(super) stress_recovery_flat: i32,
-    pub(super) charm_training_flat: i32,
-    pub(super) population_cap_flat: i32,
+pub struct BuildingAggregate {
+    pub guild_income_pct: i32,
+    pub expedition_success_pct: i32,
+    pub egg_discovery_flat: i32,
+    pub injury_recovery_flat: i32,
+    pub stress_recovery_flat: i32,
+    pub charm_training_flat: i32,
+    pub population_cap_flat: i32,
 }

@@ -532,7 +532,7 @@ pub(crate) fn icon_source(icon: UiIcon) -> Rect {
     Rect::new(col * ICON_CELL, row * ICON_CELL, ICON_CELL, ICON_CELL)
 }
 
-pub(super) fn icon_index(icon: UiIcon) -> u32 {
+pub fn icon_index(icon: UiIcon) -> u32 {
     match icon {
         UiIcon::ResourceGold => 0,
         UiIcon::ResourceMaterials => 1,
@@ -591,6 +591,3 @@ pub(super) fn accent_from_seed(seed: u32) -> Color {
         _ => theme::DANGER,
     }
 }
-
-#[cfg(test)]
-mod tests;

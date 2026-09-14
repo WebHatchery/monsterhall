@@ -457,6 +457,3 @@ pub fn monster_role_summary(
         best_next_use: format!("{}{}", best_next_label.as_str(), role_suffix),
     }
 }
-
-#[cfg(test)]
-mod tests;

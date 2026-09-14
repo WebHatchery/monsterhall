@@ -3,8 +3,7 @@
 use std::collections::HashSet;
 
 use super::contracts::contract_follow_up_request;
-#[cfg(test)]
-pub(crate) use super::contracts::request_template_available;
+pub use super::contracts::request_template_available;
 use super::day_cycle::{
     apply_guild_job_progression, charm_training_bonus, companion_effectiveness_pct,
     preview_guild_job, scale_by_effectiveness,
@@ -42,13 +41,13 @@ pub struct ContractRefreshReport {
 }
 
 #[derive(Debug, Default)]
-pub(crate) struct ContractResolutionReport {
-    pub(crate) serviced_monster_ids: HashSet<String>,
-    pub(crate) generated_follow_ups: usize,
-    pub(crate) completed: usize,
-    pub(crate) failed: usize,
-    pub(crate) expired: usize,
-    pub(crate) declined: usize,
+pub struct ContractResolutionReport {
+    pub serviced_monster_ids: HashSet<String>,
+    pub generated_follow_ups: usize,
+    pub completed: usize,
+    pub failed: usize,
+    pub expired: usize,
+    pub declined: usize,
 }
 
 fn active_contract_limit(game_state: &GameState) -> usize {
@@ -447,7 +446,7 @@ pub fn resolve_contracts(
 /// campaign a booking paid tens of gold against thousands for the same worker's
 /// shift. Quote the best currently eligible companion at full condition, then
 /// let resolution apply her real condition exactly once when she serves it.
-fn price_contract_request(data: &GameData, game_state: &GameState, request: &mut ContractState) {
+pub fn price_contract_request(data: &GameData, game_state: &GameState, request: &mut ContractState) {
     let best_shift_gold = request_candidates(data, game_state, request)
         .into_iter()
         .filter(|(monster, _)| {
@@ -508,7 +507,7 @@ fn price_contract_request(data: &GameData, game_state: &GameState, request: &mut
 /// buying another ordinary room shift. The two progression gates each add one
 /// percentage point, capped independently so future content cannot turn a gate
 /// typo into an unbounded payout. Ungated contracts stay exactly at 100%.
-fn contract_progression_premium_pct(template: &ContractData) -> u32 {
+pub fn contract_progression_premium_pct(template: &ContractData) -> u32 {
     100u32
         .saturating_add(template.minimum_reputation.min(30))
         .saturating_add(template.minimum_surveyed_depth.min(30))
@@ -520,7 +519,7 @@ fn contract_progression_premium_pct(template: &ContractData) -> u32 {
 /// starter booking remain untouched. The 250-gold steps matter only once room
 /// shifts are already mature; they keep contracts competitive without
 /// recreating the blanket markup that compensated for unstaffed bookings.
-fn contract_market_maturity_pct(best_shift_gold: u32) -> u32 {
+pub fn contract_market_maturity_pct(best_shift_gold: u32) -> u32 {
     100u32.saturating_add(best_shift_gold.saturating_sub(250).div_ceil(250).min(10))
 }
 
@@ -560,11 +559,8 @@ fn species_name_by_id(data: &GameData, species_id: &str) -> String {
 }
 
 mod actions;
-mod eligibility;
+pub mod eligibility;
 mod refresh;
-
-#[cfg(test)]
-mod tests;
 
 pub use actions::{assign_monster_to_contract, clear_contract_assignment, decline_contract};
 use eligibility::*;

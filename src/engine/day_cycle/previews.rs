@@ -103,7 +103,7 @@ pub fn preview_expedition_plan(
 
 /// Extra injury exposure a stance buys. Shared so the planning preview and day
 /// resolution cannot drift apart on what "Aggressive" costs.
-pub(super) fn priority_injury_risk(priority: &ExpeditionPriority) -> i32 {
+pub fn priority_injury_risk(priority: &ExpeditionPriority) -> i32 {
     match priority {
         ExpeditionPriority::Balanced => 0,
         ExpeditionPriority::Aggressive => 8,
@@ -118,7 +118,7 @@ pub(super) fn priority_injury_risk(priority: &ExpeditionPriority) -> i32 {
 ///
 /// This is the single formula for that decision — the planning preview and day
 /// resolution both call it.
-pub(super) fn expedition_safety_score(
+pub fn expedition_safety_score(
     data: &GameData,
     monster: &CompanionState,
     mission: &crate::data::MissionData,
@@ -143,7 +143,7 @@ pub(super) fn expedition_safety_score(
         - priority_injury_risk
 }
 
-pub(crate) fn calculate_expedition_plan(
+pub fn calculate_expedition_plan(
     data: &GameData,
     game_state: &GameState,
     floor: &crate::data::TowerFloorData,
@@ -380,7 +380,7 @@ fn expedition_route_progress(
     })
 }
 
-pub(super) fn preview_guild_job_for_town(
+pub fn preview_guild_job_for_town(
     data: &GameData,
     town: &PlayerTownState,
     building_bonus: &BuildingAggregate,
@@ -509,7 +509,7 @@ pub(super) fn preview_guild_job_for_town(
     })
 }
 
-pub(super) fn guild_job_skill_bonus(
+pub fn guild_job_skill_bonus(
     monster: &CompanionState,
     room: &crate::data::GuildRoomData,
 ) -> i32 {
@@ -526,6 +526,3 @@ pub(super) fn guild_job_skill_bonus(
         })
         .sum()
 }
-
-#[cfg(test)]
-mod tests;

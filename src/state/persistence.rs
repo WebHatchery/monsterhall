@@ -200,7 +200,7 @@ fn exists(save_key: &str) -> bool {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn native_path(save_key: &str) -> Result<std::path::PathBuf, String> {
+pub fn native_path(save_key: &str) -> Result<std::path::PathBuf, String> {
     let supplied = std::path::Path::new(save_key);
     if supplied.is_absolute()
         || supplied
@@ -228,7 +228,7 @@ fn legacy_path(save_key: &str) -> std::path::PathBuf {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn backup_path(path: &std::path::Path) -> std::path::PathBuf {
+pub fn backup_path(path: &std::path::Path) -> std::path::PathBuf {
     let name = path
         .file_name()
         .and_then(|name| name.to_str())
@@ -302,7 +302,7 @@ fn load_raw_json_with_recovery(
     ))
 }
 
-fn validate_raw(raw: &str, maximum_version: Option<u64>) -> Result<(), String> {
+pub fn validate_raw(raw: &str, maximum_version: Option<u64>) -> Result<(), String> {
     let value: serde_json::Value = serde_json::from_str(raw).map_err(|error| error.to_string())?;
     if let (Some(found), Some(maximum)) = (
         value.get("version").and_then(|v| v.as_u64()),
@@ -321,7 +321,7 @@ fn validate_raw(raw: &str, maximum_version: Option<u64>) -> Result<(), String> {
     Ok(())
 }
 #[cfg(not(target_arch = "wasm32"))]
-fn import_legacy_file(
+pub fn import_legacy_file(
     legacy: &std::path::Path,
     destination: &std::path::Path,
     maximum_version: Option<u64>,
@@ -377,6 +377,3 @@ fn load_raw_json_with_recovery(
         )
     })
 }
-
-#[cfg(test)]
-mod tests;

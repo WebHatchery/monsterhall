@@ -2,9 +2,8 @@ use super::*;
 
 mod aftermath;
 
-pub(super) use aftermath::ensure_active_expedition;
-#[cfg(test)]
-pub(super) use aftermath::scaled_special_event_gold;
+pub use aftermath::ensure_active_expedition;
+pub use aftermath::scaled_special_event_gold;
 use aftermath::{apply_daily_upkeep, apply_special_day_event, display_room_niche};
 
 /// Runs one day and returns what happened.
@@ -607,6 +606,3 @@ fn trim_event_log(data: &GameData, game_state: &mut GameState) {
     let surplus = game_state.event_log.len() - maximum;
     game_state.event_log.drain(..surplus);
 }
-
-#[cfg(test)]
-mod tests;

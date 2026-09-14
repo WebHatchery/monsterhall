@@ -1,49 +1,47 @@
 use crate::data::{EventData, GameData, GuildRoomData, MissionData, TowerFloorData};
-#[cfg(test)]
-use crate::state::ContractStatus;
 use crate::state::{
     CompanionJobState, CompanionState, ContractState, ExpeditionPriority, GameState,
     TownSituationState,
 };
 
-mod roles;
+pub mod roles;
 
 pub use roles::monster_role;
-pub(crate) use roles::role_affinity;
+pub use roles::role_affinity;
 
 #[derive(Debug, Clone)]
-pub(crate) struct RoomDepthProfile {
-    pub(crate) niche: String,
-    pub(crate) upgrade_tier: u32,
-    pub(crate) success_bonus: i32,
-    pub(crate) gold_multiplier_pct: u32,
-    pub(crate) residue_multiplier_pct: u32,
-    pub(crate) fatigue_delta: i32,
-    pub(crate) stress_delta: i32,
-    pub(crate) corruption_pressure: u32,
-    pub(crate) guest_appeal: u32,
+pub struct RoomDepthProfile {
+    pub niche: String,
+    pub upgrade_tier: u32,
+    pub success_bonus: i32,
+    pub gold_multiplier_pct: u32,
+    pub residue_multiplier_pct: u32,
+    pub fatigue_delta: i32,
+    pub stress_delta: i32,
+    pub corruption_pressure: u32,
+    pub guest_appeal: u32,
 }
 
 #[derive(Debug, Clone, Default)]
-pub(crate) struct ExpeditionDepthProfile {
-    pub(crate) success_bonus: i32,
-    pub(crate) material_multiplier_pct: u32,
-    pub(crate) residue_multiplier_pct: u32,
-    pub(crate) injury_risk_delta: i32,
-    pub(crate) route_mastery_rank: u32,
-    pub(crate) route_mastery_reward_multiplier_pct: u32,
-    pub(crate) egg_bonus: u32,
-    pub(crate) relic_bonus: u32,
-    pub(crate) egg_grade_score: u32,
-    pub(crate) corruption_pressure: u32,
-    pub(crate) hazard_countermeasures: Vec<HazardCountermeasureMatch>,
-    pub(crate) relic_insight_risk_relief: i32,
+pub struct ExpeditionDepthProfile {
+    pub success_bonus: i32,
+    pub material_multiplier_pct: u32,
+    pub residue_multiplier_pct: u32,
+    pub injury_risk_delta: i32,
+    pub route_mastery_rank: u32,
+    pub route_mastery_reward_multiplier_pct: u32,
+    pub egg_bonus: u32,
+    pub relic_bonus: u32,
+    pub egg_grade_score: u32,
+    pub corruption_pressure: u32,
+    pub hazard_countermeasures: Vec<HazardCountermeasureMatch>,
+    pub relic_insight_risk_relief: i32,
 }
 
 #[derive(Debug, Clone)]
-pub(crate) struct HazardCountermeasureMatch {
-    pub(crate) label: String,
-    pub(crate) matched: bool,
+pub struct HazardCountermeasureMatch {
+    pub label: String,
+    pub matched: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -52,7 +50,7 @@ struct HazardCounterReport {
     matches: Vec<HazardCountermeasureMatch>,
 }
 
-pub(crate) fn room_depth_profile(
+pub fn room_depth_profile(
     data: &GameData,
     game_state: &GameState,
     room: &GuildRoomData,
@@ -64,7 +62,7 @@ pub(crate) fn room_depth_profile(
     )
 }
 
-pub(crate) fn room_depth_profile_for_town(
+pub fn room_depth_profile_for_town(
     constructed_building_ids: &[String],
     project_count: u32,
     room: &GuildRoomData,
@@ -115,7 +113,7 @@ pub(crate) fn room_depth_profile_for_town(
 /// floor's authored `difficulty` would have to stay nearly flat for twenty-five
 /// floors, and depth would stop meaning anything. A floor is brutal on first
 /// contact and becomes routine once the guild has walked it enough.
-pub(crate) fn floor_hazard_risk(
+pub fn floor_hazard_risk(
     data: &GameData,
     game_state: &GameState,
     floor: &TowerFloorData,
@@ -135,7 +133,7 @@ pub(crate) fn floor_hazard_risk(
 /// A catalogued named relic turns one piece of the floor from mystery into
 /// precedent. Multiple drops from one floor do not stack: the archive teaches
 /// the route once, while its spendable relic payout remains repeatable.
-pub(crate) fn floor_relic_insight_relief(
+pub fn floor_relic_insight_relief(
     data: &GameData,
     game_state: &GameState,
     floor: &TowerFloorData,
@@ -179,7 +177,7 @@ fn floor_familiarity_relief(
 /// threshold banks another mastery rank, up to three. Mastery is deliberately
 /// modest so the best reason to return is a safer, better-understood route,
 /// not an infinite reward multiplier.
-pub(crate) fn floor_route_mastery(game_state: &GameState, floor: &TowerFloorData) -> u32 {
+pub fn floor_route_mastery(game_state: &GameState, floor: &TowerFloorData) -> u32 {
     let surveys = game_state
         .town
         .floor_surveys
@@ -193,7 +191,7 @@ pub(crate) fn floor_route_mastery(game_state: &GameState, floor: &TowerFloorData
         .min(3)
 }
 
-pub(crate) fn expedition_depth_profile(
+pub fn expedition_depth_profile(
     data: &GameData,
     game_state: &GameState,
     floor: &TowerFloorData,
@@ -292,7 +290,7 @@ fn hazard_counter_report(
     }
 }
 
-pub(crate) fn monster_hazard_counter_labels(
+pub fn monster_hazard_counter_labels(
     data: &GameData,
     floor: &TowerFloorData,
     monster: &CompanionState,
@@ -321,7 +319,7 @@ fn monster_matches_hazard_counter(
             .any(|role| monster_role(data, monster) == *role)
 }
 
-pub(crate) fn floor_roster_gate_report(
+pub fn floor_roster_gate_report(
     data: &GameData,
     game_state: &GameState,
     floor: &TowerFloorData,
@@ -355,7 +353,7 @@ pub(crate) fn floor_roster_gate_report(
     }
 }
 
-pub(crate) fn contract_depth_score(
+pub fn contract_depth_score(
     data: &GameData,
     game_state: &GameState,
     request: &ContractState,
@@ -398,7 +396,7 @@ pub(crate) fn contract_depth_score(
     trait_score + role_score + room_score + relationship_score + preparation_score
 }
 
-pub(crate) fn contract_partial_success(
+pub fn contract_partial_success(
     data: &GameData,
     game_state: &GameState,
     request: &ContractState,
@@ -428,7 +426,7 @@ pub(crate) fn contract_partial_success(
 /// the contract desk actually scores against did not. So the screen told the
 /// player that resting someone before a demanding booking would help, and the
 /// booking was scored as though she were fresh either way.
-pub(crate) fn companion_preparation_quality(
+pub fn companion_preparation_quality(
     data: &GameData,
     room: &GuildRoomData,
     monster: &CompanionState,
@@ -474,7 +472,7 @@ pub fn hall_preparation_quality(data: &GameData, game_state: &GameState) -> u32 
     job_quality.saturating_add(town_project_count(data, game_state))
 }
 
-pub(crate) fn apply_monster_relationship_gain(
+pub fn apply_monster_relationship_gain(
     data: &GameData,
     monster: &mut CompanionState,
     request: Option<&ContractState>,
@@ -497,7 +495,7 @@ pub(crate) fn apply_monster_relationship_gain(
         .saturating_add(template_reputation);
 }
 
-pub(crate) fn complete_town_project_if_needed(
+pub fn complete_town_project_if_needed(
     data: &GameData,
     game_state: &mut GameState,
     building_id: &str,
@@ -520,7 +518,7 @@ pub(crate) fn complete_town_project_if_needed(
     }
 }
 
-pub(crate) fn town_project_count(data: &GameData, game_state: &GameState) -> u32 {
+pub fn town_project_count(data: &GameData, game_state: &GameState) -> u32 {
     let constructed_projects = game_state
         .town
         .constructed_building_ids
@@ -535,7 +533,7 @@ pub(crate) fn town_project_count(data: &GameData, game_state: &GameState) -> u32
     constructed_projects.max(game_state.town.completed_project_ids.len() as u32)
 }
 
-pub(crate) fn tick_town_situations(game_state: &mut GameState) -> Vec<String> {
+pub fn tick_town_situations(game_state: &mut GameState) -> Vec<String> {
     let mut expired = Vec::new();
     for situation in &mut game_state.town.active_situations {
         situation.days_remaining = situation.days_remaining.saturating_sub(1);
@@ -550,7 +548,7 @@ pub(crate) fn tick_town_situations(game_state: &mut GameState) -> Vec<String> {
     expired
 }
 
-pub(crate) fn start_town_situation_from_event(
+pub fn start_town_situation_from_event(
     game_state: &mut GameState,
     event: &EventData,
 ) -> Option<String> {
@@ -582,7 +580,7 @@ pub(crate) fn start_town_situation_from_event(
     ))
 }
 
-pub(crate) fn upkeep_pressure_pct(game_state: &GameState) -> u32 {
+pub fn upkeep_pressure_pct(game_state: &GameState) -> u32 {
     game_state
         .town
         .active_situations
@@ -591,7 +589,7 @@ pub(crate) fn upkeep_pressure_pct(game_state: &GameState) -> u32 {
         .sum()
 }
 
-pub(crate) fn active_situation_guest_bonus(game_state: &GameState) -> u32 {
+pub fn active_situation_guest_bonus(game_state: &GameState) -> u32 {
     game_state
         .town
         .active_situations
@@ -642,8 +640,7 @@ fn inferred_mission_role_bonus(
 /// nor obtainable: no unlocked floor drops its egg and no egg in inventory can
 /// become one. Being merely un-surveyed is progress, not a dead end, and must
 /// not be reported here — that distinction is the whole point.
-#[cfg(test)]
-pub(crate) fn stranded_floor_ids(data: &GameData, game_state: &GameState) -> Vec<String> {
+pub fn stranded_floor_ids(data: &GameData, game_state: &GameState) -> Vec<String> {
     let is_unlocked = |floor_id: &str| {
         game_state
             .town
@@ -692,6 +689,3 @@ pub(crate) fn stranded_floor_ids(data: &GameData, game_state: &GameState) -> Vec
         .map(|floor| floor.id.clone())
         .collect()
 }
-
-#[cfg(test)]
-mod tests;

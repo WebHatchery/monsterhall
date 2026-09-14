@@ -4,13 +4,13 @@ use std::cell::RefCell;
 
 use macroquad::prelude::*;
 
-const ROOM_KEYS: [&str; 4] = [
+pub const ROOM_KEYS: [&str; 4] = [
     "common_room",
     "packroom_annex",
     "nursery_wing",
     "reception_hall",
 ];
-const BUILDING_KEYS: [&str; 13] = [
+pub const BUILDING_KEYS: [&str; 13] = [
     "slime_pool",
     "nursery_habitat",
     "residue_alchemy_bench",
@@ -25,7 +25,7 @@ const BUILDING_KEYS: [&str; 13] = [
     "prestige_hospitality_wing",
     "reliquary_vault",
 ];
-const FLOOR_KEYS: [&str; 25] = [
+pub const FLOOR_KEYS: [&str; 25] = [
     "floor_1_slick_cellars",
     "drowned_larder",
     "lamp_gallery",
@@ -52,7 +52,7 @@ const FLOOR_KEYS: [&str; 25] = [
     "threshold_ward",
     "tower_core",
 ];
-const DEEP_FLOOR_KEYS: [&str; 10] = [
+pub const DEEP_FLOOR_KEYS: [&str; 10] = [
     "mirror_foundry",
     "pale_orchard",
     "resonance_bridge",
@@ -64,13 +64,13 @@ const DEEP_FLOOR_KEYS: [&str; 10] = [
     "first_design",
     "worldroot_gate",
 ];
-const ABYSS_FLOOR_KEYS: [&str; 4] = [
+pub const ABYSS_FLOOR_KEYS: [&str; 4] = [
     "abyssal_observatory",
     "root_cathedral",
     "blackwater_archive",
     "crown_of_the_worldroot",
 ];
-const PATRON_KEYS: [&str; 7] = [
+pub const PATRON_KEYS: [&str; 7] = [
     "curious_local",
     "caravan_captain",
     "tower_scholar",
@@ -80,7 +80,7 @@ const PATRON_KEYS: [&str; 7] = [
     "ward_envoy",
 ];
 
-pub(super) struct ArtAssets {
+pub struct ArtAssets {
     room_atlas: Texture2D,
     building_atlas: Texture2D,
     floor_atlas: Texture2D,
@@ -95,7 +95,7 @@ thread_local! {
     static ART_ASSETS: RefCell<Option<ArtAssets>> = const { RefCell::new(None) };
 }
 
-pub(super) fn with_art_assets<R>(draw: impl FnOnce(&ArtAssets) -> R) -> R {
+pub fn with_art_assets<R>(draw: impl FnOnce(&ArtAssets) -> R) -> R {
     ART_ASSETS.with(|cell| {
         if cell.borrow().is_none() {
             *cell.borrow_mut() = Some(ArtAssets::load());
@@ -142,7 +142,7 @@ fn embedded_texture(bytes: &[u8]) -> Texture2D {
     texture
 }
 
-fn slot_for_key(keys: &[&str], key: &str) -> Option<usize> {
+pub fn slot_for_key(keys: &[&str], key: &str) -> Option<usize> {
     keys.iter().position(|candidate| *candidate == key)
 }
 
@@ -181,7 +181,7 @@ fn draw_tile(
     true
 }
 
-pub(super) fn draw_room_thumbnail_art(room_id: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
+pub fn draw_room_thumbnail_art(room_id: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
     with_art_assets(|assets| {
         draw_tile(
             &assets.room_atlas,
@@ -196,7 +196,7 @@ pub(super) fn draw_room_thumbnail_art(room_id: &str, x: f32, y: f32, w: f32, h: 
     })
 }
 
-pub(super) fn draw_building_thumbnail_art(
+pub fn draw_building_thumbnail_art(
     building_id: &str,
     x: f32,
     y: f32,
@@ -217,7 +217,7 @@ pub(super) fn draw_building_thumbnail_art(
     })
 }
 
-pub(super) fn draw_floor_thumbnail_art(floor_id: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
+pub fn draw_floor_thumbnail_art(floor_id: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
     with_art_assets(|assets| {
         draw_tile(
             &assets.floor_atlas,
@@ -250,7 +250,7 @@ pub(super) fn draw_floor_thumbnail_art(floor_id: &str, x: f32, y: f32, w: f32, h
     })
 }
 
-pub(super) fn draw_patron_art(archetype_id: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
+pub fn draw_patron_art(archetype_id: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
     with_art_assets(|assets| {
         draw_tile(
             &assets.patron_atlas,
@@ -265,7 +265,7 @@ pub(super) fn draw_patron_art(archetype_id: &str, x: f32, y: f32, w: f32, h: f32
     })
 }
 
-pub(super) fn draw_opening_story_cg(x: f32, y: f32, w: f32, h: f32) -> bool {
+pub fn draw_opening_story_cg(x: f32, y: f32, w: f32, h: f32) -> bool {
     with_art_assets(|assets| {
         draw_texture_ex(
             &assets.opening_story_cg,
@@ -281,7 +281,7 @@ pub(super) fn draw_opening_story_cg(x: f32, y: f32, w: f32, h: f32) -> bool {
     })
 }
 
-pub(super) fn draw_egg_art(x: f32, y: f32, w: f32, h: f32) -> bool {
+pub fn draw_egg_art(x: f32, y: f32, w: f32, h: f32) -> bool {
     with_art_assets(|assets| {
         draw_texture_ex(
             &assets.egg_art,
@@ -296,6 +296,3 @@ pub(super) fn draw_egg_art(x: f32, y: f32, w: f32, h: f32) -> bool {
         true
     })
 }
-
-#[cfg(test)]
-mod tests;

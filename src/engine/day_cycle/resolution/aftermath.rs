@@ -8,7 +8,7 @@ use super::*;
 /// and companions train during resolution — billing afterwards charged the
 /// player for lessons learned the same morning, and the Town Overview had
 /// already quoted the pre-training figure.
-pub(super) fn apply_daily_upkeep(
+pub fn apply_daily_upkeep(
     game_state: &mut GameState,
     summary: &mut DayResolutionSummary,
     forecast: &UpkeepForecast,
@@ -45,7 +45,7 @@ pub(super) fn apply_daily_upkeep(
     ));
 }
 
-pub(super) fn display_room_niche(niche: &str) -> &str {
+pub fn display_room_niche(niche: &str) -> &str {
     match niche {
         "comfort" => "hospitality",
         "performance" => "reception",
@@ -55,7 +55,7 @@ pub(super) fn display_room_niche(niche: &str) -> &str {
     }
 }
 
-pub(crate) fn ensure_active_expedition(game_state: &mut GameState, floor_id: &str) {
+pub fn ensure_active_expedition(game_state: &mut GameState, floor_id: &str) {
     if game_state.active_expedition.is_none() {
         game_state.active_expedition = Some(ExpeditionState {
             expedition_id: "expedition_001".to_owned(),
@@ -67,7 +67,7 @@ pub(crate) fn ensure_active_expedition(game_state: &mut GameState, floor_id: &st
     }
 }
 
-pub(super) fn apply_special_day_event(
+pub fn apply_special_day_event(
     data: &GameData,
     game_state: &mut GameState,
     summary: &mut DayResolutionSummary,
@@ -128,7 +128,7 @@ pub(super) fn apply_special_day_event(
     }
 }
 
-pub(crate) fn scaled_special_event_gold(data: &GameData, game_state: &GameState, gold: u32) -> u32 {
+pub fn scaled_special_event_gold(data: &GameData, game_state: &GameState, gold: u32) -> u32 {
     if gold == 0 {
         return 0;
     }
