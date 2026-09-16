@@ -1,7 +1,7 @@
 //! Runtime state types used by the game loop.
 
-use serde::{Deserialize, Serialize};
 use crate::data::StatBlockData;
+use serde::{Deserialize, Serialize};
 
 #[path = "phase_state.rs"]
 mod phase_state;

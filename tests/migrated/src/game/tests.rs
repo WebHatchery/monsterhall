@@ -23,7 +23,8 @@ fn game_through_the_opening() -> Game {
     *game.game_state_mut() = Some(monsterhall::engine::create_new_game_state(
         game.data().expect("test data should load"),
     ));
-    *game.phase_mut() = GamePhase::OpeningChapter(OpeningChapterState::new(OpeningChapterStep::Camp));
+    *game.phase_mut() =
+        GamePhase::OpeningChapter(OpeningChapterState::new(OpeningChapterStep::Camp));
 
     for _ in 0..24 {
         match game.phase() {
@@ -97,7 +98,10 @@ fn the_opening_plays_out_through_the_actions_a_player_sends() {
 /// Starts a campaign at the point the scripted opening ends.
 fn game_past_the_opening() -> Game {
     let mut game = game_through_the_opening();
-    let mut game_state = game.game_state_mut().take().expect("opening leaves a campaign");
+    let mut game_state = game
+        .game_state_mut()
+        .take()
+        .expect("opening leaves a campaign");
     let data = game.data().expect("test data should load");
     monsterhall::engine::initialize_first_debt(data, &mut game_state)
         .expect("first debt should initialize");
@@ -136,7 +140,10 @@ fn a_campaign_plays_through_the_action_layer_without_getting_stuck() {
                             .active_contracts
                             .iter()
                             .filter(|contract| {
-                                matches!(contract.status, monsterhall::state::ContractStatus::Pending)
+                                matches!(
+                                    contract.status,
+                                    monsterhall::state::ContractStatus::Pending
+                                )
                             })
                             .map(|contract| contract.request_id.clone())
                             .collect::<Vec<_>>(),
@@ -179,7 +186,8 @@ fn a_campaign_plays_through_the_action_layer_without_getting_stuck() {
                 game.dispatch_action(UiAction::ResolveDay);
                 let after = game.game_state().map(|state| state.current_day);
                 assert_ne!(
-                    before, after,
+                    before,
+                    after,
                     "ending the day did not advance it: {:?}",
                     game.last_error()
                 );
@@ -193,9 +201,7 @@ fn a_campaign_plays_through_the_action_layer_without_getting_stuck() {
 
     assert_eq!(days_played, 60, "the campaign stalled before sixty days");
     let data = game.data().expect("test data");
-    let state = game
-        .game_state()
-        .expect("campaign should still exist");
+    let state = game.game_state().expect("campaign should still exist");
     monsterhall::engine::validate_game_state_references(data, state)
         .expect("sixty days of play should leave a valid campaign");
 }
@@ -285,7 +291,10 @@ fn hatchery_target_selection_reaches_the_existing_replacement_action() {
 fn releasing_a_companion_requires_the_same_visible_action_twice() {
     let mut game = game_past_the_opening();
     let monster_id = {
-        let state = game.game_state_mut().as_mut().expect("campaign should exist");
+        let state = game
+            .game_state_mut()
+            .as_mut()
+            .expect("campaign should exist");
         let mut second = state.monsters[0].clone();
         second.id = "monster_confirmation_test".to_owned();
         second.name = "Confirmation Test".to_owned();

@@ -1,5 +1,9 @@
 //! Selected-egg details and hatching/conversion actions for the hatchery.
 
+use super::hatchery_management_sections::{
+    compact_text, is_roster_at_cap, unlocked_species_ids_for_egg, HatcheryManagementLayout,
+};
+use super::hatchery_replacement::draw_replacement_workflow;
 use crate::data::{GameData, ResourceAmountData};
 use crate::state::{
     EggConversionKind, EggIncubationState, EggState, GameState, HatcheryManagementState,
@@ -7,9 +11,7 @@ use crate::state::{
 use crate::ui::actions::UiAction;
 use crate::ui::art::draw_egg_thumbnail;
 use crate::ui::chrome::{draw_inline_status, draw_tier_panel, PanelTier};
-use crate::ui::components::{
-    draw_badge, draw_empty_state, draw_entity_card_frame,
-};
+use crate::ui::components::{draw_badge, draw_empty_state, draw_entity_card_frame};
 use crate::ui::core::{draw_body_text, draw_body_text_in_box, primary_button, secondary_button};
 use crate::ui::feedback::draw_inline_error;
 use crate::ui::theme;
@@ -17,10 +19,6 @@ use crate::ui::view_models::{
     egg_grade_label, egg_outcome_count_label, egg_outcome_preview_label, egg_quality_label,
     format_resource_cost, known_species_name_by_id,
 };
-use super::hatchery_management_sections::{
-    compact_text, is_roster_at_cap, unlocked_species_ids_for_egg, HatcheryManagementLayout,
-};
-use super::hatchery_replacement::draw_replacement_workflow;
 
 pub(super) fn draw_selected_egg_panel(
     data: &GameData,
@@ -382,4 +380,3 @@ pub(super) fn draw_selected_egg_panel(
 
     None
 }
-

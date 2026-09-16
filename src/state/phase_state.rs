@@ -8,7 +8,6 @@ use serde::{Deserialize, Serialize};
 
 use super::{DayResolutionSummary, EggState, ExpeditionPriority};
 
-
 #[derive(Debug, Clone)]
 pub enum GamePhase {
     Loading(LoadingState),
@@ -343,4 +342,3 @@ impl DayResultsState {
         Self { summary }
     }
 }
-

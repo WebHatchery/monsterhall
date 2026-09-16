@@ -11,19 +11,16 @@ use crate::ui::chrome::{
     draw_top_utility_bar, PanelTier,
 };
 use crate::ui::components::{draw_badge, draw_empty_state, draw_metric_tile};
-use crate::ui::core::{
-    draw_body_text, primary_button, secondary_button, utility_button,
-};
+use crate::ui::core::{draw_body_text, primary_button, secondary_button, utility_button};
 use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::screens::contract_chain::contract_chain_progress;
 use crate::ui::screens::contract_detail_layout::ContractDetailResponsiveLayout;
 use crate::ui::theme;
 use crate::ui::view_models::{
-    fill_template, format_resources_state,
-    guest_history_requirement_label, guest_skill_requirement_label,
-    guest_species_requirement_label, guest_status_label, monster_name_by_id, quality_label,
-    room_name_by_id,
+    fill_template, format_resources_state, guest_history_requirement_label,
+    guest_skill_requirement_label, guest_species_requirement_label, guest_status_label,
+    monster_name_by_id, quality_label, room_name_by_id,
 };
 
 pub(super) fn compact_text(text: &str, max_len: usize) -> String {

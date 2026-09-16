@@ -174,4 +174,3 @@ pub fn party_condition_color(data: &GameData, effectiveness_pct: u32) -> Color {
         theme::DANGER
     }
 }
-

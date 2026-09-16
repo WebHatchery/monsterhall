@@ -6,8 +6,13 @@ fn floor_event_fixture() -> (GameData, CompanionState) {
     game_state.resources.gold = 100_000;
     game_state.resources.arcane_residue = 100_000;
     monsterhall::engine::create_opening_egg(&mut game_state, "slime_companion");
-    monsterhall::engine::hatch_selected_egg(&data, &mut game_state, "egg_001", Some("slime_companion"))
-        .expect("the fixture companion should hatch");
+    monsterhall::engine::hatch_selected_egg(
+        &data,
+        &mut game_state,
+        "egg_001",
+        Some("slime_companion"),
+    )
+    .expect("the fixture companion should hatch");
     let monster = game_state.monsters[0].clone();
     let mut event = data
         .events

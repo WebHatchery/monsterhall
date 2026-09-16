@@ -87,7 +87,10 @@ impl Game {
                         });
                     self.last_error = self.data.as_ref().map(|data| {
                         fill_template(
-                            &data.ui_text.game_flow.decline_contract_confirmation_template,
+                            &data
+                                .ui_text
+                                .game_flow
+                                .decline_contract_confirmation_template,
                             &[("{request}", request_name.to_owned())],
                         )
                     });
@@ -99,17 +102,20 @@ impl Game {
                 self.with_game_state(|game_state, _| decline_contract(game_state, &request_id));
             }
             UiAction::SelectChamberEgg(egg_id) => {
-                    if egg_id.is_empty() {
-                        if let GamePhase::HatcheryManagement(state) = &self.phase {
-                            let status_message = self
-                                .data
-                                .as_ref()
-                                .map(|data| {
-                                    data.ui_text.game_flow.hatchery_inventory_review_message.clone()
-                                })
-                                .unwrap_or_default();
-                            self.phase =
-                                GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
+                if egg_id.is_empty() {
+                    if let GamePhase::HatcheryManagement(state) = &self.phase {
+                        let status_message = self
+                            .data
+                            .as_ref()
+                            .map(|data| {
+                                data.ui_text
+                                    .game_flow
+                                    .hatchery_inventory_review_message
+                                    .clone()
+                            })
+                            .unwrap_or_default();
+                        self.phase =
+                            GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
                                 None,
                                 &status_message,
                                 state.inventory_scroll,
@@ -179,19 +185,17 @@ impl Game {
                                 let Some(floor) =
                                     data.floors.floors.iter().find(|entry| entry.id == floor_id)
                                 else {
-                                    return self.last_error =
-                                        Some(fill_template(
-                                            &data.ui_text.game_flow.unknown_floor_template,
-                                            &[("{floor}", floor_id.clone())],
-                                        ));
+                                    return self.last_error = Some(fill_template(
+                                        &data.ui_text.game_flow.unknown_floor_template,
+                                        &[("{floor}", floor_id.clone())],
+                                    ));
                                 };
 
                                 let Some(mission_id) = floor.mission_ids.first().cloned() else {
-                                    return self.last_error =
-                                        Some(fill_template(
-                                            &data.ui_text.game_flow.floor_no_missions_template,
-                                            &[("{floor}", floor.name.clone())],
-                                        ));
+                                    return self.last_error = Some(fill_template(
+                                        &data.ui_text.game_flow.floor_no_missions_template,
+                                        &[("{floor}", floor.name.clone())],
+                                    ));
                                 };
 
                                 Ok((mission_id, ExpeditionPriority::Balanced))
@@ -313,14 +317,13 @@ impl Game {
             UiAction::ContinueAfterHatch => self.continue_after_hatch(),
             UiAction::ResolveDay => self.resolve_active_day(),
             UiAction::ContinueAfterResults => {
-                self.phase =
-                    GamePhase::TownOverview(TownOverviewState::new(
-                        &self
-                            .data
-                            .as_ref()
-                            .map(|data| data.ui_text.game_flow.new_day_message.clone())
-                            .unwrap_or_default(),
-                    ));
+                self.phase = GamePhase::TownOverview(TownOverviewState::new(
+                    &self
+                        .data
+                        .as_ref()
+                        .map(|data| data.ui_text.game_flow.new_day_message.clone())
+                        .unwrap_or_default(),
+                ));
             }
             UiAction::ContinueTheHall => {
                 let status = self

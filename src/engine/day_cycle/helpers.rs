@@ -14,10 +14,7 @@ pub fn find_monster_mut<'a>(
         .ok_or_else(|| format!("Unknown monster id '{monster_id}'."))
 }
 
-pub fn can_afford(
-    resources: &crate::state::ResourcesState,
-    cost: &ResourceAmountData,
-) -> bool {
+pub fn can_afford(resources: &crate::state::ResourcesState, cost: &ResourceAmountData) -> bool {
     resources.gold >= cost.gold
         && resources.tower_materials >= cost.tower_materials
         && resources.eggs >= cost.eggs
@@ -25,10 +22,7 @@ pub fn can_afford(
         && resources.arcane_residue >= cost.arcane_residue
 }
 
-pub fn spend_resources(
-    resources: &mut crate::state::ResourcesState,
-    cost: &ResourceAmountData,
-) {
+pub fn spend_resources(resources: &mut crate::state::ResourcesState, cost: &ResourceAmountData) {
     resources.gold -= cost.gold;
     resources.tower_materials -= cost.tower_materials;
     resources.eggs -= cost.eggs;
@@ -63,10 +57,7 @@ pub fn max_quality_rank(day_cycle: &DayCycleConfigData) -> u8 {
 }
 
 /// What an adventuring party pays for an escort of this calibre.
-pub fn quality_income_multiplier_pct(
-    day_cycle: &DayCycleConfigData,
-    quality_rank: u8,
-) -> u32 {
+pub fn quality_income_multiplier_pct(day_cycle: &DayCycleConfigData, quality_rank: u8) -> u32 {
     rank_multiplier_pct(&day_cycle.quality_income_multipliers_pct, quality_rank)
 }
 
@@ -154,10 +145,7 @@ pub fn next_egg_id(game_state: &GameState) -> String {
     format!("egg_{next_number:03}")
 }
 
-pub fn unlock_building_content(
-    town: &mut crate::state::PlayerTownState,
-    building: &BuildingData,
-) {
+pub fn unlock_building_content(town: &mut crate::state::PlayerTownState, building: &BuildingData) {
     add_missing_ids(&mut town.unlocked_room_ids, &building.unlocks.room_ids);
     add_missing_ids(&mut town.unlocked_floor_ids, &building.unlocks.floor_ids);
     add_missing_ids(

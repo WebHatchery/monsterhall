@@ -511,10 +511,7 @@ pub fn preview_guild_job_for_town(
     })
 }
 
-pub fn guild_job_skill_bonus(
-    monster: &CompanionState,
-    room: &crate::data::GuildRoomData,
-) -> i32 {
+pub fn guild_job_skill_bonus(monster: &CompanionState, room: &crate::data::GuildRoomData) -> i32 {
     room.trained_skill_ids
         .iter()
         .enumerate()

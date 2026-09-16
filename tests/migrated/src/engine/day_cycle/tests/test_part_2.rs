@@ -74,7 +74,8 @@ fn a_campaign_survives_a_save_and_load_unchanged() {
     let mut companion = test_monster(Vec::new());
     companion.id = "monster_001".to_owned();
     game_state.monsters = vec![companion];
-    monsterhall::engine::initialize_first_debt(&data, &mut game_state).expect("debt should initialize");
+    monsterhall::engine::initialize_first_debt(&data, &mut game_state)
+        .expect("debt should initialize");
     for _ in 0..12 {
         let _ = resolve_day(&data, &mut game_state);
     }
@@ -246,8 +247,10 @@ fn advanced_contracts_value_navigation_arcana_and_strength() {
     for skill_id in ["navigation", "arcana", "strength"] {
         assert!(
             data.contracts.requests.iter().any(|request| {
-                monsterhall::engine::progression_skill_value(&request.required_skill_thresholds, skill_id)
-                    > 0
+                monsterhall::engine::progression_skill_value(
+                    &request.required_skill_thresholds,
+                    skill_id,
+                ) > 0
             }),
             "no authored contract values {skill_id}"
         );
@@ -284,8 +287,8 @@ fn a_room_can_only_teach_a_skill_its_own_work_feeds() {
     // advertises a lesson it never gives — the intersection is empty and the
     // entry does nothing but inflate `guild_job_skill_bonus`.
     for room in &data.guild_rooms.rooms {
-        let bankable =
-            skill_ids_from_work_history_gains(&monsterhall::data::CompanionWorkHistoryProgressionData {
+        let bankable = skill_ids_from_work_history_gains(
+            &monsterhall::data::CompanionWorkHistoryProgressionData {
                 scouting_runs: room.work_history_gains.scouting_runs,
                 guard_duties: room.work_history_gains.guard_duties,
                 hospitality_jobs: room.work_history_gains.hospitality_jobs,
@@ -293,7 +296,8 @@ fn a_room_can_only_teach_a_skill_its_own_work_feeds() {
                 contracts_completed: room.work_history_gains.contracts_completed,
                 recovery_shifts: room.work_history_gains.recovery_shifts,
                 hatchery_assists: room.work_history_gains.hatchery_assists,
-            });
+            },
+        );
 
         for skill_id in &room.trained_skill_ids {
             // Charm has its own path through `should_gain_charm` and is not fed

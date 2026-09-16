@@ -420,10 +420,7 @@ pub fn egg_grade_label<'a>(egg: &crate::state::EggState, data: &'a GameData) -> 
 /// A pure mapping over `engine::monster_role`, never a second copy of its
 /// thresholds — that duplication is how a screen ends up disagreeing with the
 /// simulation about what somebody is.
-pub fn monster_depth_role_label(
-    data: &GameData,
-    monster: &crate::state::CompanionState,
-) -> String {
+pub fn monster_depth_role_label(data: &GameData, monster: &crate::state::CompanionState) -> String {
     let role_id = crate::engine::monster_role(data, monster);
     data.ui_text
         .common

@@ -4,10 +4,8 @@ use crate::data::GameData;
 use crate::engine::ContractServiceOutcome;
 use crate::state::GameState;
 use crate::ui::actions::UiAction;
-use crate::ui::components::{
-    draw_character_card, draw_empty_state, CharacterCardSpec,
-};
 use crate::ui::chrome::{draw_tier_panel, PanelTier};
+use crate::ui::components::{draw_character_card, draw_empty_state, CharacterCardSpec};
 use crate::ui::core::{draw_body_text_in_box, primary_button};
 use crate::ui::layout;
 use crate::ui::screens::contract_candidate::blocked_candidate_summary;
@@ -18,8 +16,8 @@ use crate::ui::view_models::{
     skill_code_legend, species_name_by_id, work_history_code_legend_lines, work_history_summary,
 };
 
-use super::contract_desk_sections::ContractDeskLayout;
 use super::contract_desk_sections::compact_text;
+use super::contract_desk_sections::ContractDeskLayout;
 
 pub(super) fn draw_eligible_panel(
     data: &GameData,
@@ -202,4 +200,3 @@ pub(super) fn draw_eligible_panel(
 
 const CANDIDATE_CARD_START_Y: f32 = 92.0;
 const CANDIDATE_PANEL_CHROME_H: f32 = CANDIDATE_CARD_START_Y + 8.0;
-

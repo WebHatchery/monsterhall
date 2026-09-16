@@ -201,4 +201,3 @@ pub(super) fn draw_expedition_team(
 
     None
 }
-

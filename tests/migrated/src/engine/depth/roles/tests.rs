@@ -5,7 +5,11 @@ use monsterhall::state::CompanionState;
 /// Stats live on the companion, written from her species when she hatches —
 /// `effective_stats` only adds the trait bonus on top. A fixture that leaves
 /// them at zero is testing a companion who does not exist.
-fn companion(data: &monsterhall::data::GameData, species_id: &str, traits: &[&str]) -> CompanionState {
+fn companion(
+    data: &monsterhall::data::GameData,
+    species_id: &str,
+    traits: &[&str],
+) -> CompanionState {
     let species = data
         .species
         .species

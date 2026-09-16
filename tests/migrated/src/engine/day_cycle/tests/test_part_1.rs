@@ -24,7 +24,8 @@ fn golemkin_room_and_trait_add_corruption() {
             hatchery_assists: 0,
             ..monsterhall::data::CompanionWorkHistoryProgressionData::default()
         },
-        work_history_gain_chance_pct: monsterhall::data::CompanionWorkHistoryProgressionData::default(),
+        work_history_gain_chance_pct:
+            monsterhall::data::CompanionWorkHistoryProgressionData::default(),
         charm_training_chance_pct: 0,
         charm_training_booking_chance_pct: 0,
         shift_instability_gain: 2,
@@ -234,7 +235,8 @@ fn trained_room_skills_add_guild_job_bonus() {
             hatchery_assists: 0,
             ..monsterhall::data::CompanionWorkHistoryProgressionData::default()
         },
-        work_history_gain_chance_pct: monsterhall::data::CompanionWorkHistoryProgressionData::default(),
+        work_history_gain_chance_pct:
+            monsterhall::data::CompanionWorkHistoryProgressionData::default(),
         charm_training_chance_pct: 0,
         charm_training_booking_chance_pct: 0,
         shift_instability_gain: 0,
@@ -613,7 +615,8 @@ fn an_old_save_without_assignment_limits_is_repaired_on_load() {
         "story_progress": { "opening_step": "Complete", "first_client_completed": true }
       }
     }"#;
-    let save: monsterhall::state::SaveData = serde_json::from_str(json).expect("old save should parse");
+    let save: monsterhall::state::SaveData =
+        serde_json::from_str(json).expect("old save should parse");
     let mut game_state = save.game_state;
 
     // The state the save really arrives in: valid by every reference check, and

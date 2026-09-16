@@ -90,8 +90,10 @@ impl Game {
                 };
             }
             Err(message) => {
-                let version_message = peek_save_version(self.save_identifier()).ok().flatten().map(
-                    |saved_version| {
+                let version_message = peek_save_version(self.save_identifier())
+                    .ok()
+                    .flatten()
+                    .map(|saved_version| {
                         fill_template(
                             &data.ui_text.game_flow.newer_save_version_template,
                             &[
@@ -99,8 +101,7 @@ impl Game {
                                 ("{supported}", data.config.save_version.to_string()),
                             ],
                         )
-                    },
-                );
+                    });
                 self.last_error = Some(version_message.unwrap_or(message));
             }
         }

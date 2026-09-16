@@ -196,13 +196,7 @@ pub fn draw_room_thumbnail_art(room_id: &str, x: f32, y: f32, w: f32, h: f32) ->
     })
 }
 
-pub fn draw_building_thumbnail_art(
-    building_id: &str,
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
-) -> bool {
+pub fn draw_building_thumbnail_art(building_id: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
     with_art_assets(|assets| {
         draw_tile(
             &assets.building_atlas,

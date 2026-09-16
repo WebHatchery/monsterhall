@@ -3,8 +3,8 @@
 use macroquad::prelude::*;
 use macroquad_toolkit::colors::mix;
 use macroquad_toolkit::math::hash_str;
-use macroquad_toolkit::ui::TextStyle;
 use macroquad_toolkit::ui::draw_ui_text_ex;
+use macroquad_toolkit::ui::TextStyle;
 
 use crate::data::GameData;
 use crate::state::CompanionState;
@@ -12,8 +12,8 @@ use crate::ui::theme;
 use crate::ui::view_models::species_name_by_id;
 
 use super::art_helpers::{
-    accent_from_seed, draw_cover_texture, draw_figure_silhouette, draw_icon_glyph, draw_round_panel,
-    with_ui_textures,
+    accent_from_seed, draw_cover_texture, draw_figure_silhouette, draw_icon_glyph,
+    draw_round_panel, with_ui_textures,
 };
 
 pub fn draw_species_portrait(
@@ -99,10 +99,7 @@ pub fn draw_species_portrait(
     }
 }
 
-pub fn portrait_key_for_species<'a>(
-    data: &'a GameData,
-    species_id: &str,
-) -> Option<&'a str> {
+pub fn portrait_key_for_species<'a>(data: &'a GameData, species_id: &str) -> Option<&'a str> {
     data.species
         .species
         .iter()

@@ -7,8 +7,8 @@ use macroquad_toolkit::math::hash_str;
 use super::art_assets::draw_opening_story_cg;
 use super::art_helpers::{
     accent_from_seed, draw_arches, draw_backdrop_texture, draw_cover_texture,
-    draw_figure_silhouette, draw_round_panel, draw_scene_columns,
-    draw_text_center, draw_tower_silhouette, icon_source, with_ui_textures,
+    draw_figure_silhouette, draw_round_panel, draw_scene_columns, draw_text_center,
+    draw_tower_silhouette, icon_source, with_ui_textures,
 };
 pub use super::art_thumbnails::{
     draw_building_thumbnail, draw_egg_thumbnail, draw_floor_preview, draw_guest_silhouette,
@@ -18,8 +18,7 @@ use crate::ui::theme;
 
 pub use super::art_portrait_rendering::{
     condition_tone, draw_condition_badges, draw_species_portrait, draw_trait_icons,
-    portrait_key_for_species, portrait_variant_for_id, trailing_limbs, ConditionTone,
-    PortraitLimb,
+    portrait_key_for_species, portrait_variant_for_id, trailing_limbs, ConditionTone, PortraitLimb,
 };
 
 #[derive(Clone, Copy)]
@@ -398,4 +397,3 @@ pub fn draw_story_cg(title: &str, x: f32, y: f32, w: f32, h: f32, seed: &str) {
         theme::TEXT_STRONG,
     );
 }
-

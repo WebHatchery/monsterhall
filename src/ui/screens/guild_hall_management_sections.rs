@@ -12,9 +12,7 @@ use crate::ui::chrome::{
     draw_top_utility_bar, PanelTier,
 };
 use crate::ui::components::{draw_badge, draw_empty_state};
-use crate::ui::core::{
-    draw_body_text, draw_body_text_in_box, primary_button, secondary_button,
-};
+use crate::ui::core::{draw_body_text, draw_body_text_in_box, primary_button, secondary_button};
 use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::theme;

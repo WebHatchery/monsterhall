@@ -32,7 +32,13 @@ pub(super) fn draw_mobile_settings(
         return Some(UiAction::ToggleFullscreen(false));
     }
     y += BUTTON_H + BUTTON_GAP;
-    draw_body_text(&ui.resolution_heading, MARGIN, y + 20.0, 18.0, theme::TEXT_STRONG);
+    draw_body_text(
+        &ui.resolution_heading,
+        MARGIN,
+        y + 20.0,
+        18.0,
+        theme::TEXT_STRONG,
+    );
     y += 30.0;
     for (index, resolution) in data.config.display.available_resolutions.iter().enumerate() {
         let row = index / 2;
@@ -77,7 +83,10 @@ pub(super) fn draw_mobile_main_menu(
     last_error: Option<&str>,
 ) -> Option<UiAction> {
     let ui = &data.ui_text.main_menu;
-    draw_header(&ui.panel_title, &data.ui_text.game_flow.mobile_menu_subtitle);
+    draw_header(
+        &ui.panel_title,
+        &data.ui_text.game_flow.mobile_menu_subtitle,
+    );
     if draw_settings_button(data) {
         return Some(UiAction::OpenSettings);
     }

@@ -105,4 +105,3 @@ pub fn active_situation_guest_bonus(game_state: &GameState) -> u32 {
         .map(|situation| situation.guest_pressure_bonus)
         .sum()
 }
-

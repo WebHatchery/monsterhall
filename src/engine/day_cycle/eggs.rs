@@ -82,9 +82,7 @@ pub fn add_floor_egg_rewards(
     sync_egg_resource_count(game_state);
 }
 
-pub fn choose_weighted_floor_egg_species(
-    egg_species_entries: &[EggSpeciesEntryData],
-) -> String {
+pub fn choose_weighted_floor_egg_species(egg_species_entries: &[EggSpeciesEntryData]) -> String {
     let total_weight = egg_species_entries
         .iter()
         .map(|entry| entry.weight)

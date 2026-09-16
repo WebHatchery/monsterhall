@@ -3,8 +3,7 @@
 use macroquad::{
     prelude::{
         is_key_down, is_key_pressed, is_mouse_button_released, mouse_position, mouse_wheel,
-        screen_width, KeyCode,
-        MouseButton,
+        screen_width, KeyCode, MouseButton,
     },
     window::{request_new_screen_size, set_fullscreen},
 };
@@ -29,9 +28,9 @@ use crate::state::{
 use crate::ui::{
     draw_campaign_ending, draw_contract_desk, draw_credits, draw_day_results,
     draw_expedition_planning, draw_guild_hall_management, draw_hatch_reveal,
-    draw_hatchery_management, draw_journal, draw_loading_screen, draw_main_menu,
-    draw_mobile_phase, draw_monster_profile, draw_opening_chapter, draw_settings_modal,
-    draw_town_management, draw_town_overview, UiAction,
+    draw_hatchery_management, draw_journal, draw_loading_screen, draw_main_menu, draw_mobile_phase,
+    draw_monster_profile, draw_opening_chapter, draw_settings_modal, draw_town_management,
+    draw_town_overview, UiAction,
 };
 
 mod actions;
@@ -210,159 +209,170 @@ impl Game {
             )
         } else {
             match &self.phase {
-            GamePhase::Loading(loading_state) => draw_loading_screen(
-                loading_state,
-                "Boot",
-                "Monsterhall",
-                "Loading game rules, content catalogs, and save metadata.",
-            ),
-            GamePhase::MainMenu(main_menu_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
+                GamePhase::Loading(loading_state) => draw_loading_screen(
+                    loading_state,
+                    "Boot",
+                    "Monsterhall",
+                    "Loading game rules, content catalogs, and save metadata.",
+                ),
+                GamePhase::MainMenu(main_menu_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
 
-                draw_main_menu(
-                    data.config.title.as_str(),
-                    &data.ui_text,
-                    main_menu_state,
-                    self.last_error.as_deref(),
-                )
-            }
-            GamePhase::OpeningChapter(opening_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_main_menu(
+                        data.config.title.as_str(),
+                        &data.ui_text,
+                        main_menu_state,
+                        self.last_error.as_deref(),
+                    )
+                }
+                GamePhase::OpeningChapter(opening_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_opening_chapter(data, opening_state, game_state, self.last_error.as_deref())
-            }
-            GamePhase::TownOverview(town_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_opening_chapter(
+                        data,
+                        opening_state,
+                        game_state,
+                        self.last_error.as_deref(),
+                    )
+                }
+                GamePhase::TownOverview(town_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_town_overview(data, town_state, game_state, self.last_error.as_deref())
-            }
-            GamePhase::MonsterProfile(profile_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_town_overview(data, town_state, game_state, self.last_error.as_deref())
+                }
+                GamePhase::MonsterProfile(profile_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_monster_profile(data, profile_state, game_state, self.last_error.as_deref())
-            }
-            GamePhase::TownManagement(town_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_monster_profile(
+                        data,
+                        profile_state,
+                        game_state,
+                        self.last_error.as_deref(),
+                    )
+                }
+                GamePhase::TownManagement(town_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_town_management(data, town_state, game_state, self.last_error.as_deref())
-            }
-            GamePhase::ContractDesk(guest_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_town_management(data, town_state, game_state, self.last_error.as_deref())
+                }
+                GamePhase::ContractDesk(guest_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_contract_desk(data, guest_state, game_state, self.last_error.as_deref())
-            }
-            GamePhase::HatcheryManagement(chamber_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_contract_desk(data, guest_state, game_state, self.last_error.as_deref())
+                }
+                GamePhase::HatcheryManagement(chamber_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_hatchery_management(
-                    data,
-                    chamber_state,
-                    game_state,
-                    self.last_error.as_deref(),
-                )
-            }
-            GamePhase::Journal(journal_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_hatchery_management(
+                        data,
+                        chamber_state,
+                        game_state,
+                        self.last_error.as_deref(),
+                    )
+                }
+                GamePhase::Journal(journal_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_journal(data, journal_state, game_state, self.last_error.as_deref())
-            }
-            GamePhase::GuildHallManagement(guild_jobs_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_journal(data, journal_state, game_state, self.last_error.as_deref())
+                }
+                GamePhase::GuildHallManagement(guild_jobs_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_guild_hall_management(
-                    data,
-                    guild_jobs_state,
-                    game_state,
-                    self.last_error.as_deref(),
-                )
-            }
-            GamePhase::ExpeditionPlanning(expedition_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_guild_hall_management(
+                        data,
+                        guild_jobs_state,
+                        game_state,
+                        self.last_error.as_deref(),
+                    )
+                }
+                GamePhase::ExpeditionPlanning(expedition_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_expedition_planning(
-                    data,
-                    expedition_state,
-                    game_state,
-                    self.last_error.as_deref(),
-                )
-            }
-            GamePhase::HatchReveal(hatch_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                let Some(game_state) = self.game_state.as_ref() else {
-                    return;
-                };
+                    draw_expedition_planning(
+                        data,
+                        expedition_state,
+                        game_state,
+                        self.last_error.as_deref(),
+                    )
+                }
+                GamePhase::HatchReveal(hatch_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    let Some(game_state) = self.game_state.as_ref() else {
+                        return;
+                    };
 
-                draw_hatch_reveal(data, hatch_state, game_state, self.last_error.as_deref())
-            }
-            GamePhase::DayResults(results_state) => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
+                    draw_hatch_reveal(data, hatch_state, game_state, self.last_error.as_deref())
+                }
+                GamePhase::DayResults(results_state) => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
 
-                draw_day_results(data, results_state, self.last_error.as_deref())
-            }
-            GamePhase::CampaignEnding => {
-                let (Some(data), Some(game_state)) = (self.data.as_ref(), self.game_state.as_ref())
-                else {
-                    return;
-                };
-                draw_campaign_ending(data, game_state)
-            }
-            GamePhase::Credits => {
-                let Some(data) = self.data.as_ref() else {
-                    return;
-                };
-                draw_credits(data)
-            }
+                    draw_day_results(data, results_state, self.last_error.as_deref())
+                }
+                GamePhase::CampaignEnding => {
+                    let (Some(data), Some(game_state)) =
+                        (self.data.as_ref(), self.game_state.as_ref())
+                    else {
+                        return;
+                    };
+                    draw_campaign_ending(data, game_state)
+                }
+                GamePhase::Credits => {
+                    let Some(data) = self.data.as_ref() else {
+                        return;
+                    };
+                    draw_credits(data)
+                }
             }
         };
 

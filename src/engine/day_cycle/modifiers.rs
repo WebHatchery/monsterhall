@@ -2,10 +2,7 @@
 
 use super::*;
 
-pub fn collect_building_modifiers(
-    data: &GameData,
-    game_state: &GameState,
-) -> BuildingAggregate {
+pub fn collect_building_modifiers(data: &GameData, game_state: &GameState) -> BuildingAggregate {
     let mut combined = BuildingAggregate::default();
 
     for building_id in &game_state.town.constructed_building_ids {

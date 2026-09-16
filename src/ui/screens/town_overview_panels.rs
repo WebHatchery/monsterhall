@@ -130,7 +130,15 @@ pub fn draw_organic_status(x: f32, y: f32, w: f32, h: f32, text: &str, accent: C
     );
 }
 
-pub(super) fn draw_resource_cell(x: f32, y: f32, w: f32, h: f32, label: &str, value: &str, accent: Color) {
+pub(super) fn draw_resource_cell(
+    x: f32,
+    y: f32,
+    w: f32,
+    h: f32,
+    label: &str,
+    value: &str,
+    accent: Color,
+) {
     let fill = Color::new(theme::PANEL_1.r, theme::PANEL_1.g, theme::PANEL_1.b, 0.66);
     draw_rectangle(x + 8.0, y + 1.0, w - 16.0, h - 2.0, fill);
     draw_rectangle(x + 3.0, y + 7.0, w - 6.0, h - 14.0, fill);
@@ -239,4 +247,3 @@ pub(super) fn draw_organic_button(
 
     clicked
 }
-

@@ -13,10 +13,7 @@ use super::*;
 /// 100 means rested. Damage past each allowance costs effectiveness at its own
 /// rate — injury bites hardest and starts immediately, fatigue is the gentlest
 /// and the easiest to sleep off.
-pub fn companion_effectiveness_pct(
-    config: &DayCycleConfigData,
-    monster: &CompanionState,
-) -> u32 {
+pub fn companion_effectiveness_pct(config: &DayCycleConfigData, monster: &CompanionState) -> u32 {
     let effects = &config.condition_effects;
     let penalty = penalty_pct(
         monster.fatigue,
@@ -38,10 +35,7 @@ pub fn companion_effectiveness_pct(
 
 /// Average effectiveness across an expedition party, so a preview can quote one
 /// number for the group. An empty party is nominally fresh.
-pub fn party_effectiveness_pct(
-    config: &DayCycleConfigData,
-    monsters: &[&CompanionState],
-) -> u32 {
+pub fn party_effectiveness_pct(config: &DayCycleConfigData, monsters: &[&CompanionState]) -> u32 {
     if monsters.is_empty() {
         return 100;
     }

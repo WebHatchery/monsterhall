@@ -60,7 +60,7 @@ pub fn survey_count(town: &PlayerTownState, floor_id: &str) -> u32 {
 /// True when every prerequisite floor is surveyed deeply enough and every
 /// required building stands. Floors with no survey prerequisites are never
 /// chain-unlocked by this path — a building's `unlocks.floor_ids` opens those.
-    pub fn chain_unlock_is_satisfied(
+pub fn chain_unlock_is_satisfied(
     data: &GameData,
     town: &PlayerTownState,
     floor: &crate::data::TowerFloorData,

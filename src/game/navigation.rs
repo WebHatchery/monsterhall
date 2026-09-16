@@ -10,7 +10,10 @@ use super::*;
 impl Game {
     pub(super) fn open_guild_hall_management(&mut self, room_override: Option<String>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -22,7 +25,10 @@ impl Game {
             .or_else(|| game_state.town.unlocked_room_ids.first().cloned());
 
         let Some(selected_room_id) = selected_room_id else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_guild_rooms_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_guild_rooms_message.clone());
             return;
         };
 
@@ -49,7 +55,10 @@ impl Game {
             .as_ref()
             .map(|state| state.story_progress.opening_step)
         else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -244,7 +253,10 @@ impl Game {
 
     pub(super) fn open_contract_desk(&mut self, request_override: Option<String>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -288,7 +300,10 @@ impl Game {
             return;
         };
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -370,7 +385,10 @@ impl Game {
 
     pub(super) fn open_hatchery_management(&mut self, egg_override: Option<String>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -389,7 +407,12 @@ impl Game {
         let status_message = self
             .data
             .as_ref()
-            .map(|data| data.ui_text.game_flow.hatchery_inventory_review_message.clone())
+            .map(|data| {
+                data.ui_text
+                    .game_flow
+                    .hatchery_inventory_review_message
+                    .clone()
+            })
             .unwrap_or_default();
         self.phase = GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
             selected_egg_id,
@@ -401,7 +424,10 @@ impl Game {
 
     pub(super) fn open_journal(&mut self, scroll_override: Option<usize>) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 
@@ -424,7 +450,10 @@ impl Game {
 
     pub(super) fn open_monster_profile(&mut self, monster_id: &str) {
         let Some(game_state) = self.game_state.as_ref() else {
-            self.last_error = self.data.as_ref().map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
+            self.last_error = self
+                .data
+                .as_ref()
+                .map(|data| data.ui_text.game_flow.no_campaign_active_message.clone());
             return;
         };
 

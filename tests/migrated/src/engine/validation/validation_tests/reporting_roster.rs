@@ -29,7 +29,9 @@ pub(super) fn skill_totals(game_state: &GameState) -> BTreeMap<String, u32> {
             let total = game_state
                 .monsters
                 .iter()
-                .map(|monster| monsterhall::engine::companion_skill_value(&monster.skills, skill_id))
+                .map(|monster| {
+                    monsterhall::engine::companion_skill_value(&monster.skills, skill_id)
+                })
                 .sum();
             (skill_id.to_owned(), total)
         })

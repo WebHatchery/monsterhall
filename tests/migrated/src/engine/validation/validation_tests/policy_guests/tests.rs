@@ -83,13 +83,15 @@ fn contract_staffing_uses_a_valid_half_pay_candidate() {
         ..monsterhall::state::CompanionState::default()
     }];
     for index in 0..4 {
-        game_state.monsters.push(monsterhall::state::CompanionState {
-            id: format!("monster_wrong_{index}"),
-            species_id: "slime_companion".to_owned(),
-            name: format!("Wrong {index}"),
-            quality_rank: 1,
-            ..Default::default()
-        });
+        game_state
+            .monsters
+            .push(monsterhall::state::CompanionState {
+                id: format!("monster_wrong_{index}"),
+                species_id: "slime_companion".to_owned(),
+                name: format!("Wrong {index}"),
+                quality_rank: 1,
+                ..Default::default()
+            });
     }
     game_state.active_contracts = vec![monsterhall::state::ContractState {
         request_id: "contract_001".to_owned(),

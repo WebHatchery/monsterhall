@@ -45,7 +45,15 @@ pub(super) fn draw_header(title: &str, subtitle: &str) {
 
 pub(super) fn draw_status(message: Option<&str>, y: f32) {
     if let Some(message) = message {
-        draw_body_text_in_box(message, MARGIN, y, content_width(), 42.0, 15.0, theme::DANGER);
+        draw_body_text_in_box(
+            message,
+            MARGIN,
+            y,
+            content_width(),
+            42.0,
+            15.0,
+            theme::DANGER,
+        );
     }
 }
 
@@ -418,10 +426,7 @@ fn draw_mobile_simple_screen(
     None
 }
 
-fn draw_mobile_ending(
-    data: &GameData,
-    last_error: Option<&str>,
-) -> Option<UiAction> {
+fn draw_mobile_ending(data: &GameData, last_error: Option<&str>) -> Option<UiAction> {
     let ui = &data.ui_text.campaign_ending;
     draw_header(&ui.title, &ui.subtitle);
     if button(140.0, &ui.continue_button, true) {
@@ -430,7 +435,11 @@ fn draw_mobile_ending(
     if button(140.0 + BUTTON_H + BUTTON_GAP, &ui.main_menu_button, false) {
         return Some(UiAction::ReturnToMainMenu);
     }
-    if button(140.0 + (BUTTON_H + BUTTON_GAP) * 2.0, &ui.credits_button, false) {
+    if button(
+        140.0 + (BUTTON_H + BUTTON_GAP) * 2.0,
+        &ui.credits_button,
+        false,
+    ) {
         return Some(UiAction::OpenCredits);
     }
     draw_status(last_error, 140.0 + (BUTTON_H + BUTTON_GAP) * 3.0);
@@ -473,25 +482,23 @@ pub fn draw_mobile_phase(
             None
         }
         GamePhase::MainMenu(state) => mobile_intro::draw_mobile_main_menu(data, state, last_error),
-        GamePhase::OpeningChapter(state) => mobile_intro::draw_mobile_opening(data, state, last_error),
+        GamePhase::OpeningChapter(state) => {
+            mobile_intro::draw_mobile_opening(data, state, last_error)
+        }
         GamePhase::TownOverview(_) => {
             game_state.and_then(|state| draw_mobile_town(data, state, last_error))
         }
-        GamePhase::GuildHallManagement(state) => game_state.and_then(|game_state| {
-            draw_mobile_guild(data, state, game_state, last_error)
-        }),
-        GamePhase::ContractDesk(state) => game_state.and_then(|game_state| {
-            draw_mobile_contracts(data, state, game_state, last_error)
-        }),
-        GamePhase::HatcheryManagement(state) => game_state.and_then(|game_state| {
-            draw_mobile_hatchery(data, state, game_state, last_error)
-        }),
-        GamePhase::ExpeditionPlanning(state) => game_state.and_then(|game_state| {
-            draw_mobile_expedition(data, state, game_state, last_error)
-        }),
-        GamePhase::Journal(state) => game_state.and_then(|game_state| {
-            draw_mobile_journal(data, state, game_state, last_error)
-        }),
+        GamePhase::GuildHallManagement(state) => {
+            game_state.and_then(|game_state| draw_mobile_guild(data, state, game_state, last_error))
+        }
+        GamePhase::ContractDesk(state) => game_state
+            .and_then(|game_state| draw_mobile_contracts(data, state, game_state, last_error)),
+        GamePhase::HatcheryManagement(state) => game_state
+            .and_then(|game_state| draw_mobile_hatchery(data, state, game_state, last_error)),
+        GamePhase::ExpeditionPlanning(state) => game_state
+            .and_then(|game_state| draw_mobile_expedition(data, state, game_state, last_error)),
+        GamePhase::Journal(state) => game_state
+            .and_then(|game_state| draw_mobile_journal(data, state, game_state, last_error)),
         GamePhase::MonsterProfile(state) => draw_mobile_simple_screen(
             data,
             &data.ui_text.monster_profile.profile_summary_panel_title,

@@ -7,10 +7,7 @@ use crate::state::{CompanionState, ContractState};
 /// Every skill and work-history axis comes from the engine's authoritative
 /// naming/value tables, so the desk cannot hide a second blocker behind the
 /// first one it happens to recognize.
-pub fn blocked_candidate_summary(
-    request: &ContractState,
-    monster: &CompanionState,
-) -> String {
+pub fn blocked_candidate_summary(request: &ContractState, monster: &CompanionState) -> String {
     let mut parts = Vec::new();
     if monster.quality_rank < request.minimum_quality_rank.max(1) {
         parts.push(format!(

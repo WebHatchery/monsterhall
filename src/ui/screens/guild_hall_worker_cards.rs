@@ -222,4 +222,3 @@ pub(super) fn draw_worker_cards(
         UiAction::ShowRosterPage,
     )
 }
-

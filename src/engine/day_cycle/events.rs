@@ -63,10 +63,7 @@ fn select_matching_event_text(
     }
 }
 
-pub fn select_town_event_text(
-    data: &GameData,
-    monsters: &[CompanionState],
-) -> Option<String> {
+pub fn select_town_event_text(data: &GameData, monsters: &[CompanionState]) -> Option<String> {
     let matches = data
         .events
         .events

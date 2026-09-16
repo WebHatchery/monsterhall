@@ -59,7 +59,14 @@ fn skill_chips(data: &GameData, monster: &CompanionState) -> Vec<(String, String
     chips
 }
 
-pub(super) fn draw_stats_panel(data: &GameData, monster: &CompanionState, x: f32, y: f32, w: f32, h: f32) {
+pub(super) fn draw_stats_panel(
+    data: &GameData,
+    monster: &CompanionState,
+    x: f32,
+    y: f32,
+    w: f32,
+    h: f32,
+) {
     draw_tier_panel(
         x,
         y,
@@ -148,7 +155,14 @@ fn draw_gold_separator(x: f32, y: f32, w: f32) {
     );
 }
 
-pub(super) fn draw_traits_panel(data: &GameData, monster: &CompanionState, x: f32, y: f32, w: f32, h: f32) {
+pub(super) fn draw_traits_panel(
+    data: &GameData,
+    monster: &CompanionState,
+    x: f32,
+    y: f32,
+    w: f32,
+    h: f32,
+) {
     draw_tier_panel(
         x,
         y,
@@ -170,7 +184,15 @@ pub(super) fn draw_traits_panel(data: &GameData, monster: &CompanionState, x: f3
     );
 }
 
-pub(super) fn draw_profile_chip(x: f32, y: f32, w: f32, h: f32, label: &str, value: &str, color: Color) {
+pub(super) fn draw_profile_chip(
+    x: f32,
+    y: f32,
+    w: f32,
+    h: f32,
+    label: &str,
+    value: &str,
+    color: Color,
+) {
     let fill = Color::new(theme::PANEL_1.r, theme::PANEL_1.g, theme::PANEL_1.b, 0.90);
     let border = Color::new(color.r, color.g, color.b, 0.72);
     let style = macroquad_toolkit::ui::ChamferedSurfaceStyle::new(fill, border)

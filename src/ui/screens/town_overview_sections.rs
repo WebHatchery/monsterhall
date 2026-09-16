@@ -14,11 +14,9 @@ use crate::ui::layout;
 use crate::ui::theme;
 use crate::ui::view_models::{action_from_action_hint, daily_priority_summary, fill_template};
 
-use super::town_overview_panels::{
-    draw_banner_label, draw_organic_button, draw_resource_cell,
-};
-pub use super::town_overview_panels::{draw_organic_stage_panel, draw_organic_status};
 use super::town_overview_footer::{draw_town_overview_footer, icon_for_footer_action};
+use super::town_overview_panels::{draw_banner_label, draw_organic_button, draw_resource_cell};
+pub use super::town_overview_panels::{draw_organic_stage_panel, draw_organic_status};
 
 pub struct TownOverviewLayout {
     pub left_margin: f32,
@@ -369,13 +367,19 @@ pub fn draw_summary_strip(
         Some(tiers) => fill_template(
             &data.ui_text.town_overview.upkeep_band_with_tiers_template,
             &[
-                ("{companions}", upkeep.active_band_min_companions.to_string()),
+                (
+                    "{companions}",
+                    upkeep.active_band_min_companions.to_string(),
+                ),
                 ("{tiers}", tiers.to_string()),
             ],
         ),
         None => fill_template(
             &data.ui_text.town_overview.upkeep_band_template,
-            &[("{companions}", upkeep.active_band_min_companions.to_string())],
+            &[(
+                "{companions}",
+                upkeep.active_band_min_companions.to_string(),
+            )],
         ),
     };
     draw_body_text_in_box(
@@ -387,10 +391,22 @@ pub fn draw_summary_strip(
                 ("{supplies}", upkeep.cleaning_gold.to_string()),
                 ("{repairs}", upkeep.maintenance_gold.to_string()),
                 ("{band}", band_clause),
-                ("{companion_total}", upkeep.next_companion_total_gold.to_string()),
-                ("{companion_delta}", upkeep.next_companion_delta_gold.to_string()),
-                ("{building_total}", upkeep.next_building_total_gold.to_string()),
-                ("{building_delta}", upkeep.next_building_delta_gold.to_string()),
+                (
+                    "{companion_total}",
+                    upkeep.next_companion_total_gold.to_string(),
+                ),
+                (
+                    "{companion_delta}",
+                    upkeep.next_companion_delta_gold.to_string(),
+                ),
+                (
+                    "{building_total}",
+                    upkeep.next_building_total_gold.to_string(),
+                ),
+                (
+                    "{building_delta}",
+                    upkeep.next_building_delta_gold.to_string(),
+                ),
             ],
         ),
         layout.summary_x + layout::PANEL_PADDING,
@@ -406,15 +422,19 @@ pub fn draw_summary_strip(
     // around arrived with no account of how it got there.
     if let Some(debt) = game_state.debt.as_ref() {
         let history = match debt.last_resolution {
-            Some(crate::state::DebtResolution::PaidOnTime) => {
-                data.ui_text.town_overview.debt_payment_on_time_suffix.as_str()
-            }
+            Some(crate::state::DebtResolution::PaidOnTime) => data
+                .ui_text
+                .town_overview
+                .debt_payment_on_time_suffix
+                .as_str(),
             Some(crate::state::DebtResolution::PaidLate) => {
                 data.ui_text.town_overview.debt_payment_late_suffix.as_str()
             }
-            Some(crate::state::DebtResolution::Missed) => {
-                data.ui_text.town_overview.debt_payment_missed_suffix.as_str()
-            }
+            Some(crate::state::DebtResolution::Missed) => data
+                .ui_text
+                .town_overview
+                .debt_payment_missed_suffix
+                .as_str(),
             None => "",
         };
         draw_body_text_in_box(

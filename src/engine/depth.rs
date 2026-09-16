@@ -11,9 +11,8 @@ pub mod situations;
 pub use roles::monster_role;
 pub use roles::role_affinity;
 pub use situations::{
-    active_situation_guest_bonus, complete_town_project_if_needed,
-    start_town_situation_from_event, tick_town_situations, town_project_count,
-    upkeep_pressure_pct,
+    active_situation_guest_bonus, complete_town_project_if_needed, start_town_situation_from_event,
+    tick_town_situations, town_project_count, upkeep_pressure_pct,
 };
 
 #[derive(Debug, Clone)]

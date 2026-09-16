@@ -446,7 +446,11 @@ pub fn resolve_contracts(
 /// campaign a booking paid tens of gold against thousands for the same worker's
 /// shift. Quote the best currently eligible companion at full condition, then
 /// let resolution apply her real condition exactly once when she serves it.
-pub fn price_contract_request(data: &GameData, game_state: &GameState, request: &mut ContractState) {
+pub fn price_contract_request(
+    data: &GameData,
+    game_state: &GameState,
+    request: &mut ContractState,
+) {
     let best_shift_gold = request_candidates(data, game_state, request)
         .into_iter()
         .filter(|(monster, _)| {

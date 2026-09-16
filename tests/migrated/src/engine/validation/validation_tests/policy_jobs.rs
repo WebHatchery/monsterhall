@@ -414,7 +414,9 @@ pub(super) fn expedition_growth_score(
 /// expedition that advances the serial floor chain must price the unlocked
 /// route as well as today's salvage. Weight it by the live chance of success:
 /// a desperate 5% plunge is not suddenly rational just because it is new.
-fn expedition_frontier_value(preview: &monsterhall::engine::day_cycle::ExpeditionPlanPreview) -> i32 {
+fn expedition_frontier_value(
+    preview: &monsterhall::engine::day_cycle::ExpeditionPlanPreview,
+) -> i32 {
     let Some(progress) = preview.route_progress.as_ref().filter(|progress| {
         progress.next_floor_depth > 25
             && progress.current_surveys < progress.required_surveys

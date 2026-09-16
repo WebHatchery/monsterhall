@@ -2,6 +2,10 @@
 
 use macroquad::prelude::*;
 
+pub use super::monster_profile_stats::{condition_color, ConditionMeter, SKILL_CHIP_SLOTS};
+use super::monster_profile_stats::{
+    draw_profile_chip, draw_stats_panel, draw_traits_panel, stat_display,
+};
 use crate::data::GameData;
 use crate::state::{CompanionState, GameState, MonsterProfileState};
 use crate::ui::actions::UiAction;
@@ -16,12 +20,9 @@ use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::theme;
 use crate::ui::view_models::{
-    assignment_label, fill_template, monster_quality_label, monster_role_summary, species_name_by_id,
+    assignment_label, fill_template, monster_quality_label, monster_role_summary,
+    species_name_by_id,
 };
-use super::monster_profile_stats::{
-    draw_profile_chip, draw_stats_panel, draw_traits_panel, stat_display,
-};
-pub use super::monster_profile_stats::{condition_color, ConditionMeter, SKILL_CHIP_SLOTS};
 
 struct MonsterProfileLayout {
     left_margin: f32,
@@ -442,4 +443,3 @@ fn draw_best_use_panel(
         theme::WARNING,
     );
 }
-

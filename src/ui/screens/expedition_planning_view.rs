@@ -1,5 +1,6 @@
 //! Expedition planning screen composition and visible assignment controls.
 
+use super::expedition_planning_team::draw_expedition_team;
 use crate::data::GameData;
 use crate::engine::preview_expedition_plan;
 use crate::state::{CompanionJobState, ExpeditionPlanningState, ExpeditionPriority, GameState};
@@ -21,7 +22,6 @@ use crate::ui::screens::expedition_planning_sections::{
 };
 use crate::ui::theme;
 use crate::ui::view_models::fill_template;
-use super::expedition_planning_team::draw_expedition_team;
 
 pub fn draw_expedition_planning(
     data: &GameData,
@@ -402,7 +402,9 @@ pub fn draw_expedition_planning(
         );
     }
 
-    if let Some(action) = draw_expedition_team(data, expedition_state, game_state, &layout, selected_floor) {
+    if let Some(action) =
+        draw_expedition_team(data, expedition_state, game_state, &layout, selected_floor)
+    {
         return Some(action);
     }
     if let Some(action) = draw_standard_gameplay_footer(

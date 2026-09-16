@@ -55,8 +55,9 @@ pub(super) fn assign_guest_bookings(data: &GameData, game_state: &mut GameState)
                 else {
                     continue;
                 };
-                if monsterhall::engine::contract_service_outcome(data, game_state, &request, monster)
-                    == desired_outcome
+                if monsterhall::engine::contract_service_outcome(
+                    data, game_state, &request, monster,
+                ) == desired_outcome
                     && assign_monster_to_contract(data, game_state, &request_id, monster_id).is_ok()
                 {
                     break 'outcomes;

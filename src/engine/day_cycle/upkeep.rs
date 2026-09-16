@@ -189,10 +189,7 @@ pub fn scale_upkeep(value: u32, multiplier_pct: u32) -> u32 {
     }
 }
 
-pub fn building_maintenance_gold(
-    data: &GameData,
-    building: &crate::data::BuildingData,
-) -> u32 {
+pub fn building_maintenance_gold(data: &GameData, building: &crate::data::BuildingData) -> u32 {
     let divisor = if matches!(building.category.as_str(), "project" | "prestige") {
         data.config
             .day_cycle

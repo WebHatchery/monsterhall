@@ -4,10 +4,10 @@ use super::*;
 
 mod aftermath;
 
+use super::resolution_log::trim_event_log;
 pub use aftermath::ensure_active_expedition;
 pub use aftermath::scaled_special_event_gold;
 use aftermath::{apply_daily_upkeep, apply_special_day_event, display_room_niche};
-use super::resolution_log::trim_event_log;
 
 /// Runs one day and returns what happened.
 ///
