@@ -13,7 +13,7 @@ OriginalFilename = "monsterhall.exe"
 LegalCopyright = "Copyright © 2026 WebHatchery"
 
 [dependencies]
-macroquad = "0.4"
+macroquad = "=0.4.16"
 macroquad-toolkit = { path = "../macroquad-toolkit" }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
