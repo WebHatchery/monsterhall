@@ -5,8 +5,8 @@ use crate::engine::preview_guild_job;
 use crate::state::{CompanionJobState, GameState};
 use crate::ui::actions::UiAction;
 use crate::ui::chrome::{draw_tier_panel, PanelTier};
-use crate::ui::components::{draw_character_card, draw_empty_state, CharacterCardSpec};
-use crate::ui::core::{primary_button, secondary_button, utility_button};
+use crate::ui::components::{draw_character_card, CharacterCardSpec};
+use crate::ui::core::{draw_body_text_in_box, primary_button, secondary_button, utility_button};
 use crate::ui::layout;
 use crate::ui::screens::roster_window::{
     draw_roster_pager, roster_panel_height, RosterWindow, ROSTER_COLUMNS,
@@ -31,7 +31,6 @@ pub(super) fn draw_worker_cards(
     y: f32,
     w: f32,
     title: &str,
-    collapse_empty: bool,
     roster_page: usize,
     footer_y: f32,
 ) -> Option<UiAction> {
@@ -47,27 +46,23 @@ pub(super) fn draw_worker_cards(
         WORKER_CARD_H,
         ROSTER_COLUMNS,
     );
-    let panel_h = if workers.is_empty() {
-        if collapse_empty {
-            118.0
-        } else {
-            136.0
-        }
-    } else {
-        roster_panel_height(&window, WORKER_HEADER_H, WORKER_CARD_H)
-    };
-    draw_tier_panel(x, y, w, panel_h, Some(title), PanelTier::Support, false);
     if workers.is_empty() {
-        draw_empty_state(
-            x + 8.0,
-            y + 40.0,
-            w - 16.0,
-            if collapse_empty { 62.0 } else { 120.0 },
-            &data.ui_text.guild_hall_management.empty_bucket_title,
-            &data.ui_text.guild_hall_management.empty_bucket_detail,
+        draw_body_text_in_box(
+            &format!(
+                "{title}: {}",
+                data.ui_text.guild_hall_management.empty_bucket_detail
+            ),
+            x + layout::PANEL_PADDING,
+            y + 12.0,
+            w - layout::PANEL_PADDING * 2.0,
+            48.0,
+            18.0,
+            theme::TEXT_MUTED,
         );
         return None;
     }
+    let panel_h = roster_panel_height(&window, WORKER_HEADER_H, WORKER_CARD_H);
+    draw_tier_panel(x, y, w, panel_h, Some(title), PanelTier::Support, false);
 
     let card_w = (w - layout::PANEL_PADDING * 2.0 - layout::SECTION_GAP) / 2.0;
     for (index, monster) in workers

@@ -350,7 +350,6 @@ pub struct GuildHallManagementUiText {
     pub assigned_here_panel_title: String,
     pub available_panel_title: String,
     pub no_room_selected_title: String,
-    pub empty_bucket_title: String,
     pub empty_bucket_detail: String,
     pub no_workers_assigned_message: String,
     pub projected_output_template: String,

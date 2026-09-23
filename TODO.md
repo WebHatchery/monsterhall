@@ -9,10 +9,8 @@
 - [ ] Guild Hall roster: defer bond/reputation to Profile and hide Rest when already resting; retain identity, assignment, skills, condition and Profile access.
 - [ ] Buildings: keep repeatable-project explanations/totals on Projects; disclose aggregate progression counts and raw category while retaining selected costs, limits, effects and prerequisites.
 - [ ] Buildings, Jobs, Expedition and hatch outcomes: disclose flavour prose while keeping unique mechanical effects visible before decisions.
-- [ ] Guild Jobs: remove duplicate training Focus, replace empty worker frames with short absence messages, and omit zero output when no workers are assigned.
 - [ ] Contracts: move resolved requests to retrievable history and use one actionable empty state when no live offers remain.
 - [ ] Contracts: remove Roster/Accepted totals and duplicate patron caption; disclose category, patron tier and chain breadcrumbs while retaining requirements, preparation, payout, penalty, deadline and assignment.
-- [ ] Contract candidates: omit repeated Eligible text and the current assignee's Assigned action; hide Assign for refused candidates, retaining reasons, Half pay and Clear Assignment.
 - [ ] Contract candidates: show legends only for visible codes; disclose the full glossary and unrelated history while keeping requirements and gaps readable.
 - [ ] Expedition: merge risk classification and injury risk into one labelled place, preserving difficulty, party condition, success, rewards, preparation, route and hazards.
 - [ ] Hatchery: merge egg count into inventory, disclose provenance and remove the standalone status panel; place meaningful feedback beside the egg.
@@ -25,5 +23,5 @@
 - [ ] Day Results: omit inactive panels, irrelevant zero rows and the generic completion subtitle; retain spending, failures, missing expected rewards, injuries and debt/resource changes.
 - [ ] Opening/reveal: show resource counters only when relevant to the step, defer initial bond/reputation to Profile and merge repeated emergence text; retain teaching, identity, quality, traits and Continue.
 - [ ] Settings: disclose version/content/save identifiers under About/support and remove the extra Mode container; retain selection, resolution, save feedback and navigation.
-- [ ] Compact Town/assignment screens: merge priority routes with existing navigation, hide same-state actions and remove the duplicate no-contract Guild Hall route; preserve decision content and feedback.
+- [ ] Compact Town/assignment screens: prevent worker-card text truncation at 1280x720, merge priority routes with existing navigation, hide same-state actions and remove the duplicate no-contract Guild Hall route; preserve decision content and feedback.
 - [ ] Verify updated Profile, roster, ending and credits in the browser with touch/click at normal/minimum canvas sizes, including release confirmation and urgent conditions.

@@ -31,3 +31,37 @@ moved the reading content upward. The 1920x1080 captures retain the complete
 scene, completion day, reward, attribution and continuation/return buttons.
 The full simulation suite was not repeated for these title/spacing-only edits.
 The 1280x720 ending/credits captures also retain all text and controls without overlap. Final default Windows/WebGL Preview publishing succeeded; both capture processes exited. Browser interaction remains unverified.
+
+
+## Assignment cleanup — September 2026
+
+Contract candidates now show eligibility once, replace the current assignee's
+button with status, and omit Assign for refused candidates. Half-pay/refusal
+status takes precedence over Assigned so a deteriorating booking still warns.
+Clear Assignment remains in the request detail and is also available in the
+compact contract view. Guild Jobs removes repeated training Focus, uses short
+unframed empty-group messages, and omits the extra zero-output row when unstaffed.
+
+Strict all-target Clippy, formatting, and all four source-size/module-doc and
+text-catalog checks pass for this batch. The preceding engine-context cleanup
+passed the complete suite (238 passed, one existing ignored); simulations were
+not repeated for presentation-only edits. Default publishing built Windows and
+WebGL and deployed this batch to Preview successfully.
+
+The shared hidden capture wrapper covered sparse/full Guild Jobs and basic/deep
+Contracts. Native reference captures were limited by the desktop work area to
+1920x1061; minimum captures are exactly 1280x720. The final minimum images replace
+ui_guildhall.png, ui_guildhall_full.png, ui_contracts.png and
+ui_contracts_deep_full.png. All capture processes exited.
+
+In the published browser preview, a fresh campaign was advanced using visible
+controls. At 1920x1080, Assign changed the candidate to Assigned and removed its
+button. At 1280x720, Clear Assignment restored eligibility and Assign. Guild
+Jobs assignment at 1280x720 restored projected output and changed the empty
+worker-group message; Idle remained available. Existing dense text truncation,
+full glossary clutter, routine status and footer issues remain in TODO.
+
+The 390x844 browser layout also supports Assign followed by Clear Assignment,
+with the duplicate Assign action absent for the current assignee. These checks
+used browser clicks; physical touch input, late-game browser paging, and the
+separate Profile/ending/release-confirmation scenarios remain unverified.

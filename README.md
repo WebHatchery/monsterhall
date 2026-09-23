@@ -75,3 +75,18 @@ Campaign Ending and Credits focus on the completed story and attribution,
 respectively. Each uses its screen heading once, with scene, completion day
 and reward or credit lines below. At 1920x1080 and 1280x720, visible continuation
 and return controls remain below the reading area; no required facts are hidden.
+
+## Assignment screen focus
+
+At 1920x1080 and the 1280x720 desktop minimum, Contract Desk keeps the selected
+request and candidate comparison dominant. Requirements, gaps, half-pay status,
+payout, penalty and Clear Assignment remain visible. Assign appears only for
+an available full/partial candidate; the current assignee has a status instead.
+Skills and history appear once in each eligible candidate's detail line.
+Compact contract controls follow the same eligibility and clearing rules.
+
+Guild Jobs focuses on choosing a room and comparing available workers. Room
+training has one label; staffed rooms retain their projected output. Unstaffed
+rooms show an absence message without a row of zero output. Empty worker groups
+use a short unframed message, while occupied groups keep their assignment,
+condition, preview, paging and touch controls.

@@ -221,13 +221,43 @@ fn draw_mobile_contracts(
             return Some(UiAction::SelectContractRequest(request.request_id.clone()));
         }
     } else if let Some(monster) = game_state.monsters.first() {
-        if button(y, &data.ui_text.common.assign_button, true) {
-            return Some(UiAction::AssignMonsterToGuest(
-                request.request_id.clone(),
-                monster.id.clone(),
-            ));
+        let outcome = crate::engine::contract_service_outcome(data, game_state, request, monster);
+        let report =
+            crate::engine::evaluate_contract_eligibility(data, game_state, request, monster);
+        if outcome != crate::engine::ContractServiceOutcome::Full {
+            let label = if outcome == crate::engine::ContractServiceOutcome::Partial {
+                &ui.half_pay_label
+            } else {
+                &ui.blocked_label
+            };
+            draw_body_text_in_box(
+                &format!("{label}: {}", report.failure_reasons.join(" ")),
+                MARGIN,
+                y,
+                content_width(),
+                72.0,
+                16.0,
+                theme::WARNING,
+            );
+            y += 80.0;
         }
-        y += BUTTON_H + BUTTON_GAP;
+        if request.assigned_monster_id.is_some() {
+            if button(y, &ui.clear_assignment_button, false) {
+                return Some(UiAction::ClearGuestAssignment(request.request_id.clone()));
+            }
+            y += BUTTON_H + BUTTON_GAP;
+        }
+        if request.assigned_monster_id.as_ref() != Some(&monster.id)
+            && outcome != crate::engine::ContractServiceOutcome::Refused
+        {
+            if button(y, &data.ui_text.common.assign_button, true) {
+                return Some(UiAction::AssignMonsterToGuest(
+                    request.request_id.clone(),
+                    monster.id.clone(),
+                ));
+            }
+            y += BUTTON_H + BUTTON_GAP;
+        }
         if button(y, &ui.decline_contract_button, false) {
             return Some(UiAction::DeclineContract(request.request_id.clone()));
         }

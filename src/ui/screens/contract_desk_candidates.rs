@@ -145,7 +145,11 @@ pub(super) fn draw_eligible_panel(
             species_name_by_id(data, &monster.species_id),
             monster_quality_label(data, monster)
         );
+        let is_assigned = request.assigned_monster_id.as_ref() == Some(&monster.id);
         let state_label = match outcome {
+            ContractServiceOutcome::Full if is_assigned => {
+                &data.ui_text.contract_desk.assigned_button
+            }
             ContractServiceOutcome::Full => &data.ui_text.contract_desk.eligible_label,
             ContractServiceOutcome::Partial => &data.ui_text.contract_desk.half_pay_label,
             ContractServiceOutcome::Refused => &data.ui_text.contract_desk.blocked_label,
@@ -164,23 +168,21 @@ pub(super) fn draw_eligible_panel(
                 key_value: &detail,
                 color: state_color,
                 state_color,
-                selected: request.assigned_monster_id.as_ref() == Some(&monster.id),
+                selected: is_assigned,
                 disabled: false,
             },
         );
 
-        let is_assigned = request.assigned_monster_id.as_ref() == Some(&monster.id);
-        if primary_button(
-            card.action_x,
-            card.action_y,
-            card.action_w,
-            24.0,
-            if is_assigned {
-                &data.ui_text.contract_desk.assigned_button
-            } else {
-                &data.ui_text.common.assign_button
-            },
-        ) {
+        if !is_assigned
+            && outcome != ContractServiceOutcome::Refused
+            && primary_button(
+                card.action_x,
+                card.action_y,
+                card.action_w,
+                24.0,
+                &data.ui_text.common.assign_button,
+            )
+        {
             return Some(UiAction::AssignMonsterToGuest(
                 request.request_id.clone(),
                 monster.id.clone(),

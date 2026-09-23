@@ -49,9 +49,9 @@ pub use decisions::{
 };
 pub use progression_labels::{
     companion_skill_summary, history_gain_chance_label_from_progress,
-    history_gain_label_from_progress, opening_skill_gain_label, primary_skill_label, skill_code,
-    skill_code_legend, skill_label, trained_skill_codes_label, work_history_code_legend_lines,
-    work_history_summary, work_history_text_label,
+    history_gain_label_from_progress, opening_skill_gain_label, skill_code, skill_code_legend,
+    skill_label, trained_skill_codes_label, work_history_code_legend_lines, work_history_summary,
+    work_history_text_label,
 };
 
 pub fn fill_template(template: &str, replacements: &[(&str, String)]) -> String {

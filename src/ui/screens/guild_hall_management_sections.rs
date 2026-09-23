@@ -17,8 +17,7 @@ use crate::ui::feedback::draw_inline_error;
 use crate::ui::layout;
 use crate::ui::theme;
 use crate::ui::view_models::{
-    fill_template, history_gain_chance_label_from_progress, primary_skill_label,
-    trained_skill_codes_label,
+    fill_template, history_gain_chance_label_from_progress, trained_skill_codes_label,
 };
 
 use super::guild_hall_worker_cards::draw_worker_cards;
@@ -294,10 +293,6 @@ pub(super) fn draw_selected_room_panel(
                 &[
                     ("{gold}", projected_gold.to_string()),
                     ("{residue}", projected_residue.to_string()),
-                    (
-                        "{focus}",
-                        primary_skill_label(data, &selected_room.trained_skill_ids).to_owned(),
-                    ),
                 ],
             )
         },
@@ -307,22 +302,24 @@ pub(super) fn draw_selected_room_panel(
             theme::POSITIVE
         },
     );
-    draw_badge(
-        layout.detail_x + 266.0,
-        chip_y + 60.0,
-        (layout.detail_w - 286.0).min(432.0),
-        24.0,
-        &format!(
-            "{} {} | {} {} | {} {}",
-            data.ui_text.guild_hall_management.materials_label,
-            projected_materials,
-            data.ui_text.guild_hall_management.preparation_quality_label,
-            projected_prep,
-            data.ui_text.guild_hall_management.room_job_kind_label,
-            selected_room.job_kind
-        ),
-        theme::INFO,
-    );
+    if !assigned_workers.is_empty() {
+        draw_badge(
+            layout.detail_x + 266.0,
+            chip_y + 60.0,
+            (layout.detail_w - 286.0).min(432.0),
+            24.0,
+            &format!(
+                "{} {} | {} {} | {} {}",
+                data.ui_text.guild_hall_management.materials_label,
+                projected_materials,
+                data.ui_text.guild_hall_management.preparation_quality_label,
+                projected_prep,
+                data.ui_text.guild_hall_management.room_job_kind_label,
+                selected_room.job_kind
+            ),
+            theme::INFO,
+        );
+    }
 }
 
 pub(super) fn draw_worker_lists(
@@ -356,7 +353,6 @@ pub(super) fn draw_worker_lists(
         layout.roster_y,
         column_w,
         &data.ui_text.guild_hall_management.assigned_here_panel_title,
-        true,
         0,
         layout.footer_y,
     ) {
@@ -371,7 +367,6 @@ pub(super) fn draw_worker_lists(
         layout.roster_y,
         column_w,
         &data.ui_text.guild_hall_management.available_panel_title,
-        false,
         roster_page,
         layout.footer_y,
     )

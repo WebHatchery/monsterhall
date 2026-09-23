@@ -62,13 +62,6 @@ pub fn trained_skill_codes_label(data: &GameData, skill_ids: &[String]) -> Strin
         .join("/")
 }
 
-pub fn primary_skill_label<'a>(data: &'a GameData, skill_ids: &[String]) -> &'a str {
-    skill_ids
-        .first()
-        .map(|skill_id| skill_label(data, skill_id))
-        .unwrap_or(&data.ui_text.common.unknown_label)
-}
-
 /// The roster strip's skill line.
 ///
 /// Lists only the skills a companion actually has. It used to print all five of
