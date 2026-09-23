@@ -25,3 +25,9 @@ exercised; existing action handlers and controls are unchanged.
 The batched test run passed 237 tests with one simulation test ignored; its
 text-catalog check found three newly unused labels, which were removed.
 The targeted text-catalog rerun passes both checks after that correction.
+
+Ending/credits: removed inner titles that repeated the screen headings and
+moved the reading content upward. The 1920x1080 captures retain the complete
+scene, completion day, reward, attribution and continuation/return buttons.
+The full simulation suite was not repeated for these title/spacing-only edits.
+The 1280x720 ending/credits captures also retain all text and controls without overlap. Final default Windows/WebGL Preview publishing succeeded; both capture processes exited. Browser interaction remains unverified.

@@ -70,3 +70,8 @@ and trained skills. Traits form a compact unframed group. Release remains a
 visible, separate action with confirmation feedback. Guild Hall cards and
 paging remain the touch route to profiles; a sparse roster has no outer frame.
 Trait labels use authored names in Profile, hatch reveals and replacement.
+
+Campaign Ending and Credits focus on the completed story and attribution,
+respectively. Each uses its screen heading once, with scene, completion day
+and reward or credit lines below. At 1920x1080 and 1280x720, visible continuation
+and return controls remain below the reading area; no required facts are hidden.

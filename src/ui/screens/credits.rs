@@ -24,16 +24,16 @@ pub fn draw_credits(data: &GameData) -> Option<UiAction> {
         panel_y,
         panel_w,
         panel_h,
-        Some(&ui.title),
+        None,
         PanelTier::Support,
         false,
     );
     draw_wrapped_lines_in_box(
         &ui.lines,
         panel_x + layout::PANEL_PADDING * 2.0,
-        panel_y + 72.0,
+        panel_y + 42.0,
         panel_w - layout::PANEL_PADDING * 4.0,
-        panel_h - 110.0,
+        panel_h - 80.0,
         20.0,
         theme::TEXT_BODY,
     );
