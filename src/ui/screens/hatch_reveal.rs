@@ -96,10 +96,7 @@ pub fn draw_hatch_reveal(
 
     draw_hatching_egg(
         &hatch_state.egg,
-        egg_x,
-        media_y,
-        column_w,
-        media_h,
+        Rect::new(egg_x, media_y, column_w, media_h),
         elapsed,
         crack_progress,
         reveal_progress,
@@ -118,10 +115,7 @@ pub fn draw_hatch_reveal(
             data,
             &hatch_state.egg,
             monster,
-            panel_x + 32.0,
-            info_y,
-            panel_w - 64.0,
-            104.0,
+            Rect::new(panel_x + 32.0, info_y, panel_w - 64.0, 104.0),
             reveal_progress,
         );
     }
@@ -198,14 +192,12 @@ fn stage_body(data: &GameData, elapsed: f32, monster_name: &str) -> String {
 
 fn draw_hatching_egg(
     egg: &EggState,
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
+    bounds: Rect,
     elapsed: f32,
     crack_progress: f32,
     reveal_progress: f32,
 ) {
+    let Rect { x, y, w, h } = bounds;
     let wobble = (elapsed * 18.0).sin() * 4.0 * (1.0 - reveal_progress);
     let glow = 0.12 + 0.16 * (elapsed * 4.0).sin().abs() + reveal_progress * 0.18;
     draw_circle(
@@ -391,12 +383,10 @@ fn draw_outcome_panel(
     data: &GameData,
     egg: &EggState,
     monster: Option<&CompanionState>,
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
+    bounds: Rect,
     reveal_progress: f32,
 ) {
+    let Rect { x, y, w, h } = bounds;
     draw_tier_panel(
         x,
         y,

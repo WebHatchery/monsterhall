@@ -77,12 +77,14 @@ pub fn resolve_day(data: &GameData, game_state: &mut GameState) -> DayResolution
     let contract_resolution = resolve_contracts(
         data,
         game_state,
-        &mut summary.guild_job_gold,
-        &mut summary.contract_gold,
-        &mut summary.guild_job_arcane_residue,
-        &mut summary.contract_updates,
-        &mut summary.event_lines,
-        &mut summary.roster_updates,
+        crate::engine::guest::ContractResolutionOutput {
+            guild_job_gold: &mut summary.guild_job_gold,
+            contract_gold: &mut summary.contract_gold,
+            guild_job_arcane_residue: &mut summary.guild_job_arcane_residue,
+            contract_updates: &mut summary.contract_updates,
+            event_lines: &mut summary.event_lines,
+            roster_updates: &mut summary.roster_updates,
+        },
     );
     let guest_serviced_monster_ids = contract_resolution.serviced_monster_ids;
     summary.contracts_generated += contract_resolution.generated_follow_ups;

@@ -446,17 +446,30 @@ fn draw_mobile_ending(data: &GameData, last_error: Option<&str>) -> Option<UiAct
     None
 }
 
-pub fn draw_mobile_phase(
-    data: Option<&GameData>,
-    phase: &GamePhase,
-    game_state: Option<&GameState>,
-    last_error: Option<&str>,
-    settings_open: bool,
-    app_settings: Option<&AppSettings>,
-    settings_status: Option<&str>,
-    can_quit: bool,
-    can_return_to_main_menu: bool,
-) -> Option<UiAction> {
+pub struct MobilePhaseView<'a> {
+    pub data: Option<&'a GameData>,
+    pub phase: &'a GamePhase,
+    pub game_state: Option<&'a GameState>,
+    pub last_error: Option<&'a str>,
+    pub settings_open: bool,
+    pub app_settings: Option<&'a AppSettings>,
+    pub settings_status: Option<&'a str>,
+    pub can_quit: bool,
+    pub can_return_to_main_menu: bool,
+}
+
+pub fn draw_mobile_phase(view: MobilePhaseView<'_>) -> Option<UiAction> {
+    let MobilePhaseView {
+        data,
+        phase,
+        game_state,
+        last_error,
+        settings_open,
+        app_settings,
+        settings_status,
+        can_quit,
+        can_return_to_main_menu,
+    } = view;
     if settings_open {
         if let (Some(data), Some(settings)) = (data, app_settings) {
             return mobile_intro::draw_mobile_settings(
@@ -469,7 +482,7 @@ pub fn draw_mobile_phase(
         }
         return None;
     }
-    let Some(data) = data else { return None };
+    let data = data?;
     match phase {
         GamePhase::Loading(_) => {
             draw_body_text(

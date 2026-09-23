@@ -462,12 +462,14 @@ fn a_hall_that_did_not_staff_up_delivers_the_booking_for_half() {
         resolve_contracts(
             &data,
             &mut game_state,
-            &mut gold,
-            &mut contract_gold,
-            &mut residue,
-            &mut updates,
-            &mut events,
-            &mut roster,
+            monsterhall::engine::guest::ContractResolutionOutput {
+                guild_job_gold: &mut gold,
+                contract_gold: &mut contract_gold,
+                guild_job_arcane_residue: &mut residue,
+                contract_updates: &mut updates,
+                event_lines: &mut events,
+                roster_updates: &mut roster,
+            },
         );
         assert_eq!(contract_gold, gold);
         (gold, updates)
@@ -677,12 +679,14 @@ fn declining_an_offer_releases_it_without_charging_a_penalty() {
     let report = resolve_contracts(
         &data,
         &mut game_state,
-        &mut job_gold,
-        &mut contract_gold,
-        &mut residue,
-        &mut updates,
-        &mut events,
-        &mut roster,
+        monsterhall::engine::guest::ContractResolutionOutput {
+            guild_job_gold: &mut job_gold,
+            contract_gold: &mut contract_gold,
+            guild_job_arcane_residue: &mut residue,
+            contract_updates: &mut updates,
+            event_lines: &mut events,
+            roster_updates: &mut roster,
+        },
     );
     assert_eq!(report.declined, 1);
     assert_eq!(report.completed + report.failed + report.expired, 0);
@@ -742,12 +746,14 @@ fn a_completed_contract_counts_its_follow_up_as_generated() {
     let report = resolve_contracts(
         &data,
         &mut game_state,
-        &mut job_gold,
-        &mut contract_gold,
-        &mut residue,
-        &mut updates,
-        &mut events,
-        &mut roster,
+        monsterhall::engine::guest::ContractResolutionOutput {
+            guild_job_gold: &mut job_gold,
+            contract_gold: &mut contract_gold,
+            guild_job_arcane_residue: &mut residue,
+            contract_updates: &mut updates,
+            event_lines: &mut events,
+            roster_updates: &mut roster,
+        },
     );
 
     assert_eq!(report.completed, 1);

@@ -183,16 +183,28 @@ pub fn contract_service_outcome(
     ContractServiceOutcome::Refused
 }
 
+pub struct ContractResolutionOutput<'a> {
+    pub guild_job_gold: &'a mut u32,
+    pub contract_gold: &'a mut u32,
+    pub guild_job_arcane_residue: &'a mut u32,
+    pub contract_updates: &'a mut Vec<String>,
+    pub event_lines: &'a mut Vec<String>,
+    pub roster_updates: &'a mut Vec<String>,
+}
+
 pub fn resolve_contracts(
     data: &GameData,
     game_state: &mut GameState,
-    guild_job_gold: &mut u32,
-    contract_gold: &mut u32,
-    guild_job_arcane_residue: &mut u32,
-    contract_updates: &mut Vec<String>,
-    event_lines: &mut Vec<String>,
-    roster_updates: &mut Vec<String>,
+    output: ContractResolutionOutput<'_>,
 ) -> ContractResolutionReport {
+    let ContractResolutionOutput {
+        guild_job_gold,
+        contract_gold,
+        guild_job_arcane_residue,
+        contract_updates,
+        event_lines,
+        roster_updates,
+    } = output;
     let resolved_day = game_state.current_day;
     let mut report = ContractResolutionReport {
         declined: std::mem::take(&mut game_state.resolved_contracts)

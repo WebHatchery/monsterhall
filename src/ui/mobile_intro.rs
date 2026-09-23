@@ -55,7 +55,7 @@ pub(super) fn draw_mobile_settings(
             return Some(UiAction::SetResolution(resolution.id.clone()));
         }
     }
-    y += ((data.config.display.available_resolutions.len() + 1) / 2) as f32
+    y += data.config.display.available_resolutions.len().div_ceil(2) as f32
         * (BUTTON_H + BUTTON_GAP)
         + BUTTON_GAP;
     if button(y, &data.ui_text.common.save_campaign_button, true) {
@@ -137,14 +137,11 @@ pub(super) fn draw_mobile_opening(
         OpeningChapterStep::FirstClient => "first_client",
         OpeningChapterStep::Complete => "first_client",
     };
-    let Some(step) = data
+    let step = data
         .story_events
         .opening_steps
         .iter()
-        .find(|step| step.id == step_id)
-    else {
-        return None;
-    };
+        .find(|step| step.id == step_id)?;
     draw_header(&step.title, &data.ui_text.town_overview.subtitle);
     draw_body_text_in_box(
         &step.body_lines.join("\n"),

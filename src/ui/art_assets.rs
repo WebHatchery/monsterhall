@@ -151,11 +151,9 @@ fn draw_tile(
     columns: usize,
     rows: usize,
     slot: Option<usize>,
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
+    bounds: Rect,
 ) -> bool {
+    let Rect { x, y, w, h } = bounds;
     let Some(slot) = slot.filter(|slot| *slot < columns * rows) else {
         return false;
     };
@@ -188,10 +186,7 @@ pub fn draw_room_thumbnail_art(room_id: &str, x: f32, y: f32, w: f32, h: f32) ->
             2,
             2,
             slot_for_key(&ROOM_KEYS, room_id),
-            x,
-            y,
-            w,
-            h,
+            Rect::new(x, y, w, h),
         )
     })
 }
@@ -203,10 +198,7 @@ pub fn draw_building_thumbnail_art(building_id: &str, x: f32, y: f32, w: f32, h:
             4,
             4,
             slot_for_key(&BUILDING_KEYS, building_id),
-            x,
-            y,
-            w,
-            h,
+            Rect::new(x, y, w, h),
         )
     })
 }
@@ -218,28 +210,19 @@ pub fn draw_floor_thumbnail_art(floor_id: &str, x: f32, y: f32, w: f32, h: f32) 
             5,
             5,
             slot_for_key(&FLOOR_KEYS, floor_id),
-            x,
-            y,
-            w,
-            h,
+            Rect::new(x, y, w, h),
         ) || draw_tile(
             &assets.deep_floor_atlas,
             5,
             2,
             slot_for_key(&DEEP_FLOOR_KEYS, floor_id),
-            x,
-            y,
-            w,
-            h,
+            Rect::new(x, y, w, h),
         ) || draw_tile(
             &assets.abyss_floor_atlas,
             2,
             2,
             slot_for_key(&ABYSS_FLOOR_KEYS, floor_id),
-            x,
-            y,
-            w,
-            h,
+            Rect::new(x, y, w, h),
         )
     })
 }
@@ -251,10 +234,7 @@ pub fn draw_patron_art(archetype_id: &str, x: f32, y: f32, w: f32, h: f32) -> bo
             4,
             2,
             slot_for_key(&PATRON_KEYS, archetype_id),
-            x,
-            y,
-            w,
-            h,
+            Rect::new(x, y, w, h),
         )
     })
 }

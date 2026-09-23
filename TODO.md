@@ -26,5 +26,4 @@
 - [ ] Opening/reveal: show resource counters only when relevant to the step, defer initial bond/reputation to Profile and merge repeated emergence text; retain teaching, identity, quality, traits and Continue.
 - [ ] Settings: disclose version/content/save identifiers under About/support and remove the extra Mode container; retain selection, resolution, save feedback and navigation.
 - [ ] Compact Town/assignment screens: merge priority routes with existing navigation, hide same-state actions and remove the duplicate no-contract Guild Hall route; preserve decision content and feedback.
-- [ ] Fix strict Clippy warnings in guest resolution, art helpers, mobile UI, hatch reveal and Town footer (argument counts, div_ceil and optional-value handling).
 - [ ] Verify updated Profile, roster, ending and credits in the browser with touch/click at normal/minimum canvas sizes, including release confirmation and urgent conditions.

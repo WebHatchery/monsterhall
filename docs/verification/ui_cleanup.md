@@ -14,9 +14,9 @@ controls, and hatchery layout tasks remain open. Capture processes exited.
 
 Formatting and the source-size scan pass (largest Rust file: 779 lines).
 Default publishing builds Windows and WebGL and deploys successfully to Preview.
-Strict all-target Clippy is blocked by nine existing warnings: argument counts
-in guest resolution, art, mobile cards, hatch reveal and Town footer; manual
-division rounding and optional-value handling in mobile UI. These remain a TODO.
+Strict all-target Clippy now passes after grouping related output/context
+arguments and drawing bounds, and using standard rounding/optional handling.
+The full suite passes 238 tests with one existing simulation test ignored.
 
 Limitations: native captures verify rendered layouts, not browser touch input.
 Interactive touch, release confirmation and urgent profile states were not

@@ -195,18 +195,18 @@ impl Game {
     pub fn draw(&mut self) {
         let compact_view = screen_width() < 720.0;
         let base_action = if compact_view {
-            draw_mobile_phase(
-                self.data.as_ref(),
-                &self.phase,
-                self.game_state.as_ref(),
-                self.last_error.as_deref(),
-                self.is_settings_open,
-                self.app_settings.as_ref(),
-                self.settings_status.as_deref(),
-                cfg!(not(target_arch = "wasm32")),
-                self.game_state.is_some()
+            draw_mobile_phase(crate::ui::MobilePhaseView {
+                data: self.data.as_ref(),
+                phase: &self.phase,
+                game_state: self.game_state.as_ref(),
+                last_error: self.last_error.as_deref(),
+                settings_open: self.is_settings_open,
+                app_settings: self.app_settings.as_ref(),
+                settings_status: self.settings_status.as_deref(),
+                can_quit: cfg!(not(target_arch = "wasm32")),
+                can_return_to_main_menu: self.game_state.is_some()
                     && !matches!(self.phase, GamePhase::MainMenu(_) | GamePhase::Loading(_)),
-            )
+            })
         } else {
             match &self.phase {
                 GamePhase::Loading(loading_state) => draw_loading_screen(

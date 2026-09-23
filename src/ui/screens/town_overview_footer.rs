@@ -64,10 +64,7 @@ pub(super) fn draw_town_overview_footer(
         let is_current_screen = same_footer_action(action, &UiAction::ReturnToTownOverview);
         let disabled = campaign_failed && matches!(action, UiAction::ResolveDay);
         if draw_footer_tile(
-            button_x,
-            y + 8.0,
-            button_w,
-            layout::FOOTER_H - 16.0,
+            Rect::new(button_x, y + 8.0, button_w, layout::FOOTER_H - 16.0),
             label,
             action,
             is_current_screen,
@@ -81,15 +78,13 @@ pub(super) fn draw_town_overview_footer(
 }
 
 fn draw_footer_tile(
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
+    bounds: Rect,
     label: &str,
     action: &UiAction,
     highlighted: bool,
     disabled: bool,
 ) -> bool {
+    let Rect { x, y, w, h } = bounds;
     let (mouse_x, mouse_y) = mouse_position();
     let hovered = mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h;
     let pressed = hovered && is_mouse_button_down(MouseButton::Left);
