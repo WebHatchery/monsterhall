@@ -545,7 +545,7 @@ pub fn trait_names_for_monster(data: &GameData, monster: &crate::state::Companio
                 .traits
                 .iter()
                 .find(|trait_data| trait_data.id == *trait_id)
-                .map(|trait_data| format!("{} ({})", trait_data.name, trait_data.icon_key))
+                .map(|trait_data| trait_data.name.clone())
         })
         .collect::<Vec<_>>();
 

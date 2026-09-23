@@ -79,7 +79,7 @@ pub(super) fn draw_stats_panel(
 
     draw_gold_separator(x + 18.0, y + 46.0, w - 36.0);
     let chip_w = (w - 58.0) / SKILL_CHIP_COLUMNS as f32;
-    let chip_h = 30.0;
+    let chip_h = 42.0;
     let mut chip_x = x + 18.0;
     let mut chip_y = y + 62.0;
     for (index, (label, value, color)) in skill_chips(data, monster).iter().enumerate() {
@@ -87,12 +87,12 @@ pub(super) fn draw_stats_panel(
         chip_x += chip_w + 6.0;
         if (index + 1) % SKILL_CHIP_COLUMNS == 0 {
             chip_x = x + 18.0;
-            chip_y += chip_h + 10.0;
+            chip_y += chip_h + 6.0;
         }
     }
 
-    draw_gold_separator(x + 18.0, y + 188.0, w - 36.0);
-    let tower_y = y + 204.0;
+    draw_gold_separator(x + 18.0, y + 204.0, w - 36.0);
+    let tower_y = y + 216.0;
     let tower_w = (w - 60.0) / 4.0;
     let stats = crate::engine::effective_stats(data, monster);
     let trait_bonus = crate::engine::trait_stat_bonus(data, monster);
@@ -163,14 +163,12 @@ pub(super) fn draw_traits_panel(
     w: f32,
     h: f32,
 ) {
-    draw_tier_panel(
-        x,
-        y,
-        w,
-        h,
-        Some(&data.ui_text.monster_profile.traits_panel_title),
-        PanelTier::Support,
-        false,
+    draw_body_text(
+        &data.ui_text.monster_profile.traits_panel_title,
+        x + 18.0,
+        y + 30.0,
+        20.0,
+        theme::TEXT_STRONG,
     );
     draw_trait_icons(data, &monster.trait_ids, x + 18.0, y + 48.0, w - 36.0);
     draw_body_text_in_box(
@@ -200,18 +198,30 @@ pub(super) fn draw_profile_chip(
         .with_lower_alpha(0.32);
     macroquad_toolkit::ui::draw_chamfered_surface(Rect::new(x, y, w, h), &style);
     let label_color = Color::new(color.r, color.g, color.b, 0.96);
-    let baseline = y + (h * 0.5) + 6.0;
-    draw_body_text(label, x + 8.0, baseline, 12.0, label_color);
-
-    let value_style = TextStyle::new(12.0, theme::TEXT_STRONG);
-    let value_width = measure_text_size(value, value_style).width;
-    draw_body_text(
-        value,
-        x + w - value_width - 8.0,
-        baseline,
-        12.0,
-        theme::TEXT_STRONG,
-    );
+    if h >= 40.0 {
+        draw_body_text_in_box(label, x + 8.0, y + 3.0, w - 16.0, 18.0, 12.0, label_color);
+        draw_body_text_in_box(
+            value,
+            x + 8.0,
+            y + 23.0,
+            w - 16.0,
+            18.0,
+            12.0,
+            theme::TEXT_STRONG,
+        );
+    } else {
+        let baseline = y + (h * 0.5) + 6.0;
+        draw_body_text(label, x + 8.0, baseline, 12.0, label_color);
+        let value_style = TextStyle::new(12.0, theme::TEXT_STRONG);
+        let value_width = measure_text_size(value, value_style).width;
+        draw_body_text(
+            value,
+            x + w - value_width - 8.0,
+            baseline,
+            12.0,
+            theme::TEXT_STRONG,
+        );
+    }
 }
 
 /// Which meter a tile is showing, so a call site names the meter instead of

@@ -36,15 +36,6 @@ pub(super) fn draw_monster_roster(
         return None;
     }
 
-    draw_organic_stage_panel(
-        layout.left_margin,
-        layout.roster_y,
-        layout.content_width,
-        layout.roster_h,
-        &data.ui_text.town_overview.roster_panel_title,
-        theme::GOLD,
-    );
-
     // This strip is the only route to a companion's profile, and the profile is
     // the only place she can be released — so a flat `.min(3)` against a
     // twenty-companion cap meant seventeen companions had no profile screen and
@@ -63,6 +54,17 @@ pub(super) fn draw_monster_roster(
         ROSTER_STRIP_COLUMNS,
     );
     let visible_count = roster.visible_count;
+    if game_state.monsters.len() > ROSTER_STRIP_COLUMNS {
+        draw_organic_stage_panel(
+            layout.left_margin,
+            layout.roster_y,
+            layout.content_width,
+            layout.roster_h,
+            &data.ui_text.town_overview.roster_panel_title,
+            theme::GOLD,
+        );
+    }
+
     // Fixed, not `min(visible_count)`. Narrowing to the number of cards drew a
     // guild of one as a single card stretched across the whole panel, with its
     // Profile and Rest buttons a screen-width from the name it belongs to — on

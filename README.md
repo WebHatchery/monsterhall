@@ -59,3 +59,14 @@ Native saves and settings are stored per Windows user under
 change, an older `save.json` or `settings.json` beside the executable is copied
 there and verified; the original is retained. The previous valid save is kept as
 `save.json.bak` and restored automatically if the primary save is damaged.
+
+## Companion inspection UI
+
+At the 1920x1080 reference size and 1280x720 desktop minimum, Profile focuses
+on choosing a companion's next assignment. The portrait anchors the left side;
+one summary owns species, assignment, readiness and quality. Best Next Use
+keeps the recommendation beside condition costs; Core Stats owns attributes
+and trained skills. Traits form a compact unframed group. Release remains a
+visible, separate action with confirmation feedback. Guild Hall cards and
+paging remain the touch route to profiles; a sparse roster has no outer frame.
+Trait labels use authored names in Profile, hatch reveals and replacement.

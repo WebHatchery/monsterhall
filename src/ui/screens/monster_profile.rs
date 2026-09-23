@@ -3,9 +3,7 @@
 use macroquad::prelude::*;
 
 pub use super::monster_profile_stats::{condition_color, ConditionMeter, SKILL_CHIP_SLOTS};
-use super::monster_profile_stats::{
-    draw_profile_chip, draw_stats_panel, draw_traits_panel, stat_display,
-};
+use super::monster_profile_stats::{draw_profile_chip, draw_stats_panel, draw_traits_panel};
 use crate::data::GameData;
 use crate::state::{CompanionState, GameState, MonsterProfileState};
 use crate::ui::actions::UiAction;
@@ -104,19 +102,11 @@ pub fn draw_monster_profile(
     let identity_w = (layout.content_width * 0.29).clamp(248.0, 292.0);
     let right_x = layout.left_margin + identity_w + gap;
     let right_w = layout.content_width - identity_w - gap;
-    let lower_y = layout.content_y + 166.0;
-    let lower_h = (layout.content_h - 166.0).max(148.0);
+    let lower_y = layout.content_y + 132.0;
+    let lower_h = (layout.content_h - 132.0).max(148.0);
     let lower_w = (right_w - gap) * 0.5;
 
-    if let Some(action) = draw_identity_panel(
-        data,
-        monster,
-        &layout,
-        identity_w,
-        &species_name,
-        assignment,
-        &role_summary,
-    ) {
+    if let Some(action) = draw_identity_panel(data, monster, &layout, identity_w) {
         return Some(action);
     }
 
@@ -126,7 +116,7 @@ pub fn draw_monster_profile(
         right_x,
         layout.content_y,
         right_w,
-        152.0,
+        118.0,
         &role_summary,
     );
     draw_stats_panel(data, monster, right_x, lower_y, lower_w, lower_h);
@@ -177,12 +167,12 @@ fn draw_profile_summary(
         layout.summary_y,
         layout.content_width,
         72.0,
-        Some(&ui.profile_summary_panel_title),
+        None,
         PanelTier::Primary,
         true,
     );
 
-    let chip_y = layout.summary_y + 31.0;
+    let chip_y = layout.summary_y + 19.0;
     let chip_h = 34.0;
     let x = layout.left_margin + 18.0;
     let available_w = layout.content_width - 36.0;
@@ -234,84 +224,13 @@ fn draw_identity_panel(
     monster: &CompanionState,
     layout: &MonsterProfileLayout,
     w: f32,
-    species_name: &str,
-    assignment: &str,
-    role_summary: &crate::ui::view_models::MonsterRoleSummary,
 ) -> Option<UiAction> {
     let x = layout.left_margin;
     let y = layout.content_y;
     let ui = &data.ui_text.monster_profile;
-    draw_tier_panel(
-        x,
-        y,
-        w,
-        layout.content_h,
-        Some(&ui.portrait_panel_title),
-        PanelTier::Support,
-        false,
-    );
-
-    draw_species_portrait(data, monster, x + 18.0, y + 46.0, 82.0, 104.0);
-    let text_x = x + 114.0;
-    let text_w = w - 136.0;
-    draw_body_text(&monster.name, text_x, y + 68.0, 23.0, theme::TEXT_STRONG);
-    draw_body_text_in_box(
-        species_name,
-        text_x,
-        y + 82.0,
-        text_w,
-        38.0,
-        16.0,
-        theme::TEXT_BODY,
-    );
-    draw_profile_chip(
-        x + 18.0,
-        y + 164.0,
-        w - 40.0,
-        30.0,
-        &ui.state_label,
-        assignment,
-        role_summary.readiness_color,
-    );
-    draw_profile_chip(
-        x + 18.0,
-        y + 200.0,
-        w - 40.0,
-        30.0,
-        &ui.readiness_label,
-        &role_summary.readiness_label,
-        role_summary.readiness_color,
-    );
-
-    draw_line(
-        x + 18.0,
-        y + 240.0,
-        x + w - 22.0,
-        y + 238.0,
-        1.0,
-        Color::new(
-            theme::BORDER_1.r,
-            theme::BORDER_1.g,
-            theme::BORDER_1.b,
-            0.46,
-        ),
-    );
-    draw_body_text(
-        &ui.today_heading,
-        x + 22.0,
-        y + 264.0,
-        17.0,
-        theme::TEXT_STRONG,
-    );
-    draw_body_text_in_box(
-        &role_summary.best_next_use,
-        x + 22.0,
-        y + 276.0,
-        w - 44.0,
-        66.0,
-        17.0,
-        theme::TEXT_BODY,
-    );
+    // The summary owns identity and assignment; let the artwork use this space.
+    let portrait_h = (layout.content_h - 94.0).min(450.0);
+    draw_species_portrait(data, monster, x + 18.0, y + 12.0, w - 36.0, portrait_h);
 
     let release_y = y + layout.content_h - 58.0;
     draw_body_text(
@@ -362,16 +281,6 @@ fn draw_best_use_panel(
         18.0,
         theme::TEXT_STRONG,
     );
-    draw_profile_chip(
-        x + 20.0,
-        y + 108.0,
-        w * 0.36,
-        32.0,
-        &ui.readiness_label,
-        &role_summary.readiness_label,
-        role_summary.readiness_color,
-    );
-
     let tile_w = ((w * 0.60) - 18.0) / 4.0;
     let tile_x = x + w * 0.40;
     draw_metric_tile(
@@ -409,37 +318,5 @@ fn draw_best_use_panel(
         &ui.instability_label,
         &monster.corruption.to_string(),
         theme::INFO,
-    );
-
-    let strength_y = y + 108.0;
-    let strength_w = ((w * 0.60) - 24.0) / 3.0;
-    let stats = crate::engine::effective_stats(data, monster);
-    let trait_bonus = crate::engine::trait_stat_bonus(data, monster);
-    draw_profile_chip(
-        tile_x,
-        strength_y,
-        strength_w,
-        30.0,
-        &ui.power_label,
-        &stat_display(stats.power, trait_bonus.power),
-        theme::INFO,
-    );
-    draw_profile_chip(
-        tile_x + strength_w + 8.0,
-        strength_y,
-        strength_w,
-        30.0,
-        &ui.charm_label,
-        &stat_display(stats.charm, trait_bonus.charm),
-        theme::POSITIVE,
-    );
-    draw_profile_chip(
-        tile_x + (strength_w + 8.0) * 2.0,
-        strength_y,
-        strength_w,
-        30.0,
-        &ui.endurance_label,
-        &stat_display(stats.endurance, trait_bonus.endurance),
-        theme::WARNING,
     );
 }
