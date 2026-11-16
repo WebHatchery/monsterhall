@@ -1,27 +1,49 @@
-# TODO — Monsterhall
+# Monsterhall TODO
 
-- [ ] Replace routine management subtitles with dismissible first-use help and a visible Help control.
-- [ ] Remove idle entry messages across management/Profile; show success briefly beside its target while retaining unresolved errors and consequential state.
-- [ ] Simplify management footers: omit the current destination, disclose unrelated routes, and retain touch access to Guild Hall, relevant lateral routes and End Day.
-- [ ] Remove redundant selected-object ribbons in Buildings, Jobs, Contracts, Hatchery and Expedition, plus Town Snapshot; replace the compact Profile Summary heading with the selected companion's identity.
-- [ ] Guild Hall resources: disclose upkeep components/thresholds and prospective purchase costs; retain next upkeep, gold, debt amount/due date and Pay Debt.
-- [ ] Guild Hall debt: remove the repeated due-date sentence and archive payment narrative; retain unresolved delinquency, foreclosure and payment consequences.
-- [ ] Guild Hall roster: defer bond/reputation to Profile and hide Rest when already resting; retain identity, assignment, skills, condition and Profile access.
-- [ ] Buildings: keep repeatable-project explanations/totals on Projects; disclose aggregate progression counts and raw category while retaining selected costs, limits, effects and prerequisites.
-- [ ] Buildings, Jobs, Expedition and hatch outcomes: disclose flavour prose while keeping unique mechanical effects visible before decisions.
-- [ ] Contracts: move resolved requests to retrievable history and use one actionable empty state when no live offers remain.
-- [ ] Contracts: remove Roster/Accepted totals and duplicate patron caption; disclose category, patron tier and chain breadcrumbs while retaining requirements, preparation, payout, penalty, deadline and assignment.
-- [ ] Contract candidates: show legends only for visible codes; disclose the full glossary and unrelated history while keeping requirements and gaps readable.
-- [ ] Expedition: merge risk classification and injury risk into one labelled place, preserving difficulty, party condition, success, rewards, preparation, route and hazards.
-- [ ] Hatchery: merge egg count into inventory, disclose provenance and remove the standalone status panel; place meaningful feedback beside the egg.
-- [ ] Empty Hatchery: use one no-eggs message with a visible recovery route.
-- [ ] Selected egg: remove duplicate single-outcome previews/counts and single-species replacement selectors; retain grade, quality, readiness and cost.
-- [ ] Hatchery replacement: collapse unrelated inventory and disclose conversion actions; keep comparisons, losses, booking warnings, confirmation and return controls visible, fixing overlap at 1280x720.
-- [ ] Hatchery/Journal paging: remove wheel-scroll prose; retain labelled paging, range/page indicators and the Journal retention notice.
-- [ ] Journal: disclose duplicate Town guidance/campaign progress so logs and relics remain the focus.
-- [ ] Day Results: give upkeep, contract payment and preparation spend one default home; disclose routine narratives/rolls and archive all consequential roster updates before Continue.
-- [ ] Day Results: omit inactive panels, irrelevant zero rows and the generic completion subtitle; retain spending, failures, missing expected rewards, injuries and debt/resource changes.
-- [ ] Opening/reveal: show resource counters only when relevant to the step, defer initial bond/reputation to Profile and merge repeated emergence text; retain teaching, identity, quality, traits and Continue.
-- [ ] Settings: disclose version/content/save identifiers under About/support and remove the extra Mode container; retain selection, resolution, save feedback and navigation.
-- [ ] Compact Town/assignment screens: prevent worker-card text truncation at 1280x720, merge priority routes with existing navigation, hide same-state actions and remove the duplicate no-contract Guild Hall route; preserve decision content and feedback.
-- [ ] Verify updated Profile, roster, ending and credits in the browser with touch/click at normal/minimum canvas sizes, including release confirmation and urgent conditions.
+Reviewed 2026-11-16 against the current source and project plans. Agent-only work,
+ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
+local builds and agent-driven input; investigation items are not confirmed bugs.
+
+- [ ] **P1 — Finish Hatchery replacement layout.** In `src/ui/screens/hatchery_replacement.rs`,
+  reproduce and repair the 1280x720 overlap; keep current/proposed companion comparisons, losses,
+  booking warnings, Confirm, and Back visible. Collapse unrelated inventory during replacement.
+
+- [ ] **P1 — Fix compact Town and assignment truncation.** Check worker cards and route controls in
+  `src/ui/screens/town_overview_roster.rs` and related assignment views. Reflow complete decision
+  text and avoid duplicating already implemented Jobs/Contracts cleanup.
+
+- [ ] **P2 — Replace persistent management instructions with contextual help.** Retire routine
+  subtitles, idle entry messages, duplicate selection ribbons, and irrelevant footer routes after
+  first use. Keep Help, Guild Hall, relevant lateral routes, End Day, and unresolved errors
+  accessible.
+
+- [ ] **P2 — Focus the Guild Hall on upkeep and actionable roster state.** Keep next upkeep, gold,
+  debt/due date, payment consequences, assignments, skills, and condition visible; disclose
+  component calculations and bond/reputation through details/Profile.
+
+- [ ] **P2 — Simplify Buildings and expedition decisions.** Move repeatable-project explanations to
+  Projects and optional flavour to details. Preserve exact costs, prerequisites, limits, effects,
+  party condition, preparation, route hazards, and one clear risk summary.
+
+- [ ] **P2 — Complete contract history and candidate disclosure.** In the contract detail views,
+  keep live offers and requirements prominent, archive resolved requests, and show only legends
+  relevant to visible candidate codes. Verify the current implementation before removing any
+  remaining redundant totals.
+
+- [ ] **P2 — Simplify egg selection and empty states.** Integrate egg counts with inventory, keep
+  grade/quality/readiness/cost beside the selected egg, and provide one useful no-eggs recovery
+  route. Remove single-outcome selectors and repeated status panels where they add no choice.
+
+- [ ] **P2 — Lead Day Results with consequences.** Update `src/ui/screens/day_results.rs` to give
+  upkeep, contract payment, and preparation spending one home; omit inactive panels and irrelevant
+  zero rows while retaining failures, injuries, debt changes, and missing expected rewards in
+  retrievable history.
+
+- [ ] **P2 — Finish Journal, opening, and Settings disclosure.** Keep logs/relics and companion
+  identity central, retire repeated opening prose, and move version/content/save metadata under
+  About. Preserve paging, retention warnings, save feedback, and navigation.
+
+- [ ] **P2 — Verify the revised management loop locally.** Use agent-driven browser input for
+  Profile, roster, hatch/replacement, contracts, expeditions, End Day, ending, and credits at
+  normal/minimum sizes; fix reproduced urgent-state or confirmation failures and replace affected
+  captures.
