@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "endpoint": "https://webhatchery.au/game_analytics/api/v1/events",
+  "game": "monsterhall",
+  "write_key": "hs-4709b3f3c4c5321b5fb8bb8f8ab960956aa8ec9c9c1e7758"
+}

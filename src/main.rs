@@ -82,10 +82,25 @@ async fn main() {
         return;
     }
 
+    let mut analytics = macroquad_toolkit::analytics::GameAnalytics::start(
+        include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/analytics.json")),
+        env!("CARGO_PKG_VERSION"),
+        true,
+        option_env!("WEBHATCHERY_ANALYTICS_SOURCE"),
+    )
+    .await;
+
     loop {
         clear_background(dark::BACKGROUND);
         game.update();
         game.draw();
+        analytics.update(!matches!(
+            game.phase(),
+            monsterhall::state::GamePhase::Loading(_)
+                | monsterhall::state::GamePhase::MainMenu(_)
+                | monsterhall::state::GamePhase::CampaignEnding
+                | monsterhall::state::GamePhase::Credits
+        ));
         next_frame().await;
     }
 }
