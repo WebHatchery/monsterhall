@@ -5,10 +5,10 @@ ordered by priority: P1 fixes/reliability, then P2 improvements. Verification us
 local builds and agent-driven input; investigation items are not confirmed bugs.
 
 - [ ] **P1 — Verify Hatchery replacement decisions.** Exercise egg and target selection, booked
-  and assigned warnings, cancellation, confirmation, and dense roster at 1920x1080 and 1280x720;
-  fix truncated companion losses or inaccessible choices. Check the compact touch route separately.
+  and assigned warnings, cancellation, confirmation, and dense roster at 1920x1080;
+  fix truncated companion losses or inaccessible choices. Check touch input at that size.
 
-- [ ] **P1 — Fix compact Town and assignment truncation.** Check worker cards and route controls in
+- [ ] **P1 — Fix Town and assignment truncation.** Check worker cards and route controls at 1920x1080 in
   `src/ui/screens/town_overview_roster.rs` and related assignment views. Reflow complete decision
   text and avoid duplicating already implemented Jobs/Contracts cleanup.
 
@@ -37,7 +37,8 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 - [ ] **P2 — Lead Day Results with consequences.** Update `src/ui/screens/day_results.rs` to give
   upkeep, contract payment, and preparation spending one home; omit inactive panels and irrelevant
   zero rows while retaining failures, injuries, debt changes, and missing expected rewards in
-  retrievable history.
+  retrievable history. Inactive expeditions and several zero-value rows are now omitted; review
+  remaining duplication and provide access to reports that overflow.
 
 - [ ] **P2 — Finish Journal, opening, and Settings disclosure.** Keep logs/relics and companion
   identity central, retire repeated opening prose, and move version/content/save metadata under
@@ -45,5 +46,5 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 
 - [ ] **P2 — Verify the revised management loop locally.** Use agent-driven browser input for
   Profile, roster, hatch/replacement, contracts, expeditions, End Day, ending, and credits at
-  normal/minimum sizes; fix reproduced urgent-state or confirmation failures and replace affected
+  1920x1080; fix reproduced urgent-state or confirmation failures and replace affected
   captures.

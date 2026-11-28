@@ -27,7 +27,18 @@ pub fn draw_day_results(
     let left_margin = 34.0;
     let top_margin = 36.0;
     let content_width = screen_width() - left_margin * 2.0;
-    let panel_width = (content_width - 36.0) / 4.0;
+    let expedition_active = summary.expedition_successes > 0
+        || summary.expedition_failures > 0
+        || summary.expedition_prep_gold > 0
+        || summary.expedition_prep_materials > 0
+        || summary.expedition_prep_arcane_residue > 0
+        || summary.expedition_prep_shortfall > 0
+        || summary.expedition_materials > 0
+        || summary.expedition_arcane_residue > 0
+        || summary.expedition_eggs > 0
+        || summary.expedition_relics > 0;
+    let panel_count = if expedition_active { 4.0 } else { 3.0 };
+    let panel_width = (content_width - 12.0 * (panel_count - 1.0)) / panel_count;
 
     crate::ui::core::draw_heading(
         &day_results_text
@@ -65,7 +76,7 @@ pub fn draw_day_results(
         PanelTier::Primary,
         false,
     );
-    let guild_job_lines = vec![
+    let mut guild_job_lines = vec![
         format!(
             "{}: {}",
             day_results_text.gold_earned_label, summary.guild_job_gold
@@ -82,22 +93,28 @@ pub fn draw_day_results(
                 ("{maintenance}", summary.upkeep_maintenance_gold.to_string()),
             ],
         ),
-        format!(
+    ];
+    if summary.upkeep_shortfall > 0 {
+        guild_job_lines.push(format!(
             "{}: {}",
             day_results_text.upkeep_shortfall_label, summary.upkeep_shortfall
-        ),
-        format!(
+        ));
+    }
+    if summary.guild_job_arcane_residue > 0 {
+        guild_job_lines.push(format!(
             "{}: {}",
             day_results_text.arcane_residue_earned_label, summary.guild_job_arcane_residue
-        ),
-        fill_template(
+        ));
+    }
+    if summary.special_event_count > 0 {
+        guild_job_lines.push(fill_template(
             &day_results_text.special_events_template,
             &[
                 ("{count}", summary.special_event_count.to_string()),
                 ("{gold}", summary.special_event_gold_delta.to_string()),
             ],
-        ),
-    ];
+        ));
+    }
     draw_wrapped_lines(
         &guild_job_lines,
         left_margin + 16.0,
@@ -107,57 +124,70 @@ pub fn draw_day_results(
     );
 
     let expedition_x = left_margin + panel_width + 12.0;
-    draw_tier_panel(
-        expedition_x,
-        panel_y,
-        panel_width,
-        SUMMARY_PANEL_H,
-        Some(&day_results_text.expedition_panel_title),
-        PanelTier::Primary,
-        false,
-    );
-    let expedition_lines = vec![
-        format!(
-            "{}: {}",
-            day_results_text.materials_label, summary.expedition_materials
-        ),
-        format!(
-            "{}: {}",
-            day_results_text.arcane_residue_label, summary.expedition_arcane_residue
-        ),
-        format!(
-            "{}: {}",
-            day_results_text.eggs_label, summary.expedition_eggs
-        ),
-        format!(
-            "{}: {}",
-            day_results_text.relics_label, summary.expedition_relics
-        ),
-        fill_template(
-            &day_results_text.expedition_prep_template,
-            &[
-                ("{gold}", summary.expedition_prep_gold.to_string()),
-                ("{materials}", summary.expedition_prep_materials.to_string()),
-                (
-                    "{residue}",
-                    summary.expedition_prep_arcane_residue.to_string(),
-                ),
-            ],
-        ),
-        format!(
-            "{}: {}",
-            day_results_text.expedition_prep_shortfall_label, summary.expedition_prep_shortfall
-        ),
-    ];
-    draw_wrapped_lines(
-        &expedition_lines,
-        expedition_x + 16.0,
-        panel_y + 60.0,
-        18.0,
-        theme::TEXT_BODY,
-    );
+    if expedition_active {
+        draw_tier_panel(
+            expedition_x,
+            panel_y,
+            panel_width,
+            SUMMARY_PANEL_H,
+            Some(&day_results_text.expedition_panel_title),
+            PanelTier::Primary,
+            false,
+        );
+        let mut expedition_lines = vec![
+            format!(
+                "{}: {}",
+                day_results_text.materials_label, summary.expedition_materials
+            ),
+            format!(
+                "{}: {}",
+                day_results_text.arcane_residue_label, summary.expedition_arcane_residue
+            ),
+            format!(
+                "{}: {}",
+                day_results_text.eggs_label, summary.expedition_eggs
+            ),
+            format!(
+                "{}: {}",
+                day_results_text.relics_label, summary.expedition_relics
+            ),
+        ];
+        if summary.expedition_prep_gold > 0
+            || summary.expedition_prep_materials > 0
+            || summary.expedition_prep_arcane_residue > 0
+        {
+            expedition_lines.push(fill_template(
+                &day_results_text.expedition_prep_template,
+                &[
+                    ("{gold}", summary.expedition_prep_gold.to_string()),
+                    ("{materials}", summary.expedition_prep_materials.to_string()),
+                    (
+                        "{residue}",
+                        summary.expedition_prep_arcane_residue.to_string(),
+                    ),
+                ],
+            ));
+        }
+        if summary.expedition_prep_shortfall > 0 {
+            expedition_lines.push(format!(
+                "{}: {}",
+                day_results_text.expedition_prep_shortfall_label, summary.expedition_prep_shortfall
+            ));
+        }
+        draw_wrapped_lines(
+            &expedition_lines,
+            expedition_x + 16.0,
+            panel_y + 60.0,
+            18.0,
+            theme::TEXT_BODY,
+        );
+    }
 
-    let debt_x = expedition_x + panel_width + 12.0;
+    let debt_x = if expedition_active {
+        expedition_x + panel_width + 12.0
+    } else {
+        expedition_x
+    };
     draw_tier_panel(
         debt_x,
         panel_y,

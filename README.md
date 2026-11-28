@@ -19,6 +19,13 @@ Build the only guild capable of surviving the tower by proving that monster comp
 
 ## Controls
 
+Day Results lets the player review the day's earnings, operating costs, expedition
+outcomes, debt and contracts before continuing to Town. The financial summary leads;
+roster and event reports support it, and inactive expedition results stay out of the
+way. Continue is the primary touch action, with save errors alongside it. Roster
+and event reports below the summary indicate when entries overflow; access to
+those omitted entries remains outstanding.
+
 - Tap or click: use the visible interface and make assignments, page lists, and recover from errors.
 - Escape: open Settings as an optional shortcut; every required action also has a visible control.
 
