@@ -212,7 +212,11 @@ pub(super) fn draw_inventory_panel(
     let visible_rows = layout.egg_rows_visible();
     let max_scroll = game_state.egg_inventory.len().saturating_sub(visible_rows);
     let start_index = chamber_state.inventory_scroll.min(max_scroll);
-    let current_selected = selected_egg(chamber_state, game_state).map(|egg| egg.id.as_str());
+    let current_selected = if is_roster_at_cap(data, game_state) {
+        chamber_state.selected_egg_id.as_deref()
+    } else {
+        selected_egg(chamber_state, game_state).map(|egg| egg.id.as_str())
+    };
 
     for (visible_index, egg) in game_state
         .egg_inventory

@@ -22,6 +22,11 @@ Build the only guild capable of surviving the tower by proving that monster comp
 - Tap or click: use the visible interface and make assignments, page lists, and recover from errors.
 - Escape: open Settings as an optional shortcut; every required action also has a visible control.
 
+At roster capacity, Review opens a dedicated hatchery comparison: choose an egg
+outcome and a companion, inspect the comparison and assignment warnings, then
+replace or return to the egg inventory. The desktop comparison uses the available
+width for the roster at both 1920x1080 and the 1280x720 minimum.
+
 ## Current Scope
 
 Playable management campaign with hatching, assignments, daily results, expeditions, contracts, debt progression, rooms, species, and events.

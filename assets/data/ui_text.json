@@ -445,6 +445,8 @@
     "dissolve_button": "Dissolve",
     "refine_button": "Refine",
     "replacement_panel_title": "Choose Replacement",
+    "replacement_back_button": "Back to eggs",
+    "replacement_review_prompt": "Choose Review on an egg to compare a replacement.",
     "pending_egg_label": "Pending Egg",
     "selected_companion_label": "Selected Companion",
     "replacement_warnings_label": "Replacement Warnings",

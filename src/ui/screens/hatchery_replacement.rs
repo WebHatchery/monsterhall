@@ -33,7 +33,7 @@ pub(super) fn draw_replacement_workflow(
         panel_x,
         top_y,
         panel_w,
-        (layout.content_y + layout.content_h - top_y - 40.0).max(300.0),
+        layout.content_y + layout.content_h - top_y,
         Some(&text.replacement_panel_title),
         PanelTier::Utility,
         true,
@@ -114,7 +114,7 @@ pub(super) fn draw_replacement_workflow(
         },
     );
 
-    let target_list_y = target_y + 42.0;
+    let target_list_y = target_y + 56.0;
     draw_body_text(
         &text.selected_companion_label,
         panel_x + 12.0,
@@ -122,7 +122,13 @@ pub(super) fn draw_replacement_workflow(
         14.0,
         theme::TEXT_STRONG,
     );
-    let columns = if panel_w >= 620.0 { 3 } else { 2 };
+    let columns = if panel_w >= 1000.0 {
+        5
+    } else if panel_w >= 620.0 {
+        3
+    } else {
+        2
+    };
     let button_w = ((panel_w - 24.0 - 6.0 * (columns - 1) as f32) / columns as f32).max(96.0);
     let button_h = 24.0;
     for (index, monster) in game_state.monsters.iter().enumerate() {
@@ -155,9 +161,17 @@ pub(super) fn draw_replacement_workflow(
         }
     }
 
+    let action_y = layout.content_y + layout.content_h - 42.0;
+    if secondary_button(
+        panel_x + 12.0,
+        action_y,
+        176.0,
+        28.0,
+        &text.replacement_back_button,
+    ) {
+        return Some(UiAction::SelectChamberEgg(String::new()));
+    }
     if let (Some(species_id), Some(monster)) = (species_id, selected_monster) {
-        let action_y =
-            target_list_y + 18.0 + game_state.monsters.len().div_ceil(columns) as f32 * 28.0;
         if primary_button(
             panel_x + panel_w - 188.0,
             action_y,

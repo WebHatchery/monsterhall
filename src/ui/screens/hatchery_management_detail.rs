@@ -3,11 +3,8 @@
 use super::hatchery_management_sections::{
     compact_text, is_roster_at_cap, unlocked_species_ids_for_egg, HatcheryManagementLayout,
 };
-use super::hatchery_replacement::draw_replacement_workflow;
 use crate::data::{GameData, ResourceAmountData};
-use crate::state::{
-    EggConversionKind, EggIncubationState, EggState, GameState, HatcheryManagementState,
-};
+use crate::state::{EggConversionKind, EggIncubationState, EggState, GameState};
 use crate::ui::actions::UiAction;
 use crate::ui::art::draw_egg_thumbnail;
 use crate::ui::chrome::{draw_inline_status, draw_tier_panel, PanelTier};
@@ -22,7 +19,6 @@ use crate::ui::view_models::{
 
 pub(super) fn draw_selected_egg_panel(
     data: &GameData,
-    chamber_state: &HatcheryManagementState,
     game_state: &GameState,
     selected_egg: Option<&EggState>,
     last_error: Option<&str>,
@@ -132,17 +128,15 @@ pub(super) fn draw_selected_egg_panel(
 
     let at_cap = is_roster_at_cap(data, game_state);
     if at_cap {
-        if let Some(action) = draw_replacement_workflow(
-            data,
-            chamber_state,
-            game_state,
-            egg,
-            &unlocked_species_ids,
-            layout,
+        draw_body_text_in_box(
+            &chamber_text.replacement_review_prompt,
+            layout.detail_x + 18.0,
             top_section_y + 168.0,
-        ) {
-            return Some(action);
-        }
+            layout.detail_w - 36.0,
+            48.0,
+            14.0,
+            theme::TEXT_BODY,
+        );
     }
 
     if !at_cap && unlocked_species_ids.len() <= 1 {

@@ -427,6 +427,8 @@ pub struct HatcheryManagementUiText {
     pub dissolve_button: String,
     pub refine_button: String,
     pub replacement_panel_title: String,
+    pub replacement_back_button: String,
+    pub replacement_review_prompt: String,
     pub pending_egg_label: String,
     pub selected_companion_label: String,
     pub replacement_warnings_label: String,

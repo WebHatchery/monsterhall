@@ -4,9 +4,9 @@ Reviewed 2026-11-16 against the current source and project plans. Agent-only wor
 ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
 local builds and agent-driven input; investigation items are not confirmed bugs.
 
-- [ ] **P1 — Finish Hatchery replacement layout.** In `src/ui/screens/hatchery_replacement.rs`,
-  reproduce and repair the 1280x720 overlap; keep current/proposed companion comparisons, losses,
-  booking warnings, Confirm, and Back visible. Collapse unrelated inventory during replacement.
+- [ ] **P1 — Verify Hatchery replacement decisions.** Exercise egg and target selection, booked
+  and assigned warnings, cancellation, confirmation, and dense roster at 1920x1080 and 1280x720;
+  fix truncated companion losses or inaccessible choices. Check the compact touch route separately.
 
 - [ ] **P1 — Fix compact Town and assignment truncation.** Check worker cards and route controls in
   `src/ui/screens/town_overview_roster.rs` and related assignment views. Reflow complete decision
