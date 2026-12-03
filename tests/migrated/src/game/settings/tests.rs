@@ -24,7 +24,6 @@ fn options() -> Vec<ResolutionOptionData> {
 fn a_saved_size_of_zero_is_replaced_by_the_lists_own_dimensions() {
     let options = options();
     let saved = AppSettings {
-        fullscreen: false,
         resolution_id: "1280x720".to_owned(),
         resolution_width: 0,
         resolution_height: 0,
@@ -45,7 +44,6 @@ fn a_saved_size_of_zero_is_replaced_by_the_lists_own_dimensions() {
 fn a_resolution_no_longer_offered_falls_back_to_the_configured_default() {
     let options = options();
     let saved = AppSettings {
-        fullscreen: true,
         resolution_id: "800x600".to_owned(),
         resolution_width: 800,
         resolution_height: 600,
@@ -57,9 +55,5 @@ fn a_resolution_no_longer_offered_falls_back_to_the_configured_default() {
     assert_eq!(
         (reconciled.resolution_width, reconciled.resolution_height),
         (1920, 1080)
-    );
-    assert!(
-        reconciled.fullscreen,
-        "unrelated preferences should survive"
     );
 }

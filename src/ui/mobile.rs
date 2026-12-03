@@ -73,13 +73,13 @@ pub(super) fn paired_button(y: f32, left: &str, right: &str) -> (bool, bool) {
     )
 }
 
-pub(super) fn draw_settings_button(data: &GameData) -> bool {
+pub(super) fn draw_menu_button(data: &GameData) -> bool {
     utility_button(
         screen_width() - MARGIN - 124.0,
         12.0,
         124.0,
         34.0,
-        &data.ui_text.common.settings_button,
+        &data.ui_text.common.menu_button,
     )
 }
 
@@ -90,8 +90,8 @@ fn draw_mobile_town(
 ) -> Option<UiAction> {
     let ui = &data.ui_text.town_overview;
     draw_header(&ui.priority_panel_title, &ui.subtitle);
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     let priority = daily_priority_summary(data, game_state);
     let mut y = 126.0;
@@ -144,8 +144,8 @@ fn draw_mobile_guild(
 ) -> Option<UiAction> {
     let ui = &data.ui_text.guild_hall_management;
     draw_header(&ui.title, &ui.subtitle);
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     let mut y = 126.0;
     if let Some(monster) = game_state.monsters.first() {
@@ -192,8 +192,8 @@ fn draw_mobile_contracts(
 ) -> Option<UiAction> {
     let ui = &data.ui_text.contract_desk;
     draw_header(&ui.title, &ui.subtitle);
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     let mut y = 126.0;
     let Some(request) = state
@@ -278,8 +278,8 @@ fn draw_mobile_hatchery(
 ) -> Option<UiAction> {
     let ui = &data.ui_text.hatchery_management;
     draw_header(&ui.title, &ui.subtitle);
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     let Some(egg) = state
         .selected_egg_id
@@ -355,8 +355,8 @@ fn draw_mobile_expedition(
 ) -> Option<UiAction> {
     let ui = &data.ui_text.expedition_planning;
     draw_header(&ui.title, &ui.subtitle);
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     let mut y = 126.0;
     let Some(floor) = data
@@ -405,8 +405,8 @@ fn draw_mobile_journal(
 ) -> Option<UiAction> {
     let ui = &data.ui_text.journal;
     draw_header(&ui.title, &ui.subtitle);
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     let visible_rows = 8;
     let max_scroll = game_state.event_log.len().saturating_sub(visible_rows);
@@ -439,8 +439,8 @@ fn draw_mobile_simple_screen(
     last_error: Option<&str>,
 ) -> Option<UiAction> {
     draw_header(title, subtitle);
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     if button(140.0, action_label, true) {
         return Some(action);
@@ -484,8 +484,6 @@ pub struct MobilePhaseView<'a> {
     pub settings_open: bool,
     pub app_settings: Option<&'a AppSettings>,
     pub settings_status: Option<&'a str>,
-    pub can_quit: bool,
-    pub can_return_to_main_menu: bool,
 }
 
 pub fn draw_mobile_phase(view: MobilePhaseView<'_>) -> Option<UiAction> {
@@ -497,18 +495,10 @@ pub fn draw_mobile_phase(view: MobilePhaseView<'_>) -> Option<UiAction> {
         settings_open,
         app_settings,
         settings_status,
-        can_quit,
-        can_return_to_main_menu,
     } = view;
     if settings_open {
         if let (Some(data), Some(settings)) = (data, app_settings) {
-            return mobile_intro::draw_mobile_settings(
-                data,
-                settings,
-                can_quit,
-                can_return_to_main_menu,
-                settings_status,
-            );
+            return mobile_intro::draw_mobile_settings(data, settings, settings_status);
         }
         return None;
     }

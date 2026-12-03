@@ -33,7 +33,8 @@ pub fn draw_expedition_planning(
     let layout = ExpeditionLayout::new();
     let expedition_text = &data.ui_text.expedition_planning;
 
-    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.settings_button) {
+    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
+    {
         return Some(action);
     }
     draw_screen_header(&expedition_text.title, &expedition_text.subtitle);

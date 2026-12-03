@@ -166,7 +166,8 @@ impl Game {
                 self.is_settings_open = false;
                 self.settings_status = None;
             }
-            UiAction::ToggleFullscreen(fullscreen) => self.update_fullscreen(fullscreen),
+            UiAction::OpenMenu => macroquad_toolkit::menu::open(),
+            UiAction::OpenSharedSettings => macroquad_toolkit::menu::open_settings(),
             UiAction::SetResolution(resolution_id) => self.update_resolution(&resolution_id),
             UiAction::AssignMonsterToRoom(monster_id, room_id) => {
                 self.with_game_state(|game_state, _| {

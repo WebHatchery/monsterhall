@@ -201,19 +201,7 @@ impl Game {
     }
 
     pub(super) fn quit_game(&mut self) {
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-            std::process::exit(0);
-        }
-
-        #[cfg(target_arch = "wasm32")]
-        {
-            self.is_settings_open = false;
-            self.last_error = self
-                .data
-                .as_ref()
-                .map(|data| data.ui_text.game_flow.browser_quit_message.clone());
-        }
+        macroquad_toolkit::menu::quit_game();
     }
 
     pub(crate) fn with_game_state<F>(&mut self, apply: F)

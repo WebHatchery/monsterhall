@@ -48,7 +48,7 @@ pub fn draw_day_results(
         top_margin,
         36.0,
     );
-    if let Some(action) = draw_top_utility_bar(&common_text.settings_button) {
+    if let Some(action) = draw_top_utility_bar(&common_text.menu_button, UiAction::OpenMenu) {
         return Some(action);
     }
     draw_body_text(

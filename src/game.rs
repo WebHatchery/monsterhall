@@ -5,7 +5,7 @@ use macroquad::{
         is_key_down, is_key_pressed, is_mouse_button_released, mouse_position, mouse_wheel,
         screen_width, KeyCode, MouseButton,
     },
-    window::{request_new_screen_size, set_fullscreen},
+    window::request_new_screen_size,
 };
 
 use crate::data::{load_game_data, GameData};
@@ -192,6 +192,17 @@ impl Game {
         self.update_phase();
     }
 
+    /// React to the shared Escape menu.
+    pub fn handle_menu(&mut self, event: macroquad_toolkit::menu::MenuEvent) {
+        use macroquad_toolkit::menu::MenuEvent;
+        match event {
+            MenuEvent::ExitToMenu => self.apply_action(UiAction::ReturnToMainMenu),
+            MenuEvent::Action("save") => self.apply_action(UiAction::SaveGame),
+            MenuEvent::Action("window") => self.apply_action(UiAction::OpenSettings),
+            MenuEvent::SettingsApplied(_) | MenuEvent::Action(_) => {}
+        }
+    }
+
     pub fn draw(&mut self) {
         let compact_view = screen_width() < 720.0;
         let base_action = if compact_view {
@@ -203,9 +214,6 @@ impl Game {
                 settings_open: self.is_settings_open,
                 app_settings: self.app_settings.as_ref(),
                 settings_status: self.settings_status.as_deref(),
-                can_quit: cfg!(not(target_arch = "wasm32")),
-                can_return_to_main_menu: self.game_state.is_some()
-                    && !matches!(self.phase, GamePhase::MainMenu(_) | GamePhase::Loading(_)),
             })
         } else {
             match &self.phase {
@@ -387,9 +395,6 @@ impl Game {
                 draw_settings_modal(
                     data,
                     app_settings,
-                    cfg!(not(target_arch = "wasm32")),
-                    self.game_state.is_some()
-                        && !matches!(self.phase, GamePhase::MainMenu(_) | GamePhase::Loading(_)),
                     status_message,
                     self.last_error.is_some(),
                 )

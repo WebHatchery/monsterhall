@@ -10,7 +10,6 @@ pub use phase_state::*;
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct AppSettings {
-    pub fullscreen: bool,
     pub resolution_id: String,
     pub resolution_width: u32,
     pub resolution_height: u32,

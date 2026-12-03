@@ -82,7 +82,6 @@ pub struct GameFlowUiText {
     pub campaign_saved_status_message: String,
     pub save_failed_message: String,
     pub empty_roster_end_day_message: String,
-    pub browser_quit_message: String,
     pub assignments_updated_message: String,
     pub town_plan_updated_message: String,
     pub contract_assignments_updated_message: String,
@@ -105,10 +104,10 @@ pub struct SkillUiText {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CommonUiText {
     pub settings_button: String,
+    pub menu_button: String,
     pub return_to_town_button: String,
     pub main_menu_button: String,
     pub end_day_button: String,
-    pub save_campaign_button: String,
     pub expedition_desk_button: String,
     pub guild_jobs_button: String,
     pub guest_desk_button: String,
@@ -610,9 +609,6 @@ pub struct DayResultsUiText {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SettingsUiText {
     pub panel_title: String,
-    pub display_heading: String,
-    pub fullscreen_button: String,
-    pub windowed_button: String,
     pub resolution_heading: String,
 }
 

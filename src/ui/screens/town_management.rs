@@ -92,7 +92,8 @@ pub fn draw_town_management(
     let layout = TownManagementLayout::new();
     let ui = &data.ui_text.town_management;
 
-    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.settings_button) {
+    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
+    {
         return Some(action);
     }
     draw_screen_header(&ui.title, &ui.subtitle);

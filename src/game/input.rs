@@ -10,8 +10,10 @@ impl Game {
             return;
         };
 
-        if is_key_pressed(KeyCode::Escape) {
-            self.is_settings_open = !self.is_settings_open;
+        // Escape closes the window-size sheet; otherwise it is left for the
+        // shared menu.
+        if self.is_settings_open && macroquad_toolkit::menu::take_escape() {
+            self.is_settings_open = false;
             self.settings_status = None;
             return;
         }

@@ -149,25 +149,14 @@ pub fn draw_journal(
     journal::draw_journal(data, journal_state, game_state, last_error)
 }
 
-// This facade preserves the settings renderer's explicit platform/status
-// inputs, which keeps the modal independent from global game state.
-#[allow(clippy::too_many_arguments)]
+// This facade keeps the modal independent from global game state.
 pub fn draw_settings_modal(
     data: &GameData,
     app_settings: &AppSettings,
-    can_quit: bool,
-    can_return_to_main_menu: bool,
     status_message: Option<&str>,
     status_is_error: bool,
 ) -> Option<UiAction> {
-    settings::draw_settings_modal(
-        data,
-        app_settings,
-        can_quit,
-        can_return_to_main_menu,
-        status_message,
-        status_is_error,
-    )
+    settings::draw_settings_modal(data, app_settings, status_message, status_is_error)
 }
 
 /// The Hatchery inventory column's geometry, for the mouse-wheel handler.

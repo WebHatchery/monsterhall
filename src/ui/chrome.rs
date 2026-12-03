@@ -228,16 +228,16 @@ pub fn draw_tier_panel(
     }
 }
 
-pub fn draw_top_utility_bar(settings_label: &str) -> Option<UiAction> {
+pub fn draw_top_utility_bar(label: &str, action: UiAction) -> Option<UiAction> {
     let bar_y = 14.0;
     if utility_button(
         screen_width() - layout::OUTER_MARGIN - 116.0,
         bar_y + 2.0,
         116.0,
         layout::UTILITY_BUTTON_H,
-        settings_label,
+        label,
     ) {
-        return Some(UiAction::OpenSettings);
+        return Some(action);
     }
     draw_ui_icon(
         UiIcon::NavSettings,

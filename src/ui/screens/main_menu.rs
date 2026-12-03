@@ -20,7 +20,9 @@ pub fn draw_main_menu(
 
     let main_menu_text = &ui_text.main_menu;
     let common_text = &ui_text.common;
-    if let Some(action) = draw_top_utility_bar(&common_text.settings_button) {
+    if let Some(action) =
+        draw_top_utility_bar(&common_text.settings_button, UiAction::OpenSharedSettings)
+    {
         return Some(action);
     }
 

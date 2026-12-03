@@ -2,10 +2,10 @@
   "version": "1.18.0",
   "common": {
     "settings_button": "Settings",
+    "menu_button": "Menu",
     "return_to_town_button": "Guild Hall",
     "main_menu_button": "Main Menu",
     "end_day_button": "End Day",
-    "save_campaign_button": "Save Campaign",
     "expedition_desk_button": "Expedition Desk",
     "guild_jobs_button": "Guild Jobs",
     "guest_desk_button": "Contract Desk",
@@ -200,7 +200,6 @@
     "campaign_saved_status_message": "Campaign saved",
     "save_failed_message": "Save failed.",
     "empty_roster_end_day_message": "Hatch a monster companion before ending the day. A campaign cannot progress with an empty roster.",
-    "browser_quit_message": "Quit Game is not available in browser builds. Close the tab instead.",
     "assignments_updated_message": "Assignments updated",
     "town_plan_updated_message": "Town plan updated",
     "contract_assignments_updated_message": "Contract assignments updated",
@@ -612,10 +611,7 @@
     "return_button": "Return to Ending"
   },
   "settings": {
-    "panel_title": "Settings",
-    "display_heading": "Display",
-    "fullscreen_button": "Fullscreen",
-    "windowed_button": "Windowed",
+    "panel_title": "Window Size",
     "resolution_heading": "Resolution"
   }
 }

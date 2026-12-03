@@ -7,15 +7,12 @@ use crate::ui::core::{draw_body_text, draw_body_text_in_box, primary_button, sec
 use crate::ui::theme;
 
 use super::{
-    button, content_width, draw_header, draw_settings_button, draw_status, paired_button,
-    BUTTON_GAP, BUTTON_H, MARGIN,
+    button, content_width, draw_header, draw_menu_button, draw_status, BUTTON_GAP, BUTTON_H, MARGIN,
 };
 
 pub(super) fn draw_mobile_settings(
     data: &GameData,
     settings: &AppSettings,
-    can_quit: bool,
-    can_return_to_main_menu: bool,
     status: Option<&str>,
 ) -> Option<UiAction> {
     let ui = &data.ui_text.settings;
@@ -24,14 +21,6 @@ pub(super) fn draw_mobile_settings(
         &data.ui_text.game_flow.mobile_settings_subtitle,
     );
     let mut y = 130.0;
-    let (fullscreen, windowed) = paired_button(y, &ui.fullscreen_button, &ui.windowed_button);
-    if fullscreen {
-        return Some(UiAction::ToggleFullscreen(true));
-    }
-    if windowed {
-        return Some(UiAction::ToggleFullscreen(false));
-    }
-    y += BUTTON_H + BUTTON_GAP;
     draw_body_text(
         &ui.resolution_heading,
         MARGIN,
@@ -58,18 +47,6 @@ pub(super) fn draw_mobile_settings(
     y += data.config.display.available_resolutions.len().div_ceil(2) as f32
         * (BUTTON_H + BUTTON_GAP)
         + BUTTON_GAP;
-    if button(y, &data.ui_text.common.save_campaign_button, true) {
-        return Some(UiAction::SaveGame);
-    }
-    y += BUTTON_H + BUTTON_GAP;
-    if can_return_to_main_menu && button(y, &data.ui_text.common.main_menu_button, false) {
-        return Some(UiAction::ReturnToMainMenu);
-    }
-    y += BUTTON_H + BUTTON_GAP;
-    if can_quit && button(y, &data.ui_text.common.quit_game_button, false) {
-        return Some(UiAction::QuitGame);
-    }
-    y += BUTTON_H + BUTTON_GAP;
     if button(y, &data.ui_text.common.close_button, false) {
         return Some(UiAction::CloseSettings);
     }
@@ -87,8 +64,8 @@ pub(super) fn draw_mobile_main_menu(
         &ui.panel_title,
         &data.ui_text.game_flow.mobile_menu_subtitle,
     );
-    if draw_settings_button(data) {
-        return Some(UiAction::OpenSettings);
+    if draw_menu_button(data) {
+        return Some(UiAction::OpenMenu);
     }
     let mut y = 142.0;
     if button(y, &ui.new_campaign_button, true) {

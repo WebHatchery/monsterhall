@@ -5,17 +5,6 @@ use crate::data::ResolutionOptionData;
 use crate::ui::view_models::fill_template;
 
 impl Game {
-    pub(super) fn update_fullscreen(&mut self, fullscreen: bool) {
-        let Some(settings) = &mut self.app_settings else {
-            return;
-        };
-
-        settings.fullscreen = fullscreen;
-        apply_display_settings(settings);
-        self.persist_settings();
-        self.last_error = None;
-    }
-
     pub(super) fn update_resolution(&mut self, resolution_id: &str) {
         let Some(data) = self.data.as_ref() else {
             self.last_error = self
@@ -135,7 +124,6 @@ pub(super) fn load_or_default_settings(data: &GameData) -> (AppSettings, Option<
         Some(Err(error)) => {
             return (
                 AppSettings {
-                    fullscreen: data.config.display.start_fullscreen,
                     resolution_id: default_resolution.id.clone(),
                     resolution_width: default_resolution.width,
                     resolution_height: default_resolution.height,
@@ -149,7 +137,6 @@ pub(super) fn load_or_default_settings(data: &GameData) -> (AppSettings, Option<
         None => {
             return (
                 AppSettings {
-                    fullscreen: data.config.display.start_fullscreen,
                     resolution_id: default_resolution.id.clone(),
                     resolution_width: default_resolution.width,
                     resolution_height: default_resolution.height,
@@ -203,7 +190,6 @@ pub fn reconcile_resolution_against(
 }
 
 pub(super) fn apply_display_settings(settings: &AppSettings) {
-    set_fullscreen(settings.fullscreen);
     request_new_screen_size(
         settings.resolution_width as f32,
         settings.resolution_height as f32,

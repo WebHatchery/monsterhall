@@ -72,7 +72,8 @@ pub(super) fn draw_header(
     data: &GameData,
     _layout: &GuildHallManagementLayout,
 ) -> Option<UiAction> {
-    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.settings_button) {
+    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
+    {
         return Some(action);
     }
     draw_screen_header(

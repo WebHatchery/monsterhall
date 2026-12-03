@@ -27,7 +27,7 @@ and event reports below the summary indicate when entries overflow; access to
 those omitted entries remains outstanding.
 
 - Tap or click: use the visible interface and make assignments, page lists, and recover from errors.
-- Escape: open Settings as an optional shortcut; every required action also has a visible control.
+- Escape (or the Menu button): open the menu — Resume, Settings (volume, fullscreen), Window Size, Save Campaign, Exit to Menu, Exit Game. Escape also closes the Window Size sheet.
 
 At roster capacity, Review opens a dedicated hatchery comparison: choose an egg
 outcome and a companion, inspect the comparison and assignment warnings, then

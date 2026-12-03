@@ -76,7 +76,8 @@ pub fn draw_monster_profile(
         return Some(UiAction::ReturnToTownOverview);
     };
 
-    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.settings_button) {
+    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
+    {
         return Some(action);
     }
 

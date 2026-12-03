@@ -29,7 +29,8 @@ pub fn draw_hatch_reveal(
 ) -> Option<UiAction> {
     draw_backdrop(BackdropKind::Chamber);
     let ui = &data.ui_text.hatch_reveal;
-    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.settings_button) {
+    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
+    {
         return Some(action);
     }
     draw_screen_header(&ui.title, &ui.subtitle);

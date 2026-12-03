@@ -31,19 +31,12 @@ fn window_conf() -> Conf {
         })
         .unwrap_or((1920, 1080));
 
-    let fullscreen = startup_config
-        .as_ref()
-        .map(|config| config.display.start_fullscreen)
-        .unwrap_or(true);
-
     // While capturing, force a windowed, fixed-size framebuffer so screenshots
     // are deterministic (MONSTERHALL_WINDOW_WIDTH/HEIGHT override the config).
-    let capturing = capture::capture_requested("MONSTERHALL");
     Conf {
         window_title: title,
         window_width: capture::env_i32("MONSTERHALL_WINDOW_WIDTH", width),
         window_height: capture::env_i32("MONSTERHALL_WINDOW_HEIGHT", height),
-        fullscreen: fullscreen && !capturing,
         window_resizable: true,
         ..Default::default()
     }
@@ -54,6 +47,7 @@ async fn main() {
     macroquad_toolkit::ui::ensure_default_ui_font().expect("toolkit UI font should load");
     macroquad_toolkit::ui::set_min_ui_font_size(18.0);
 
+    install_menu();
     let mut game = Game::new().await;
 
     #[cfg(not(target_arch = "wasm32"))]
@@ -72,12 +66,7 @@ async fn main() {
     if let Some(configs) = capture::CaptureConfig::all_from_env("MONSTERHALL") {
         for config in configs {
             game.seed_capture_scene(&config.scene);
-            capture::run_capture_once(&config, |_dt| {
-                clear_background(dark::BACKGROUND);
-                game.update();
-                game.draw();
-            })
-            .await;
+            capture::run_capture_once(&config, |_dt| frame(&mut game)).await;
         }
         return;
     }
@@ -91,16 +80,65 @@ async fn main() {
     .await;
 
     loop {
+        frame(&mut game);
+        analytics.update(
+            !macroquad_toolkit::menu::is_open()
+                && !matches!(
+                    game.phase(),
+                    monsterhall::state::GamePhase::Loading(_)
+                        | monsterhall::state::GamePhase::MainMenu(_)
+                        | monsterhall::state::GamePhase::CampaignEnding
+                        | monsterhall::state::GamePhase::Credits
+                ),
+        );
+        next_frame().await;
+    }
+}
+
+/// Shared settings page (volume, fullscreen) and Escape menu.
+fn install_menu() {
+    use macroquad_toolkit::menu::{self, PauseAction};
+    let start_fullscreen = load_embedded_config()
+        .map(|config| config.display.start_fullscreen)
+        .unwrap_or(true);
+    let defaults = macroquad_toolkit::settings::GameSettings {
+        fullscreen: start_fullscreen,
+        ..Default::default()
+    };
+    let features = macroquad_toolkit::settings::SettingsFeatures {
+        fullscreen: true,
+        ..Default::default()
+    };
+    menu::install_with_defaults("monsterhall", features, defaults);
+    if capture::capture_requested("MONSTERHALL") {
+        set_fullscreen(false);
+    }
+    menu::set_menu_actions(&[PauseAction {
+        id: "window",
+        label: "Window Size",
+    }]);
+    menu::set_pause_actions(&[PauseAction {
+        id: "save",
+        label: "Save Campaign",
+    }]);
+}
+
+/// One frame of the game under the shared menu.
+fn frame(game: &mut Game) {
+    macroquad_toolkit::menu::set_in_game(!matches!(
+        game.phase(),
+        monsterhall::state::GamePhase::Loading(_)
+            | monsterhall::state::GamePhase::MainMenu(_)
+            | monsterhall::state::GamePhase::CampaignEnding
+            | monsterhall::state::GamePhase::Credits
+    ));
+    if macroquad_toolkit::menu::begin_frame() {
         clear_background(dark::BACKGROUND);
         game.update();
         game.draw();
-        analytics.update(!matches!(
-            game.phase(),
-            monsterhall::state::GamePhase::Loading(_)
-                | monsterhall::state::GamePhase::MainMenu(_)
-                | monsterhall::state::GamePhase::CampaignEnding
-                | monsterhall::state::GamePhase::Credits
-        ));
-        next_frame().await;
+        macroquad_toolkit::menu::end_frame();
+    }
+    while let Some(event) = macroquad_toolkit::menu::take_event() {
+        game.handle_menu(event);
     }
 }

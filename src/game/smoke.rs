@@ -116,15 +116,11 @@ impl Game {
         };
         self.apply_action(UiAction::SetResolution(alternate_resolution.clone()));
         self.require_no_error("change display resolution")?;
-        self.apply_action(UiAction::ToggleFullscreen(true));
-        self.require_no_error("enter fullscreen mode")?;
-        self.apply_action(UiAction::ToggleFullscreen(false));
-        self.require_no_error("return to windowed mode")?;
         let settings = self
             .app_settings
             .as_ref()
             .ok_or_else(|| "Display settings disappeared after changing mode.".to_owned())?;
-        if settings.resolution_id != alternate_resolution || settings.fullscreen {
+        if settings.resolution_id != alternate_resolution {
             return Err("Display mode changes were not retained in settings state.".to_owned());
         }
         self.apply_action(UiAction::CloseSettings);
@@ -180,8 +176,7 @@ impl Game {
             .app_settings
             .as_ref()
             .ok_or_else(|| "Continued process did not load display settings.".to_owned())?;
-        if settings.fullscreen
-            || settings.resolution_width == 0
+        if settings.resolution_width == 0
             || settings.resolution_height == 0
             || !resolution_ids.contains(&settings.resolution_id)
         {
