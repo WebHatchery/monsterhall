@@ -16,6 +16,12 @@ impl Game {
     /// player would take, so a scene that cannot be reached this way is a scene
     /// the player cannot reach either.
     pub fn seed_capture_scene(&mut self, scene: &str) {
+        // The boot flow already lands on the main menu; starting a campaign
+        // first would photograph the town under the menu's name.
+        if matches!(scene, "mainmenu" | "menu") {
+            self.update_phase();
+            return;
+        }
         self.apply_action(UiAction::StartNewGame);
         // A fresh save prompts for confirmation; the second press is the answer.
         if self.last_error.is_some() {

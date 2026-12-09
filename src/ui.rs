@@ -11,6 +11,7 @@ mod chrome;
 mod components;
 mod core;
 mod feedback;
+pub mod font_atlas;
 mod layout;
 mod mobile;
 pub mod screens;

@@ -77,6 +77,9 @@ runs now build the toolkit capture window and never touch fullscreen. All
 earlier captures, including the 1920x1061 and mobile images, were deleted.
 The 29 ui_* scenes were recaptured with scripts/capture_web.ps1: the WebGL
 build in headless Chrome at 1920x1080, with no OS window at any point. Each
-scene seeds through Game::seed_capture_scene via a localStorage key. The page
-logs a recurring miniquad "glBindTexture ... deleted texture" console error;
-the frames render correctly and it is reported rather than fatal.
+scene seeds through Game::seed_capture_scene via a localStorage key; the
+mainmenu scene now shows the real main menu instead of the town. Each scene
+used to log "glBindTexture called with an already deleted texture": the font
+atlas grew mid-frame. The UI font atlas is now prewarmed at startup and the
+full 29-scene run logs no console errors. The main menu's Quit Game button
+touches the bottom edge of the 1920x1080 frame (existing layout, not fixed).

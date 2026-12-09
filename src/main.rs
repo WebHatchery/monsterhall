@@ -66,6 +66,10 @@ fn startup_settings(start_fullscreen: bool) -> macroquad_toolkit::settings::Game
 async fn main() {
     macroquad_toolkit::ui::ensure_default_ui_font().expect("toolkit UI font should load");
     macroquad_toolkit::ui::set_min_ui_font_size(18.0);
+    monsterhall::ui::font_atlas::prepare_ui_font_atlas().expect("UI font atlas should prewarm");
+    clear_background(dark::BACKGROUND);
+    monsterhall::ui::font_atlas::draw_ui_font_atlas_warmup();
+    next_frame().await;
 
     install_menu();
     let mut game = Game::new().await;
