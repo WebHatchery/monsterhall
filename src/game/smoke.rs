@@ -92,38 +92,6 @@ impl Game {
         }
 
         self.apply_action(UiAction::ContinueAfterResults);
-        self.apply_action(UiAction::OpenSettings);
-        if !self.is_settings_open {
-            return Err("Settings action did not open the settings screen.".to_owned());
-        }
-        let alternate_resolution = {
-            let current = self
-                .app_settings
-                .as_ref()
-                .map(|settings| settings.resolution_id.as_str())
-                .ok_or_else(|| "Settings state was not initialized.".to_owned())?;
-            self.data
-                .as_ref()
-                .and_then(|data| {
-                    data.config
-                        .display
-                        .available_resolutions
-                        .iter()
-                        .find(|resolution| resolution.id != current)
-                        .map(|resolution| resolution.id.clone())
-                })
-                .ok_or_else(|| "No alternate display resolution is configured.".to_owned())?
-        };
-        self.apply_action(UiAction::SetResolution(alternate_resolution.clone()));
-        self.require_no_error("change display resolution")?;
-        let settings = self
-            .app_settings
-            .as_ref()
-            .ok_or_else(|| "Display settings disappeared after changing mode.".to_owned())?;
-        if settings.resolution_id != alternate_resolution {
-            return Err("Display mode changes were not retained in settings state.".to_owned());
-        }
-        self.apply_action(UiAction::CloseSettings);
         self.apply_action(UiAction::SaveGame);
         self.require_no_error("manually save the campaign")?;
         self.apply_action(UiAction::ReturnToMainMenu);
@@ -156,37 +124,6 @@ impl Game {
             return Err("Continue did not return the finished opening to town.".to_owned());
         }
 
-        self.apply_action(UiAction::OpenSettings);
-        if !self.is_settings_open {
-            return Err("Settings could not be reopened after Continue.".to_owned());
-        }
-        let resolution_ids = self
-            .data
-            .as_ref()
-            .map(|data| {
-                data.config
-                    .display
-                    .available_resolutions
-                    .iter()
-                    .map(|resolution| resolution.id.clone())
-                    .collect::<Vec<_>>()
-            })
-            .unwrap_or_default();
-        let settings = self
-            .app_settings
-            .as_ref()
-            .ok_or_else(|| "Continued process did not load display settings.".to_owned())?;
-        if settings.resolution_width == 0
-            || settings.resolution_height == 0
-            || !resolution_ids.contains(&settings.resolution_id)
-        {
-            return Err("Continued process did not restore a valid windowed mode.".to_owned());
-        }
-        for resolution_id in resolution_ids {
-            self.apply_action(UiAction::SetResolution(resolution_id));
-            self.require_no_error("cycle a configured display resolution")?;
-        }
-        self.apply_action(UiAction::CloseSettings);
         self.apply_action(UiAction::ReturnToMainMenu);
         self.require_no_error("exit the resumed campaign to the menu")?;
         Ok(())

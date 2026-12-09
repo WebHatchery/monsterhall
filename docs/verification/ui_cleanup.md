@@ -65,3 +65,18 @@ The 390x844 browser layout also supports Assign followed by Clear Assignment,
 with the duplicate Assign action absent for the current assignee. These checks
 used browser clicks; physical touch input, late-game browser paging, and the
 separate Profile/ending/release-confirmation scenarios remain unverified.
+
+Fullscreen fix (2026-12-09): startup opened a borderless window at the saved
+game resolution (1280x720 here) after the shared menu had entered fullscreen,
+so Settings said fullscreen while the screen showed a small window. Only
+1920x1080 is supported now; the window is created fullscreen and never resized.
+Capture runs had also been flipping fullscreen on and off (the shared menu
+applied the saved setting, then the capture undid it), which flashed the
+desktop and clamped the hidden window to 1920x1061. Capture, smoke and headless
+runs now build the toolkit capture window and never touch fullscreen. All
+earlier captures, including the 1920x1061 and mobile images, were deleted.
+The 29 ui_* scenes were recaptured with scripts/capture_web.ps1: the WebGL
+build in headless Chrome at 1920x1080, with no OS window at any point. Each
+scene seeds through Game::seed_capture_scene via a localStorage key. The page
+logs a recurring miniquad "glBindTexture ... deleted texture" console error;
+the frames render correctly and it is reported rather than fatal.

@@ -153,9 +153,9 @@ public static class MonsterhallWindowProbe {
                 "campaign_complete_menu"
             )
             $captureCount = 0
+            # Monsterhall supports only 1920x1080; the hidden window is resized
+            # to that exact client (no fullscreen, which flashes the desktop).
             foreach ($resolution in @(
-                @{ Width = 1280; Height = 720 },
-                @{ Width = 1600; Height = 900 },
                 @{ Width = 1920; Height = 1080 }
             )) {
                 $captureDir = Join-Path $resolvedSmokeRoot ("captures_{0}x{1}" -f $resolution.Width, $resolution.Height)

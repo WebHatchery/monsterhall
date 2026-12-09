@@ -34,7 +34,6 @@ impl Game {
         settings.resolution_id = resolution.id.clone();
         settings.resolution_width = resolution.width;
         settings.resolution_height = resolution.height;
-        apply_display_settings(settings);
         self.persist_settings();
         self.last_error = None;
     }
@@ -158,8 +157,7 @@ pub(super) fn load_or_default_settings(data: &GameData) -> (AppSettings, Option<
 
 /// A saved file is not automatically a usable one. `AppSettings` is
 /// `#[serde(default)]`, so a truncated or older save deserializes with the size
-/// fields at zero, and `apply_display_settings` would hand `0.0, 0.0` to
-/// `request_new_screen_size`. A resolution dropped from `available_resolutions`
+/// fields at zero. A resolution dropped from `available_resolutions`
 /// in a later patch is subtler: the window still opens, but the settings screen
 /// highlights nothing, so the player cannot tell which mode is live.
 ///
@@ -187,13 +185,6 @@ pub fn reconcile_resolution_against(
         }
     }
     settings
-}
-
-pub(super) fn apply_display_settings(settings: &AppSettings) {
-    request_new_screen_size(
-        settings.resolution_width as f32,
-        settings.resolution_height as f32,
-    );
 }
 
 pub(super) fn settings_identifier_for_data(data: &GameData) -> &str {

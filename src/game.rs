@@ -1,11 +1,8 @@
 //! Top-level game coordinator and explicit phase transitions.
 
-use macroquad::{
-    prelude::{
-        is_key_down, is_key_pressed, is_mouse_button_released, mouse_position, mouse_wheel,
-        screen_width, KeyCode, MouseButton,
-    },
-    window::request_new_screen_size,
+use macroquad::prelude::{
+    is_key_down, is_key_pressed, is_mouse_button_released, mouse_position, mouse_wheel,
+    screen_width, KeyCode, MouseButton,
 };
 
 use crate::data::{load_game_data, GameData};
@@ -41,7 +38,7 @@ pub mod settings;
 #[cfg(not(target_arch = "wasm32"))]
 mod smoke;
 
-use settings::{apply_display_settings, load_or_default_settings};
+use settings::load_or_default_settings;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum PendingConfirmation {
@@ -148,12 +145,9 @@ impl Game {
                 configure_release_smoke_persistence(&mut loaded_data);
                 loading_state.mark_ready();
                 let (settings, settings_warning) = load_or_default_settings(&loaded_data);
-                // Saved display settings would override the fixed capture
-                // window (fullscreen/resolution), breaking deterministic
-                // screenshots — keep window_conf's size while capturing.
-                if !macroquad_toolkit::capture::capture_requested("MONSTERHALL") {
-                    apply_display_settings(&settings);
-                }
+                // No resize here: window_conf already opens at 1920x1080, and
+                // a resize request after the shared menu has entered
+                // fullscreen drops the window back to windowed mode.
                 (Some(loaded_data), Some(settings), settings_warning)
             }
             Err(message) => {
@@ -198,7 +192,6 @@ impl Game {
         match event {
             MenuEvent::ExitToMenu => self.apply_action(UiAction::ReturnToMainMenu),
             MenuEvent::Action("save") => self.apply_action(UiAction::SaveGame),
-            MenuEvent::Action("window") => self.apply_action(UiAction::OpenSettings),
             MenuEvent::SettingsApplied(_) | MenuEvent::Action(_) => {}
         }
     }

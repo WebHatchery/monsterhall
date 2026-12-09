@@ -50,22 +50,23 @@ candidate, reviewed against deterministic captures at 1280x720, 1600x900, and
 
 ## Capture evidence
 
-The release-candidate builder renders eleven dense and terminal scenes at each
-of the three desktop sizes (33 packaged captures). The retained candidate set in
-`docs/verification/` covers a crowded town, paged contracts, deep expedition,
-paged relic archive, and full-roster replacement at 1920x1080; the Contract Desk
-legend was additionally inspected at 1280x720 before the retained candidate was
-regenerated. Capture state is isolated from player persistence and uses unique
-names from the authored species name pools.
+Monsterhall supports one presentation size: 1920x1080, fullscreen. The game
+opens its window fullscreen from the saved shared setting and never resizes it
+afterwards (a startup resize used to drop the window back to a 1280x720
+borderless window while the menu still reported fullscreen).
 
-The harness forces a deterministic windowed framebuffer. It therefore proves
-windowed layout and exercises fullscreen mode transitions, but it does not prove
-physical-monitor DPI behavior, OS-level alt-tab/sleep, or multi-monitor placement.
-Those remain explicit compatibility tests for the release owner rather than
-being inferred from screenshots.
+The release-candidate builder renders eleven dense and terminal scenes at
+1920x1080. `docs/verification/` is captured with `scripts/capture_web.ps1`,
+which runs the WebGL build in headless Chrome at a 1920x1080 viewport, so no
+OS window is created. The native `scripts/capture_ui.ps1` remains for native
+rendering checks; it requests an exact 1920x1080 client and never switches
+display mode, but miniquad's window can still appear briefly. The set covers
+crowded town, paged contracts, deep expedition, paged relic archive,
+full-roster replacement and the campaign-complete screens. Capture state is
+isolated from player persistence and uses unique names from the authored
+species name pools.
 
-The narrow-viewport capture pass also exercises the compact touch renderer at
-390x844. It keeps the required navigation, hatchery action, settings entry, and
-Journal Older/Newer paging controls visible in
-`docs/verification/ui_hatchery_mobile.png` and
-`docs/verification/ui_journal_mobile.png`.
+The captures prove 1920x1080 layout on a 1920x1080 monitor. They do not prove
+other monitor sizes, physical DPI scaling, OS-level alt-tab/sleep, or
+multi-monitor placement; those stay release-owner compatibility tests. The
+earlier 1280x720, 1600x900 and 390x844 captures were retired with those sizes.
