@@ -17,10 +17,15 @@ impl Game {
     /// the player cannot reach either.
     pub fn seed_capture_scene(&mut self, scene: &str) {
         macroquad_toolkit::menu::close();
+        self.is_settings_open = false;
+        if scene == "loading" {
+            self.phase = GamePhase::Loading(LoadingState::new("Bootstrapping data catalogs"));
+            return;
+        }
         // The boot flow already lands on the main menu; starting a campaign
         // first would photograph the town under the menu's name.
         if matches!(scene, "mainmenu" | "menu" | "settings") {
-            self.update_phase();
+            self.phase = GamePhase::MainMenu(self.main_menu_state());
             if scene == "settings" {
                 self.apply_action(UiAction::OpenSharedSettings);
             }
@@ -36,6 +41,20 @@ impl Game {
         // ContinueOpening at every step leaves the campaign stuck on "Make The
         // Hall Useful", which is where the first round of captures were taken.
         for _ in 0..24 {
+            if let GamePhase::OpeningChapter(state) = &self.phase {
+                let step = match state.step {
+                    OpeningChapterStep::Camp => "opening_camp",
+                    OpeningChapterStep::Discovery => "opening_discovery",
+                    OpeningChapterStep::Incubation => "opening_incubation",
+                    OpeningChapterStep::Hatch => "opening_hatch",
+                    OpeningChapterStep::BuildRoom => "opening_build_room",
+                    OpeningChapterStep::FirstClient => "opening_first_client",
+                    OpeningChapterStep::Complete => break,
+                };
+                if scene == step {
+                    return;
+                }
+            }
             match &self.phase {
                 GamePhase::OpeningChapter(state) => match state.step {
                     OpeningChapterStep::BuildRoom => self.apply_action(UiAction::BuildOpeningRoom),
@@ -48,6 +67,16 @@ impl Game {
                 GamePhase::HatchReveal(_) => self.apply_action(UiAction::ContinueAfterHatch),
                 _ => break,
             }
+        }
+
+        if scene == "pause" {
+            macroquad_toolkit::menu::open();
+            return;
+        }
+        if scene == "window_size" {
+            // The legacy sheet is still rendered but has no current menu action.
+            self.is_settings_open = true;
+            return;
         }
 
         // A `_full` suffix fills the guild to its population cap first. The
@@ -156,8 +185,10 @@ impl Game {
             return;
         }
         let action = match scene {
-            "town" | "townoverview" => Some(UiAction::ReturnToTownOverview),
-            "townmanagement" | "planner" => Some(UiAction::OpenTownManagement),
+            "town" | "townoverview" | "town_ledger" => Some(UiAction::ReturnToTownOverview),
+            "townmanagement" | "planner" | "planner_inspect" | "projects" => {
+                Some(UiAction::OpenTownManagement)
+            }
             "guildhall" | "guildjobs" => Some(UiAction::OpenGuildHallManagement),
             "contracts" | "contractdesk" | "contracts_paged" => Some(UiAction::OpenContractDesk),
             "hatchery" | "hatchery_replacement" => Some(UiAction::OpenHatcheryManagement),
@@ -174,7 +205,13 @@ impl Game {
         if let Some(action) = action {
             self.apply_action(action);
         }
-        if scene == "expedition" {
+        if scene == "town_ledger" {
+            self.apply_action(UiAction::ToggleTownHelp);
+        } else if scene == "planner_inspect" {
+            self.apply_action(UiAction::ToggleInspection);
+        } else if scene == "projects" {
+            self.apply_action(UiAction::SelectTownBuildingGroup("projects".into()));
+        } else if scene == "expedition" {
             if let (Some(game), GamePhase::ExpeditionPlanning(plan)) =
                 (&self.game_state, &self.phase)
             {
@@ -192,13 +229,25 @@ impl Game {
                     }
                 }
             }
-        } else if matches!(scene, "expedition_deep" | "expedition_roster") {
+        } else if let Some(panel) = scene.strip_prefix("expedition_") {
+            use crate::state::ExpeditionView;
+
             self.prepare_deep_expedition_capture();
-            if scene == "expedition_roster" {
-                self.apply_action(UiAction::ExpeditionView(
-                    crate::state::ExpeditionView::Roster,
-                ));
-            }
+            let view = match panel {
+                "roster" => ExpeditionView::Roster,
+                "mission" => ExpeditionView::Mission,
+                "approach" => ExpeditionView::Approach,
+                "details" => ExpeditionView::Details,
+                "companion" => {
+                    let Some(monster) = self.game_state.as_ref().and_then(|g| g.monsters.first())
+                    else {
+                        return;
+                    };
+                    ExpeditionView::Companion(monster.id.clone())
+                }
+                _ => return,
+            };
+            self.apply_action(UiAction::ExpeditionView(view));
         } else if scene == "contracts_deep" {
             self.prepare_deep_contract_capture();
         } else if scene == "dayresults_deep" {
