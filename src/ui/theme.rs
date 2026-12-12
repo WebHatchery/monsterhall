@@ -30,3 +30,16 @@ pub const TEXT_DIM: Color = color_u8!(100, 88, 102, 255);
 pub const SELECTED_FILL: Color = Color::new(0.21, 0.14, 0.25, 0.78);
 pub const DISABLED_FILL: Color = Color::new(0.10, 0.07, 0.11, 0.82);
 pub const DISABLED_BORDER: Color = Color::new(0.27, 0.22, 0.30, 0.92);
+
+pub fn menu_style() -> macroquad_toolkit::settings::MenuStyle {
+    macroquad_toolkit::settings::MenuStyle {
+        background: BG_1,
+        card: PANEL_0,
+        control: PANEL_2,
+        control_hover: PRIMARY,
+        edge: BORDER_1,
+        accent: GOLD,
+        text: color_u8!(255, 239, 216, 255),
+        ..Default::default()
+    }
+}

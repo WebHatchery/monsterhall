@@ -142,6 +142,42 @@ impl UiIcon {
     ];
 }
 
+/// The toolkit draws its own opaque page. Glaze it lightly with the hall
+/// painting and keep the gilding inside the outer margin, clear of controls.
+pub fn draw_menu_frame() {
+    let (w, h) = (screen_width(), screen_height());
+    with_ui_textures(|textures| {
+        draw_cover_texture(
+            &textures.town_backdrop,
+            0.0,
+            0.0,
+            w,
+            h,
+            color_u8!(255, 205, 207, 36),
+        );
+    });
+    if w < 640.0 || h < 480.0 {
+        return;
+    }
+    let inset = (h * 0.015).clamp(10.0, 18.0);
+    draw_rectangle_lines(
+        inset,
+        inset,
+        w - inset * 2.0,
+        h - inset * 2.0,
+        2.0,
+        theme::BORDER_1,
+    );
+    for (x, dx) in [(inset, 1.0), (w - inset, -1.0)] {
+        for (y, dy) in [(inset, 1.0), (h - inset, -1.0)] {
+            draw_line(x, y, x + dx * 54.0, y, 2.0, theme::GOLD);
+            draw_line(x, y, x, y + dy * 54.0, 2.0, theme::GOLD);
+            draw_poly(x, y, 4, 8.0, 0.0, theme::GOLD);
+            draw_poly(x, y, 4, 5.0, 0.0, theme::PRIMARY);
+        }
+    }
+}
+
 pub fn draw_backdrop(kind: BackdropKind) {
     let (top, bottom, accent) = match kind {
         BackdropKind::MainMenu => (

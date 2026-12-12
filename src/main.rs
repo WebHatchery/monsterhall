@@ -168,6 +168,7 @@ fn install_menu() {
         ..Default::default()
     };
     menu::install_with_defaults("monsterhall", features, defaults);
+    macroquad_toolkit::settings::set_menu_style(monsterhall::ui::theme::menu_style());
     menu::set_pause_actions(&[PauseAction {
         id: "save",
         label: "Save Campaign",
@@ -188,6 +189,9 @@ fn frame(game: &mut Game) {
         game.update();
         game.draw();
         macroquad_toolkit::menu::end_frame();
+    }
+    if macroquad_toolkit::menu::is_open() {
+        monsterhall::ui::art::draw_menu_frame();
     }
     while let Some(event) = macroquad_toolkit::menu::take_event() {
         game.handle_menu(event);
