@@ -242,7 +242,7 @@ pub fn draw_modal_panel(x: f32, y: f32, w: f32, h: f32, title: &str, subtitle: O
     }
 }
 
-/// Route through the hall. Only offer adjacent desks that help this decision.
+/// Keep desk order stable, including when a profile has no matching tab.
 pub fn draw_standard_gameplay_footer(
     data: &GameData,
     x: f32,
@@ -250,44 +250,76 @@ pub fn draw_standard_gameplay_footer(
     w: f32,
     current: Option<UiAction>,
 ) -> Option<UiAction> {
+    navigation(data, Rect::new(x, y, w, layout::FOOTER_H), current, None)
+}
+
+pub(super) fn navigation(
+    data: &GameData,
+    bar: Rect,
+    current: Option<UiAction>,
+    hall_failed: Option<bool>,
+) -> Option<UiAction> {
     let c = &data.ui_text.common;
     let mut routes = vec![(&c.return_to_town_button, UiAction::ReturnToTownOverview)];
-    match current {
-        Some(UiAction::OpenTownManagement) => {
-            routes.push((&c.guild_jobs_button, UiAction::OpenGuildHallManagement))
-        }
-        Some(UiAction::OpenGuildHallManagement) => {
-            routes.push((&c.guest_desk_button, UiAction::OpenContractDesk))
-        }
-        Some(UiAction::OpenJournal) => {}
-        Some(UiAction::OpenExpeditionPlanning) => {
-            routes.push((&c.town_planner_button, UiAction::OpenTownManagement))
-        }
-        _ => routes.push((&c.guild_jobs_button, UiAction::OpenGuildHallManagement)),
+    if bar.w >= 920. || hall_failed.is_some() {
+        routes.extend([
+            (&c.town_planner_button, UiAction::OpenTownManagement),
+            (&c.guild_jobs_button, UiAction::OpenGuildHallManagement),
+            (&c.guest_desk_button, UiAction::OpenContractDesk),
+            (&c.chamber_button, UiAction::OpenHatcheryManagement),
+            (&c.expedition_desk_button, UiAction::OpenExpeditionPlanning),
+            (&c.journal_button, UiAction::OpenJournal),
+        ]);
     }
-    let step = (w / routes.len() as f32).min(278.);
+    if let Some(failed) = hall_failed {
+        let label = if failed {
+            &data.ui_text.town_overview.foreclosed_end_day_label
+        } else {
+            &c.end_day_button
+        };
+        routes.push((label, UiAction::ResolveDay));
+    }
+
+    let step = bar.w / routes.len() as f32;
+    draw_rectangle(bar.x, bar.y, bar.w, bar.h, color_u8!(29, 26, 38, 255));
     for (i, (label, action)) in routes.into_iter().enumerate() {
-        let left = x + step * i as f32;
-        draw_rectangle(
-            left,
-            y,
-            step - layout::SPACE_8,
-            layout::FOOTER_H,
-            Color {
-                a: 0.88,
-                ..theme::PANEL_0
-            },
-        );
-        draw_body_text_in_box(
+        let x = bar.x + i as f32 * step;
+        let selected = current
+            .as_ref()
+            .is_some_and(|a| std::mem::discriminant(a) == std::mem::discriminant(&action));
+        let end = matches!(action, UiAction::ResolveDay);
+        let disabled = end && hall_failed == Some(true);
+        if selected || (end && !disabled) {
+            draw_rectangle(
+                x,
+                bar.y,
+                step,
+                bar.h,
+                if end { theme::PRIMARY } else { theme::PANEL_2 },
+            );
+            if selected {
+                draw_rectangle(x, bar.y, step, 4., theme::INFO);
+            }
+        } else if !disabled && macroquad_toolkit::input::is_hovered(x, bar.y, step, bar.h) {
+            draw_rectangle(x, bar.y, step, bar.h, theme::BORDER_0);
+        }
+        let color = if disabled {
+            theme::DANGER
+        } else if selected || end {
+            theme::TEXT_STRONG
+        } else {
+            theme::TEXT_BODY
+        };
+        macroquad_toolkit::ui::draw_text_centered_in_box(
             label,
-            left + 18.,
-            y + 16.,
-            step - 36.,
-            52.,
-            18.,
-            theme::GOLD,
+            x + layout::SPACE_8,
+            bar.y,
+            step - 2. * layout::SPACE_8,
+            bar.h,
+            crate::ui::core::scaled_font_size(16.),
+            color,
         );
-        if was_clicked(left, y, step - layout::SPACE_8, layout::FOOTER_H) {
+        if !selected && !disabled && was_clicked(x, bar.y, step, bar.h) {
             return Some(action);
         }
     }

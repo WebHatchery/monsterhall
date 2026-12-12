@@ -6,7 +6,7 @@ use crate::ui::actions::UiAction;
 use crate::ui::art::draw_town_overview_backdrop;
 use crate::ui::screens::town_overview_roster::draw_monster_roster;
 
-use super::{town_overview_footer::draw_town_overview_footer, town_overview_sections as sections};
+use super::town_overview_sections as sections;
 use crate::ui::{
     chrome::draw_top_utility_bar, core::draw_heading, feedback::draw_inline_error, layout,
 };
@@ -46,5 +46,12 @@ pub fn draw_town_overview(
         .or_else(|| sections::draw_summary_strip(data, game))
         .or_else(|| sections::priority(data, game, town))
         .or_else(|| draw_monster_roster(data, game, bottom - 270., town.roster_page))
-        .or_else(|| draw_town_overview_footer(data, game, 24., bottom, screen_width() - 48.))
+        .or_else(|| {
+            crate::ui::chrome::navigation(
+                data,
+                Rect::new(24., bottom, screen_width() - 48., layout::FOOTER_H),
+                Some(UiAction::ReturnToTownOverview),
+                Some(game.campaign_failure.is_some()),
+            )
+        })
 }

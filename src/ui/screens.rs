@@ -43,7 +43,6 @@ pub mod roster_window;
 mod settings;
 mod town_management;
 mod town_overview;
-mod town_overview_footer;
 mod town_overview_panels;
 mod town_overview_roster;
 pub mod town_overview_sections;

@@ -118,7 +118,10 @@ beside each portrait. Keep debt and the next charge above the room. In
 Profile give the portrait and recommendation the most space, followed by
 trait adjustments, training and relationships. Keep release feedback apart
 from navigation. At minimum size use fewer rows and the same action columns.
-Return via Guild Hall for the full set of destinations and End Day.
+Use the same bottom bar across the hall and management desks. Keep Guild
+Hall first and highlight the current desk. End Day stays in the hall and
+the expedition departure panel. At phone width keep the return to the hall
+available while the hall supplies the full list of destinations.
 
 Hatchery starts with the eggs even at capacity. Touch a row and inspect
 one lineage, grade, readiness and price beside Hatch or Review. Change

@@ -47,7 +47,6 @@ pub fn draw_expedition_planning(
     );
     let mut action = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu);
     let footer = screen_height() - 84.;
-    panel(Rect::new(r.x, footer, r.w, 72.), PAPER);
     action = action.or(draw_standard_gameplay_footer(
         data,
         r.x,
