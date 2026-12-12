@@ -110,6 +110,23 @@ impl Game {
             self.apply_action(UiAction::ReturnToTownOverview);
             return;
         }
+        if matches!(scene, "hatchery_ready" | "hatch_reveal") {
+            self.fill_roster_for_capture();
+            if let Some(game) = self.game_state.as_mut() {
+                game.monsters.truncate(1);
+            }
+            self.apply_action(UiAction::OpenHatcheryManagement);
+            if scene == "hatch_reveal" {
+                self.apply_action(UiAction::HatchSelectedEgg(
+                    "egg_001".into(),
+                    Some("slime_companion".into()),
+                ));
+                if let GamePhase::HatchReveal(state) = &mut self.phase {
+                    state.started_at_seconds -= 3.;
+                }
+            }
+            return;
+        }
         let action = match scene {
             "town" | "townoverview" => Some(UiAction::ReturnToTownOverview),
             "townmanagement" | "planner" => Some(UiAction::OpenTownManagement),

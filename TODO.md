@@ -4,7 +4,7 @@ Reviewed 2026-11-16 against the current source and project plans. Agent-only wor
 ordered by priority: P1 fixes/reliability, then P2 improvements. Verification uses
 local builds and agent-driven input; investigation items are not confirmed bugs.
 
-- [ ] **P1 — Verify Hatchery replacement decisions.** Exercise egg and target selection, booked
+- [x] **P1 — Verify Hatchery replacement decisions.** Exercise egg and target selection, booked
   and assigned warnings, cancellation, confirmation, and dense roster at 1920x1080;
   fix truncated companion losses or inaccessible choices. Check touch input at that size.
 
@@ -44,7 +44,7 @@ without hover. Reflow before shrinking anything. Leave options alone.
   gold, next upkeep, debt due and payment consequences. Expand calculations, bond
   and reputation in Profile. Check overdue and fully staffed days.
 
-- [ ] **Hatchery** (`src/ui/screens/hatchery_management.rs`, `src/ui/screens/hatchery_management_detail.rs`, `src/ui/screens/hatchery_replacement.rs`, `src/ui/screens/hatch_reveal.rs`).
+- [x] **Hatchery** (`src/ui/screens/hatchery_management.rs`, `src/ui/screens/hatchery_management_detail.rs`, `src/ui/screens/hatchery_replacement.rs`, `src/ui/screens/hatch_reveal.rs`).
   Merge egg counts into inventory and remove repeated status plates and single-
   option selectors. Put grade, quality, readiness and cost beside selected egg.
   Show the departing companion and lost assignments before replacement. Test no-

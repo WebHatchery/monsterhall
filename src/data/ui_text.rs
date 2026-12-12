@@ -389,6 +389,9 @@ pub struct ContractDeskUiText {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HatcheryManagementUiText {
+    pub lost_expedition_message: String,
+    pub loss_message: String,
+    pub no_lineage_message: String,
     /// Where an egg came from. A refined egg was indistinguishable from a wild
     /// find in the inventory — same card, same everything but a higher grade,
     /// with nothing saying two eggs had been spent to make it.
@@ -397,22 +400,14 @@ pub struct HatcheryManagementUiText {
     pub egg_origin_prepared_label: String,
     pub title: String,
     pub subtitle: String,
-    pub status_panel_title: String,
     pub inventory_panel_title: String,
-    pub selected_egg_panel_title: String,
-    pub possible_outcomes_heading: String,
     pub hatch_button: String,
     pub no_eggs_message: String,
     pub select_button: String,
-    pub no_selected_egg_title: String,
-    pub no_selected_egg_message: String,
     pub inventory_empty_title: String,
     pub status_label: String,
-    pub sources_label: String,
     pub locked_outcome_label: String,
     pub prepared_outcome_label: String,
-    pub bound_message: String,
-    pub review_required_message: String,
     pub scroll_up_message: String,
     pub scroll_down_message: String,
     pub scroll_previous_button: String,
@@ -422,12 +417,8 @@ pub struct HatcheryManagementUiText {
     pub sell_button: String,
     pub dissolve_button: String,
     pub refine_button: String,
-    pub replacement_panel_title: String,
     pub replacement_back_button: String,
-    pub replacement_review_prompt: String,
     pub pending_egg_label: String,
-    pub selected_companion_label: String,
-    pub replacement_warnings_label: String,
     pub replacement_selected_message: String,
     pub replacement_target_prompt: String,
     pub replacement_phase_error: String,
@@ -439,7 +430,6 @@ pub struct HatcheryManagementUiText {
     pub replacement_identity_template: String,
     pub replacement_stats_template: String,
     pub replacement_details_template: String,
-    pub replacement_target_label_template: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -448,11 +438,8 @@ pub struct HatchRevealUiText {
     pub subtitle: String,
     pub panel_title: String,
     pub continue_button: String,
-    pub continue_hint: String,
     pub stabilizing_message: String,
     pub fallback_monster_name: String,
-    pub generated_companion_label: String,
-    pub result_panel_title: String,
     pub stage_hatching_title: String,
     pub stage_fracture_title: String,
     pub stage_emerged_template: String,
@@ -461,7 +448,6 @@ pub struct HatchRevealUiText {
     pub stage_emerged_body_template: String,
     pub missing_companion_message: String,
     pub egg_grade_stabilizing_template: String,
-    pub emerged_summary_template: String,
     pub species_summary_template: String,
     pub quality_summary_template: String,
     pub bond_reputation_summary_template: String,

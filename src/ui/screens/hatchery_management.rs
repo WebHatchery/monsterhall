@@ -7,8 +7,8 @@ use crate::ui::art::{draw_backdrop, BackdropKind};
 
 use super::hatchery_management_detail::draw_selected_egg_panel;
 use super::hatchery_management_sections::{
-    draw_footer, draw_header, draw_inventory_panel, draw_status_panel, is_roster_at_cap,
-    unlocked_species_ids_for_egg, HatcheryManagementLayout,
+    draw_footer, draw_header, draw_inventory_panel, is_roster_at_cap, unlocked_species_ids_for_egg,
+    HatcheryManagementLayout,
 };
 use super::hatchery_replacement::draw_replacement_workflow;
 use crate::ui::feedback::draw_inline_error;
@@ -27,7 +27,8 @@ pub fn draw_hatchery_management(
         return Some(action);
     }
 
-    if is_roster_at_cap(data, game_state) {
+    if is_roster_at_cap(data, game_state) && chamber_state.selected_replacement_species_id.is_some()
+    {
         if let Some(egg) = chamber_state
             .selected_egg_id
             .as_ref()
@@ -52,7 +53,7 @@ pub fn draw_hatchery_management(
             if let Some(error) = last_error {
                 draw_inline_error(
                     layout.detail_x + 24.0,
-                    layout.footer_y - 26.0,
+                    layout.footer_y - 32.0,
                     layout.detail_w - 48.0,
                     error,
                 );
@@ -61,18 +62,12 @@ pub fn draw_hatchery_management(
         }
     }
 
-    draw_status_panel(data, chamber_state, game_state, &layout);
-
     if let Some(action) = draw_inventory_panel(data, chamber_state, game_state, &layout) {
         return Some(action);
     }
-    if let Some(action) = draw_selected_egg_panel(
-        data,
-        game_state,
-        super::hatchery_management_sections::selected_egg(chamber_state, game_state),
-        last_error,
-        &layout,
-    ) {
+    if let Some(action) =
+        draw_selected_egg_panel(data, game_state, chamber_state, last_error, &layout)
+    {
         return Some(action);
     }
     if let Some(action) = draw_footer(data, &layout) {

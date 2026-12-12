@@ -8,12 +8,9 @@ use crate::data::GameData;
 use crate::state::{CompanionState, EggState, GameState, HatchRevealState};
 use crate::ui::actions::UiAction;
 use crate::ui::art::{draw_backdrop, draw_egg_thumbnail, draw_species_portrait, BackdropKind};
-use crate::ui::chrome::{
-    draw_inline_status, draw_screen_header, draw_tier_panel, draw_top_utility_bar, PanelTier,
-};
+use crate::ui::chrome::{draw_inline_status, draw_screen_header, draw_top_utility_bar};
 use crate::ui::core::{
-    draw_body_text, draw_body_text_in_box, draw_heading_in_box, draw_wrapped_lines_in_box,
-    primary_button,
+    draw_body_text_in_box, draw_heading_in_box, draw_wrapped_lines_in_box, primary_button,
 };
 use crate::ui::layout;
 use crate::ui::theme;
@@ -52,17 +49,7 @@ pub fn draw_hatch_reveal(
     let compact_height = screen_height() < 560.0;
     let panel_y = if compact_height { 88.0 } else { 96.0 };
     let panel_w = (screen_width() - layout::OUTER_MARGIN * 2.0).max(520.0);
-    let panel_h = (screen_height() - panel_y - 24.0).clamp(300.0, 600.0);
-    draw_tier_panel(
-        panel_x,
-        panel_y,
-        panel_w,
-        panel_h,
-        Some(&ui.panel_title),
-        PanelTier::Primary,
-        true,
-    );
-
+    let panel_h = (screen_height() - panel_y - 24.0).clamp(300.0, 890.0);
     draw_heading_in_box(
         &stage_title(data, elapsed, monster_name),
         panel_x + 28.0,
@@ -71,18 +58,26 @@ pub fn draw_hatch_reveal(
         if compact_height { 34.0 } else { 42.0 },
         if compact_height { 28.0 } else { 31.0 },
     );
-    draw_body_text_in_box(
-        &stage_body(data, elapsed, monster_name),
-        panel_x + 42.0,
-        panel_y + if compact_height { 70.0 } else { 80.0 },
-        panel_w - 84.0,
-        if compact_height { 38.0 } else { 48.0 },
-        18.0,
-        theme::TEXT_BODY,
-    );
-
+    if !is_complete {
+        draw_body_text_in_box(
+            &stage_body(data, elapsed, monster_name),
+            panel_x + 42.0,
+            panel_y + if compact_height { 70.0 } else { 80.0 },
+            panel_w - 84.0,
+            if compact_height { 38.0 } else { 48.0 },
+            18.0,
+            theme::TEXT_BODY,
+        );
+    }
     let button_y = panel_y + panel_h - if compact_height { 54.0 } else { 68.0 };
-    let media_y = panel_y + if compact_height { 122.0 } else { 148.0 };
+    let media_y = panel_y
+        + if is_complete {
+            88.
+        } else if compact_height {
+            122.0
+        } else {
+            148.0
+        };
     let info_y = button_y - 122.0;
     let media_bottom = if compact_height {
         button_y - 14.0
@@ -91,8 +86,8 @@ pub fn draw_hatch_reveal(
     };
     let media_h = (media_bottom - media_y).max(if compact_height { 108.0 } else { 190.0 });
     let gap = 24.0;
-    let column_w = (panel_w - 64.0 - gap) * 0.5;
-    let egg_x = panel_x + 32.0;
+    let column_w = media_h * 0.82;
+    let egg_x = panel_x + panel_w * 0.5 - column_w - gap * 0.5;
     let portrait_x = egg_x + column_w + gap;
 
     draw_hatching_egg(
@@ -131,13 +126,6 @@ pub fn draw_hatch_reveal(
         ) {
             return Some(UiAction::ContinueAfterHatch);
         }
-        draw_body_text(
-            &ui.continue_hint,
-            panel_x + 36.0,
-            button_y + 28.0,
-            16.0,
-            theme::TEXT_MUTED,
-        );
     } else {
         draw_body_text_in_box(
             &ui.stabilizing_message,
@@ -307,19 +295,10 @@ fn draw_emergence_portrait(
     h: f32,
     reveal_progress: f32,
 ) {
-    draw_tier_panel(
-        x,
-        y,
-        w,
-        h,
-        Some(&data.ui_text.hatch_reveal.generated_companion_label),
-        PanelTier::Support,
-        reveal_progress > 0.8,
-    );
     let inner_x = x + 16.0;
-    let inner_y = y + 52.0;
+    let inner_y = y;
     let inner_w = w - 32.0;
-    let inner_h = h - 68.0;
+    let inner_h = h;
 
     if let Some(monster) = monster {
         if reveal_progress > 0.0 {
@@ -388,22 +367,13 @@ fn draw_outcome_panel(
     reveal_progress: f32,
 ) {
     let Rect { x, y, w, h } = bounds;
-    draw_tier_panel(
-        x,
-        y,
-        w,
-        h,
-        Some(&data.ui_text.hatch_reveal.result_panel_title),
-        PanelTier::Utility,
-        reveal_progress > 0.9,
-    );
     let lines = outcome_lines(data, egg, monster, reveal_progress);
     draw_wrapped_lines_in_box(
-        &lines,
+        &[lines.join("   ·   ")],
         x + 18.0,
-        y + 42.0,
+        y + 6.0,
         w - 36.0,
-        h - 50.0,
+        h - 10.0,
         16.0,
         theme::TEXT_BODY,
     );
@@ -425,7 +395,7 @@ fn outcome_lines(
     if let Some(monster) = monster {
         vec![
             crate::ui::view_models::fill_template(
-                &data.ui_text.hatch_reveal.emerged_summary_template,
+                &data.ui_text.hatch_reveal.egg_grade_summary_template,
                 &[
                     ("{name}", monster.name.clone()),
                     ("{grade}", egg_grade_label(egg, data).to_owned()),

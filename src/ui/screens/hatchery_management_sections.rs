@@ -7,31 +7,10 @@ use crate::engine::effective_population_cap;
 use crate::state::{EggIncubationState, EggState, GameState, HatcheryManagementState};
 use crate::ui::actions::UiAction;
 use crate::ui::art::draw_egg_thumbnail;
-use crate::ui::chrome::{
-    draw_inline_status, draw_screen_header, draw_standard_gameplay_footer, draw_tier_panel,
-    draw_top_utility_bar, PanelTier,
-};
-use crate::ui::components::{draw_empty_state, draw_entity_card_frame, draw_metric_tile};
-use crate::ui::core::{draw_body_text, draw_body_text_in_box, secondary_button};
-use crate::ui::layout;
-use crate::ui::theme;
-use crate::ui::view_models::{
-    egg_grade_label, egg_origin_summary, egg_outcome_preview_label, egg_provenance_label,
-};
-
-pub(super) fn compact_text(text: &str, max_len: usize) -> String {
-    let compact = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    if compact.chars().count() <= max_len {
-        compact
-    } else {
-        let trimmed = compact
-            .chars()
-            .take(max_len.saturating_sub(1))
-            .collect::<String>();
-        format!("{trimmed}...")
-    }
-}
-
+use crate::ui::chrome::{draw_screen_header, draw_standard_gameplay_footer, draw_top_utility_bar};
+use crate::ui::core::{draw_body_text_in_box, secondary_button};
+use crate::ui::view_models::{egg_quality_label, floor_name_by_id};
+use crate::ui::{layout, theme};
 /// Height of one egg row in the inventory column.
 pub(super) const EGG_ROW_H: f32 = 92.0;
 /// Space above the first egg row, inside the panel.
@@ -55,8 +34,7 @@ impl HatcheryManagementLayout {
         let inventory_w = 348.0;
         let detail_x = left_margin + inventory_w + layout::SECTION_GAP;
         let detail_w = content_width - inventory_w - layout::SECTION_GAP;
-        // Clears the status panel, which closes at 180.
-        let content_y = 192.0;
+        let content_y = 92.0;
         let footer_y = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
         let content_h = (footer_y - content_y - layout::SECTION_GAP).max(420.0);
 
@@ -79,7 +57,7 @@ impl HatcheryManagementLayout {
     /// drew four rows into space that holds eight, leaving half the column empty
     /// and making the player scroll twice as far as the panel needed.
     pub fn egg_rows_visible(&self) -> usize {
-        (((self.content_h - EGG_LIST_HEADER_H) / EGG_ROW_H).floor() as usize).max(1)
+        (((self.content_h - EGG_LIST_HEADER_H - 58.) / EGG_ROW_H).floor() as usize).max(1)
     }
 
     /// The inventory column's rectangle, so the mouse-wheel handler scrolls
@@ -109,49 +87,6 @@ pub(super) fn draw_header(data: &GameData) -> Option<UiAction> {
     None
 }
 
-pub(super) fn draw_status_panel(
-    data: &GameData,
-    chamber_state: &HatcheryManagementState,
-    game_state: &GameState,
-    layout: &HatcheryManagementLayout,
-) {
-    let chamber_text = &data.ui_text.hatchery_management;
-    draw_tier_panel(
-        layout.left_margin,
-        92.0,
-        layout.content_width,
-        // The title tab occupies the first ~36px of a panel, so content starts
-        // at 128 and the 44-tall tile needs the panel to reach 180. At 72 tall
-        // the tile started at 112 and drew straight through "Hatchery Status".
-        88.0,
-        Some(&chamber_text.status_panel_title),
-        PanelTier::Support,
-        false,
-    );
-    draw_metric_tile(
-        layout.left_margin + layout::PANEL_PADDING,
-        128.0,
-        96.0,
-        44.0,
-        &data.ui_text.common.eggs_unit,
-        &game_state.egg_inventory.len().to_string(),
-        theme::PRIMARY,
-    );
-
-    draw_inline_status(
-        layout.left_margin + 128.0,
-        142.0,
-        layout.content_width - 144.0,
-        &format!(
-            "{} | {}: {}",
-            chamber_state.status_message,
-            chamber_text.sources_label,
-            egg_origin_summary(game_state, data)
-        ),
-        theme::WARNING,
-    );
-}
-
 pub(super) fn selected_egg<'a>(
     chamber_state: &HatcheryManagementState,
     game_state: &'a GameState,
@@ -169,6 +104,9 @@ pub(super) fn selected_egg<'a>(
 }
 
 pub(super) fn unlocked_species_ids_for_egg(game_state: &GameState, egg: &EggState) -> Vec<String> {
+    if egg.incubation_state == EggIncubationState::ReadyToHatch {
+        return egg.selected_species_id.iter().cloned().collect();
+    }
     egg.possible_species_ids
         .iter()
         .filter(|species_id| game_state.town.unlocked_species_ids.contains(*species_id))
@@ -186,165 +124,104 @@ pub(super) fn draw_inventory_panel(
     game_state: &GameState,
     layout: &HatcheryManagementLayout,
 ) -> Option<UiAction> {
-    let chamber_text = &data.ui_text.hatchery_management;
-    draw_tier_panel(
-        layout.left_margin,
-        layout.content_y,
-        layout.inventory_w,
-        layout.content_h,
-        Some(&chamber_text.inventory_panel_title),
-        PanelTier::Support,
-        false,
-    );
-
-    if game_state.egg_inventory.is_empty() {
-        draw_empty_state(
-            layout.left_margin + 8.0,
-            layout.content_y + 42.0,
-            layout.inventory_w - 16.0,
-            136.0,
-            &chamber_text.inventory_empty_title,
-            &chamber_text.no_eggs_message,
-        );
-        return None;
-    }
-
-    let row_height = EGG_ROW_H;
-    let visible_rows = layout.egg_rows_visible();
-    let max_scroll = game_state.egg_inventory.len().saturating_sub(visible_rows);
-    let start_index = chamber_state.inventory_scroll.min(max_scroll);
-    let current_selected = if is_roster_at_cap(data, game_state) {
-        chamber_state.selected_egg_id.as_deref()
-    } else {
-        selected_egg(chamber_state, game_state).map(|egg| egg.id.as_str())
-    };
-
-    for (visible_index, egg) in game_state
-        .egg_inventory
-        .iter()
-        .skip(start_index)
-        .take(visible_rows)
-        .enumerate()
-    {
-        let row_y = layout.content_y + EGG_LIST_HEADER_H + visible_index as f32 * row_height;
-        let unlocked_species_ids = unlocked_species_ids_for_egg(game_state, egg);
-        let is_selected = current_selected == Some(egg.id.as_str());
-        draw_entity_card_frame(
-            layout.left_margin + 12.0,
-            row_y,
-            layout.inventory_w - 24.0,
-            78.0,
-            if egg.incubation_state == EggIncubationState::ReadyToHatch {
-                theme::POSITIVE
-            } else {
-                theme::PRIMARY
-            },
-            is_selected,
-            false,
-        );
-        draw_egg_thumbnail(egg, layout.left_margin + 24.0, row_y + 10.0, 70.0, 58.0);
-        draw_body_text(
-            &egg.id,
-            layout.left_margin + 108.0,
-            row_y + 20.0,
-            16.0,
+    let t = &data.ui_text.hatchery_management;
+    let total = game_state.egg_inventory.len();
+    let x = layout.left_margin;
+    let y = layout.content_y;
+    let w = layout.inventory_w;
+    if total == 0 {
+        draw_body_text_in_box(
+            &t.inventory_empty_title,
+            x,
+            y + 24.,
+            600.,
+            60.,
+            26.,
             theme::TEXT_STRONG,
         );
-        // Both text lines take the column's full width, with the Review button
-        // lifted up beside the egg id. This line was an unbounded
-        // `draw_body_text` running underneath that button — "Origin | Tower fin",
-        // a word short with nothing to say it had been cut — while the outcome
-        // line below it squeezed into the 110px sliver left over and lost the
-        // species name, showing "Slime" for a Slime Companion.
+        if secondary_button(
+            x,
+            y + 98.,
+            328.,
+            48.,
+            &data.ui_text.common.expedition_desk_button,
+        ) {
+            return Some(UiAction::OpenExpeditionPlanning);
+        }
+        return None;
+    }
+    let count = layout.egg_rows_visible();
+    let max = total.saturating_sub(count);
+    let start = chamber_state.inventory_scroll.min(max);
+    draw_body_text_in_box(
+        &format!(
+            "{}  {}–{} / {}",
+            t.inventory_panel_title,
+            start + 1,
+            (start + count).min(total),
+            total
+        ),
+        x,
+        y,
+        w,
+        38.,
+        18.,
+        theme::GOLD,
+    );
+    for (i, egg) in game_state
+        .egg_inventory
+        .iter()
+        .skip(start)
+        .take(count)
+        .enumerate()
+    {
+        let top = y + EGG_LIST_HEADER_H + i as f32 * EGG_ROW_H;
+        let active = selected_egg(chamber_state, game_state).is_some_and(|e| e.id == egg.id);
+        macroquad::prelude::draw_rectangle(
+            x,
+            top,
+            w,
+            86.,
+            if active {
+                theme::PRIMARY
+            } else {
+                theme::PANEL_0
+            },
+        );
+        draw_egg_thumbnail(egg, x + 6., top + 5., 66., 76.);
         draw_body_text_in_box(
-            &format!(
-                "{} | {}",
-                egg_grade_label(egg, data),
-                egg_provenance_label(data, egg)
-            ),
-            layout.left_margin + 108.0,
-            row_y + 32.0,
-            layout.inventory_w - 132.0,
-            18.0,
-            13.0,
+            &format!("{} · {}", egg.id, egg_quality_label(data, egg)),
+            x + 82.,
+            top + 6.,
+            w - 90.,
+            30.,
+            16.,
+            theme::TEXT_STRONG,
+        );
+        draw_body_text_in_box(
+            &floor_name_by_id(data, &egg.source_floor_id),
+            x + 82.,
+            top + 38.,
+            w - 90.,
+            46.,
+            15.,
             theme::TEXT_BODY,
         );
-        let preview_text = if egg.incubation_state == EggIncubationState::ReadyToHatch {
-            format!(
-                "{}: {}",
-                chamber_text.prepared_outcome_label,
-                egg_outcome_preview_label(egg, game_state, data)
-            )
-        } else if unlocked_species_ids.len() <= 1 {
-            egg_outcome_preview_label(egg, game_state, data)
-        } else {
-            chamber_text.review_required_message.clone()
-        };
-        // Below the Review button rather than beside it, which is where the row
-        // has its full width. The button occupies row_y+24..48 on the right; a
-        // line under it can use the whole column instead of the 110px sliver
-        // left over, which is what was cutting "Tower find" to "Tower".
-        draw_body_text_in_box(
-            &preview_text,
-            layout.left_margin + 108.0,
-            row_y + 52.0,
-            layout.inventory_w - 132.0,
-            22.0,
-            12.0,
-            theme::TEXT_MUTED,
-        );
-        if !is_selected
-            && secondary_button(
-                layout.left_margin + layout.inventory_w - 118.0,
-                row_y + 8.0,
-                94.0,
-                24.0,
-                &chamber_text.select_button,
-            )
-        {
+        if macroquad_toolkit::input::was_clicked(x, top, w, 86.) {
             return Some(UiAction::SelectChamberEgg(egg.id.clone()));
         }
     }
-
-    if start_index > 0 {
-        draw_body_text(
-            &chamber_text.scroll_up_message,
-            layout.left_margin + 16.0,
-            layout.content_y + 30.0,
-            13.0,
-            theme::TEXT_MUTED,
-        );
-        if secondary_button(
-            layout.left_margin + layout.inventory_w - 112.0,
-            layout.content_y + 10.0,
-            96.0,
-            24.0,
-            &chamber_text.scroll_previous_button,
-        ) {
-            return Some(UiAction::ShowHatcheryInventoryPage(
-                start_index.saturating_sub(1),
-            ));
-        }
+    let bottom = y + EGG_LIST_HEADER_H + count as f32 * EGG_ROW_H;
+    if start > 0 && secondary_button(x, bottom, 164., 46., &t.scroll_previous_button) {
+        return Some(UiAction::ShowHatcheryInventoryPage(
+            start.saturating_sub(count),
+        ));
     }
-    if start_index < max_scroll {
-        draw_body_text(
-            &chamber_text.scroll_down_message,
-            layout.left_margin + 16.0,
-            layout.content_y + layout.content_h - 20.0,
-            13.0,
-            theme::TEXT_MUTED,
-        );
-        if secondary_button(
-            layout.left_margin + layout.inventory_w - 112.0,
-            layout.content_y + layout.content_h - 34.0,
-            96.0,
-            24.0,
-            &chamber_text.scroll_next_button,
-        ) {
-            return Some(UiAction::ShowHatcheryInventoryPage(start_index + 1));
-        }
+    if start < max && secondary_button(x + 180., bottom, 164., 46., &t.scroll_next_button) {
+        return Some(UiAction::ShowHatcheryInventoryPage(
+            (start + count).min(max),
+        ));
     }
-
     None
 }
 

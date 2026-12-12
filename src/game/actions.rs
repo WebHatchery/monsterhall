@@ -32,6 +32,12 @@ impl Game {
                     state.relic_archive_page = page;
                 }
             }
+            UiAction::EggOutcome(i) => {
+                if let GamePhase::HatcheryManagement(state) = &mut self.phase {
+                    state.outcome = i;
+                    self.last_error = None;
+                }
+            }
             UiAction::ShowHatcheryInventoryPage(page) => {
                 if let (GamePhase::HatcheryManagement(state), Some(game_state)) =
                     (&mut self.phase, self.game_state.as_ref())

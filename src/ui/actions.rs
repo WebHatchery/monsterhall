@@ -20,6 +20,7 @@ pub enum UiAction {
     OpenJournal,
     ShowRelicArchivePage(usize),
     ShowHatcheryInventoryPage(usize),
+    EggOutcome(usize),
     ShowJournalPage(usize),
     OpenExpeditionPlanning,
     OpenMonsterProfile(String),

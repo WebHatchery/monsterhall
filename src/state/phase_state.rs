@@ -145,6 +145,7 @@ impl MonsterProfileState {
 
 #[derive(Debug, Clone)]
 pub struct HatcheryManagementState {
+    pub outcome: usize,
     pub selected_egg_id: Option<String>,
     pub selected_replacement_species_id: Option<String>,
     pub selected_replacement_monster_id: Option<String>,
@@ -160,6 +161,7 @@ impl HatcheryManagementState {
     ) -> Self {
         Self {
             selected_egg_id,
+            outcome: 0,
             selected_replacement_species_id: None,
             selected_replacement_monster_id: None,
             status_message: status_message.to_owned(),

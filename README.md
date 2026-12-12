@@ -119,3 +119,10 @@ Profile give the portrait and recommendation the most space, followed by
 trait adjustments, training and relationships. Keep release feedback apart
 from navigation. At minimum size use fewer rows and the same action columns.
 Return via Guild Hall for the full set of destinations and End Day.
+
+Hatchery starts with the eggs even at capacity. Touch a row and inspect
+one lineage, grade, readiness and price beside Hatch or Review. Change
+lineages with arrows. At capacity compare one departure, its lost work and
+price before Replace, or go Back to eggs. Use the same five-column target
+list at minimum height. The reveal centers the new companion and Continue.
+With no eggs, head straight to the Expedition Desk.
