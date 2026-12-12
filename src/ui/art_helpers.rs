@@ -404,7 +404,10 @@ fn fit_text_to_width(text: &str, style: TextStyle, max_width: f32) -> String {
 pub(super) fn draw_backdrop_texture(kind: BackdropKind, w: f32, h: f32) -> bool {
     with_ui_textures(|textures| {
         let texture = match kind {
-            BackdropKind::MainMenu => &textures.title_page_backdrop,
+            BackdropKind::MainMenu => {
+                draw_title_art(&textures.title_page_backdrop, w, h);
+                return true;
+            }
             BackdropKind::Opening => &textures.main_menu_backdrop,
             BackdropKind::Chamber => &textures.hatchery_feature,
             BackdropKind::Expedition => &textures.expedition_feature,
@@ -421,6 +424,42 @@ pub(super) fn draw_backdrop_texture(kind: BackdropKind, w: f32, h: f32) -> bool 
     })
 }
 
+// Keep the painted lettering and characters at source resolution on a 1080p
+// canvas. Only the dark perimeter expands, fading into shadow at the edges.
+fn draw_title_art(texture: &Texture2D, w: f32, h: f32) {
+    let scale = (w / texture.width()).min(h / texture.height()).min(1.0);
+    let axis = |screen: f32, pixels: f32| {
+        let rim = 48.0;
+        let start = ((screen - pixels * scale) * 0.5).round() + rim * scale;
+        [
+            (0.0, 0.0),
+            (start, rim / pixels),
+            (start + (pixels - rim * 2.0) * scale, 1.0 - rim / pixels),
+            (screen, 1.0),
+        ]
+    };
+    let mut mesh = Mesh {
+        vertices: Vec::with_capacity(16),
+        indices: Vec::with_capacity(54),
+        texture: Some(texture.clone()),
+    };
+    for (row, (y, v)) in axis(h, texture.height()).into_iter().enumerate() {
+        for (col, (x, u)) in axis(w, texture.width()).into_iter().enumerate() {
+            let outer = row == 0 || row == 3 || col == 0 || col == 3;
+            let tint = if outer {
+                color_u8!(42, 32, 50, 255)
+            } else {
+                WHITE
+            };
+            mesh.vertices.push(Vertex::new(x, y, 0.0, u, v, tint));
+            if row < 3 && col < 3 {
+                let i = (row * 4 + col) as u16;
+                mesh.indices.extend([i, i + 1, i + 4, i + 1, i + 5, i + 4]);
+            }
+        }
+    }
+    draw_mesh(&mesh);
+}
 pub(super) fn draw_cover_texture(texture: &Texture2D, x: f32, y: f32, w: f32, h: f32, tint: Color) {
     let texture_w = texture.width();
     let texture_h = texture.height();
