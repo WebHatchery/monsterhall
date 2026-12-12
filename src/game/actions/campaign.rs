@@ -305,15 +305,15 @@ impl Game {
                         );
                     }
                     GamePhase::ExpeditionPlanning(expedition_state) => {
-                        self.phase = GamePhase::ExpeditionPlanning(
-                            ExpeditionPlanningState::with_roster_page(
-                                expedition_state.selected_floor_id.clone(),
-                                expedition_state.selected_mission_id.clone(),
-                                expedition_state.priority.clone(),
-                                &data.ui_text.game_flow.expedition_team_updated_message,
-                                expedition_state.roster_page,
-                            ),
-                        );
+                        self.phase = GamePhase::ExpeditionPlanning(ExpeditionPlanningState {
+                            status_message: data
+                                .ui_text
+                                .game_flow
+                                .expedition_team_updated_message
+                                .clone(),
+                            view: crate::state::ExpeditionView::Party,
+                            ..expedition_state.clone()
+                        });
                     }
                     _ => {}
                 }

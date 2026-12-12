@@ -128,9 +128,11 @@ list at minimum height. The reveal centers the new companion and Continue.
 With no eggs, head straight to the Expedition Desk.
 
 In Buildings, compare the selected illustration, requirements, effects,
-limit and price. Only Projects explains repeatable work. In Expeditions,
-choose a floor and step through missions and stances. Keep preparation,
-hazards, party condition and expected returns together above the roster.
-Inspect the selected art for flavour and close it to return to the same
-choice. At minimum height show fewer workers and page through the others.
-End Day from the hall commits the assignments.
+limit and price. Only Projects explains repeatable work.
+
+In Expeditions, choose a destination, assemble the party and weigh the
+return against injury and supplies. Keep destinations, the illustrated
+route and the party side by side at 1280x720 and above. On narrow screens
+switch among those views. Scroll destinations and recruits by wheel or
+swipe. Tap the route or a portrait for details. Compare the forecast and
+work lost before assigning. Manage rest in the hall. Departure ends the day.

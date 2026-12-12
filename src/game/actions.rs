@@ -159,11 +159,16 @@ impl Game {
             UiAction::SelectExpeditionMission(mission_id) => {
                 self.open_expedition_planning(None, Some(mission_id), None)
             }
-            UiAction::ToggleInspection => match &mut self.phase {
-                GamePhase::TownManagement(s) => s.inspecting = !s.inspecting,
-                GamePhase::ExpeditionPlanning(s) => s.inspecting = !s.inspecting,
-                _ => {}
-            },
+            UiAction::ExpeditionView(view) => {
+                if let GamePhase::ExpeditionPlanning(s) = &mut self.phase {
+                    s.view = view;
+                }
+            }
+            UiAction::ToggleInspection => {
+                if let GamePhase::TownManagement(s) = &mut self.phase {
+                    s.inspecting = !s.inspecting;
+                }
+            }
             UiAction::ToggleTownHelp => {
                 if let GamePhase::TownOverview(town) = &mut self.phase {
                     town.help_open = !town.help_open;

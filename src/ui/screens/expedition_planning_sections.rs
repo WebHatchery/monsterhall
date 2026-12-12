@@ -1,185 +1,151 @@
-//! Floor list panel for expedition planning.
-//!
-//! The panel holds a fixed number of 52px rows, so a growing tower has to page
-//! rather than overflow. The visible page is derived from the selected floor
-//! instead of being stored, which keeps the screen stateless: selecting a floor
-//! is already an action, and the window simply follows the selection.
+//! Scroll input and clipped lists share geometry with the plan.
+use super::expedition_planning_layout::*;
+use crate::{
+    data::{GameData, TowerFloorData},
+    state::{
+        CompanionJobState, CompanionState, ExpeditionPlanningState, ExpeditionView as View,
+        GameState,
+    },
+    ui::actions::UiAction,
+};
+use macroquad::prelude::*;
+use macroquad_toolkit::{
+    input::is_hovered_rect,
+    ui::{ScrollArea, VirtualUi},
+};
 
-use crate::data::TowerFloorData;
-use crate::ui::actions::UiAction;
-use crate::ui::core::{draw_body_text, utility_button};
-use crate::ui::theme;
-use crate::ui::view_models::fill_template;
-
-pub const FLOOR_ROW_H: f32 = 52.0;
-const FLOOR_ROW_BUTTON_H: f32 = 44.0;
-const PAGER_BUTTON_W: f32 = 46.0;
-
-/// Which slice of the unlocked floors the panel is showing.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct FloorListWindow {
-    /// Index of the first floor drawn.
-    pub first_index: usize,
-    /// How many floors are drawn.
-    pub visible_count: usize,
-    /// Floors per page. Also the step the pager moves the selection by.
-    pub rows_per_page: usize,
-    /// Whether a pager row is drawn beneath the floors.
-    pub needs_pager: bool,
+fn floor_height(l: &Layout) -> f32 {
+    let h = l.floors().h;
+    h / (h / 56.).floor().max(1.)
 }
-
-impl FloorListWindow {
-    /// `row_capacity` is how many rows physically fit in the panel. When every
-    /// floor fits, the pager is skipped entirely and all rows go to floors —
-    /// a three-floor tower looks exactly as it did before paging existed.
-    pub fn new(floor_count: usize, selected_index: usize, row_capacity: usize) -> Self {
-        let row_capacity = row_capacity.max(1);
-
-        if floor_count <= row_capacity {
-            return Self {
-                first_index: 0,
-                visible_count: floor_count,
-                rows_per_page: row_capacity,
-                needs_pager: false,
-            };
+pub(super) fn floors<'a>(data: &'a GameData, game: &GameState) -> Vec<&'a TowerFloorData> {
+    data.floors
+        .floors
+        .iter()
+        .filter(|f| game.town.unlocked_floor_ids.contains(&f.id))
+        .collect()
+}
+pub(super) fn assigned(m: &CompanionState) -> bool {
+    matches!(m.current_job, CompanionJobState::OnExpedition { .. })
+}
+pub(super) fn slot_height(l: &Layout) -> f32 {
+    (l.slots().h / 3.).clamp(68., 162.)
+}
+pub(crate) fn update_scroll(
+    data: &GameData,
+    game: &GameState,
+    state: &mut ExpeditionPlanningState,
+) {
+    let l = Layout::new();
+    if state.view == View::Roster {
+        let count = game.monsters.iter().filter(|m| !assigned(m)).count();
+        state.roster.wheel_speed = 96.;
+        state
+            .roster
+            .update(l.cards(), count.div_ceil(l.cols()) as f32 * l.row());
+        return;
+    }
+    if !matches!(state.view, View::Destinations | View::Route | View::Party) {
+        return;
+    }
+    if !l.narrow || state.view == View::Destinations {
+        let list = floors(data, game);
+        let view = l.floors();
+        if state.reveal_selection {
+            let y = list
+                .iter()
+                .position(|f| f.id == state.selected_floor_id)
+                .unwrap_or_default() as f32
+                * floor_height(&l);
+            let current = state.destinations.offset();
+            if y < current || y + floor_height(&l) > current + view.h {
+                state.destinations.set_offset((y - view.h * 0.5).max(0.));
+            }
+            state.reveal_selection = false;
         }
-
-        // The pager costs one row, leaving the rest for floors.
-        let rows_per_page = (row_capacity - 1).max(1);
-        let page = selected_index / rows_per_page;
-        let first_index = page * rows_per_page;
-
-        Self {
-            first_index,
-            visible_count: rows_per_page.min(floor_count - first_index),
-            rows_per_page,
-            needs_pager: true,
-        }
+        state.destinations.wheel_speed = floor_height(&l);
+        state
+            .destinations
+            .update(view, list.len() as f32 * floor_height(&l));
     }
-
-    pub fn has_previous(&self) -> bool {
-        self.first_index > 0
-    }
-
-    pub fn has_next(&self, floor_count: usize) -> bool {
-        self.first_index + self.visible_count < floor_count
-    }
-
-    /// Index the "previous page" control should select: the first floor of the
-    /// page above, so repeated presses walk pages rather than single floors.
-    pub fn previous_page_index(&self) -> usize {
-        self.first_index.saturating_sub(self.rows_per_page)
-    }
-
-    /// Index the "next page" control should select, clamped to the last floor
-    /// so a partial final page still lands somewhere real.
-    pub fn next_page_index(&self, floor_count: usize) -> usize {
-        (self.first_index + self.rows_per_page).min(floor_count.saturating_sub(1))
+    if !l.narrow || state.view == View::Party {
+        state
+            .party
+            .update(l.slots(), f32::from(game.town.party_size) * slot_height(&l));
     }
 }
 
-/// How many floor rows fit between `first_row_y` and the bottom of the panel.
-pub fn floor_row_capacity(panel_y: f32, panel_h: f32, first_row_y: f32) -> usize {
-    let available = panel_y + panel_h - first_row_y - 8.0;
-    if available < FLOOR_ROW_H {
-        return 1;
-    }
-    (available / FLOOR_ROW_H) as usize
-}
-
-/// Draws the floor rows plus, when the tower outgrows the panel, a pager.
-/// Returns the selection intent for whichever control was pressed.
-// The explicit geometry arguments keep this reusable list renderer independent
-// from a particular screen layout.
-#[allow(clippy::too_many_arguments)]
-pub fn draw_floor_list(
-    floors: &[&TowerFloorData],
-    selected_floor_id: &str,
-    window: FloorListWindow,
-    range_template: &str,
-    x: f32,
-    first_row_y: f32,
-    width: f32,
+pub(super) fn list(
+    view: Rect,
+    scroll: &ScrollArea,
+    count: usize,
+    cols: usize,
+    step: f32,
+    mut draw: impl FnMut(usize, Rect) -> Option<UiAction>,
 ) -> Option<UiAction> {
-    for offset in 0..window.visible_count {
-        let index = window.first_index + offset;
-        let Some(floor) = floors.get(index) else {
-            break;
-        };
-        let y = first_row_y + offset as f32 * FLOOR_ROW_H;
-        let is_selected = floor.id == selected_floor_id;
-        let label = &floor.name;
-        macroquad::prelude::draw_rectangle(
-            x,
-            y,
-            width,
-            FLOOR_ROW_BUTTON_H,
-            if is_selected {
-                theme::PRIMARY
-            } else {
-                theme::PANEL_0
-            },
-        );
-        crate::ui::core::draw_body_text_in_box(
-            label,
-            x + 10.,
-            y + 6.,
-            width - 18.,
-            40.,
-            16.,
-            theme::TEXT_STRONG,
-        );
-        let pressed = macroquad_toolkit::input::was_clicked(x, y, width, FLOOR_ROW_BUTTON_H);
-        if pressed {
-            return Some(UiAction::SelectExpeditionFloor(floor.id.clone()));
+    let height = count.div_ceil(cols) as f32 * step;
+    let gap = if height > view.h { 16. } else { 0. };
+    let width = (view.w - gap) / cols as f32;
+    let mut action = None;
+    VirtualUi::new(screen_width(), screen_height()).with_clip(view, || {
+        for i in 0..count {
+            let y = view.y + (i / cols) as f32 * step - scroll.offset();
+            if y + step < view.y || y >= view.bottom() {
+                continue;
+            }
+            let r = Rect::new(view.x + (i % cols) as f32 * width, y, width, step - 6.);
+            if let Some(a) = draw(i, r) {
+                action = Some(a);
+            }
         }
+    });
+    scroll.draw_scrollbar(view, height);
+    if is_hovered_rect(view) && !scroll.absorbs_press() {
+        action
+    } else {
+        None
     }
+}
 
-    if !window.needs_pager {
-        return None;
-    }
-
-    let pager_y = first_row_y + window.visible_count as f32 * FLOOR_ROW_H;
-    if window.has_previous() && utility_button(x, pager_y, PAGER_BUTTON_W, FLOOR_ROW_BUTTON_H, "<")
-    {
-        let index = window.previous_page_index();
-        return floors
-            .get(index)
-            .map(|floor| UiAction::SelectExpeditionFloor(floor.id.clone()));
-    }
-    if window.has_next(floors.len())
-        && utility_button(
-            x + width - PAGER_BUTTON_W,
-            pager_y,
-            PAGER_BUTTON_W,
-            FLOOR_ROW_BUTTON_H,
-            ">",
-        )
-    {
-        let index = window.next_page_index(floors.len());
-        return floors
-            .get(index)
-            .map(|floor| UiAction::SelectExpeditionFloor(floor.id.clone()));
-    }
-
-    let range_label = fill_template(
-        range_template,
-        &[
-            ("{first}", (window.first_index + 1).to_string()),
-            (
-                "{last}",
-                (window.first_index + window.visible_count).to_string(),
-            ),
-            ("{total}", floors.len().to_string()),
-        ],
+pub(super) fn destinations(
+    data: &GameData,
+    state: &ExpeditionPlanningState,
+    game: &GameState,
+    l: &Layout,
+) -> Option<UiAction> {
+    let r = l.left;
+    panel(r, PAPER);
+    line(
+        Rect::new(r.x + 20., r.y + 11., r.w - 32., 38.),
+        &data.ui_text.expedition_planning.destinations,
+        20.,
+        INK,
     );
-    draw_body_text(
-        &range_label,
-        x + PAGER_BUTTON_W + 10.0,
-        pager_y + 20.0,
-        15.0,
-        theme::TEXT_MUTED,
-    );
-
-    None
+    let floors = floors(data, game);
+    let art_y = l.floors().y + floor_height(l) * floors.len() as f32 + 12.;
+    if r.bottom() - art_y > 160. {
+        use crate::ui::art_helpers::{draw_cover_texture, with_ui_textures};
+        with_ui_textures(|textures| {
+            draw_cover_texture(
+                &textures.expedition_feature,
+                r.x,
+                art_y,
+                r.w,
+                r.bottom() - art_y,
+                WHITE,
+            )
+        });
+    }
+    list(
+        l.floors(),
+        &state.destinations,
+        floors.len(),
+        1,
+        floor_height(l),
+        |i, r| {
+            let f = floors[i];
+            choice(r, &f.name, state.selected_floor_id == f.id)
+                .then(|| UiAction::SelectExpeditionFloor(f.id.clone()))
+        },
+    )
 }

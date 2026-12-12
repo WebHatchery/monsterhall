@@ -311,14 +311,6 @@ mod ui_expedition_planning {
     #[path = "../migrated/src/ui/screens/expedition_planning/tests.rs"]
     mod tests;
 }
-mod ui_expedition_planning_sections {
-    use super::*;
-    use monsterhall::data::*;
-    use monsterhall::state::*;
-    use monsterhall::ui::screens::expedition_planning_sections::*;
-    #[path = "../migrated/src/ui/screens/expedition_planning_sections/tests.rs"]
-    mod tests;
-}
 mod ui_expedition_roster {
     use super::*;
     use monsterhall::data::*;

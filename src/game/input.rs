@@ -95,7 +95,13 @@ impl Game {
                     None
                 }
             }
-            GamePhase::ExpeditionPlanning(_) => {
+            GamePhase::ExpeditionPlanning(s) => {
+                if !matches!(
+                    s.view,
+                    crate::state::ExpeditionView::Route | crate::state::ExpeditionView::Party
+                ) {
+                    return;
+                }
                 if is_key_down(KeyCode::LeftControl) && is_key_pressed(KeyCode::S) {
                     Some(UiAction::SaveGame)
                 } else if is_key_pressed(KeyCode::Enter) {
@@ -137,6 +143,12 @@ impl Game {
     }
 
     pub(super) fn handle_mouse_wheel(&mut self) {
+        if let (GamePhase::ExpeditionPlanning(s), Some(data), Some(game)) =
+            (&mut self.phase, &self.data, &self.game_state)
+        {
+            crate::ui::screens::expedition_planning_sections::update_scroll(data, game, s);
+            return;
+        }
         let (_, wheel_y) = mouse_wheel();
         if wheel_y == 0.0 {
             return;

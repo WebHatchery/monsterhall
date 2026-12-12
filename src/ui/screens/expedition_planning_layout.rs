@@ -1,96 +1,152 @@
 //! Layout, risk labels, and display helpers for expedition planning.
 
-use macroquad::prelude::{screen_height, screen_width, Color};
+use crate::{
+    data::GameData,
+    ui::{core::draw_body_text_in_box, theme},
+};
+use macroquad::prelude::*;
+use macroquad_toolkit::input::{is_hovered_rect, was_clicked_rect};
 
-use crate::data::GameData;
-use crate::ui::layout;
-use crate::ui::theme;
-use crate::ui::view_models::fill_template;
+pub(super) const PAPER: Color = color_u8!(29, 26, 38, 255);
+pub(super) const TILE: Color = color_u8!(43, 39, 55, 255);
+pub(super) const LIGHT: Color = color_u8!(255, 206, 116, 255);
+pub(super) const ALERT: Color = color_u8!(255, 126, 135, 255);
+pub(super) const GOOD: Color = color_u8!(126, 222, 174, 255);
+pub(super) const INK: Color = theme::TEXT_STRONG;
+pub(super) const SOFT: Color = theme::TEXT_BODY;
 
-pub(super) const FLOORS_FIRST_ROW_Y: f32 = 86.0;
-
-pub(super) fn expedition_prep_cost_label(
-    data: &GameData,
-    floor: &crate::data::TowerFloorData,
-    mission: &crate::data::MissionData,
-) -> String {
-    let cost = crate::engine::expedition_prep_cost(floor, mission);
-    let mut parts = Vec::new();
-    if cost.gold > 0 {
-        parts.push(format!("{} {}", cost.gold, data.ui_text.common.gold_unit));
-    }
-    if cost.tower_materials > 0 {
-        parts.push(format!(
-            "{} {}",
-            cost.tower_materials, data.ui_text.common.materials_unit
-        ));
-    }
-    if cost.arcane_residue > 0 {
-        parts.push(format!(
-            "{} {}",
-            cost.arcane_residue, data.ui_text.common.residue_unit
-        ));
-    }
-    if cost.relics > 0 {
-        parts.push(format!(
-            "{} {}",
-            cost.relics, data.ui_text.common.relics_unit
-        ));
-    }
-    if parts.is_empty() {
-        data.ui_text
-            .expedition_planning
-            .prep_cost_none_message
-            .clone()
-    } else {
-        fill_template(
-            &data.ui_text.expedition_planning.prep_cost_template,
-            &[("{value}", parts.join(" / "))],
-        )
-    }
+pub(super) fn panel(r: Rect, color: Color) {
+    draw_rectangle(r.x, r.y, r.w, r.h, color);
+}
+pub(super) fn line(r: Rect, label: &str, size: f32, color: Color) {
+    draw_body_text_in_box(label, r.x, r.y, r.w, r.h, size, color);
+}
+pub(super) fn choice(r: Rect, label: &str, selected: bool) -> bool {
+    panel(
+        r,
+        if selected {
+            theme::PRIMARY
+        } else if is_hovered_rect(r) {
+            theme::BORDER_0
+        } else {
+            TILE
+        },
+    );
+    line(
+        Rect::new(r.x + 12., r.y + (r.h - 24.) * 0.5, r.w - 24., 32.),
+        label,
+        16.,
+        INK,
+    );
+    was_clicked_rect(r)
+}
+pub(super) fn button(r: Rect, label: &str, primary: bool) -> bool {
+    panel(
+        r,
+        if is_hovered_rect(r) {
+            theme::BORDER_1
+        } else if primary {
+            theme::PRIMARY
+        } else {
+            TILE
+        },
+    );
+    crate::ui::core::draw_heading_in_box(label, r.x + 5., r.y, r.w - 10., r.h, 17.);
+    was_clicked_rect(r)
 }
 
-pub(super) struct ExpeditionLayout {
-    pub(super) left_margin: f32,
-    pub(super) content_width: f32,
-    pub(super) floors_w: f32,
-    pub(super) detail_x: f32,
-    pub(super) detail_w: f32,
-    pub(super) detail_h: f32,
-    pub(super) team_y: f32,
-    pub(super) team_h: f32,
-    pub(super) footer_y: f32,
+pub(super) fn meter(r: Rect, pct: u32, color: Color) {
+    panel(r, theme::BORDER_0);
+    panel(
+        Rect {
+            w: r.w * pct.min(100) as f32 / 100.,
+            ..r
+        },
+        color,
+    );
 }
 
-impl ExpeditionLayout {
-    pub(super) fn new() -> Self {
-        let left_margin = layout::OUTER_MARGIN;
-        let content_width = screen_width() - left_margin * 2.0;
-        let floors_w = 336.0;
-        let detail_x = left_margin + floors_w + layout::SECTION_GAP;
-        let detail_w = (content_width - floors_w - layout::SECTION_GAP).min(1170.);
-        // Deep floors can carry a route line and four countermeasures. The
-        // details panel gives that context two lines without pushing it through
-        // the mission controls; the four-row roster still fits below.
-        let detail_h = 320.0;
-        let team_y = 424.0;
-        let footer_y = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
-        let team_h = footer_y - team_y - 38.;
-
-        Self {
-            left_margin,
-            content_width,
-            floors_w,
-            detail_x,
-            detail_w,
-            detail_h,
-            team_y,
-            team_h,
-            footer_y,
+pub(super) struct Layout {
+    pub area: Rect,
+    pub left: Rect,
+    pub center: Rect,
+    pub right: Rect,
+    pub narrow: bool,
+}
+impl Layout {
+    pub fn new() -> Self {
+        let narrow = screen_width() < 1160.;
+        let pad = if narrow { 8. } else { 24. };
+        let top = if narrow { 118. } else { 74. };
+        let area = Rect::new(
+            pad,
+            top,
+            screen_width() - pad * 2.,
+            screen_height() - top - 96.,
+        );
+        let w = area.w - 32.;
+        let left = Rect {
+            w: w * 0.25,
+            ..area
+        };
+        let center = Rect {
+            x: left.right() + 16.,
+            w: w * 0.415,
+            ..area
+        };
+        let right = Rect {
+            x: center.right() + 16.,
+            w: area.right() - center.right() - 16.,
+            ..area
+        };
+        if narrow {
+            Self {
+                area,
+                left: area,
+                center: area,
+                right: area,
+                narrow,
+            }
+        } else {
+            Self {
+                area,
+                left,
+                center,
+                right,
+                narrow,
+            }
         }
     }
+    pub fn floors(&self) -> Rect {
+        inset_list(self.left, 56., 0.)
+    }
+    pub fn slots(&self) -> Rect {
+        inset_list(
+            self.right,
+            52.,
+            if self.area.h > 700. { 350. } else { 270. },
+        )
+    }
+    pub fn cards(&self) -> Rect {
+        inset_list(self.area, 68., 0.)
+    }
+    pub fn cols(&self) -> usize {
+        (self.cards().w / 290.).floor().max(1.) as usize
+    }
+    pub fn row(&self) -> f32 {
+        ((self.cards().w - 16.) / self.cols() as f32 * 1.12 + 302.)
+            .min(self.cards().h)
+            .max(416.)
+    }
 }
-
+fn inset_list(r: Rect, top: f32, bottom: f32) -> Rect {
+    Rect::new(
+        r.x + 12.,
+        r.y + top,
+        r.w - 24.,
+        (r.h - top - bottom - 12.).max(64.),
+    )
+}
 /// The score is how far past the injury threshold the most exposed companion
 /// sits, so zero is not "safe enough" — it is the exact point where somebody
 /// comes home hurt. Everything below it is margin.
@@ -113,11 +169,11 @@ pub(super) fn risk_color(score: Option<i32>) -> Color {
         return theme::TEXT_MUTED;
     };
     if score >= 0 {
-        theme::DANGER
+        ALERT
     } else if score >= -15 {
-        theme::WARNING
+        LIGHT
     } else {
-        theme::POSITIVE
+        GOOD
     }
 }
 

@@ -22,9 +22,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Optional interactive review on the same isolated capture canvas.
+// Use four coordinates for a swipe from x,y to endX,endY.
 // MH_TAPS="300,100 400,500" previews each touch in memory without replacing evidence.
 const WIDTH = Number(process.env.MH_WIDTH || 1920);
-const HEIGHT = Math.round(WIDTH * 9 / 16);
+const HEIGHT = Number(process.env.MH_HEIGHT || Math.round(WIDTH * 9 / 16));
 const taps = process.env.MH_TAPS?.split(" ");
 const SCENE_TIMEOUT_MS = 180_000;
 const gameDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -38,7 +39,7 @@ const ALL_SCENES = [
   "mainmenu", "town", "town_full", "planner_full", "guildhall", "guildhall_full",
   "contracts", "contracts_full", "contracts_deep_full", "contracts_paged_full",
   "hatchery", "hatchery_full", "hatchery_replacement_full", "expedition",
-  "expedition_full", "expedition_deep_full", "journal", "journal_full",
+  "expedition_full", "expedition_deep_full", "expedition_roster_full", "journal", "journal_full",
   "journal_paged_full", "profile", "profile_full", "dayresults", "dayresults_full",
   "dayresults_deep", "dayresults_deep_full", "campaign_ending", "campaign_credits",
   "campaign_complete_journal", "campaign_complete_menu",
@@ -167,9 +168,17 @@ async function main() {
         await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
         for (const point of taps) {
           if (point !== "view") {
-            const [x, y] = point.split(",").map(Number);
+            const [x, y, endX, endY] = point.split(",").map(Number);
             await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
             await wait(100);
+            if (endY !== undefined) {
+              for (let step = 1; step <= 10; step++) {
+                const touchPoints = [{ x: x + (endX - x) * step / 10, y: y + (endY - y) * step / 10 }];
+                await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints });
+                await wait(35);
+              }
+              await wait(150);
+            }
             await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
             await wait(450);
           }

@@ -353,48 +353,7 @@ fn draw_mobile_expedition(
     game_state: &GameState,
     last_error: Option<&str>,
 ) -> Option<UiAction> {
-    let ui = &data.ui_text.expedition_planning;
-    draw_header(&ui.title, &ui.subtitle);
-    if draw_menu_button(data) {
-        return Some(UiAction::OpenMenu);
-    }
-    let mut y = 126.0;
-    let Some(floor) = data
-        .floors
-        .floors
-        .iter()
-        .find(|floor| floor.id == state.selected_floor_id)
-        .or_else(|| data.floors.floors.first())
-    else {
-        draw_status(last_error, y);
-        return None;
-    };
-    if state.selected_floor_id.is_empty() {
-        if button(y, &floor.name, true) {
-            return Some(UiAction::SelectExpeditionFloor(floor.id.clone()));
-        }
-    } else if let Some(monster) = game_state.monsters.first() {
-        if button(y, &ui.assign_button, true) {
-            return Some(UiAction::AssignMonsterToExpedition(
-                monster.id.clone(),
-                floor.id.clone(),
-            ));
-        }
-        y += BUTTON_H + BUTTON_GAP;
-        if button(y, &ui.rest_button, false) {
-            return Some(UiAction::AssignMonsterToRest(monster.id.clone()));
-        }
-        y += BUTTON_H + BUTTON_GAP;
-        if button(y, &ui.idle_button, false) {
-            return Some(UiAction::AssignMonsterToIdle(monster.id.clone()));
-        }
-    }
-    y += BUTTON_H + BUTTON_GAP;
-    if button(y, &data.ui_text.common.return_to_town_button, false) {
-        return Some(UiAction::ReturnToTownOverview);
-    }
-    draw_status(last_error, y + BUTTON_H + BUTTON_GAP);
-    None
+    super::draw_expedition_planning(data, state, game_state, last_error)
 }
 
 fn draw_mobile_journal(

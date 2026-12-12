@@ -243,7 +243,6 @@ impl Game {
     /// than here, so a roster that shrank under the player still shows cards.
     pub(super) fn show_roster_page(&mut self, page: usize) {
         match &mut self.phase {
-            GamePhase::ExpeditionPlanning(state) => state.roster_page = page,
             GamePhase::ContractDesk(state) => state.roster_page = page,
             GamePhase::TownOverview(state) => state.roster_page = page,
             GamePhase::GuildHallManagement(state) => state.roster_page = page,
@@ -310,7 +309,10 @@ impl Game {
         let selected_floor_id = floor_override
             .or_else(|| match &self.phase {
                 GamePhase::ExpeditionPlanning(state) => Some(state.selected_floor_id.clone()),
-                _ => None,
+                _ => game_state
+                    .active_expedition
+                    .as_ref()
+                    .map(|plan| plan.floor_id.clone()),
             })
             .or_else(|| game_state.town.unlocked_floor_ids.first().cloned());
 
@@ -335,7 +337,10 @@ impl Game {
         let selected_mission_id = mission_override
             .or_else(|| match &self.phase {
                 GamePhase::ExpeditionPlanning(state) => Some(state.selected_mission_id.clone()),
-                _ => None,
+                _ => game_state
+                    .active_expedition
+                    .as_ref()
+                    .map(|plan| plan.mission_id.clone()),
             })
             .filter(|mission_id| selected_floor.mission_ids.contains(mission_id))
             .or_else(|| selected_floor.mission_ids.first().cloned());
@@ -351,7 +356,10 @@ impl Game {
         let priority = priority_override
             .or_else(|| match &self.phase {
                 GamePhase::ExpeditionPlanning(state) => Some(state.priority.clone()),
-                _ => None,
+                _ => game_state
+                    .active_expedition
+                    .as_ref()
+                    .map(|plan| plan.priority.clone()),
             })
             .unwrap_or(ExpeditionPriority::Balanced);
 
@@ -369,17 +377,19 @@ impl Game {
             }
         }
 
-        let roster_page = match &self.phase {
-            GamePhase::ExpeditionPlanning(state) => state.roster_page,
-            _ => 0,
+        let previous = match &self.phase {
+            GamePhase::ExpeditionPlanning(state) => state.clone(),
+            _ => ExpeditionPlanningState::default(),
         };
-        self.phase = GamePhase::ExpeditionPlanning(ExpeditionPlanningState::with_roster_page(
+        self.phase = GamePhase::ExpeditionPlanning(ExpeditionPlanningState {
+            reveal_selection: previous.selected_floor_id != selected_floor_id,
             selected_floor_id,
             selected_mission_id,
             priority,
-            data.ui_text.game_flow.plan_expedition_message.as_str(),
-            roster_page,
-        ));
+            status_message: data.ui_text.game_flow.plan_expedition_message.clone(),
+            view: crate::state::ExpeditionView::Route,
+            ..previous
+        });
         self.last_error = None;
     }
 
@@ -529,13 +539,10 @@ impl Game {
                 ))
             }
             GamePhase::ExpeditionPlanning(state) => {
-                GamePhase::ExpeditionPlanning(ExpeditionPlanningState::with_roster_page(
-                    state.selected_floor_id.clone(),
-                    state.selected_mission_id.clone(),
-                    state.priority.clone(),
-                    status_message,
-                    state.roster_page,
-                ))
+                GamePhase::ExpeditionPlanning(ExpeditionPlanningState {
+                    status_message: status_message.to_owned(),
+                    ..state.clone()
+                })
             }
             GamePhase::HatchReveal(state) => GamePhase::HatchReveal(state.clone()),
             GamePhase::DayResults(state) => GamePhase::DayResults(state.clone()),

@@ -174,8 +174,31 @@ impl Game {
         if let Some(action) = action {
             self.apply_action(action);
         }
-        if scene == "expedition_deep" {
+        if scene == "expedition" {
+            if let (Some(game), GamePhase::ExpeditionPlanning(plan)) =
+                (&self.game_state, &self.phase)
+            {
+                if game.monsters.len() > 1 {
+                    let floor = plan.selected_floor_id.clone();
+                    let ids = game
+                        .monsters
+                        .iter()
+                        .filter(|m| !crate::engine::is_booked_for_contract(game, &m.id))
+                        .take(usize::from(game.town.party_size))
+                        .map(|m| m.id.clone())
+                        .collect::<Vec<_>>();
+                    for id in ids {
+                        self.apply_action(UiAction::AssignMonsterToExpedition(id, floor.clone()));
+                    }
+                }
+            }
+        } else if matches!(scene, "expedition_deep" | "expedition_roster") {
             self.prepare_deep_expedition_capture();
+            if scene == "expedition_roster" {
+                self.apply_action(UiAction::ExpeditionView(
+                    crate::state::ExpeditionView::Roster,
+                ));
+            }
         } else if scene == "contracts_deep" {
             self.prepare_deep_contract_capture();
         } else if scene == "dayresults_deep" {
@@ -348,7 +371,6 @@ impl Game {
                 deep_floor_id,
             ));
         }
-        self.apply_action(UiAction::ShowRosterPage(2));
     }
 
     /// Pads the roster to the population cap, and the hatchery to more eggs than

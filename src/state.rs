@@ -9,11 +9,11 @@ pub use game_state::{
     ContractHistoryRequirementState, ContractSkillRequirementState, ContractState, ContractStatus,
     DayResolutionSummary, DayResultsState, DebtResolution, DebtState, EggConversionKind,
     EggIncubationState, EggState, ExpeditionPlanningState, ExpeditionPriority, ExpeditionState,
-    FloorSurveyState, GamePhase, GameState, GuildHallManagementState, HatchRevealReturn,
-    HatchRevealState, HatcheryManagementState, JournalState, LoadingState, MainMenuState,
-    MonsterProfileState, OpeningChapterState, OpeningChapterStep, PlayerTownState, ResourcesState,
-    SaveData, StoryProgressState, TownManagementState, TownOverviewState, TownSituationState,
-    PREPARATION_FOCUS_LINEAGE_CONTROL, PREPARATION_FOCUS_REFINED_LINEAGE,
+    ExpeditionView, FloorSurveyState, GamePhase, GameState, GuildHallManagementState,
+    HatchRevealReturn, HatchRevealState, HatcheryManagementState, JournalState, LoadingState,
+    MainMenuState, MonsterProfileState, OpeningChapterState, OpeningChapterStep, PlayerTownState,
+    ResourcesState, SaveData, StoryProgressState, TownManagementState, TownOverviewState,
+    TownSituationState, PREPARATION_FOCUS_LINEAGE_CONTROL, PREPARATION_FOCUS_REFINED_LINEAGE,
 };
 pub use persistence::{
     load_app_settings, load_compatible_save_data, peek_save_version, save_app_settings,

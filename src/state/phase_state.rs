@@ -309,35 +309,30 @@ impl ContractDeskState {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum ExpeditionView {
+    #[default]
+    Route,
+    Destinations,
+    Party,
+    Mission,
+    Approach,
+    Details,
+    Roster,
+    Companion(String),
+}
+
+#[derive(Debug, Clone, Default)]
 pub struct ExpeditionPlanningState {
-    pub inspecting: bool,
     pub selected_floor_id: String,
     pub selected_mission_id: String,
     pub priority: ExpeditionPriority,
     pub status_message: String,
-    /// Which page of the roster the team panel is showing. See
-    /// [`ContractDeskState::roster_page`].
-    pub roster_page: usize,
-}
-
-impl ExpeditionPlanningState {
-    pub fn with_roster_page(
-        selected_floor_id: String,
-        selected_mission_id: String,
-        priority: ExpeditionPriority,
-        status_message: &str,
-        roster_page: usize,
-    ) -> Self {
-        Self {
-            inspecting: false,
-            selected_floor_id,
-            selected_mission_id,
-            priority,
-            status_message: status_message.to_owned(),
-            roster_page,
-        }
-    }
+    pub view: ExpeditionView,
+    pub destinations: macroquad_toolkit::ui::ScrollArea,
+    pub roster: macroquad_toolkit::ui::ScrollArea,
+    pub party: macroquad_toolkit::ui::ScrollArea,
+    pub reveal_selection: bool,
 }
 
 #[derive(Debug, Clone)]

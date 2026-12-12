@@ -48,41 +48,9 @@ pub fn expedition_context_summary(
     text: &ExpeditionPlanningUiText,
     preview: &ExpeditionPlanPreview,
 ) -> Option<String> {
-    let route = preview.route_progress.as_ref().map(|progress| {
-        fill_template(
-            &text.route_progress_template,
-            &[
-                ("{floor}", progress.next_floor_name.clone()),
-                ("{current}", progress.current_surveys.to_string()),
-                ("{required}", progress.required_surveys.to_string()),
-                ("{gain}", progress.survey_gain.to_string()),
-            ],
-        )
-    });
+    let [route, mastery] = route_notes(text, preview);
+    let insight = relic_note(text, preview);
     let hazards = hazard_counter_summary(text, preview);
-    let mastery = (preview.route_mastery_rank > 0).then(|| {
-        fill_template(
-            &text.route_mastery_template,
-            &[
-                ("{rank}", preview.route_mastery_rank.to_string()),
-                ("{success}", preview.route_mastery_success_bonus.to_string()),
-                (
-                    "{reward}",
-                    preview
-                        .route_mastery_reward_multiplier_pct
-                        .saturating_sub(100)
-                        .to_string(),
-                ),
-            ],
-        )
-    });
-    let insight = (preview.relic_insight_risk_relief > 0).then(|| {
-        fill_template(
-            &text.relic_insight_template,
-            &[("{relief}", preview.relic_insight_risk_relief.to_string())],
-        )
-    });
-
     let mut parts = Vec::new();
     if let Some(route) = route {
         parts.push(route);
@@ -99,4 +67,49 @@ pub fn expedition_context_summary(
         parts.push(hazards);
     }
     (!parts.is_empty()).then(|| parts.join(" | "))
+}
+
+pub(super) fn route_notes(
+    text: &ExpeditionPlanningUiText,
+    preview: &ExpeditionPlanPreview,
+) -> [Option<String>; 2] {
+    let route = preview.route_progress.as_ref().map(|progress| {
+        fill_template(
+            &text.route_progress_template,
+            &[
+                ("{floor}", progress.next_floor_name.clone()),
+                ("{current}", progress.current_surveys.to_string()),
+                ("{required}", progress.required_surveys.to_string()),
+                ("{gain}", progress.survey_gain.to_string()),
+            ],
+        )
+    });
+    let mastery = (preview.route_mastery_rank > 0).then(|| {
+        fill_template(
+            &text.route_mastery_template,
+            &[
+                ("{rank}", preview.route_mastery_rank.to_string()),
+                ("{success}", preview.route_mastery_success_bonus.to_string()),
+                (
+                    "{reward}",
+                    preview
+                        .route_mastery_reward_multiplier_pct
+                        .saturating_sub(100)
+                        .to_string(),
+                ),
+            ],
+        )
+    });
+    [route, mastery]
+}
+pub(super) fn relic_note(
+    text: &ExpeditionPlanningUiText,
+    preview: &ExpeditionPlanPreview,
+) -> Option<String> {
+    (preview.relic_insight_risk_relief > 0).then(|| {
+        fill_template(
+            &text.relic_insight_template,
+            &[("{relief}", preview.relic_insight_risk_relief.to_string())],
+        )
+    })
 }
