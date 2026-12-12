@@ -34,7 +34,7 @@ without hover. Reflow before shrinking anything. Leave options alone.
 
 ### P1
 
-- [ ] **Town** (`src/ui/screens/town_overview.rs`, `src/ui/screens/town_overview_roster.rs`, `src/ui/screens/town_overview_footer.rs`, `src/ui/chrome.rs`).
+- [x] **Town** (`src/ui/screens/town_overview.rs`, `src/ui/screens/town_overview_roster.rs`, `src/ui/screens/town_overview_footer.rs`, `src/ui/chrome.rs`).
   Retire idle messages, routine subtitles and duplicate selection ribbons after
   first use. Keep urgent errors, Help, Guild Hall, relevant routes and End Day
   around the town art. Check dense worker names and unresolved debt.
