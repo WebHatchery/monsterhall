@@ -4,6 +4,7 @@
     {
       "id": "slime_pool",
       "name": "Slime Pool",
+      "guild_comment": "We put in a step for the little ones. They all use it as a slide.",
       "category": "habitat",
       "description": "A warm nutrient basin that keeps basic slime companions healthy, calm, and ready for guild work.",
       "is_root_choice": true,
@@ -36,6 +37,7 @@
     {
       "id": "nursery_habitat",
       "name": "Nursery Wing",
+      "guild_comment": "Mind the third nest. It snores even when it's empty.",
       "category": "habitat",
       "description": "A plush nesting wing for egg care, companion recovery, and sensitive patron contracts.",
       "is_root_choice": false,
@@ -77,6 +79,7 @@
     {
       "id": "residue_alchemy_bench",
       "name": "Alchemy Bench",
+      "guild_comment": "Blue bottles go on the left. The blue one on the right is my lunch.",
       "category": "workshop",
       "description": "Brews residue stabilizers, field salves, and recovery draughts that improve both guild service and delves.",
       "is_root_choice": true,
@@ -113,6 +116,7 @@
     {
       "id": "forge_corner",
       "name": "Forge Corner",
+      "guild_comment": "You can tell who's on shift by the tune they hammer.",
       "category": "workshop",
       "description": "Produces reinforced cord, climbing gear, stage fixtures, and expedition kit for controlled hazard work.",
       "is_root_choice": false,
@@ -154,6 +158,7 @@
     {
       "id": "recovery_baths",
       "name": "Recovery Baths",
+      "guild_comment": "Last one out, please count the towels and the slimes.",
       "category": "recovery",
       "description": "Mineral baths soothe bruises after hard contracts or rougher expeditions.",
       "is_root_choice": true,
@@ -188,6 +193,7 @@
     {
       "id": "recovery_lounge",
       "name": "Recovery Lounge",
+      "guild_comment": "Someone stitched a pocket for tails into every chair.",
       "category": "recovery",
       "description": "Comfortable recovery space reduces burnout and keeps demanding guild work sustainable.",
       "is_root_choice": false,
@@ -226,6 +232,7 @@
     {
       "id": "hatchery_scrying_pool",
       "name": "Hatchery Scrying Pool",
+      "guild_comment": "Those little rings mean an egg. The big one's my elbow.",
       "category": "research",
       "description": "A still ritual basin that reads heat trails through the tower and points expeditions toward viable eggs.",
       "is_root_choice": true,
@@ -258,6 +265,7 @@
     {
       "id": "species_archive",
       "name": "Species Archive",
+      "guild_comment": "We file the eggs by species until they hatch and prove us wrong.",
       "category": "research",
       "description": "A dedicated study wing for tower species: sealed cases, warded incubation drawers, and enough archive discipline that an egg from below the auction floor keeps instead of going cold.",
       "is_root_choice": false,
@@ -298,6 +306,7 @@
     {
       "id": "tower_route_cartography",
       "name": "Route Map Chamber",
+      "guild_comment": "Leave a little room in the margins. The stairs moved again.",
       "category": "research",
       "description": "A mapping office that turns survey notes into routes the guild can walk twice, including the ones that end at the bottom of the tower and come back with something living.",
       "is_root_choice": false,
@@ -345,6 +354,7 @@
     {
       "id": "guild_room_renovation",
       "name": "Guild Room Renovation",
+      "guild_comment": "Try the new latch. You can finally close the door with a paw.",
       "category": "prestige",
       "description": "A costly refit of panels, privacy wards, and service fixtures for rooms that already attract serious coin.",
       "is_root_choice": false,
@@ -379,6 +389,7 @@
     {
       "id": "relic_residue_condenser",
       "name": "Relic Residue Condenser",
+      "guild_comment": "We named it Kettle. It whistles when it's full.",
       "category": "project",
       "description": "A repeatable ritual machine that burns relics and arcane residue into stable tower infrastructure instead of immediate roster growth.",
       "is_root_choice": false,
@@ -414,6 +425,7 @@
     {
       "id": "prestige_hospitality_wing",
       "name": "Prestige Hospitality Wing",
+      "guild_comment": "A guest asked how we fold the towels into birds. We don't.",
       "category": "prestige",
       "description": "A lavish patron-facing wing with private baths, screened waiting rooms, and enough polish to justify elite maintenance costs.",
       "is_root_choice": false,
@@ -449,6 +461,7 @@
     {
       "id": "reliquary_vault",
       "name": "Reliquary Vault",
+      "guild_comment": "Put the bell on the bottom shelf. It rings when it dreams.",
       "category": "project",
       "description": "Sealed shelving for what the deep tower gives up. Relics logged here stop being loose treasure and start being the guild's standing claim on the stair.",
       "is_root_choice": false,

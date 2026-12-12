@@ -117,6 +117,7 @@ pub struct BuildingData {
     pub name: String,
     pub category: String,
     pub description: String,
+    pub guild_comment: String,
     /// Explicitly marks a foundation players may choose without prior works.
     /// Every other building must name at least one prerequisite.
     #[serde(default)]
