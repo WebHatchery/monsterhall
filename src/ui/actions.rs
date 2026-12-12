@@ -41,8 +41,6 @@ pub enum UiAction {
     /// Expedition Desk and the Contract Desk carry their own page, so the active
     /// phase decides which one this moves.
     ShowRosterPage(usize),
-    /// Open the window-size options sheet.
-    OpenSettings,
     CloseSettings,
     /// Open the shared Escape menu (header Menu buttons).
     OpenMenu,

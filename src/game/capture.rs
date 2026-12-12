@@ -16,10 +16,14 @@ impl Game {
     /// player would take, so a scene that cannot be reached this way is a scene
     /// the player cannot reach either.
     pub fn seed_capture_scene(&mut self, scene: &str) {
+        macroquad_toolkit::menu::close();
         // The boot flow already lands on the main menu; starting a campaign
         // first would photograph the town under the menu's name.
-        if matches!(scene, "mainmenu" | "menu") {
+        if matches!(scene, "mainmenu" | "menu" | "settings") {
             self.update_phase();
+            if scene == "settings" {
+                self.apply_action(UiAction::OpenSharedSettings);
+            }
             return;
         }
         self.apply_action(UiAction::StartNewGame);
@@ -86,7 +90,6 @@ impl Game {
             "hatchery" | "hatchery_replacement" => Some(UiAction::OpenHatcheryManagement),
             "expedition" => Some(UiAction::OpenExpeditionPlanning),
             "journal" | "journal_paged" => Some(UiAction::OpenJournal),
-            "settings" => Some(UiAction::OpenSettings),
             "profile" => self
                 .game_state
                 .as_ref()

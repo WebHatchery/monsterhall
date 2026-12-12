@@ -158,10 +158,6 @@ impl Game {
                 self.open_expedition_planning(None, None, Some(priority))
             }
             UiAction::ReturnToMainMenu => self.return_to_main_menu(),
-            UiAction::OpenSettings => {
-                self.is_settings_open = true;
-                self.settings_status = None;
-            }
             UiAction::CloseSettings => {
                 self.is_settings_open = false;
                 self.settings_status = None;
