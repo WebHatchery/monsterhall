@@ -106,6 +106,7 @@ pub struct StoryProgressState {
 
 #[derive(Debug, Clone)]
 pub struct TownOverviewState {
+    pub help_open: bool,
     pub status_message: String,
     /// Which page of the roster strip is showing. See
     /// [`ContractDeskState::roster_page`] — this one matters most, because the
@@ -120,6 +121,7 @@ impl TownOverviewState {
 
     pub fn with_roster_page(status_message: &str, roster_page: usize) -> Self {
         Self {
+            help_open: false,
             status_message: status_message.to_owned(),
             roster_page,
         }

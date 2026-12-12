@@ -6,41 +6,45 @@ use crate::ui::actions::UiAction;
 use crate::ui::art::draw_town_overview_backdrop;
 use crate::ui::screens::town_overview_roster::draw_monster_roster;
 
-use super::town_overview_sections::{
-    draw_error_panel, draw_footer_actions, draw_header, draw_priority_panel, draw_summary_strip,
-    TownOverviewLayout,
+use super::{town_overview_footer::draw_town_overview_footer, town_overview_sections as sections};
+use crate::ui::{
+    chrome::draw_top_utility_bar, core::draw_heading, feedback::draw_inline_error, layout,
 };
-
+use macroquad::prelude::*;
 pub fn draw_town_overview(
     data: &GameData,
-    town_state: &TownOverviewState,
-    game_state: &GameState,
+    town: &TownOverviewState,
+    game: &GameState,
     last_error: Option<&str>,
 ) -> Option<UiAction> {
     draw_town_overview_backdrop();
-
-    let layout = TownOverviewLayout::new(game_state);
-
-    if let Some(action) = draw_header(data, &layout) {
-        return Some(action);
+    let bottom = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
+    draw_heading(
+        &format!(
+            "{}  {}",
+            data.ui_text.opening.status_day_label, game.current_day
+        ),
+        24.,
+        52.,
+        32.,
+    );
+    let flow = &data.ui_text.game_flow;
+    if let Some(msg) = last_error {
+        draw_inline_error(24., bottom - 42., screen_width() - 48., msg);
+    } else if town.status_message != flow.back_in_town_message {
+        crate::ui::core::draw_body_text_in_box(
+            &town.status_message,
+            24.,
+            bottom - 44.,
+            screen_width() - 48.,
+            40.,
+            15.,
+            crate::ui::theme::GOLD,
+        );
     }
-
-    if let Some(action) = draw_priority_panel(data, town_state, game_state, &layout) {
-        return Some(action);
-    }
-    if let Some(action) = draw_summary_strip(data, game_state, &layout) {
-        return Some(action);
-    }
-
-    if let Some(action) = draw_monster_roster(data, game_state, &layout, town_state.roster_page) {
-        return Some(action);
-    }
-
-    if let Some(action) = draw_footer_actions(data, game_state, &layout) {
-        return Some(action);
-    }
-
-    draw_error_panel(&layout, last_error);
-
-    None
+    draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
+        .or_else(|| sections::draw_summary_strip(data, game))
+        .or_else(|| sections::priority(data, game, town))
+        .or_else(|| draw_monster_roster(data, game, bottom - 270., town.roster_page))
+        .or_else(|| draw_town_overview_footer(data, game, 24., bottom, screen_width() - 48.))
 }

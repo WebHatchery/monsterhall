@@ -102,3 +102,12 @@ training has one label; staffed rooms retain their projected output. Unstaffed
 rooms show an absence message without a row of zero output. Empty worker groups
 use a short unframed message, while occupied groups keep their assignment,
 condition, preview, paging and touch controls.
+
+## Daily decisions at 1920×1080 and 1280×720
+
+Keep the hall painting open between today's objective and a single row of
+companions. Tap the suggested destination or choose another desk below.
+Tap a portrait for training and history, or rest a tired worker in place.
+Keep cash, next upkeep and the debt deadline visible above End Day. Help
+opens the ledger and guidance in place of the objective. Errors stay visible.
+Use fewer companions per page at minimum size and keep paging below them.

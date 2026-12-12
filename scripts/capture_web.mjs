@@ -21,8 +21,11 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const WIDTH = 1920;
-const HEIGHT = 1080;
+// Optional interactive review on the same isolated capture canvas.
+// MH_TAPS="300,100 400,500" previews each touch in memory without replacing evidence.
+const WIDTH = Number(process.env.MH_WIDTH || 1920);
+const HEIGHT = Math.round(WIDTH * 9 / 16);
+const taps = process.env.MH_TAPS?.split(" ");
 const SCENE_TIMEOUT_MS = 180_000;
 const gameDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workspaceDir = resolve(gameDir, "..");
@@ -160,6 +163,25 @@ async function main() {
       await cdp.send("Page.navigate", { url: `${baseUrl}?scene=${encodeURIComponent(scene)}` });
       await loaded;
       await waitForReady(cdp, scene, problems);
+      if (taps) {
+        await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+        for (const point of taps) {
+          if (point !== "view") {
+            const [x, y] = point.split(",").map(Number);
+            await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+            await wait(100);
+            await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+            await wait(450);
+          }
+          const preview = await cdp.send("Page.captureScreenshot", {
+            format: "jpeg", quality: 85,
+            clip: { x: 0, y: 0, width: WIDTH, height: HEIGHT, scale: Number(process.env.MH_PREVIEW || 800) / WIDTH },
+          });
+          console.log("preview " + preview.data);
+          if (problems.length) throw new Error(problems.join("\n"));
+        }
+        continue;
+      }
       const shot = await cdp.send("Page.captureScreenshot", {
         format: "png",
         fromSurface: true,
@@ -171,7 +193,11 @@ async function main() {
       for (const message of consoleErrors) console.log(`  console error: ${message}`);
     }
   } finally {
-    chrome.kill();
+    const closed = new Promise(resolve => chrome.once("close", resolve));
+    if (chrome.exitCode === null && chrome.signalCode === null) {
+      chrome.kill();
+      await closed;
+    }
     server.close();
     await wait(500);
     await rm(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });

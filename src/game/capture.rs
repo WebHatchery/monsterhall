@@ -82,6 +82,34 @@ impl Game {
             return;
         }
 
+        // Cross-screen fit review without editing campaign saves or authored data.
+        let scene = if let Some(base) = scene.strip_prefix("stress_") {
+            macroquad_toolkit::ui::set_min_ui_font_size(22.0);
+            if let Some(game) = self.game_state.as_mut() {
+                game.resources.gold = 0;
+                if let Some(debt) = game.debt.as_mut() {
+                    debt.days_until_due = 0;
+                    debt.status_message = "Payment overdue".into();
+                }
+                if let Some(m) = game.monsters.first_mut() {
+                    m.name = "Anastasia von Silberlicht".into();
+                    m.injury = 85;
+                }
+            }
+            if let Some(data) = self.data.as_mut() {
+                data.ui_text.common.expedition_desk_button = "Expedition vorbereiten".into();
+            }
+            base
+        } else {
+            scene
+        };
+        if scene == "town_empty" {
+            if let Some(game) = self.game_state.as_mut() {
+                game.monsters.clear();
+            }
+            self.apply_action(UiAction::ReturnToTownOverview);
+            return;
+        }
         let action = match scene {
             "town" | "townoverview" => Some(UiAction::ReturnToTownOverview),
             "townmanagement" | "planner" => Some(UiAction::OpenTownManagement),

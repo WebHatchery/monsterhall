@@ -153,6 +153,11 @@ impl Game {
             UiAction::SelectExpeditionMission(mission_id) => {
                 self.open_expedition_planning(None, Some(mission_id), None)
             }
+            UiAction::ToggleTownHelp => {
+                if let GamePhase::TownOverview(town) = &mut self.phase {
+                    town.help_open = !town.help_open;
+                }
+            }
             UiAction::ShowRosterPage(page) => self.show_roster_page(page),
             UiAction::SetExpeditionPriority(priority) => {
                 self.open_expedition_planning(None, None, Some(priority))
