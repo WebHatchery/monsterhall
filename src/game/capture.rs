@@ -127,6 +127,34 @@ impl Game {
             }
             return;
         }
+        if scene == "planner_locked" {
+            self.apply_action(UiAction::OpenTownManagement);
+            if let Some(id) = self.data.as_ref().and_then(|d| {
+                d.buildings
+                    .buildings
+                    .iter()
+                    .find(|b| !b.prerequisite_building_ids.is_empty())
+                    .map(|b| b.id.clone())
+            }) {
+                self.apply_action(UiAction::SelectTownBuilding(id));
+            }
+            return;
+        }
+        if scene == "projects_capped" {
+            if let (Some(game), Some(data)) = (self.game_state.as_mut(), self.data.as_ref()) {
+                for b in &data.buildings.buildings {
+                    game.town
+                        .constructed_building_ids
+                        .extend(std::iter::repeat_n(
+                            b.id.clone(),
+                            usize::from(b.build_limit),
+                        ));
+                }
+            }
+            self.apply_action(UiAction::OpenTownManagement);
+            self.apply_action(UiAction::SelectTownBuildingGroup("projects".into()));
+            return;
+        }
         let action = match scene {
             "town" | "townoverview" => Some(UiAction::ReturnToTownOverview),
             "townmanagement" | "planner" => Some(UiAction::OpenTownManagement),

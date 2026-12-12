@@ -42,6 +42,7 @@ pub enum UiAction {
     /// Expedition Desk and the Contract Desk carry their own page, so the active
     /// phase decides which one this moves.
     ToggleTownHelp,
+    ToggleInspection,
     ShowRosterPage(usize),
     CloseSettings,
     /// Open the shared Escape menu (header Menu buttons).

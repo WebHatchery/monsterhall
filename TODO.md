@@ -50,7 +50,7 @@ without hover. Reflow before shrinking anything. Leave options alone.
   Show the departing companion and lost assignments before replacement. Test no-
   eggs recovery, full roster and reveal.
 
-- [ ] **Buildings and expeditions** (`src/ui/screens/expedition_planning.rs`, `src/ui/screens/expedition_planning_team.rs`, `src/ui/screens/town_management.rs`).
+- [x] **Buildings and expeditions** (`src/ui/screens/expedition_planning.rs`, `src/ui/screens/expedition_planning_team.rs`, `src/ui/screens/town_management.rs`).
   Remove duplicate risk boxes. Move repeatable explanations to Projects and
   flavour into inspection. Pair price, prerequisites, limits and effects with
   build, then party condition, preparation and hazards with departure. Check

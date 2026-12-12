@@ -99,10 +99,10 @@ pub fn format_resource_cost(
 }
 
 pub fn describe_building_effects(
-    ui_text: &UiTextData,
+    data: &GameData,
     building: &crate::data::BuildingData,
 ) -> Vec<String> {
-    let common_text = &ui_text.common;
+    let common_text = &data.ui_text.common;
     let mut lines = Vec::new();
 
     if building.passive_modifiers.guild_income_pct != 0 {
@@ -181,32 +181,33 @@ pub fn describe_building_effects(
         ));
     }
 
-    if !building.unlocks.room_ids.is_empty() {
-        lines.push(fill_template(
-            &common_text.building_unlocks_rooms_template,
-            &[("{value}", building.unlocks.room_ids.join(", "))],
-        ));
-    }
-    if !building.unlocks.floor_ids.is_empty() {
-        lines.push(fill_template(
-            &common_text.building_unlocks_floors_template,
-            &[("{value}", building.unlocks.floor_ids.join(", "))],
-        ));
-    }
-    if !building.unlocks.species_ids.is_empty() {
-        lines.push(fill_template(
-            &common_text.building_unlocks_species_template,
-            &[("{value}", building.unlocks.species_ids.join(", "))],
-        ));
-    }
     if !building.unlocks.patron_tiers.is_empty() {
         lines.push(fill_template(
             &common_text.building_unlocks_clients_template,
-            &[("{value}", building.unlocks.patron_tiers.join(", "))],
+            &[(
+                "{value}",
+                building
+                    .unlocks
+                    .patron_tiers
+                    .iter()
+                    .map(|id| {
+                        data.patron_tiers
+                            .patron_tiers
+                            .iter()
+                            .find(|t| &t.id == id)
+                            .map_or(id.as_str(), |t| t.name.as_str())
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", "),
+            )],
         ));
     }
 
-    if lines.is_empty() {
+    if lines.is_empty()
+        && building.unlocks.room_ids.is_empty()
+        && building.unlocks.floor_ids.is_empty()
+        && building.unlocks.species_ids.is_empty()
+    {
         lines.push(common_text.building_no_effect_message.clone());
     }
 

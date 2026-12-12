@@ -103,6 +103,8 @@ pub struct SkillUiText {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CommonUiText {
+    pub close_inspection: String,
+    pub inspect_button: String,
     pub settings_button: String,
     pub menu_button: String,
     pub return_to_town_button: String,
@@ -180,9 +182,6 @@ pub struct CommonUiText {
     pub building_charm_training_template: String,
     pub building_population_cap_template: String,
     pub building_worker_limit_template: String,
-    pub building_unlocks_rooms_template: String,
-    pub building_unlocks_floors_template: String,
-    pub building_unlocks_species_template: String,
     pub building_unlocks_clients_template: String,
     pub building_no_effect_message: String,
 }
@@ -272,7 +271,6 @@ pub struct MonsterProfileUiText {
     pub profile_summary_panel_title: String,
     pub core_stats_panel_title: String,
     pub traits_panel_title: String,
-    pub species_label: String,
     pub readiness_ready_label: String,
     pub readiness_rest_label: String,
     pub readiness_hurt_label: String,
@@ -303,31 +301,19 @@ pub struct TownManagementUiText {
     pub projects_none_message: String,
     pub title: String,
     pub subtitle: String,
-    pub buildings_panel_title: String,
-    pub selected_building_panel_title: String,
-    pub progression_panel_title: String,
     pub build_selected_button: String,
-    pub cost_panel_title: String,
-    pub effects_panel_title: String,
     pub category_label: String,
     pub unlocks_rooms_label: String,
     pub unlocks_floors_label: String,
     pub unlocks_species_label: String,
-    pub built_count_label: String,
     pub status_label: String,
     pub available_label: String,
     pub built_out_label: String,
     pub locked_by_cost_label: String,
     pub locked_by_prerequisite_label: String,
-    pub locked_legend_label: String,
     pub requires_label: String,
-    pub built_label: String,
-    pub rooms_label: String,
-    pub floors_label: String,
-    pub species_label: String,
     pub core_tab_label: String,
     pub projects_tab_label: String,
-    pub unlock_route_template: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -371,7 +357,6 @@ pub struct ContractDeskUiText {
     pub category_label: String,
     pub patron_tier_label: String,
     pub preparation_quality_label: String,
-    pub species_label: String,
     pub penalty_gold_template: String,
     pub assigned_label: String,
     pub chain_progress_template: String,
@@ -507,11 +492,9 @@ pub struct CreditsUiText {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExpeditionPlanningUiText {
+    pub shortage_warning: String,
     pub title: String,
     pub subtitle: String,
-    pub floors_panel_title: String,
-    pub floor_details_panel_title: String,
-    pub team_panel_title: String,
     pub balanced_button: String,
     pub aggressive_button: String,
     pub safe_button: String,
@@ -525,9 +508,7 @@ pub struct ExpeditionPlanningUiText {
     pub difficulty_label: String,
     pub status_label: String,
     pub no_preview_message: String,
-    pub no_floor_title: String,
     pub no_floor_message: String,
-    pub team_empty_title: String,
     pub team_empty_message: String,
     pub prep_cost_template: String,
     pub prep_cost_none_message: String,
@@ -544,14 +525,11 @@ pub struct ExpeditionPlanningUiText {
     pub relic_insight_template: String,
     pub counter_fit_template: String,
     pub success_chance_label: String,
-    pub injury_risk_label: String,
     pub party_condition_label: String,
     pub materials_label: String,
     pub eggs_label: String,
     pub residue_label: String,
     pub relics_label: String,
-    pub worn_effectiveness_template: String,
-    pub party_stats_template: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1,8 +1,6 @@
 //! Reusable higher-level UI pieces.
 
-use macroquad::prelude::{
-    draw_circle, draw_line, draw_rectangle, draw_rectangle_lines, draw_triangle, vec2, Color, Rect,
-};
+use macroquad::prelude::{draw_line, draw_rectangle, Color, Rect};
 
 use crate::data::GameData;
 use crate::state::CompanionState;
@@ -201,33 +199,5 @@ pub fn draw_character_card(
         action_x,
         action_y,
         action_w,
-    }
-}
-
-pub fn draw_status_marker(x: f32, y: f32, size: f32, color: Color, kind: u8) {
-    let fill = Color::new(color.r, color.g, color.b, 0.18);
-    draw_rectangle(x, y, size, size, fill);
-    draw_rectangle_lines(x, y, size, size, 1.0, color);
-    match kind {
-        0 => {
-            draw_circle(x + size * 0.5, y + size * 0.5, size * 0.22, color);
-        }
-        1 => {
-            draw_rectangle(
-                x + size * 0.28,
-                y + size * 0.28,
-                size * 0.44,
-                size * 0.44,
-                color,
-            );
-        }
-        _ => {
-            draw_triangle(
-                vec2(x + size * 0.5, y + size * 0.24),
-                vec2(x + size * 0.76, y + size * 0.72),
-                vec2(x + size * 0.24, y + size * 0.72),
-                color,
-            );
-        }
     }
 }

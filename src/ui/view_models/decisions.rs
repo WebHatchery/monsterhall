@@ -402,7 +402,7 @@ pub fn building_decision_summary(
         can_afford,
         missing_prerequisite_names,
         build_count,
-        effect_lines: describe_building_effects(&data.ui_text, building),
+        effect_lines: describe_building_effects(data, building),
         unlock_labels,
         next_destination,
     }

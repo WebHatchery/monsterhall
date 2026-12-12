@@ -260,6 +260,7 @@ impl GuildHallManagementState {
 
 #[derive(Debug, Clone)]
 pub struct TownManagementState {
+    pub inspecting: bool,
     pub selected_building_id: String,
     pub selected_group_id: String,
     pub status_message: String,
@@ -272,6 +273,7 @@ impl TownManagementState {
         status_message: &str,
     ) -> Self {
         Self {
+            inspecting: false,
             selected_building_id,
             selected_group_id,
             status_message: status_message.to_owned(),
@@ -309,6 +311,7 @@ impl ContractDeskState {
 
 #[derive(Debug, Clone)]
 pub struct ExpeditionPlanningState {
+    pub inspecting: bool,
     pub selected_floor_id: String,
     pub selected_mission_id: String,
     pub priority: ExpeditionPriority,
@@ -327,6 +330,7 @@ impl ExpeditionPlanningState {
         roster_page: usize,
     ) -> Self {
         Self {
+            inspecting: false,
             selected_floor_id,
             selected_mission_id,
             priority,

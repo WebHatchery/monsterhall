@@ -126,3 +126,11 @@ lineages with arrows. At capacity compare one departure, its lost work and
 price before Replace, or go Back to eggs. Use the same five-column target
 list at minimum height. The reveal centers the new companion and Continue.
 With no eggs, head straight to the Expedition Desk.
+
+In Buildings, compare the selected illustration, requirements, effects,
+limit and price. Only Projects explains repeatable work. In Expeditions,
+choose a floor and step through missions and stances. Keep preparation,
+hazards, party condition and expected returns together above the roster.
+Inspect the selected art for flavour and close it to return to the same
+choice. At minimum height show fewer workers and page through the others.
+End Day from the hall commits the assignments.

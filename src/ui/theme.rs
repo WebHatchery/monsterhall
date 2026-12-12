@@ -21,7 +21,6 @@ pub const ROSE: Color = color_u8!(181, 106, 122, 255);
 
 pub const PANEL_PRIMARY: Color = PRIMARY;
 pub const PANEL_SUPPORT: Color = GOLD;
-pub const PANEL_UTILITY: Color = BORDER_1;
 
 pub const TEXT_STRONG: Color = color_u8!(241, 232, 244, 255);
 pub const TEXT_BODY: Color = color_u8!(201, 184, 206, 255);

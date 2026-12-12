@@ -7,20 +7,7 @@ use crate::ui::layout;
 use crate::ui::theme;
 use crate::ui::view_models::fill_template;
 
-pub(super) const FLOORS_FIRST_ROW_Y: f32 = 134.0;
-
-pub(super) fn compact_text(text: &str, max_len: usize) -> String {
-    let compact = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    if compact.chars().count() <= max_len {
-        compact
-    } else {
-        let trimmed = compact
-            .chars()
-            .take(max_len.saturating_sub(1))
-            .collect::<String>();
-        format!("{trimmed}...")
-    }
-}
+pub(super) const FLOORS_FIRST_ROW_Y: f32 = 86.0;
 
 pub(super) fn expedition_prep_cost_label(
     data: &GameData,
@@ -79,16 +66,16 @@ impl ExpeditionLayout {
     pub(super) fn new() -> Self {
         let left_margin = layout::OUTER_MARGIN;
         let content_width = screen_width() - left_margin * 2.0;
-        let floors_w = 278.0;
+        let floors_w = 336.0;
         let detail_x = left_margin + floors_w + layout::SECTION_GAP;
-        let detail_w = content_width - floors_w - layout::SECTION_GAP;
+        let detail_w = (content_width - floors_w - layout::SECTION_GAP).min(1170.);
         // Deep floors can carry a route line and four countermeasures. The
         // details panel gives that context two lines without pushing it through
         // the mission controls; the four-row roster still fits below.
-        let detail_h = 342.0;
-        let team_y = 454.0;
+        let detail_h = 320.0;
+        let team_y = 424.0;
         let footer_y = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
-        let team_h = (footer_y - team_y - layout::SECTION_GAP).max(240.0);
+        let team_h = footer_y - team_y - 38.;
 
         Self {
             left_margin,

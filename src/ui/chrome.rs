@@ -14,14 +14,12 @@ use crate::ui::theme;
 pub enum PanelTier {
     Primary,
     Support,
-    Utility,
 }
 
 fn tier_color(tier: PanelTier) -> Color {
     match tier {
         PanelTier::Primary => theme::PANEL_PRIMARY,
         PanelTier::Support => theme::PANEL_SUPPORT,
-        PanelTier::Utility => theme::PANEL_UTILITY,
     }
 }
 
@@ -164,7 +162,6 @@ pub fn draw_tier_panel(
         PanelTier::Support => {
             Color::new(theme::PANEL_1.r, theme::PANEL_1.g, theme::PANEL_1.b, 0.76)
         }
-        PanelTier::Utility => Color::new(theme::BG_1.r, theme::BG_1.g, theme::BG_1.b, 0.78),
     };
     draw_rectangle(x, y, w, h, fill);
     if let Some(title) = title {
