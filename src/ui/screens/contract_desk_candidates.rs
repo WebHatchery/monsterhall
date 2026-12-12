@@ -1,204 +1,106 @@
-//! Eligible-companion cards and paging for the contract desk.
-
-use crate::data::GameData;
-use crate::engine::ContractServiceOutcome;
-use crate::state::GameState;
-use crate::ui::actions::UiAction;
-use crate::ui::chrome::{draw_tier_panel, PanelTier};
-use crate::ui::components::{draw_character_card, draw_empty_state, CharacterCardSpec};
-use crate::ui::core::{draw_body_text_in_box, primary_button};
-use crate::ui::layout;
-use crate::ui::screens::contract_candidate::blocked_candidate_summary;
-use crate::ui::screens::roster_window::{draw_roster_pager, RosterWindow, ROSTER_COLUMNS};
-use crate::ui::theme;
-use crate::ui::view_models::{
-    companion_skill_summary, evaluate_guest_candidate, fill_template, monster_quality_label,
-    skill_code_legend, species_name_by_id, work_history_code_legend_lines, work_history_summary,
+//! Candidate cards preview a match without committing to the work.
+use super::{
+    contract_desk::{card_surface, Board},
+    expedition_planning_layout::*,
+    expedition_planning_sections::list,
 };
+use crate::{
+    engine::ContractServiceOutcome as Outcome,
+    state::{ContractDeskState, MatchFilter as Filter},
+    ui::{actions::UiAction, art::draw_species_portrait, view_models::species_name_by_id},
+};
+use macroquad::prelude::*;
+use macroquad_toolkit::input::was_clicked_rect;
 
-use super::contract_desk_sections::compact_text;
-use super::contract_desk_sections::ContractDeskLayout;
-
-pub(super) fn draw_eligible_panel(
-    data: &GameData,
-    game_state: &GameState,
-    request: Option<&crate::state::ContractState>,
-    layout: &ContractDeskLayout,
-    roster_page: usize,
-) -> Option<UiAction> {
-    let panel_h = (layout.footer_y - layout.candidates_y - layout::SECTION_GAP).max(238.0);
-    // Rows of cards the panel can hold, which is what decides whether the roster
-    // needs paging. The panel keeps its full height either way — it is anchored
-    // to the footer — so the pager sits under the cards rather than growing it.
-    let roster = RosterWindow::from_panel(
-        game_state.monsters.len(),
-        roster_page,
-        panel_h - CANDIDATE_PANEL_CHROME_H,
-        100.0,
-        ROSTER_COLUMNS,
-    );
-    draw_tier_panel(
-        layout.left_margin,
-        layout.candidates_y,
-        layout.content_width,
-        panel_h,
-        Some(&data.ui_text.contract_desk.eligible_companions_panel_title),
-        PanelTier::Support,
-        false,
-    );
-
-    let Some(request) = request else {
-        draw_empty_state(
-            layout.left_margin + 8.0,
-            layout.candidates_y + 40.0,
-            layout.content_width - 16.0,
-            120.0,
-            &data.ui_text.contract_desk.no_selected_request_title,
-            &data.ui_text.contract_desk.no_selected_request_message,
-        );
-        return None;
-    };
-
-    if game_state.monsters.is_empty() {
-        draw_empty_state(
-            layout.left_margin + 8.0,
-            layout.candidates_y + 40.0,
-            layout.content_width - 16.0,
-            120.0,
-            &data.ui_text.contract_desk.no_roster_title,
-            &data.ui_text.contract_desk.no_selected_request_message,
-        );
-        return None;
+pub(super) fn team_area(r: Rect) -> Rect {
+    Rect::new(r.x + 12., r.y + 110., r.w - 24., r.h - 122.)
+}
+pub(super) fn team_step(r: Rect) -> f32 {
+    if r.h > 700. && r.w > 490. {
+        188.
+    } else {
+        142.
     }
-
-    draw_body_text_in_box(
-        &skill_code_legend(data),
-        layout.left_margin + layout::PANEL_PADDING,
-        layout.candidates_y + 35.0,
-        layout.content_width - layout::PANEL_PADDING * 2.0,
-        18.0,
-        12.0,
-        theme::TEXT_MUTED,
-    );
-    for (index, line) in work_history_code_legend_lines(data).iter().enumerate() {
-        draw_body_text_in_box(
-            line,
-            layout.left_margin + layout::PANEL_PADDING,
-            layout.candidates_y + 52.0 + index as f32 * 17.0,
-            layout.content_width - layout::PANEL_PADDING * 2.0,
-            18.0,
-            12.0,
-            theme::TEXT_MUTED,
-        );
-    }
-
-    let card_w = (layout.content_width - layout::PANEL_PADDING * 2.0 - layout::SECTION_GAP) / 2.0;
-    for (index, monster) in game_state
-        .monsters
-        .iter()
-        .skip(roster.first_index)
-        .take(roster.visible_count)
-        .enumerate()
-    {
-        let col = index % ROSTER_COLUMNS;
-        let row = index / ROSTER_COLUMNS;
-        let x = layout.left_margin
-            + layout::PANEL_PADDING
-            + col as f32 * (card_w + layout::SECTION_GAP);
-        let y = layout.candidates_y + CANDIDATE_CARD_START_Y + row as f32 * 100.0;
-        let report = evaluate_guest_candidate(data, game_state, request, monster);
-        // Three states, not two. A companion the booking refuses may still be
-        // close enough to send for half, and drawing her as "Blocked" beside a
-        // live Assign button meant the player found the halving out a day later
-        // in the report. The engine's own answer, so the two cannot disagree.
-        let outcome = crate::engine::contract_service_outcome(data, game_state, request, monster);
-        let state_color = match outcome {
-            ContractServiceOutcome::Full => theme::POSITIVE,
-            ContractServiceOutcome::Partial => theme::WARNING,
-            ContractServiceOutcome::Refused => theme::DANGER,
-        };
-        let gap_summary = || {
-            let blocked_summary = blocked_candidate_summary(request, monster);
-            if blocked_summary.is_empty() {
-                compact_text(&report.failure_reasons.join(" | "), 54)
-            } else {
-                blocked_summary
-            }
-        };
-        let detail = match outcome {
-            ContractServiceOutcome::Full => fill_template(
-                &data.ui_text.contract_desk.eligible_summary_template,
-                &[
-                    ("{skills}", companion_skill_summary(data, monster)),
-                    ("{history}", work_history_summary(data, monster)),
-                ],
-            ),
-            // Both short states show the same thing — what she is short of.
-            // The badge above is what separates them, because a sentence
-            // explaining half pay costs the whole line: at the card's width it
-            // truncated to "Short of the terms, but close enough to send l..."
-            // and the gaps, which are the actionable half, never appeared.
-            ContractServiceOutcome::Partial | ContractServiceOutcome::Refused => gap_summary(),
-        };
-        let species_label = format!(
-            "{} | {}",
-            species_name_by_id(data, &monster.species_id),
-            monster_quality_label(data, monster)
-        );
-        let is_assigned = request.assigned_monster_id.as_ref() == Some(&monster.id);
-        let state_label = match outcome {
-            ContractServiceOutcome::Full if is_assigned => {
-                &data.ui_text.contract_desk.assigned_button
-            }
-            ContractServiceOutcome::Full => &data.ui_text.contract_desk.eligible_label,
-            ContractServiceOutcome::Partial => &data.ui_text.contract_desk.half_pay_label,
-            ContractServiceOutcome::Refused => &data.ui_text.contract_desk.blocked_label,
-        };
-        let card = draw_character_card(
-            data,
-            monster,
-            x,
-            y,
-            card_w,
-            92.0,
-            CharacterCardSpec {
-                name: &monster.name,
-                species: &species_label,
-                state: state_label,
-                key_value: &detail,
-                color: state_color,
-                state_color,
-                selected: is_assigned,
-                disabled: false,
-            },
-        );
-
-        if !is_assigned
-            && outcome != ContractServiceOutcome::Refused
-            && primary_button(
-                card.action_x,
-                card.action_y,
-                card.action_w,
-                24.0,
-                &data.ui_text.common.assign_button,
-            )
-        {
-            return Some(UiAction::AssignMonsterToGuest(
-                request.request_id.clone(),
-                monster.id.clone(),
-            ));
-        }
-    }
-
-    draw_roster_pager(
-        &roster,
-        game_state.monsters.len(),
-        layout.left_margin + layout::PANEL_PADDING,
-        layout.candidates_y + CANDIDATE_CARD_START_Y + roster.card_rows() as f32 * 100.0,
-        layout.content_width - layout::PANEL_PADDING * 2.0,
-        UiAction::ShowRosterPage,
-    )
 }
 
-const CANDIDATE_CARD_START_Y: f32 = 92.0;
-const CANDIDATE_PANEL_CHROME_H: f32 = CANDIDATE_CARD_START_Y + 8.0;
+pub(super) fn draw_team(b: &Board, s: &ContractDeskState) -> Option<UiAction> {
+    let ui = &b.data.ui_text.contract_desk;
+    let r = b.layout.right;
+    panel(r, PAPER);
+    line(
+        Rect::new(r.x + 16., r.y + 10., r.w - 32., 40.),
+        ui.companions.as_str(),
+        21.,
+        INK,
+    );
+    let w = (r.w - 32.) / 3.;
+    for (i, (label, filter)) in [
+        (ui.eligible_label.as_str(), Filter::Eligible),
+        (ui.half_pay_label.as_str(), Filter::Partial),
+        (ui.all.as_str(), Filter::All),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let tab = Rect::new(r.x + 12. + i as f32 * (w + 4.), r.y + 52., w, 44.);
+        if button(
+            tab,
+            &format!("{label} ({})", b.count(filter)),
+            b.filter == filter,
+        ) {
+            return Some(UiAction::FilterCandidates(filter));
+        }
+    }
+    let team: Vec<_> = b.team.iter().filter(|c| c.matches(b.filter)).collect();
+    let area = team_area(r);
+    if team.is_empty() {
+        let msg = if b.team.is_empty() {
+            ui.no_roster.as_str()
+        } else {
+            ui.no_matches.as_str()
+        };
+        line(area, msg, 17., SOFT);
+    }
+    list(area, &s.team, team.len(), 1, team_step(r), |i, card| {
+        let c = team[i];
+        let m = c.monster;
+        card_surface(card, b.selected.as_ref() == Some(&m.id), true);
+        let size = (card.h - 20.).min(card.w * 0.36);
+        draw_species_portrait(
+            b.data,
+            m,
+            card.x + 12.,
+            card.y + (card.h - size) / 2.,
+            size,
+            size,
+        );
+        let x = card.x + size + 24.;
+        let w = card.right() - x - 6.;
+        let step = (card.h - 16.) / 4.;
+        let row = |index: f32| Rect::new(x, card.y + 8. + index * step, w, step + 3.);
+        line(row(0.), &m.name, if step > 34. { 22. } else { 18. }, INK);
+        line(
+            row(1.),
+            &species_name_by_id(b.data, &m.species_id),
+            16.,
+            SOFT,
+        );
+        let (label, color) = match c.outcome {
+            Outcome::Full => (ui.eligible_label.as_str(), GOOD),
+            Outcome::Partial => (ui.half_pay_label.as_str(), LIGHT),
+            Outcome::Refused => (ui.blocked_label.as_str(), ALERT),
+        };
+        line(row(2.), label, 17., color);
+        let note = if c.assigned {
+            ui.assigned_button.as_str()
+        } else if c.note.is_empty() && b.selected.as_ref() == Some(&m.id) {
+            ""
+        } else if c.note.is_empty() {
+            ui.compare.as_str()
+        } else {
+            &c.note
+        };
+        line(row(3.), note, 15., SOFT);
+        was_clicked_rect(card).then(|| UiAction::PreviewCandidate(m.id.clone()))
+    })
+}

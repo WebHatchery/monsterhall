@@ -273,26 +273,12 @@ mod ui_art_portraits {
     #[path = "../migrated/src/ui/art_portraits/tests.rs"]
     mod tests;
 }
-mod ui_contract_candidate {
-    use super::*;
-    use monsterhall::data::*;
-    use monsterhall::state::*;
-    use monsterhall::ui::screens::contract_candidate::*;
-    #[path = "../migrated/src/ui/screens/contract_candidate/tests.rs"]
-    mod tests;
-}
 mod ui_contract_chain {
     use super::*;
     use monsterhall::data::*;
     use monsterhall::state::*;
     use monsterhall::ui::screens::contract_chain::*;
     #[path = "../migrated/src/ui/screens/contract_chain/tests.rs"]
-    mod tests;
-}
-mod ui_contract_detail_layout {
-    use super::*;
-    use monsterhall::ui::screens::contract_detail_layout::*;
-    #[path = "../migrated/src/ui/screens/contract_detail_layout/tests.rs"]
     mod tests;
 }
 mod ui_expedition_hazards {

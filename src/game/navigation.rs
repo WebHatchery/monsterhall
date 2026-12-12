@@ -243,7 +243,6 @@ impl Game {
     /// than here, so a roster that shrank under the player still shows cards.
     pub(super) fn show_roster_page(&mut self, page: usize) {
         match &mut self.phase {
-            GamePhase::ContractDesk(state) => state.roster_page = page,
             GamePhase::TownOverview(state) => state.roster_page = page,
             GamePhase::GuildHallManagement(state) => state.roster_page = page,
             _ => {}
@@ -271,20 +270,10 @@ impl Game {
                     .map(|request| request.request_id.clone())
             });
 
-        let roster_page = match &self.phase {
-            GamePhase::ContractDesk(state) => state.roster_page,
-            _ => 0,
-        };
-        let status_message = self
-            .data
-            .as_ref()
-            .map(|data| data.ui_text.game_flow.contract_desk_ready_message.clone())
-            .unwrap_or_default();
-        self.phase = GamePhase::ContractDesk(ContractDeskState::with_roster_page(
+        self.phase = GamePhase::ContractDesk(ContractDeskState {
             selected_request_id,
-            &status_message,
-            roster_page,
-        ));
+            ..Default::default()
+        });
         self.last_error = None;
     }
 
@@ -516,13 +505,7 @@ impl Game {
                     status_message,
                 ))
             }
-            GamePhase::ContractDesk(state) => {
-                GamePhase::ContractDesk(ContractDeskState::with_roster_page(
-                    state.selected_request_id.clone(),
-                    status_message,
-                    state.roster_page,
-                ))
-            }
+            GamePhase::ContractDesk(state) => GamePhase::ContractDesk(state.clone()),
             GamePhase::HatcheryManagement(state) => {
                 GamePhase::HatcheryManagement(HatcheryManagementState::with_scroll(
                     state.selected_egg_id.clone(),

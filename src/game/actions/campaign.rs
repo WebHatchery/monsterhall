@@ -254,15 +254,10 @@ impl Game {
                                         .map(|request| request.request_id.clone())
                                 })
                             });
-                        let roster_page = match &self.phase {
-                            GamePhase::ContractDesk(state) => state.roster_page,
-                            _ => 0,
-                        };
-                        self.phase = GamePhase::ContractDesk(ContractDeskState::with_roster_page(
+                        self.phase = GamePhase::ContractDesk(ContractDeskState {
                             selected_request_id,
-                            &data.ui_text.game_flow.contract_assignments_updated_message,
-                            roster_page,
-                        ));
+                            ..Default::default()
+                        });
                     }
                     GamePhase::HatcheryManagement(_) => {
                         let (selected_egg_id, inventory_scroll) = match &self.phase {

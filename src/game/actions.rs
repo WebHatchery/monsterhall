@@ -59,7 +59,37 @@ impl Game {
             UiAction::OpenExpeditionPlanning => self.open_expedition_planning(None, None, None),
             UiAction::OpenMonsterProfile(monster_id) => self.open_monster_profile(&monster_id),
             UiAction::SelectContractRequest(request_id) => {
-                self.open_contract_desk(Some(request_id))
+                let scroll = match &self.phase {
+                    GamePhase::ContractDesk(s) => s.offers,
+                    _ => Default::default(),
+                };
+                self.open_contract_desk(Some(request_id));
+                if let GamePhase::ContractDesk(s) = &mut self.phase {
+                    s.offers = scroll;
+                }
+            }
+            UiAction::PreviewCandidate(id) => {
+                if let GamePhase::ContractDesk(s) = &mut self.phase {
+                    self.last_error = None;
+                    s.candidate_id = Some(id);
+                    s.view = crate::state::ContractView::Terms;
+                    s.terms = Default::default();
+                }
+            }
+            UiAction::FilterCandidates(filter) => {
+                if let GamePhase::ContractDesk(s) = &mut self.phase {
+                    self.last_error = None;
+                    s.filter = Some(filter);
+                    s.team = Default::default();
+                    s.terms = Default::default();
+                    s.candidate_id = None;
+                }
+            }
+            UiAction::ContractView(view) => {
+                if let GamePhase::ContractDesk(s) = &mut self.phase {
+                    self.last_error = None;
+                    s.view = view;
+                }
             }
             UiAction::AssignMonsterToGuest(request_id, monster_id) => {
                 self.with_game_state(|game_state, data| {
@@ -84,7 +114,17 @@ impl Game {
                                 .iter()
                                 .find(|request| request.request_id == request_id)
                         })
-                        .map(|request| request.guest_name.as_str())
+                        .map(|request| {
+                            self.data
+                                .as_ref()
+                                .and_then(|data| {
+                                    data.contracts
+                                        .requests
+                                        .iter()
+                                        .find(|t| t.id == request.template_id)
+                                })
+                                .map_or(request.guest_name.as_str(), |t| t.name.as_str())
+                        })
                         .unwrap_or_else(|| {
                             self.data
                                 .as_ref()

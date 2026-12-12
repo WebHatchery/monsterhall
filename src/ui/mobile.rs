@@ -184,92 +184,6 @@ fn draw_mobile_guild(
     None
 }
 
-fn draw_mobile_contracts(
-    data: &GameData,
-    state: &crate::state::ContractDeskState,
-    game_state: &GameState,
-    last_error: Option<&str>,
-) -> Option<UiAction> {
-    let ui = &data.ui_text.contract_desk;
-    draw_header(&ui.title, &ui.subtitle);
-    if draw_menu_button(data) {
-        return Some(UiAction::OpenMenu);
-    }
-    let mut y = 126.0;
-    let Some(request) = state
-        .selected_request_id
-        .as_ref()
-        .and_then(|id| {
-            game_state
-                .active_contracts
-                .iter()
-                .find(|request| &request.request_id == id)
-        })
-        .or_else(|| game_state.active_contracts.first())
-    else {
-        return draw_mobile_simple_screen(
-            data,
-            &ui.no_requests_title,
-            &ui.no_active_requests_message,
-            UiAction::ReturnToTownOverview,
-            &data.ui_text.common.return_to_town_button,
-            last_error,
-        );
-    };
-    if state.selected_request_id.is_none() {
-        if button(y, &request.guest_name, true) {
-            return Some(UiAction::SelectContractRequest(request.request_id.clone()));
-        }
-    } else if let Some(monster) = game_state.monsters.first() {
-        let outcome = crate::engine::contract_service_outcome(data, game_state, request, monster);
-        let report =
-            crate::engine::evaluate_contract_eligibility(data, game_state, request, monster);
-        if outcome != crate::engine::ContractServiceOutcome::Full {
-            let label = if outcome == crate::engine::ContractServiceOutcome::Partial {
-                &ui.half_pay_label
-            } else {
-                &ui.blocked_label
-            };
-            draw_body_text_in_box(
-                &format!("{label}: {}", report.failure_reasons.join(" ")),
-                MARGIN,
-                y,
-                content_width(),
-                72.0,
-                16.0,
-                theme::WARNING,
-            );
-            y += 80.0;
-        }
-        if request.assigned_monster_id.is_some() {
-            if button(y, &ui.clear_assignment_button, false) {
-                return Some(UiAction::ClearGuestAssignment(request.request_id.clone()));
-            }
-            y += BUTTON_H + BUTTON_GAP;
-        }
-        if request.assigned_monster_id.as_ref() != Some(&monster.id)
-            && outcome != crate::engine::ContractServiceOutcome::Refused
-        {
-            if button(y, &data.ui_text.common.assign_button, true) {
-                return Some(UiAction::AssignMonsterToGuest(
-                    request.request_id.clone(),
-                    monster.id.clone(),
-                ));
-            }
-            y += BUTTON_H + BUTTON_GAP;
-        }
-        if button(y, &ui.decline_contract_button, false) {
-            return Some(UiAction::DeclineContract(request.request_id.clone()));
-        }
-    }
-    y += BUTTON_H + BUTTON_GAP;
-    if button(y, &data.ui_text.common.return_to_town_button, false) {
-        return Some(UiAction::ReturnToTownOverview);
-    }
-    draw_status(last_error, y + BUTTON_H + BUTTON_GAP);
-    None
-}
-
 fn draw_mobile_hatchery(
     data: &GameData,
     state: &crate::state::HatcheryManagementState,
@@ -483,8 +397,9 @@ pub fn draw_mobile_phase(view: MobilePhaseView<'_>) -> Option<UiAction> {
         GamePhase::GuildHallManagement(state) => {
             game_state.and_then(|game_state| draw_mobile_guild(data, state, game_state, last_error))
         }
-        GamePhase::ContractDesk(state) => game_state
-            .and_then(|game_state| draw_mobile_contracts(data, state, game_state, last_error)),
+        GamePhase::ContractDesk(state) => game_state.and_then(|game_state| {
+            crate::ui::screens::draw_contract_desk(data, state, game_state, last_error)
+        }),
         GamePhase::HatcheryManagement(state) => game_state
             .and_then(|game_state| draw_mobile_hatchery(data, state, game_state, last_error)),
         GamePhase::ExpeditionPlanning(state) => game_state

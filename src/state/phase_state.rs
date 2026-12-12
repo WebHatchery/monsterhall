@@ -108,8 +108,7 @@ pub struct StoryProgressState {
 pub struct TownOverviewState {
     pub help_open: bool,
     pub status_message: String,
-    /// Which page of the roster strip is showing. See
-    /// [`ContractDeskState::roster_page`] — this one matters most, because the
+    /// Which page of the roster strip is showing. This one matters most, because the
     /// strip is the only route to a companion's profile and so to releasing her.
     pub roster_page: usize,
 }
@@ -239,8 +238,7 @@ impl JournalState {
 pub struct GuildHallManagementState {
     pub selected_room_id: String,
     pub status_message: String,
-    /// Which page of the Available column is showing. See
-    /// [`ContractDeskState::roster_page`].
+    /// Which page of the Available column is showing.
     pub roster_page: usize,
 }
 
@@ -281,32 +279,30 @@ impl TownManagementState {
     }
 }
 
-#[derive(Debug, Clone)]
-pub struct ContractDeskState {
-    pub selected_request_id: Option<String>,
-    pub status_message: String,
-    /// Which page of the roster the candidate panel is showing.
-    ///
-    /// Both roster panels drew a flat `.take(6)` against a population cap of 20,
-    /// so fourteen companions could not be assigned to anything at all once the
-    /// guild filled up. This is phase state like `inventory_scroll` — never
-    /// persisted, and carried across a phase rebuild so assigning somebody does
-    /// not throw the player back to page one.
-    pub roster_page: usize,
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum ContractView {
+    Offers,
+    #[default]
+    Terms,
+    Team,
 }
 
-impl ContractDeskState {
-    pub fn with_roster_page(
-        selected_request_id: Option<String>,
-        status_message: &str,
-        roster_page: usize,
-    ) -> Self {
-        Self {
-            selected_request_id,
-            status_message: status_message.to_owned(),
-            roster_page,
-        }
-    }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MatchFilter {
+    Eligible,
+    Partial,
+    All,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct ContractDeskState {
+    pub selected_request_id: Option<String>,
+    pub candidate_id: Option<String>,
+    pub filter: Option<MatchFilter>,
+    pub view: ContractView,
+    pub offers: macroquad_toolkit::ui::ScrollArea,
+    pub team: macroquad_toolkit::ui::ScrollArea,
+    pub terms: macroquad_toolkit::ui::ScrollArea,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

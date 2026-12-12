@@ -9,12 +9,11 @@ use crate::state::{
 use crate::ui::actions::UiAction;
 
 pub mod campaign_ending;
-pub mod contract_candidate;
+mod contract_candidate;
 pub mod contract_chain;
-mod contract_desk;
+pub(crate) mod contract_desk;
 mod contract_desk_candidates;
 mod contract_desk_sections;
-pub mod contract_detail_layout;
 mod credits;
 mod day_results;
 pub mod expedition_hazards;

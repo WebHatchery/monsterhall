@@ -1,564 +1,349 @@
-//! Internal contract desk sections module.
-
-use macroquad::prelude::{screen_height, screen_width};
-
-use crate::data::GameData;
-use crate::state::{ContractDeskState, ContractStatus, GameState};
-use crate::ui::actions::UiAction;
-use crate::ui::art::{draw_guest_silhouette, draw_room_thumbnail};
-use crate::ui::chrome::{
-    draw_inline_status, draw_screen_header, draw_standard_gameplay_footer, draw_tier_panel,
-    draw_top_utility_bar, PanelTier,
+//! Flow the patron brief and comparison independently of the fixed actions.
+use super::{
+    contract_candidate::requirements, contract_chain::contract_chain_progress,
+    contract_desk::Board, expedition_planning_layout::*,
 };
-use crate::ui::components::{draw_badge, draw_empty_state, draw_metric_tile};
-use crate::ui::core::{draw_body_text, primary_button, secondary_button, utility_button};
-use crate::ui::feedback::draw_inline_error;
-use crate::ui::layout;
-use crate::ui::screens::contract_chain::contract_chain_progress;
-use crate::ui::screens::contract_detail_layout::ContractDetailResponsiveLayout;
-use crate::ui::theme;
-use crate::ui::view_models::{
-    fill_template, format_resources_state, guest_history_requirement_label,
-    guest_skill_requirement_label, guest_species_requirement_label, guest_status_label,
-    monster_name_by_id, quality_label, room_name_by_id,
+use crate::{
+    engine::{self, ContractServiceOutcome as Outcome},
+    state::{ContractDeskState, ContractState, ContractView},
+    ui::{
+        actions::UiAction,
+        art_assets::draw_patron_art,
+        core::{draw_body_text, scaled_font_size},
+        theme,
+        view_models::{format_resources_state, monster_name_by_id, room_name_by_id},
+    },
 };
+use macroquad::prelude::*;
+use macroquad_toolkit::ui::{wrap_text, VirtualUi};
 
-pub(super) fn compact_text(text: &str, max_len: usize) -> String {
-    let compact = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    if compact.chars().count() <= max_len {
-        compact
-    } else {
-        let mut trimmed = compact
-            .chars()
-            .take(max_len.saturating_sub(3))
-            .collect::<String>();
-        if let Some(index) = trimmed.rfind(' ') {
-            trimmed.truncate(index);
+struct Label {
+    x: f32,
+    y: f32,
+    size: f32,
+    color: Color,
+    text: String,
+}
+
+pub(super) struct Terms {
+    pub area: Rect,
+    pub height: f32,
+    portrait: f32,
+    labels: Vec<Label>,
+    stripes: Vec<Rect>,
+    warning: String,
+}
+impl Terms {
+    fn text(&mut self, x: f32, y: f32, w: f32, text: &str, size: f32, color: Color) -> f32 {
+        let font = scaled_font_size(size);
+        let mut top = y;
+        for line in wrap_text(text, w, font) {
+            self.labels.push(Label {
+                x,
+                y: top + font,
+                size,
+                color,
+                text: line,
+            });
+            top += font + 4.;
         }
-        format!("{trimmed}...")
+        top
     }
-}
 
-pub(super) struct ContractDeskLayout {
-    pub left_margin: f32,
-    pub content_width: f32,
-    pub requests_w: f32,
-    pub requests_h: f32,
-    pub detail_x: f32,
-    pub detail_w: f32,
-    pub candidates_y: f32,
-    pub footer_y: f32,
-}
-
-impl ContractDeskLayout {
-    pub(super) fn new() -> Self {
-        let left_margin = layout::OUTER_MARGIN;
-        let content_width = screen_width() - left_margin * 2.0;
-        let requests_w = 290.0;
-        let detail_x = left_margin + requests_w + layout::SECTION_GAP;
-        let detail_w = content_width - requests_w - layout::SECTION_GAP;
-        let candidates_y = 356.0;
-        let footer_y = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
-        let requests_h = (footer_y - 92.0 - layout::SECTION_GAP).max(228.0);
-
-        Self {
-            left_margin,
-            content_width,
-            requests_w,
-            requests_h,
-            detail_x,
-            detail_w,
-            candidates_y,
-            footer_y,
-        }
-    }
-}
-
-pub(super) fn draw_header(data: &GameData) -> Option<UiAction> {
-    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
-    {
-        return Some(action);
-    }
-    draw_screen_header(
-        &data.ui_text.contract_desk.title,
-        &data.ui_text.contract_desk.subtitle,
-    );
-    None
-}
-
-pub(super) fn selected_request<'a>(
-    guest_state: &ContractDeskState,
-    game_state: &'a GameState,
-) -> (
-    Vec<&'a crate::state::ContractState>,
-    Option<&'a crate::state::ContractState>,
-) {
-    let requests = game_state.active_contracts.iter().collect::<Vec<_>>();
-    let selected_request = guest_state
-        .selected_request_id
-        .as_ref()
-        .and_then(|request_id| {
-            game_state
-                .active_contracts
-                .iter()
-                .find(|request| &request.request_id == request_id)
-        })
-        .or_else(|| requests.first().copied());
-
-    (requests, selected_request)
-}
-
-pub(super) fn draw_requests_panel(
-    data: &GameData,
-    guest_state: &ContractDeskState,
-    requests: &[&crate::state::ContractState],
-    resolved: &[crate::state::ContractState],
-    layout: &ContractDeskLayout,
-) -> Option<UiAction> {
-    draw_tier_panel(
-        layout.left_margin,
-        92.0,
-        layout.requests_w,
-        layout.requests_h,
-        Some(&data.ui_text.contract_desk.active_requests_panel_title),
-        PanelTier::Support,
-        false,
-    );
-    draw_inline_status(
-        layout.left_margin + layout::PANEL_PADDING,
-        132.0,
-        layout.requests_w - layout::PANEL_PADDING * 2.0,
-        &format!(
-            "{}: {}",
-            data.ui_text.contract_desk.status_label, guest_state.status_message
-        ),
-        theme::PRIMARY,
-    );
-
-    // Yesterday's outcomes sit under the live offers rather than vanishing at
-    // day roll-over. `ContractStatus::Completed`/`Failed` had labels and colours
-    // that nothing could ever display until now.
-    let max_visible_requests = ((layout.requests_h - 74.0) / 36.0).floor().max(1.0) as usize;
-    let resolved_rows = resolved.len().min(max_visible_requests.saturating_sub(1));
-    let max_visible_requests = max_visible_requests - resolved_rows;
-
-    for (index, request) in requests.iter().take(max_visible_requests).enumerate() {
-        let y = 166.0 + index as f32 * 36.0;
-        // The row is a 266px button and the full "… | Deadline: Day 4" ran past
-        // it, so every offer in the list was clipped at the panel edge. The
-        // detail panel beside it spells the deadline out; the picker only has
-        // to say which day.
-        let label = format!(
-            "{} | {}",
-            request.guest_name,
-            fill_template(
-                &data.ui_text.contract_desk.deadline_day_short_template,
-                &[("{day}", request.deadline_day.to_string())],
-            )
-        );
-        let is_selected = guest_state.selected_request_id.as_ref() == Some(&request.request_id);
-        let pressed = if is_selected {
-            primary_button(
-                layout.left_margin + 12.0,
-                y,
-                layout.requests_w - 24.0,
-                28.0,
-                &label,
-            )
-        } else {
-            secondary_button(
-                layout.left_margin + 12.0,
-                y,
-                layout.requests_w - 24.0,
-                28.0,
-                &label,
-            )
+    pub fn new(b: &Board, r: &ContractState) -> Self {
+        let ui = &b.data.ui_text.contract_desk;
+        let c = b.layout.center;
+        let large = c.h > 700. && c.w > 600.;
+        let pad = if large { 26. } else { 14. };
+        let area = Rect::new(c.x + pad, c.y + pad, c.w - 2. * pad, c.h - pad - 122.);
+        let w = area.w - 16.;
+        let portrait = (w * 0.28).min(if large { 190. } else { 90. });
+        let mut t = Self {
+            area,
+            height: 0.,
+            portrait,
+            labels: vec![],
+            stripes: vec![],
+            warning: String::new(),
         };
-        if pressed {
-            return Some(UiAction::SelectContractRequest(request.request_id.clone()));
-        }
-    }
-
-    for (index, request) in resolved.iter().take(resolved_rows).enumerate() {
-        let y = 166.0 + (requests.len().min(max_visible_requests) + index) as f32 * 36.0;
-        draw_inline_status(
-            layout.left_margin + 12.0,
-            y,
-            layout.requests_w - 24.0,
-            &format!(
-                "{} | {}",
-                request.guest_name,
-                guest_status_label(data, &request.status)
-            ),
-            match request.status {
-                ContractStatus::Completed => theme::POSITIVE,
-                ContractStatus::Declined => theme::WARNING,
-                _ => theme::DANGER,
-            },
-        );
-    }
-
-    None
-}
-
-pub(super) fn draw_no_requests_state(
-    data: &GameData,
-    game_state: &GameState,
-    layout: &ContractDeskLayout,
-) {
-    draw_tier_panel(
-        layout.left_margin,
-        92.0,
-        layout.content_width,
-        layout.footer_y - 92.0 - layout::SECTION_GAP,
-        Some(&data.ui_text.contract_desk.active_requests_panel_title),
-        PanelTier::Primary,
-        true,
-    );
-    let metric_y = 144.0;
-    let metric_w = 136.0;
-    draw_metric_tile(
-        layout.left_margin + layout::PANEL_PADDING,
-        metric_y,
-        metric_w,
-        54.0,
-        &data.ui_text.contract_desk.context_gold_label,
-        &game_state.resources.gold.to_string(),
-        theme::POSITIVE,
-    );
-    draw_metric_tile(
-        layout.left_margin + layout::PANEL_PADDING + metric_w + layout::SPACE_12,
-        metric_y,
-        metric_w,
-        54.0,
-        &data.ui_text.contract_desk.roster_label,
-        &game_state.monsters.len().to_string(),
-        theme::INFO,
-    );
-
-    draw_empty_state(
-        layout.left_margin + layout::PANEL_PADDING,
-        224.0,
-        layout.content_width - layout::PANEL_PADDING * 2.0,
-        154.0,
-        &data.ui_text.contract_desk.no_requests_title,
-        &data.ui_text.contract_desk.no_active_requests_message,
-    );
-}
-
-pub(super) fn draw_selected_request_panel(
-    data: &GameData,
-    game_state: &GameState,
-    requests: &[&crate::state::ContractState],
-    request: Option<&crate::state::ContractState>,
-    last_error: Option<&str>,
-    layout: &ContractDeskLayout,
-) -> Option<UiAction> {
-    draw_tier_panel(
-        layout.detail_x,
-        92.0,
-        layout.detail_w,
-        248.0,
-        Some(&data.ui_text.contract_desk.selected_request_panel_title),
-        PanelTier::Primary,
-        true,
-    );
-    let responsive = ContractDetailResponsiveLayout::new(layout.detail_w);
-
-    let accepted_count = requests
-        .iter()
-        .filter(|entry| matches!(entry.status, ContractStatus::Accepted))
-        .count()
-        .to_string();
-    let metric_x = layout.detail_x + layout.detail_w - responsive.metric_offset;
-    draw_metric_tile(
-        metric_x,
-        138.0,
-        108.0,
-        52.0,
-        &data.ui_text.contract_desk.context_gold_label,
-        &game_state.resources.gold.to_string(),
-        theme::POSITIVE,
-    );
-    draw_metric_tile(
-        metric_x + 116.0,
-        138.0,
-        108.0,
-        52.0,
-        &data.ui_text.contract_desk.roster_label,
-        &game_state.monsters.len().to_string(),
-        theme::INFO,
-    );
-    draw_metric_tile(
-        metric_x + 232.0,
-        138.0,
-        108.0,
-        52.0,
-        &data.ui_text.contract_desk.context_accepted_requests_label,
-        &accepted_count,
-        theme::PRIMARY,
-    );
-
-    let Some(request) = request else {
-        draw_empty_state(
-            layout.detail_x + 8.0,
-            132.0,
-            layout.detail_w - 384.0,
-            140.0,
-            &data.ui_text.contract_desk.no_selected_request_title,
-            &data.ui_text.contract_desk.no_selected_request_message,
-        );
-        return None;
-    };
-
-    draw_guest_silhouette(request, layout.detail_x + 16.0, 126.0, 118.0, 152.0);
-    draw_body_text(
-        &request.guest_name,
-        layout.detail_x + 150.0,
-        134.0,
-        24.0,
-        theme::TEXT_STRONG,
-    );
-    draw_inline_status(
-        layout.detail_x + 150.0,
-        158.0,
-        190.0,
-        guest_status_label(data, &request.status),
-        match request.status {
-            ContractStatus::Accepted => theme::POSITIVE,
-            ContractStatus::Failed | ContractStatus::Declined => theme::DANGER,
-            ContractStatus::Completed => theme::INFO,
-            ContractStatus::Pending => theme::WARNING,
-        },
-    );
-    if let Some(chain) = contract_chain_progress(data, request) {
-        let label = if let Some(next_name) = chain.next_name {
-            fill_template(
-                &data.ui_text.contract_desk.chain_progress_template,
-                &[
-                    ("{step}", chain.step.to_string()),
-                    ("{total}", chain.total.to_string()),
-                    ("{next}", compact_text(&next_name, 28)),
-                ],
-            )
-        } else {
-            fill_template(
-                &data.ui_text.contract_desk.chain_final_template,
-                &[
-                    ("{step}", chain.step.to_string()),
-                    ("{total}", chain.total.to_string()),
-                ],
-            )
-        };
-        draw_inline_status(
-            layout.detail_x + 348.0,
-            158.0,
-            responsive.chain_width,
-            &label,
-            theme::INFO,
-        );
-    }
-    draw_body_text(
-        &room_name_by_id(data, &request.requested_room_id),
-        layout.detail_x + 150.0,
-        216.0,
-        15.0,
-        theme::TEXT_BODY,
-    );
-    let patron_tier = request
-        .patron_tier_id
-        .as_deref()
-        .unwrap_or(&data.ui_text.common.none_label);
-    // Both halves of the preparation figure, because the requirement now costs
-    // the guild half the booking when the hall falls short of it, and a bare
-    // "6" cannot tell the player whether they are short.
-    let hall_preparation = crate::engine::hall_preparation_quality(data, game_state);
-    let metadata = format!(
-        "{}: {} | {}: {} | {}: {}/{}",
-        data.ui_text.contract_desk.category_label,
-        request.category,
-        data.ui_text.contract_desk.patron_tier_label,
-        patron_tier,
-        data.ui_text.contract_desk.preparation_quality_label,
-        hall_preparation,
-        request.preparation_quality_required
-    );
-    let metadata = if responsive.compact {
-        compact_text(&metadata, 52)
-    } else {
-        metadata
-    };
-    draw_body_text(
-        &metadata,
-        layout.detail_x + 150.0,
-        196.0,
-        13.0,
-        // A hall under the bar costs the guild half the booking, so the line
-        // that says so should not read like the rest of the metadata.
-        if hall_preparation < request.preparation_quality_required {
-            theme::WARNING
-        } else {
-            theme::TEXT_MUTED
-        },
-    );
-    let reward = format_resources_state(data, &request.reward);
-    let reward = if responsive.compact {
-        compact_text(&reward, 44)
-    } else {
-        reward
-    };
-    draw_body_text(
-        &reward,
-        layout.detail_x + 150.0,
-        236.0,
-        15.0,
-        theme::POSITIVE,
-    );
-    draw_body_text(
-        &fill_template(
-            &data.ui_text.contract_desk.penalty_gold_template,
-            &[("{gold}", request.penalty_gold.to_string())],
-        ),
-        layout.detail_x + 150.0,
-        256.0,
-        14.0,
-        theme::TEXT_MUTED,
-    );
-    draw_body_text(
-        &fill_template(
-            &data.ui_text.contract_desk.deadline_day_template,
-            &[("{day}", request.deadline_day.to_string())],
-        ),
-        layout.detail_x + 150.0,
-        276.0,
-        14.0,
-        theme::TEXT_MUTED,
-    );
-
-    let requirement_x = layout.detail_x + responsive.requirement_offset;
-    draw_badge(
-        requirement_x,
-        responsive.requirement_y,
-        responsive.species_width,
-        22.0,
-        &guest_species_requirement_label(data, request),
-        theme::PRIMARY,
-    );
-    draw_badge(
-        requirement_x + responsive.skill_offset(),
-        responsive.requirement_y,
-        responsive.skill_width,
-        22.0,
-        &guest_skill_requirement_label(data, &request.required_skill_thresholds),
-        theme::INFO,
-    );
-    draw_badge(
-        requirement_x + responsive.quality_offset(),
-        responsive.requirement_y,
-        responsive.quality_width,
-        22.0,
-        &format!(
-            "Min {}",
-            quality_label(data, request.minimum_quality_rank.max(1))
-        ),
-        theme::WARNING,
-    );
-    draw_badge(
-        requirement_x,
-        responsive.history_y,
-        responsive.history_width,
-        22.0,
-        &guest_history_requirement_label(data, &request.required_work_history_thresholds),
-        theme::WARNING,
-    );
-
-    let assigned_label = request
-        .assigned_monster_id
-        .as_ref()
-        .map(|monster_id| monster_name_by_id(game_state, monster_id))
-        .unwrap_or_else(|| data.ui_text.common.none_label.clone());
-    let assigned_x = layout.detail_x + responsive.assigned_offset;
-    draw_inline_status(
-        assigned_x,
-        responsive.assigned_y,
-        responsive.assigned_width,
-        &format!(
-            "{}: {assigned_label}",
-            data.ui_text.contract_desk.assigned_label
-        ),
-        if request.assigned_monster_id.is_some() {
-            theme::POSITIVE
-        } else {
-            theme::WARNING
-        },
-    );
-
-    if !responsive.compact {
-        if let Some(room) = data
-            .guild_rooms
-            .rooms
+        let data = b.data;
+        let template = data
+            .contracts
+            .requests
             .iter()
-            .find(|room| room.id == request.requested_room_id)
-        {
-            draw_room_thumbnail(
-                room,
-                layout.detail_x + layout.detail_w - 148.0,
-                126.0,
-                132.0,
-                92.0,
+            .find(|item| item.id == r.template_id);
+        let title = template.map_or(&r.guest_name, |item| &item.name);
+        let patron = data
+            .patron_archetypes
+            .archetypes
+            .iter()
+            .find(|p| p.id == r.archetype_id)
+            .map_or(&r.guest_name, |p| &p.name);
+        let x = portrait + 16.;
+        let body = if large { 18. } else { 16. };
+        let gap = if large { 24. } else { 6. };
+        let mut y = t.text(
+            x,
+            if large { 18. } else { 0. },
+            w - x,
+            title,
+            if large { 26. } else { 21. },
+            INK,
+        );
+        y = t.text(
+            x,
+            y + 4.,
+            w - x,
+            &format!(
+                "{patron}  /  {}",
+                room_name_by_id(data, &r.requested_room_id)
+            ),
+            body,
+            SOFT,
+        );
+        if let Some(chain) = contract_chain_progress(data, r) {
+            let next = chain.next_name.map_or_else(
+                || ui.final_step.clone(),
+                |name| ui.next.replace("{name}", &name),
+            );
+            y = t.text(
+                x,
+                y + 6.,
+                w - x,
+                &ui.step
+                    .replace("{step}", &chain.step.to_string())
+                    .replace("{total}", &chain.total.to_string())
+                    .replace("{next}", &next),
+                body - 1.,
+                color_u8!(206, 174, 255, 255),
             );
         }
-    }
-
-    if request.assigned_monster_id.is_some()
-        && utility_button(
-            layout.detail_x + layout.detail_w - 180.0,
-            responsive.actions_y,
-            156.0,
-            26.0,
-            &data.ui_text.contract_desk.clear_assignment_button,
-        )
-    {
-        return Some(UiAction::ClearGuestAssignment(request.request_id.clone()));
-    }
-
-    let decline_x = layout.detail_x + layout.detail_w
-        - if responsive.compact && request.assigned_monster_id.is_none() {
-            180.0
-        } else {
-            348.0
-        };
-    if utility_button(
-        decline_x,
-        responsive.actions_y,
-        156.0,
-        26.0,
-        &data.ui_text.contract_desk.decline_contract_button,
-    ) {
-        return Some(UiAction::DeclineContract(request.request_id.clone()));
-    }
-
-    if let Some(error_message) = last_error {
-        draw_inline_error(
-            assigned_x,
-            responsive.error_y,
-            (layout.detail_x + layout.detail_w - assigned_x - 24.0).max(120.0),
-            error_message,
+        y = y.max(portrait) + gap;
+        if let Some(item) = template {
+            y = t.text(0., y, w, &item.description, body, SOFT) + gap;
+        }
+        let split = w * 0.56;
+        let reward = t.text(
+            0.,
+            y,
+            split - 8.,
+            &format_resources_state(data, &r.reward),
+            body + 2.,
+            LIGHT,
         );
+        let due = t.text(
+            split,
+            y,
+            w - split,
+            &ui.due.replace("{day}", &r.deadline_day.to_string()),
+            body + 2.,
+            INK,
+        );
+        let penalty = t.text(
+            split,
+            due,
+            w - split,
+            &ui.penalty.replace("{value}", &r.penalty_gold.to_string()),
+            body - 1.,
+            ALERT,
+        );
+        y = reward.max(penalty) + gap;
+        let prep = engine::hall_preparation_quality(data, b.game);
+        if prep < r.preparation_quality_required {
+            t.warning = ui
+                .preparation
+                .replace("{current}", &prep.to_string())
+                .replace("{required}", &r.preparation_quality_required.to_string());
+        }
+        let candidate = b.candidate();
+        let m = candidate.map(|c| c.monster);
+        let checks = requirements(data, b.game, r, m);
+        let name = m.map_or(ui.choose.as_str(), |m| m.name.as_str());
+        let summary = if m.is_some() {
+            ui.match_count
+                .replace("{name}", name)
+                .replace(
+                    "{met}",
+                    &checks.iter().filter(|r| r.met).count().to_string(),
+                )
+                .replace("{total}", &checks.len().to_string())
+        } else {
+            name.to_owned()
+        };
+        y = t.text(0., y, w, &summary, body + 2., INK) + gap * 0.5;
+        let need = w * 0.54;
+        let actual = w * 0.79;
+        let mut row = |y: f32, label: &str, a: &str, b: &str, color: Color, stripe: bool| {
+            let bottom = t
+                .text(8., y, need - 12., label, body, SOFT)
+                .max(t.text(need, y, actual - need - 4., a, body, INK))
+                .max(t.text(actual, y, w - actual, b, body, color))
+                + if large { 14. } else { 3. };
+            if stripe {
+                t.stripes.push(Rect::new(0., y, w, bottom - y));
+            }
+            bottom
+        };
+        y = row(
+            y,
+            ui.requirement.as_str(),
+            ui.needed.as_str(),
+            ui.actual.as_str(),
+            SOFT,
+            false,
+        );
+        for (i, check) in checks.iter().enumerate() {
+            let color = if m.is_none() {
+                SOFT
+            } else if check.met {
+                GOOD
+            } else {
+                ALERT
+            };
+            y = row(
+                y,
+                &check.label,
+                &check.need,
+                &check.actual,
+                color,
+                i % 2 == 0,
+            );
+        }
+        if let Some(c) = candidate {
+            if !c.note.is_empty() && !c.assigned && c.outcome != Outcome::Refused {
+                y = t.text(0., y + gap, w, &c.note, body, LIGHT);
+            }
+            let pct =
+                engine::day_cycle::companion_effectiveness_pct(&data.config.day_cycle, c.monster);
+            if pct < 100 && c.outcome != Outcome::Refused {
+                y = t.text(
+                    0.,
+                    y + gap,
+                    w,
+                    &ui.condition.replace("{pct}", &pct.to_string()),
+                    body,
+                    LIGHT,
+                );
+            }
+        }
+        t.height = y + 2.;
+        t
     }
 
-    None
-}
-
-pub(super) fn draw_footer_actions(
-    data: &GameData,
-    layout: &ContractDeskLayout,
-) -> Option<UiAction> {
-    draw_standard_gameplay_footer(
-        data,
-        layout.left_margin,
-        layout.footer_y,
-        layout.content_width,
-        Some(UiAction::OpenContractDesk),
-    )
+    pub fn draw(
+        &self,
+        b: &Board,
+        r: &ContractState,
+        s: &ContractDeskState,
+        error: Option<&str>,
+    ) -> Option<UiAction> {
+        let ui = &b.data.ui_text.contract_desk;
+        let c = b.layout.center;
+        panel(c, PAPER);
+        let x = self.area.x;
+        let y = self.area.y - s.terms.offset();
+        VirtualUi::new(screen_width(), screen_height()).with_clip(self.area, || {
+            draw_patron_art(&r.archetype_id, x, y, self.portrait, self.portrait);
+            for stripe in &self.stripes {
+                panel(
+                    Rect {
+                        x,
+                        y: y + stripe.y,
+                        ..*stripe
+                    },
+                    TILE,
+                );
+            }
+            for label in &self.labels {
+                draw_body_text(
+                    &label.text,
+                    x + label.x,
+                    y + label.y,
+                    label.size,
+                    label.color,
+                );
+            }
+        });
+        s.terms.draw_scrollbar(self.area, self.height);
+        let width = self.area.w;
+        let bottom = c.bottom();
+        panel(Rect::new(x, bottom - 120., width, 1.), theme::BORDER_0);
+        let candidate = b.candidate();
+        let assigned = r.assigned_monster_id.as_ref();
+        let partial = candidate.is_some_and(|m| m.outcome == Outcome::Partial);
+        let status = if let Some(msg) = error {
+            msg.to_owned()
+        } else if !self.warning.is_empty() {
+            self.warning.clone()
+        } else if let Some(id) = assigned {
+            ui.assigned
+                .replace("{name}", &monster_name_by_id(b.game, id))
+        } else if let Some(m) = candidate {
+            match m.outcome {
+                Outcome::Refused => {
+                    if m.note.is_empty() {
+                        ui.unmet.clone()
+                    } else {
+                        m.note.clone()
+                    }
+                }
+                Outcome::Partial => ui.partial.replace("{name}", &m.monster.name),
+                Outcome::Full => ui.ready.replace("{name}", &m.monster.name),
+            }
+        } else {
+            ui.choose.clone()
+        };
+        line(
+            Rect::new(x, bottom - 114., width, 54.),
+            &status,
+            16.,
+            if error.is_some() {
+                ALERT
+            } else if partial || !self.warning.is_empty() {
+                LIGHT
+            } else {
+                SOFT
+            },
+        );
+        let clear = assigned.is_some();
+        let left = width * 0.32;
+        let y = bottom - 60.;
+        if button(
+            Rect::new(x, y, left, 46.),
+            ui.decline_contract_button.as_str(),
+            false,
+        ) {
+            return Some(UiAction::DeclineContract(r.request_id.clone()));
+        }
+        let mut start = x + left + 6.;
+        if clear {
+            if button(
+                Rect::new(start, y, left, 46.),
+                ui.clear_assignment_button.as_str(),
+                false,
+            ) {
+                return Some(UiAction::ClearGuestAssignment(r.request_id.clone()));
+            }
+            start += left + 6.;
+        }
+        let primary = Rect::new(start, y, x + width - start, 46.);
+        if let Some(m) = candidate.filter(|m| !m.assigned && m.outcome != Outcome::Refused) {
+            let label = if partial || !self.warning.is_empty() {
+                ui.assign_half.as_str()
+            } else if clear {
+                ui.reassign.as_str()
+            } else {
+                ui.accept.as_str()
+            };
+            if button(primary, label, true) {
+                return Some(UiAction::AssignMonsterToGuest(
+                    r.request_id.clone(),
+                    m.monster.id.clone(),
+                ));
+            }
+        } else if b.layout.narrow && button(primary, ui.team.as_str(), true) {
+            return Some(UiAction::ContractView(ContractView::Team));
+        }
+        None
+    }
 }

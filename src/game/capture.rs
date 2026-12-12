@@ -204,7 +204,10 @@ impl Game {
         } else if scene == "dayresults_deep" {
             self.prepare_deep_results_capture();
         } else if scene == "contracts_paged" {
-            self.apply_action(UiAction::ShowRosterPage(2));
+            self.apply_action(UiAction::FilterCandidates(crate::state::MatchFilter::All));
+            if let GamePhase::ContractDesk(s) = &mut self.phase {
+                s.team.set_offset(1200.);
+            }
         } else if scene == "journal_paged" {
             self.apply_action(UiAction::ShowRelicArchivePage(1));
         } else if scene == "hatchery_replacement" {

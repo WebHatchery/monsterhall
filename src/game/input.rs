@@ -143,6 +143,12 @@ impl Game {
     }
 
     pub(super) fn handle_mouse_wheel(&mut self) {
+        if let (GamePhase::ContractDesk(s), Some(data), Some(game)) =
+            (&mut self.phase, &self.data, &self.game_state)
+        {
+            crate::ui::screens::contract_desk::update_scroll(data, game, s);
+            return;
+        }
         if let (GamePhase::ExpeditionPlanning(s), Some(data), Some(game)) =
             (&mut self.phase, &self.data, &self.game_state)
         {

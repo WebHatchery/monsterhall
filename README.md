@@ -90,12 +90,13 @@ and return controls remain below the reading area; no required facts are hidden.
 
 ## Assignment screen focus
 
-At 1920x1080 and the 1280x720 desktop minimum, Contract Desk keeps the selected
-request and candidate comparison dominant. Requirements, gaps, half-pay status,
-payout, penalty and Clear Assignment remain visible. Assign appears only for
-an available full/partial candidate; the current assignee has a status instead.
-Skills and history appear once in each eligible candidate's detail line.
-Compact contract controls follow the same eligibility and clearing rules.
+Choose a patron's offer, then compare one companion with the terms before
+accepting. At 1920x1080 and 1280x720 the offer list and filtered roster flank
+the comparison. On narrower screens switch between Offers, Terms and Team.
+Tap a portrait to preview the match. Check the reward, deadline, penalty,
+lost work and any half pay before assigning. Accepted offers show the current
+worker and can be cleared. Scroll long lists and terms by wheel or swipe.
+Full training and work records stay in Profile.
 
 Guild Jobs focuses on choosing a room and comparing available workers. Room
 training has one label; staffed rooms retain their projected output. Unstaffed

@@ -280,9 +280,9 @@ The floor restriction is validated as authored data and cannot leak into unrelat
 town or corruption event phases.
 
 ### Compact Desktop Layout
-At 1280x720, the Contract Desk switches to compact requirement badges and hides
-the secondary room thumbnail so rewards, assignment state, actions, and all three
-context metrics remain unobstructed. The relic archive shows one full object per
+The Contract Desk compares the selected companion's skills and completed
+work with the patron's requirements. Keep offers, terms and companions side
+by side down to 1280x720, then use tabs. The relic archive shows one full object per
 page at narrow widths. Expedition context orders the short relic-insight result
 before longer hazard prose, while companion cards retain their applicable counters.
 
