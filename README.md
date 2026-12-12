@@ -111,3 +111,11 @@ Tap a portrait for training and history, or rest a tired worker in place.
 Keep cash, next upkeep and the debt deadline visible above End Day. Help
 opens the ledger and guidance in place of the objective. Errors stay visible.
 Use fewer companions per page at minimum size and keep paging below them.
+
+Guild Jobs compares one room’s yield with the skills and condition of a
+stable, paged worker list. Tap arrows to change rooms and use the actions
+beside each portrait. Keep debt and the next charge above the room. In
+Profile give the portrait and recommendation the most space, followed by
+trait adjustments, training and relationships. Keep release feedback apart
+from navigation. At minimum size use fewer rows and the same action columns.
+Return via Guild Hall for the full set of destinations and End Day.

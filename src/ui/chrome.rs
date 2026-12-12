@@ -17,53 +17,6 @@ pub enum PanelTier {
     Utility,
 }
 
-#[derive(Clone, Copy)]
-pub enum ChromeButtonKind {
-    Primary,
-    Secondary,
-}
-
-pub struct FooterAction<'a> {
-    pub label: &'a str,
-    pub action: UiAction,
-    pub kind: ChromeButtonKind,
-}
-
-fn footer_kind_for(action: &UiAction, highlight_action: Option<&UiAction>) -> ChromeButtonKind {
-    if let Some(highlight_action) = highlight_action {
-        if same_footer_action(action, highlight_action) {
-            return ChromeButtonKind::Primary;
-        }
-    }
-
-    ChromeButtonKind::Secondary
-}
-
-fn same_footer_action(left: &UiAction, right: &UiAction) -> bool {
-    matches!(
-        (left, right),
-        (
-            UiAction::ReturnToTownOverview,
-            UiAction::ReturnToTownOverview
-        ) | (UiAction::OpenTownManagement, UiAction::OpenTownManagement)
-            | (
-                UiAction::OpenGuildHallManagement,
-                UiAction::OpenGuildHallManagement
-            )
-            | (UiAction::OpenContractDesk, UiAction::OpenContractDesk)
-            | (
-                UiAction::OpenHatcheryManagement,
-                UiAction::OpenHatcheryManagement
-            )
-            | (
-                UiAction::OpenExpeditionPlanning,
-                UiAction::OpenExpeditionPlanning
-            )
-            | (UiAction::OpenJournal, UiAction::OpenJournal)
-            | (UiAction::ResolveDay, UiAction::ResolveDay)
-    )
-}
-
 fn tier_color(tier: PanelTier) -> Color {
     match tier {
         PanelTier::Primary => theme::PANEL_PRIMARY,
@@ -213,17 +166,20 @@ pub fn draw_tier_panel(
         }
         PanelTier::Utility => Color::new(theme::BG_1.r, theme::BG_1.g, theme::BG_1.b, 0.78),
     };
-    let color = tier_color(tier);
-    draw_ragged_panel_surface(x, y, w, h, fill, color, emphasis);
+    draw_rectangle(x, y, w, h, fill);
     if let Some(title) = title {
-        draw_ribbon_label(x + 16.0, y + 9.0, w - 32.0, title, color);
-        draw_line(
-            x + 30.0,
-            y + 46.0,
-            x + w - 34.0,
-            y + 44.0,
-            1.0,
-            Color::new(color.r, color.g, color.b, 0.34),
+        draw_body_text_in_box(
+            title,
+            x + 16.,
+            y + 9.,
+            w - 32.,
+            34.,
+            17.,
+            if emphasis {
+                theme::GOLD
+            } else {
+                theme::TEXT_BODY
+            },
         );
     }
 }
@@ -249,12 +205,33 @@ pub fn draw_top_utility_bar(label: &str, action: UiAction) -> Option<UiAction> {
     None
 }
 
-pub fn draw_screen_header(title: &str, subtitle: &str) {
-    draw_screen_title(title, Some(subtitle));
+pub fn draw_screen_header(title: &str, _subtitle: &str) {
+    draw_screen_title(title, None);
 }
 
 pub fn draw_modal_panel(x: f32, y: f32, w: f32, h: f32, title: &str, subtitle: Option<&str>) {
-    draw_tier_panel(x, y, w, h, Some(title), PanelTier::Primary, true);
+    let color = tier_color(PanelTier::Primary);
+    draw_ragged_panel_surface(
+        x,
+        y,
+        w,
+        h,
+        Color {
+            a: 0.84,
+            ..theme::PANEL_0
+        },
+        color,
+        true,
+    );
+    draw_ribbon_label(x + 16., y + 9., w - 32., title, color);
+    draw_line(
+        x + 30.,
+        y + 46.,
+        x + w - 34.,
+        y + 44.,
+        1.,
+        Color { a: 0.34, ..color },
+    );
     if let Some(subtitle) = subtitle {
         draw_body_text_in_box(
             subtitle,
@@ -268,200 +245,56 @@ pub fn draw_modal_panel(x: f32, y: f32, w: f32, h: f32, title: &str, subtitle: O
     }
 }
 
-pub fn draw_footer_bar(x: f32, y: f32, w: f32, actions: &[FooterAction<'_>]) -> Option<UiAction> {
-    if actions.is_empty() {
-        return None;
-    }
-
-    draw_ragged_panel_surface(
-        x,
-        y,
-        w,
-        layout::FOOTER_H,
-        Color::new(theme::BG_1.r, theme::BG_1.g, theme::BG_1.b, 0.72),
-        theme::BORDER_1,
-        false,
-    );
-    let gap = layout::SPACE_8;
-    let inner_x = x + 14.0;
-    let inner_w = w - 28.0;
-    let button_w = (inner_w - gap * (actions.len() as f32 - 1.0)) / actions.len() as f32;
-    for (index, action) in actions.iter().enumerate() {
-        let button_x = inner_x + index as f32 * (button_w + gap);
-        let pressed = draw_footer_tile(
-            button_x,
-            y + 8.0,
-            button_w,
-            layout::FOOTER_H - 16.0,
-            action.label,
-            &action.action,
-            matches!(action.kind, ChromeButtonKind::Primary),
-        );
-        if pressed {
-            return Some(action.action.clone());
-        }
-    }
-
-    None
-}
-
-fn draw_footer_tile(
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
-    label: &str,
-    action: &UiAction,
-    primary: bool,
-) -> bool {
-    let (mouse_x, mouse_y) = mouse_position();
-    let hovered = mouse_x >= x && mouse_x <= x + w && mouse_y >= y && mouse_y <= y + h;
-    let pressed = hovered && is_mouse_button_down(MouseButton::Left);
-    let clicked = was_clicked(x, y, w, h);
-    let is_end_day = matches!(action, UiAction::ResolveDay);
-    let accent = if primary {
-        theme::GOLD
-    } else if is_end_day {
-        theme::WARNING
-    } else {
-        theme::BORDER_1
-    };
-    let fill_base = if primary {
-        theme::PRIMARY
-    } else {
-        theme::PANEL_1
-    };
-    let fill_alpha = if pressed {
-        0.98
-    } else if hovered {
-        0.88
-    } else if primary {
-        0.82
-    } else if is_end_day {
-        0.74
-    } else {
-        0.66
-    };
-    let fill = Color::new(fill_base.r, fill_base.g, fill_base.b, fill_alpha);
-
-    let accent_color = Color::new(
-        accent.r,
-        accent.g,
-        accent.b,
-        if primary || hovered || is_end_day {
-            0.92
-        } else {
-            0.56
-        },
-    );
-    let surface = macroquad_toolkit::ui::ChamferedSurfaceStyle::new(fill, accent_color)
-        .with_corner(14.0)
-        .with_border_width(if primary || hovered { 2.0 } else { 1.0 })
-        .with_lower_alpha(if primary || hovered || is_end_day {
-            0.78
-        } else {
-            0.60
-        });
-    macroquad_toolkit::ui::draw_chamfered_surface(
-        Rect::new(x + 3.0, y + 2.0, w - 6.0, h - 4.0),
-        &surface,
-    );
-    draw_ui_icon(
-        icon_for_footer_action(action),
-        x + 12.0,
-        y + (h - 34.0) * 0.5,
-        34.0,
-        Color::new(
-            1.0,
-            1.0,
-            1.0,
-            if primary || hovered || is_end_day {
-                0.92
-            } else {
-                0.66
-            },
-        ),
-    );
-    draw_body_text_in_box(
-        label,
-        x + 52.0,
-        y + 10.0,
-        w - 58.0,
-        h - 18.0,
-        14.0,
-        theme::TEXT_STRONG,
-    );
-
-    clicked
-}
-
-fn icon_for_footer_action(action: &UiAction) -> UiIcon {
-    match action {
-        UiAction::ReturnToTownOverview => UiIcon::NavTown,
-        UiAction::OpenTownManagement => UiIcon::NavPlanner,
-        UiAction::OpenGuildHallManagement => UiIcon::NavGuildJobs,
-        UiAction::OpenContractDesk => UiIcon::NavContracts,
-        UiAction::OpenHatcheryManagement => UiIcon::NavHatchery,
-        UiAction::OpenExpeditionPlanning => UiIcon::NavExpedition,
-        UiAction::OpenJournal => UiIcon::NavJournal,
-        UiAction::ResolveDay => UiIcon::NavEndDay,
-        _ => UiIcon::StatusAssigned,
-    }
-}
-
+/// Route through the hall. Only offer adjacent desks that help this decision.
 pub fn draw_standard_gameplay_footer(
     data: &GameData,
     x: f32,
     y: f32,
     w: f32,
-    highlight_action: Option<UiAction>,
+    current: Option<UiAction>,
 ) -> Option<UiAction> {
-    let common = &data.ui_text.common;
-    let highlight_ref = highlight_action.as_ref();
-    let actions = [
-        FooterAction {
-            label: &common.return_to_town_button,
-            action: UiAction::ReturnToTownOverview,
-            kind: footer_kind_for(&UiAction::ReturnToTownOverview, highlight_ref),
-        },
-        FooterAction {
-            label: &common.town_planner_button,
-            action: UiAction::OpenTownManagement,
-            kind: footer_kind_for(&UiAction::OpenTownManagement, highlight_ref),
-        },
-        FooterAction {
-            label: &common.guild_jobs_button,
-            action: UiAction::OpenGuildHallManagement,
-            kind: footer_kind_for(&UiAction::OpenGuildHallManagement, highlight_ref),
-        },
-        FooterAction {
-            label: &common.guest_desk_button,
-            action: UiAction::OpenContractDesk,
-            kind: footer_kind_for(&UiAction::OpenContractDesk, highlight_ref),
-        },
-        FooterAction {
-            label: &common.chamber_button,
-            action: UiAction::OpenHatcheryManagement,
-            kind: footer_kind_for(&UiAction::OpenHatcheryManagement, highlight_ref),
-        },
-        FooterAction {
-            label: &common.expedition_desk_button,
-            action: UiAction::OpenExpeditionPlanning,
-            kind: footer_kind_for(&UiAction::OpenExpeditionPlanning, highlight_ref),
-        },
-        FooterAction {
-            label: &common.journal_button,
-            action: UiAction::OpenJournal,
-            kind: footer_kind_for(&UiAction::OpenJournal, highlight_ref),
-        },
-        FooterAction {
-            label: &common.end_day_button,
-            action: UiAction::ResolveDay,
-            kind: footer_kind_for(&UiAction::ResolveDay, highlight_ref),
-        },
-    ];
-
-    draw_footer_bar(x, y, w, &actions)
+    let c = &data.ui_text.common;
+    let mut routes = vec![(&c.return_to_town_button, UiAction::ReturnToTownOverview)];
+    match current {
+        Some(UiAction::OpenTownManagement) => {
+            routes.push((&c.guild_jobs_button, UiAction::OpenGuildHallManagement))
+        }
+        Some(UiAction::OpenGuildHallManagement) => {
+            routes.push((&c.guest_desk_button, UiAction::OpenContractDesk))
+        }
+        Some(UiAction::OpenJournal) => {}
+        Some(UiAction::OpenExpeditionPlanning) => {
+            routes.push((&c.town_planner_button, UiAction::OpenTownManagement))
+        }
+        _ => routes.push((&c.guild_jobs_button, UiAction::OpenGuildHallManagement)),
+    }
+    let step = (w / routes.len() as f32).min(278.);
+    for (i, (label, action)) in routes.into_iter().enumerate() {
+        let left = x + step * i as f32;
+        draw_rectangle(
+            left,
+            y,
+            step - layout::SPACE_8,
+            layout::FOOTER_H,
+            Color {
+                a: 0.88,
+                ..theme::PANEL_0
+            },
+        );
+        draw_body_text_in_box(
+            label,
+            left + 18.,
+            y + 16.,
+            step - 36.,
+            52.,
+            18.,
+            theme::GOLD,
+        );
+        if was_clicked(left, y, step - layout::SPACE_8, layout::FOOTER_H) {
+            return Some(action);
+        }
+    }
+    None
 }
 
 pub fn draw_inline_status(x: f32, y: f32, w: f32, text: &str, color: Color) {

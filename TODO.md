@@ -8,7 +8,7 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   and assigned warnings, cancellation, confirmation, and dense roster at 1920x1080;
   fix truncated companion losses or inaccessible choices. Check touch input at that size.
 
-- [ ] **P1 — Fix Town and assignment truncation.** Check worker cards and route controls at 1920x1080 in
+- [x] **P1 — Fix Town and assignment truncation.** Check worker cards and route controls at 1920x1080 in
   `src/ui/screens/town_overview_roster.rs` and related assignment views. Reflow complete decision
   text and avoid duplicating already implemented Jobs/Contracts cleanup.
 
@@ -39,7 +39,7 @@ without hover. Reflow before shrinking anything. Leave options alone.
   first use. Keep urgent errors, Help, Guild Hall, relevant routes and End Day
   around the town art. Check dense worker names and unresolved debt.
 
-- [ ] **Guild Hall and Profile** (`src/ui/screens/guild_hall_management.rs`, `src/ui/screens/guild_hall_worker_cards.rs`, `src/ui/screens/monster_profile.rs`).
+- [x] **Guild Hall and Profile** (`src/ui/screens/guild_hall_management.rs`, `src/ui/screens/guild_hall_worker_cards.rs`, `src/ui/screens/monster_profile.rs`).
   Lose nested worker frames. Keep assignments, skills and condition in rows below
   gold, next upkeep, debt due and payment consequences. Expand calculations, bond
   and reputation in Profile. Check overdue and fully staffed days.

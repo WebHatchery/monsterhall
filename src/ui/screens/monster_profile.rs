@@ -3,321 +3,146 @@
 use macroquad::prelude::*;
 
 pub use super::monster_profile_stats::{condition_color, ConditionMeter, SKILL_CHIP_SLOTS};
-use super::monster_profile_stats::{draw_profile_chip, draw_stats_panel, draw_traits_panel};
-use crate::data::GameData;
-use crate::state::{CompanionState, GameState, MonsterProfileState};
-use crate::ui::actions::UiAction;
-use crate::ui::art::{draw_backdrop, draw_species_portrait, BackdropKind};
-use crate::ui::chrome::{
-    draw_inline_status, draw_screen_header, draw_standard_gameplay_footer, draw_tier_panel,
-    draw_top_utility_bar, PanelTier,
+
+use crate::{
+    data::GameData,
+    state::{GameState, MonsterProfileState},
+    ui::{
+        actions::UiAction,
+        art::{draw_backdrop, draw_species_portrait, BackdropKind},
+        chrome::{draw_standard_gameplay_footer, draw_top_utility_bar},
+        core::{draw_body_text_in_box, utility_button},
+        layout, theme,
+        view_models::{
+            assignment_label, monster_quality_label, monster_role_summary, species_name_by_id,
+            trait_names_for_monster,
+        },
+    },
 };
-use crate::ui::components::draw_metric_tile;
-use crate::ui::core::{draw_body_text, draw_body_text_in_box, utility_button};
-use crate::ui::feedback::draw_inline_error;
-use crate::ui::layout;
-use crate::ui::theme;
-use crate::ui::view_models::{
-    assignment_label, fill_template, monster_quality_label, monster_role_summary,
-    species_name_by_id,
-};
-
-struct MonsterProfileLayout {
-    left_margin: f32,
-    content_width: f32,
-    summary_y: f32,
-    content_y: f32,
-    content_h: f32,
-    footer_y: f32,
-}
-
-impl MonsterProfileLayout {
-    fn new() -> Self {
-        let left_margin = layout::OUTER_MARGIN;
-        let content_width = screen_width() - left_margin * 2.0;
-        let footer_y = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
-        let summary_y = 88.0;
-        let content_y = 172.0;
-        let content_h = (footer_y - content_y - 12.0).max(292.0);
-        Self {
-            left_margin,
-            content_width,
-            summary_y,
-            content_y,
-            content_h,
-            footer_y,
-        }
-    }
-}
-
 pub fn draw_monster_profile(
     data: &GameData,
-    profile_state: &MonsterProfileState,
-    game_state: &GameState,
+    state: &MonsterProfileState,
+    game: &GameState,
     last_error: Option<&str>,
 ) -> Option<UiAction> {
     draw_backdrop(BackdropKind::Profile);
-    draw_rectangle(
-        0.0,
-        0.0,
-        screen_width(),
-        screen_height(),
-        Color::new(0.025, 0.012, 0.035, 0.66),
-    );
-
-    let layout = MonsterProfileLayout::new();
-    let ui = &data.ui_text.monster_profile;
-
-    let Some(monster) = game_state
+    let Some(m) = game
         .monsters
         .iter()
-        .find(|monster| monster.id == profile_state.selected_monster_id)
+        .find(|m| m.id == state.selected_monster_id)
     else {
         return Some(UiAction::ReturnToTownOverview);
     };
-
-    if let Some(action) = draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
-    {
-        return Some(action);
-    }
-
-    draw_screen_header(
-        &fill_template(&ui.title_template, &[("{name}", monster.name.clone())]),
-        &ui.subtitle,
+    let t = &data.ui_text.monster_profile;
+    let footer = screen_height() - layout::FOOTER_BOTTOM_MARGIN - layout::FOOTER_H;
+    let portrait = (footer - 154.).min(748.) * 0.59;
+    let x = portrait + 80.;
+    let w = (screen_width() - x - 48.).min(1040.);
+    draw_species_portrait(data, m, 32., 64., portrait, portrait / 0.59);
+    draw_rectangle(
+        x - 18.,
+        58.,
+        w + 36.,
+        footer.min(672.) - 136.,
+        Color {
+            a: 0.78,
+            ..theme::PANEL_0
+        },
     );
-
-    let role_summary = monster_role_summary(data, monster);
-    let species_name = species_name_by_id(data, &monster.species_id);
-    let assignment = assignment_label(data, &monster.current_job);
-
-    draw_profile_summary(
-        data,
-        monster,
-        &layout,
-        &species_name,
-        assignment,
-        &role_summary,
-    );
-
-    let gap = 16.0;
-    let identity_w = (layout.content_width * 0.29).clamp(248.0, 292.0);
-    let right_x = layout.left_margin + identity_w + gap;
-    let right_w = layout.content_width - identity_w - gap;
-    let lower_y = layout.content_y + 132.0;
-    let lower_h = (layout.content_h - 132.0).max(148.0);
-    let lower_w = (right_w - gap) * 0.5;
-
-    if let Some(action) = draw_identity_panel(data, monster, &layout, identity_w) {
-        return Some(action);
-    }
-
-    draw_best_use_panel(
-        data,
-        monster,
-        right_x,
-        layout.content_y,
-        right_w,
-        118.0,
-        &role_summary,
-    );
-    draw_stats_panel(data, monster, right_x, lower_y, lower_w, lower_h);
-    draw_traits_panel(
-        data,
-        monster,
-        right_x + lower_w + gap,
-        lower_y,
-        lower_w,
-        lower_h,
-    );
-
-    // The profile carried a status message that no draw path ever read, so an
-    // assignment made from here reported nothing back. An error still wins the
-    // slot when there is one.
-    let status_y = (layout.footer_y - 34.0).max(lower_y + lower_h - 28.0);
-    if let Some(error_message) = last_error {
-        draw_inline_error(right_x, status_y, right_w, error_message);
+    draw_body_text_in_box(&m.name, x, 70., w, 56., 32., theme::TEXT_STRONG);
+    let job = if crate::engine::is_booked_for_contract(game, &m.id) {
+        &data.ui_text.common.assignment_booked_label
     } else {
-        draw_inline_status(
-            right_x,
-            status_y,
-            right_w,
-            &profile_state.status_message,
-            theme::PRIMARY,
-        );
-    }
-
-    draw_standard_gameplay_footer(
-        data,
-        layout.left_margin,
-        layout.footer_y,
-        layout.content_width,
-        None,
-    )
-}
-fn draw_profile_summary(
-    data: &GameData,
-    monster: &CompanionState,
-    layout: &MonsterProfileLayout,
-    species_name: &str,
-    assignment: &str,
-    role_summary: &crate::ui::view_models::MonsterRoleSummary,
-) {
-    let ui = &data.ui_text.monster_profile;
-    draw_tier_panel(
-        layout.left_margin,
-        layout.summary_y,
-        layout.content_width,
-        72.0,
-        None,
-        PanelTier::Primary,
-        true,
+        assignment_label(data, &m.current_job)
+    };
+    let identity = format!(
+        "{}   ·   {}   ·   {} {}",
+        species_name_by_id(data, &m.species_id),
+        monster_quality_label(data, m),
+        t.assignment_label,
+        job
     );
-
-    let chip_y = layout.summary_y + 19.0;
-    let chip_h = 34.0;
-    let x = layout.left_margin + 18.0;
-    let available_w = layout.content_width - 36.0;
-    let gap = 12.0;
-    let species_w = available_w * 0.28;
-    let assignment_w = available_w * 0.20;
-    let readiness_w = available_w * 0.29;
-    let quality_w = available_w - species_w - assignment_w - readiness_w - gap * 3.0;
-    draw_profile_chip(
+    draw_body_text_in_box(&identity, x, 130., w, 48., 18., theme::GOLD);
+    let role = monster_role_summary(data, m);
+    draw_body_text_in_box(
+        &format!("{}   ·   {}", role.readiness_label, role.best_next_use),
         x,
-        chip_y,
-        species_w,
-        chip_h,
-        &ui.species_label,
-        species_name,
+        176.,
+        w,
+        48.,
+        18.,
+        role.readiness_color,
+    );
+    conditions(data, m, x, w);
+    draw_body_text_in_box(
+        &format!(
+            "{}   ·   {}",
+            t.traits_panel_title,
+            trait_names_for_monster(data, m)
+        ),
+        x,
+        264.,
+        w,
+        44.,
+        17.,
         theme::TEXT_BODY,
     );
-    draw_profile_chip(
-        x + species_w + gap,
-        chip_y,
-        assignment_w,
-        chip_h,
-        &ui.assignment_label,
-        assignment,
-        role_summary.readiness_color,
-    );
-    draw_profile_chip(
-        x + species_w + assignment_w + gap * 2.0,
-        chip_y,
-        readiness_w,
-        chip_h,
-        &ui.readiness_label,
-        &role_summary.readiness_label,
-        role_summary.readiness_color,
-    );
-    draw_profile_chip(
-        x + species_w + assignment_w + readiness_w + gap * 3.0,
-        chip_y,
-        quality_w,
-        chip_h,
-        &ui.quality_label,
-        &monster_quality_label(data, monster),
-        theme::WARNING,
-    );
-}
-
-fn draw_identity_panel(
-    data: &GameData,
-    monster: &CompanionState,
-    layout: &MonsterProfileLayout,
-    w: f32,
-) -> Option<UiAction> {
-    let x = layout.left_margin;
-    let y = layout.content_y;
-    let ui = &data.ui_text.monster_profile;
-    // The summary owns identity and assignment; let the artwork use this space.
-    let portrait_h = (layout.content_h - 94.0).min(450.0);
-    draw_species_portrait(data, monster, x + 18.0, y + 12.0, w - 36.0, portrait_h);
-
-    let release_y = y + layout.content_h - 58.0;
-    draw_body_text(
-        &ui.danger_zone_heading,
-        x + 22.0,
-        release_y,
-        15.0,
+    super::monster_profile_stats::draw_stats_panel(data, m, x, 310., w);
+    let release_y = footer - 56.;
+    draw_body_text_in_box(
+        &t.danger_zone_heading,
+        32.,
+        release_y - 32.,
+        portrait,
+        30.,
+        16.,
         theme::DANGER,
     );
-    if utility_button(
-        x + 22.0,
-        release_y + 8.0,
-        w - 44.0,
-        34.0,
-        &data.ui_text.monster_profile.release_button,
-    ) {
-        return Some(UiAction::ReleaseMonster(monster.id.clone()));
+    if utility_button(32., release_y, portrait, 42., &t.release_button) {
+        return Some(UiAction::ReleaseMonster(m.id.clone()));
     }
-    None
+    if let Some(message) = last_error {
+        draw_rectangle(x - 12., footer - 76., w + 24., 76., theme::PANEL_0);
+        draw_body_text_in_box(message, x, footer - 72., w, 72., 17., theme::DANGER);
+    }
+    draw_top_utility_bar(&data.ui_text.common.menu_button, UiAction::OpenMenu)
+        .or_else(|| draw_standard_gameplay_footer(data, 24., footer, screen_width() - 48., None))
 }
 
-fn draw_best_use_panel(
-    data: &GameData,
-    monster: &CompanionState,
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
-    role_summary: &crate::ui::view_models::MonsterRoleSummary,
-) {
-    let ui = &data.ui_text.monster_profile;
+fn conditions(data: &GameData, m: &crate::state::CompanionState, x: f32, w: f32) {
+    let t = &data.ui_text.monster_profile;
     let effects = &data.config.day_cycle.condition_effects;
-    draw_tier_panel(
-        x,
-        y,
-        w,
-        h,
-        Some(&ui.best_next_use_panel_title),
-        PanelTier::Primary,
-        true,
-    );
-    draw_body_text_in_box(
-        &role_summary.best_next_use,
-        x + 20.0,
-        y + 44.0,
-        w * 0.36,
-        58.0,
-        18.0,
-        theme::TEXT_STRONG,
-    );
-    let tile_w = ((w * 0.60) - 18.0) / 4.0;
-    let tile_x = x + w * 0.40;
-    draw_metric_tile(
-        tile_x,
-        y + 42.0,
-        tile_w,
-        58.0,
-        &ui.fatigue_label,
-        &monster.fatigue.to_string(),
-        condition_color(effects, ConditionMeter::Fatigue, monster.fatigue),
-    );
-    draw_metric_tile(
-        tile_x + tile_w + 6.0,
-        y + 42.0,
-        tile_w,
-        58.0,
-        &ui.stress_label,
-        &monster.stress.to_string(),
-        condition_color(effects, ConditionMeter::Stress, monster.stress),
-    );
-    draw_metric_tile(
-        tile_x + (tile_w + 6.0) * 2.0,
-        y + 42.0,
-        tile_w,
-        58.0,
-        &ui.injury_label,
-        &monster.injury.to_string(),
-        condition_color(effects, ConditionMeter::Injury, monster.injury),
-    );
-    draw_metric_tile(
-        tile_x + (tile_w + 6.0) * 3.0,
-        y + 42.0,
-        tile_w,
-        58.0,
-        &ui.instability_label,
-        &monster.corruption.to_string(),
-        theme::INFO,
-    );
+    for (i, (label, value, color)) in [
+        (
+            &t.fatigue_label,
+            m.fatigue,
+            condition_color(effects, ConditionMeter::Fatigue, m.fatigue),
+        ),
+        (
+            &t.stress_label,
+            m.stress,
+            condition_color(effects, ConditionMeter::Stress, m.stress),
+        ),
+        (
+            &t.injury_label,
+            m.injury,
+            condition_color(effects, ConditionMeter::Injury, m.injury),
+        ),
+        (&t.instability_label, m.corruption, theme::INFO),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        if value > 0 {
+            draw_body_text_in_box(
+                &format!("{} {}", label, value),
+                x + i as f32 * w / 4.,
+                226.,
+                w / 4. - 4.,
+                48.,
+                16.,
+                color,
+            );
+        }
+    }
 }

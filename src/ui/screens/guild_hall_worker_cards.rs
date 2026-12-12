@@ -1,219 +1,177 @@
-//! Worker cards and assignment controls for the guild hall.
-
-use crate::data::GameData;
-use crate::engine::preview_guild_job;
-use crate::state::{CompanionJobState, GameState};
-use crate::ui::actions::UiAction;
-use crate::ui::chrome::{draw_tier_panel, PanelTier};
-use crate::ui::components::{draw_character_card, CharacterCardSpec};
-use crate::ui::core::{draw_body_text_in_box, primary_button, secondary_button, utility_button};
-use crate::ui::layout;
-use crate::ui::screens::roster_window::{
-    draw_roster_pager, roster_panel_height, RosterWindow, ROSTER_COLUMNS,
+//! Stable worker rows. Keep every assignee reachable on the same pager.
+use super::roster_window::{draw_roster_pager, RosterWindow};
+use crate::{
+    data::{GameData, GuildRoomData},
+    engine::{companion_skill_value, is_booked_for_contract, preview_guild_job},
+    state::{CompanionJobState, GameState},
+    ui::{
+        actions::UiAction,
+        art::draw_species_portrait,
+        core::{draw_body_text_in_box, primary_button, secondary_button},
+        theme,
+        view_models::{assignment_label, skill_code},
+    },
 };
-use crate::ui::theme;
-use crate::ui::view_models::{assignment_label, species_name_by_id, worker_decision_summary};
+use macroquad::prelude::*;
 
-/// The two worker columns have distinct coordinates and state, so the explicit
-/// arguments keep each card renderer independent and easy to audit.
-const WORKER_CARD_H: f32 = 104.0;
-const WORKER_HEADER_H: f32 = 52.0;
-
-// The card renderer receives both column geometry and its independent display
-// state so the assigned and available lists cannot share accidental offsets.
-#[allow(clippy::too_many_arguments)]
 pub(super) fn draw_worker_cards(
     data: &GameData,
-    game_state: &GameState,
-    selected_room: &crate::data::GuildRoomData,
-    workers: &[&crate::state::CompanionState],
-    x: f32,
-    y: f32,
-    w: f32,
-    title: &str,
-    roster_page: usize,
-    footer_y: f32,
+    game: &GameState,
+    room: &GuildRoomData,
+    page: usize,
+    footer: f32,
 ) -> Option<UiAction> {
-    // The panel used to clamp to 330px while the loop below drew a card for
-    // every worker regardless — so a full guild's Available column ran nine rows
-    // past its own frame, through the footer and off the bottom of the screen,
-    // and the companions on those rows could not be clicked at all. The column
-    // now sizes itself from the space it really has and pages the rest.
-    let window = RosterWindow::from_panel(
-        workers.len(),
-        roster_page,
-        footer_y - y - WORKER_HEADER_H - layout::SECTION_GAP,
-        WORKER_CARD_H,
-        ROSTER_COLUMNS,
-    );
-    if workers.is_empty() {
+    let t = &data.ui_text.guild_hall_management;
+    let y = 274.;
+    let w = (screen_width() - 48.).min(1520.);
+    if game.monsters.is_empty() {
         draw_body_text_in_box(
-            &format!(
-                "{title}: {}",
-                data.ui_text.guild_hall_management.empty_bucket_detail
-            ),
-            x + layout::PANEL_PADDING,
-            y + 12.0,
-            w - layout::PANEL_PADDING * 2.0,
-            48.0,
-            18.0,
-            theme::TEXT_MUTED,
+            &t.empty_bucket_detail,
+            24.,
+            y,
+            w,
+            50.,
+            18.,
+            theme::TEXT_BODY,
         );
         return None;
     }
-    let panel_h = roster_panel_height(&window, WORKER_HEADER_H, WORKER_CARD_H);
-    draw_tier_panel(x, y, w, panel_h, Some(title), PanelTier::Support, false);
-
-    let card_w = (w - layout::PANEL_PADDING * 2.0 - layout::SECTION_GAP) / 2.0;
-    for (index, monster) in workers
+    let window = RosterWindow::from_panel(game.monsters.len(), page, footer - y - 46., 140., 1);
+    for (i, m) in game
+        .monsters
         .iter()
         .skip(window.first_index)
         .take(window.visible_count)
         .enumerate()
     {
-        let col = index % ROSTER_COLUMNS;
-        let row = index / ROSTER_COLUMNS;
-        let card_x = x + layout::PANEL_PADDING + col as f32 * (card_w + layout::SECTION_GAP);
-        let card_y = y + 42.0 + row as f32 * 104.0;
-        let preview = preview_guild_job(data, game_state, monster, &selected_room.id).ok();
-        let prediction = preview
-            .as_ref()
-            .map(|value| {
-                // Only call out condition when it is actually costing the guild
-                // something, so a healthy roster's card stays quiet.
-                let condition_note = if value.effectiveness_pct < 100 {
-                    format!(" | Worn {}%", value.effectiveness_pct)
-                } else {
-                    String::new()
-                };
-                // Ordered by what the player is deciding with, because the box
-                // holds about thirty characters and `draw_body_text_in_box`
-                // drops whole words past that without a mark. Score used to sit
-                // last: at a late-campaign purse the line ran one token over
-                // and every card in the capture read "... | Prep 1 | Score"
-                // with the number gone — which reads as a missing value, not as
-                // truncation, on the number the whole screen exists to compare.
-                //
-                // What can still fall off the end is the residue and materials
-                // tail, and that is deliberate: those are room-wide figures the
-                // panel above already reports in full, while score, gold, prep
-                // and the condition warning are per-companion.
-                format!(
-                    "Score {} | {}g | Prep {}{} | {}r {}m",
-                    value.success_score,
-                    value.projected_gold,
-                    value.preparation_quality,
-                    condition_note,
-                    value.projected_arcane_residue,
-                    value.projected_materials,
-                )
-            })
-            .unwrap_or_else(|| {
-                data.ui_text
-                    .guild_hall_management
-                    .no_preview_message
-                    .clone()
-            });
-        let summary = worker_decision_summary(data, monster, prediction);
-
-        let species_label = species_name_by_id(data, &monster.species_id);
-        // A companion already committed to a contract cannot take a shift: the
-        // day cycle resolves the booking first and discards whatever else she
-        // was rostered for. The card says so rather than offering a button that
-        // errors, and greys out so the eye skips her.
-        let is_booked = crate::engine::is_booked_for_contract(game_state, &monster.id);
-        let card = draw_character_card(
-            data,
-            monster,
-            card_x,
-            card_y,
-            card_w,
-            92.0,
-            CharacterCardSpec {
-                name: &monster.name,
-                species: &species_label,
-                state: if is_booked {
-                    &data.ui_text.common.assignment_booked_label
-                } else {
-                    assignment_label(data, &monster.current_job)
-                },
-                key_value: &summary.prediction_line,
-                color: summary.highlight,
-                state_color: if is_booked {
-                    theme::WARNING
-                } else {
-                    summary.highlight
-                },
-                selected: false,
-                disabled: is_booked,
+        let top = y + i as f32 * 140.;
+        draw_rectangle(
+            24.,
+            top,
+            w,
+            130.,
+            Color {
+                a: 0.8,
+                ..theme::PANEL_0
             },
         );
-
-        let assigned_to_selected = matches!(&monster.current_job, CompanionJobState::GuildJob { room_id } if room_id == &selected_room.id);
-        if !assigned_to_selected
-            && !is_booked
-            && primary_button(
-                card.action_x,
-                card.action_y,
-                card.action_w,
-                22.0,
-                &data.ui_text.guild_hall_management.assign_button,
-            )
-        {
-            return Some(UiAction::AssignMonsterToRoom(
-                monster.id.clone(),
-                selected_room.id.clone(),
-            ));
-        }
-        let mut support_y = if assigned_to_selected {
-            card.action_y
+        draw_species_portrait(data, m, 24., top, 90., 130.);
+        let assigned =
+            matches!(&m.current_job, CompanionJobState::GuildJob{room_id} if room_id==&room.id);
+        let booked = is_booked_for_contract(game, &m.id);
+        let job = if booked {
+            &data.ui_text.common.assignment_booked_label
+        } else if assigned {
+            &t.assigned_here_panel_title
         } else {
-            card.action_y + 24.0
+            assignment_label(data, &m.current_job)
         };
-        // Rest is as futile as a shift for a booked companion: day resolution
-        // settles the contract and skips her, so the rest never runs and her
-        // fatigue never comes down. Offering the button would be the same lie in
-        // a quieter place.
-        if !matches!(monster.current_job, CompanionJobState::Resting)
-            && !is_booked
-            && secondary_button(
-                card.action_x,
-                support_y,
-                card.action_w,
-                22.0,
-                &data.ui_text.guild_hall_management.rest_button,
-            )
-        {
-            return Some(UiAction::AssignMonsterToRest(monster.id.clone()));
+        draw_body_text_in_box(
+            &m.name,
+            130.,
+            top + 8.,
+            w * 0.29,
+            68.,
+            19.,
+            theme::TEXT_STRONG,
+        );
+        draw_body_text_in_box(
+            job,
+            130.,
+            top + 80.,
+            w * 0.29,
+            46.,
+            16.,
+            if booked { theme::WARNING } else { theme::INFO },
+        );
+        let ax = w - 222.;
+        prediction(data, game, m, room, top, w);
+        if macroquad_toolkit::input::was_clicked(24., top, 90., 130.) {
+            return Some(UiAction::OpenMonsterProfile(m.id.clone()));
         }
-        if matches!(monster.current_job, CompanionJobState::Resting) {
-            support_y = if assigned_to_selected {
-                card.action_y
-            } else {
-                card.action_y + 24.0
-            };
-        } else {
-            support_y += 24.0;
+        if !assigned && !booked && primary_button(ax, top + 14., 230., 44., &t.assign_button) {
+            return Some(UiAction::AssignMonsterToRoom(m.id.clone(), room.id.clone()));
         }
-        if !matches!(monster.current_job, CompanionJobState::Idle)
-            && utility_button(
-                card.action_x,
-                support_y,
-                card.action_w,
-                22.0,
-                &data.ui_text.guild_hall_management.idle_button,
-            )
+        if !booked
+            && !matches!(m.current_job, CompanionJobState::Resting)
+            && secondary_button(ax, top + 70., 110., 44., &t.rest_button)
         {
-            return Some(UiAction::AssignMonsterToIdle(monster.id.clone()));
+            return Some(UiAction::AssignMonsterToRest(m.id.clone()));
+        }
+        if !matches!(m.current_job, CompanionJobState::Idle)
+            && secondary_button(ax + 120., top + 70., 110., 44., &t.idle_button)
+        {
+            return Some(UiAction::AssignMonsterToIdle(m.id.clone()));
         }
     }
-
     draw_roster_pager(
         &window,
-        workers.len(),
-        x + layout::PANEL_PADDING,
-        y + WORKER_HEADER_H - 10.0 + window.card_rows() as f32 * WORKER_CARD_H,
-        w - layout::PANEL_PADDING * 2.0,
+        game.monsters.len(),
+        24.,
+        y + window.visible_count as f32 * 140.,
+        w,
         UiAction::ShowRosterPage,
     )
+}
+
+fn prediction(
+    data: &GameData,
+    game: &GameState,
+    m: &crate::state::CompanionState,
+    room: &GuildRoomData,
+    top: f32,
+    w: f32,
+) {
+    let t = &data.ui_text.guild_hall_management;
+    let skills = room
+        .trained_skill_ids
+        .iter()
+        .map(|id| {
+            format!(
+                "{} {}",
+                skill_code(data, id),
+                companion_skill_value(&m.skills, id)
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("  ");
+    let x = 148. + w * 0.29;
+    let ax = w - 222.;
+    let condition = format!(
+        "{}   ·   {} {}   {} {}   {} {}",
+        skills,
+        data.ui_text.monster_profile.fatigue_label,
+        m.fatigue,
+        data.ui_text.monster_profile.stress_label,
+        m.stress,
+        data.ui_text.monster_profile.injury_label,
+        m.injury
+    );
+    draw_body_text_in_box(
+        &condition,
+        x,
+        top + 10.,
+        ax - x - 16.,
+        54.,
+        16.,
+        if m.injury > 0 {
+            theme::WARNING
+        } else {
+            theme::TEXT_BODY
+        },
+    );
+    let result = preview_guild_job(data, game, m, &room.id)
+        .map(|p| {
+            format!(
+                "{}g   ·   {} {}   ·   {}r   {}m   ·   {}%",
+                p.projected_gold,
+                t.preparation_quality_label,
+                p.preparation_quality,
+                p.projected_arcane_residue,
+                p.projected_materials,
+                p.effectiveness_pct
+            )
+        })
+        .unwrap_or_else(|_| t.no_preview_message.clone());
+    draw_body_text_in_box(&result, x, top + 68., ax - x - 16., 56., 16., theme::GOLD);
 }

@@ -299,10 +299,10 @@
     "monster_profile_button": "Profile"
   },
   "monster_profile": {
+    "reputation_label": "Reputation",
     "title_template": "{name} Profile",
     "subtitle": "Review this companion's role, readiness, and strongest next use before assigning the day.",
     "profile_summary_panel_title": "Profile Summary",
-    "best_next_use_panel_title": "Best Next Use",
     "core_stats_panel_title": "Core Stats",
     "traits_panel_title": "Traits",
     "species_label": "Species",
@@ -322,7 +322,6 @@
     "endurance_label": "Endurance",
     "assignment_label": "Assignment",
     "readiness_label": "Readiness",
-    "quality_label": "Quality",
     "danger_zone_heading": "Danger Zone",
     "instability_label": "Instability",
     "instinct_label": "Instinct"
@@ -359,23 +358,21 @@
     "projects_none_message": "Projects: none yet. Repeatable builds turn late-game surplus into standing when there is nothing left to grow into."
   },
   "guild_hall_management": {
+    "history_label": "History",
+    "trains_label": "Trains",
+    "tier_label": "Tier",
     "title": "Guild Jobs",
     "subtitle": "Select a job room, review output, and assign companions to generate income, preparation quality, work history, and reputation.",
     "no_rooms_message": "No guild rooms are unlocked yet.",
-    "rooms_panel_title": "Guild Rooms",
     "assign_button": "Assign",
     "rest_button": "Rest",
     "idle_button": "Idle",
     "status_label": "Status",
     "no_preview_message": "No preview available",
-    "selected_room_panel_title": "Selected Room",
     "assigned_here_panel_title": "Assigned Here",
-    "available_panel_title": "Available",
-    "no_room_selected_title": "No room unlocked",
     "empty_bucket_detail": "No companions here.",
     "no_workers_assigned_message": "No workers assigned",
     "projected_output_template": "Projected {gold} gold / {residue} residue",
-    "room_job_kind_label": "Job Type",
     "preparation_quality_label": "Preparation Quality",
     "materials_label": "Materials"
   },

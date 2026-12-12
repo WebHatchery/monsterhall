@@ -139,7 +139,7 @@ fn web_capture_scene() -> Option<String> {
 /// then publish a ready marker the script waits for before screenshotting.
 #[cfg(target_arch = "wasm32")]
 async fn run_web_capture(game: &mut Game, scene: &str) -> ! {
-    const SETTLE_FRAMES: usize = 90;
+    const SETTLE_FRAMES: usize = 16;
     game.seed_capture_scene(scene);
     for _ in 0..SETTLE_FRAMES {
         frame(game);

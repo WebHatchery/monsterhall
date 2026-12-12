@@ -4,15 +4,8 @@ use macroquad::prelude::*;
 
 use crate::data::{ConditionEffectData, GameData};
 use crate::state::CompanionState;
-use crate::ui::art::draw_trait_icons;
-use crate::ui::chrome::{draw_tier_panel, PanelTier};
 use crate::ui::core::{draw_body_text, draw_body_text_in_box};
 use crate::ui::theme;
-use crate::ui::view_models::trait_names_for_monster;
-use macroquad_toolkit::ui::{measure_text_size, TextStyle};
-
-/// The skill band is three fixed rows between the panel title and the tower
-/// stats, so it holds this many chips and no more.
 const SKILL_CHIP_COLUMNS: usize = 4;
 const SKILL_CHIP_ROWS: usize = 3;
 pub const SKILL_CHIP_SLOTS: usize = SKILL_CHIP_COLUMNS * SKILL_CHIP_ROWS;
@@ -55,87 +48,49 @@ fn skill_chips(data: &GameData, monster: &CompanionState) -> Vec<(String, String
         monster.bond.to_string(),
         theme::PRIMARY,
     ));
-    chips.truncate(SKILL_CHIP_SLOTS);
+    chips.push((
+        data.ui_text.monster_profile.reputation_label.clone(),
+        monster.reputation.to_string(),
+        theme::GOLD,
+    ));
     chips
 }
-
-pub(super) fn draw_stats_panel(
-    data: &GameData,
-    monster: &CompanionState,
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
-) {
-    draw_tier_panel(
-        x,
-        y,
-        w,
-        h,
-        Some(&data.ui_text.monster_profile.core_stats_panel_title),
-        PanelTier::Support,
-        false,
-    );
-
-    draw_gold_separator(x + 18.0, y + 46.0, w - 36.0);
-    let chip_w = (w - 58.0) / SKILL_CHIP_COLUMNS as f32;
-    let chip_h = 42.0;
-    let mut chip_x = x + 18.0;
-    let mut chip_y = y + 62.0;
-    for (index, (label, value, color)) in skill_chips(data, monster).iter().enumerate() {
-        draw_profile_chip(chip_x, chip_y, chip_w, chip_h, label, value, *color);
-        chip_x += chip_w + 6.0;
-        if (index + 1) % SKILL_CHIP_COLUMNS == 0 {
-            chip_x = x + 18.0;
-            chip_y += chip_h + 6.0;
-        }
+pub(super) fn draw_stats_panel(data: &GameData, m: &CompanionState, x: f32, y: f32, w: f32) {
+    let t = &data.ui_text.monster_profile;
+    let a = crate::engine::effective_stats(data, m);
+    let b = crate::engine::trait_stat_bonus(data, m);
+    draw_body_text(&t.core_stats_panel_title, x, y + 22., 19., theme::GOLD);
+    for (i, (label, v, bonus)) in [
+        (&t.power_label, a.power, b.power),
+        (&t.charm_label, a.charm, b.charm),
+        (&t.endurance_label, a.endurance, b.endurance),
+        (&t.instinct_label, a.instinct, b.instinct),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        draw_body_text_in_box(
+            &format!("{} {}", label, stat_display(v, bonus)),
+            x + w / 4. * i as f32,
+            y + 38.,
+            w / 4. - 8.,
+            56.,
+            17.,
+            theme::TEXT_STRONG,
+        );
     }
-
-    draw_gold_separator(x + 18.0, y + 204.0, w - 36.0);
-    let tower_y = y + 216.0;
-    let tower_w = (w - 60.0) / 4.0;
-    let stats = crate::engine::effective_stats(data, monster);
-    let trait_bonus = crate::engine::trait_stat_bonus(data, monster);
-    draw_profile_chip(
-        x + 18.0,
-        tower_y,
-        tower_w,
-        chip_h,
-        &data.ui_text.monster_profile.power_label,
-        &stat_display(stats.power, trait_bonus.power),
-        theme::INFO,
-    );
-    draw_profile_chip(
-        x + 24.0 + tower_w,
-        tower_y,
-        tower_w,
-        chip_h,
-        &data.ui_text.monster_profile.charm_label,
-        &stat_display(stats.charm, trait_bonus.charm),
-        theme::POSITIVE,
-    );
-    draw_profile_chip(
-        x + 30.0 + tower_w * 2.0,
-        tower_y,
-        tower_w,
-        chip_h,
-        &data.ui_text.monster_profile.endurance_label,
-        &stat_display(stats.endurance, trait_bonus.endurance),
-        theme::WARNING,
-    );
-    draw_profile_chip(
-        x + 36.0 + tower_w * 3.0,
-        tower_y,
-        tower_w,
-        chip_h,
-        &data.ui_text.monster_profile.instinct_label,
-        &stat_display(stats.instinct, trait_bonus.instinct),
-        theme::ROSE,
-    );
+    for (i, (name, value, color)) in skill_chips(data, m).into_iter().enumerate() {
+        draw_body_text_in_box(
+            &format!("{} {}", name, value),
+            x + (i % 4) as f32 * w / 4.,
+            y + 104. + (i / 4) as f32 * 48.,
+            w / 4. - 6.,
+            48.,
+            16.,
+            color,
+        );
+    }
 }
-
-/// A stat with the part her traits are responsible for called out, so a player
-/// can see why two companions of the same species do not read the same.
 pub(super) fn stat_display(total: i32, trait_bonus: i32) -> String {
     if trait_bonus == 0 {
         total.to_string()
@@ -144,88 +99,6 @@ pub(super) fn stat_display(total: i32, trait_bonus: i32) -> String {
     }
 }
 
-fn draw_gold_separator(x: f32, y: f32, w: f32) {
-    draw_line(
-        x,
-        y,
-        x + w,
-        y,
-        1.0,
-        Color::new(theme::GOLD.r, theme::GOLD.g, theme::GOLD.b, 0.58),
-    );
-}
-
-pub(super) fn draw_traits_panel(
-    data: &GameData,
-    monster: &CompanionState,
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
-) {
-    draw_body_text(
-        &data.ui_text.monster_profile.traits_panel_title,
-        x + 18.0,
-        y + 30.0,
-        20.0,
-        theme::TEXT_STRONG,
-    );
-    draw_trait_icons(data, &monster.trait_ids, x + 18.0, y + 48.0, w - 36.0);
-    draw_body_text_in_box(
-        &trait_names_for_monster(data, monster),
-        x + 18.0,
-        y + 96.0,
-        w - 36.0,
-        (h - 112.0).max(46.0),
-        18.0,
-        theme::TEXT_BODY,
-    );
-}
-
-pub(super) fn draw_profile_chip(
-    x: f32,
-    y: f32,
-    w: f32,
-    h: f32,
-    label: &str,
-    value: &str,
-    color: Color,
-) {
-    let fill = Color::new(theme::PANEL_1.r, theme::PANEL_1.g, theme::PANEL_1.b, 0.90);
-    let border = Color::new(color.r, color.g, color.b, 0.72);
-    let style = macroquad_toolkit::ui::ChamferedSurfaceStyle::new(fill, border)
-        .with_corner(8.0)
-        .with_lower_alpha(0.32);
-    macroquad_toolkit::ui::draw_chamfered_surface(Rect::new(x, y, w, h), &style);
-    let label_color = Color::new(color.r, color.g, color.b, 0.96);
-    if h >= 40.0 {
-        draw_body_text_in_box(label, x + 8.0, y + 3.0, w - 16.0, 18.0, 12.0, label_color);
-        draw_body_text_in_box(
-            value,
-            x + 8.0,
-            y + 23.0,
-            w - 16.0,
-            18.0,
-            12.0,
-            theme::TEXT_STRONG,
-        );
-    } else {
-        let baseline = y + (h * 0.5) + 6.0;
-        draw_body_text(label, x + 8.0, baseline, 12.0, label_color);
-        let value_style = TextStyle::new(12.0, theme::TEXT_STRONG);
-        let value_width = measure_text_size(value, value_style).width;
-        draw_body_text(
-            value,
-            x + w - value_width - 8.0,
-            baseline,
-            12.0,
-            theme::TEXT_STRONG,
-        );
-    }
-}
-
-/// Which meter a tile is showing, so a call site names the meter instead of
-/// passing a number.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConditionMeter {
     Fatigue,

@@ -266,10 +266,10 @@ pub struct TownOverviewUiText {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MonsterProfileUiText {
+    pub reputation_label: String,
     pub title_template: String,
     pub subtitle: String,
     pub profile_summary_panel_title: String,
-    pub best_next_use_panel_title: String,
     pub core_stats_panel_title: String,
     pub traits_panel_title: String,
     pub species_label: String,
@@ -289,7 +289,6 @@ pub struct MonsterProfileUiText {
     pub endurance_label: String,
     pub assignment_label: String,
     pub readiness_label: String,
-    pub quality_label: String,
     pub danger_zone_heading: String,
     pub instability_label: String,
     pub instinct_label: String,
@@ -333,22 +332,20 @@ pub struct TownManagementUiText {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GuildHallManagementUiText {
+    pub history_label: String,
+    pub trains_label: String,
+    pub tier_label: String,
     pub title: String,
     pub subtitle: String,
     pub no_rooms_message: String,
-    pub rooms_panel_title: String,
     pub assign_button: String,
     pub rest_button: String,
     pub idle_button: String,
-    pub room_job_kind_label: String,
     pub preparation_quality_label: String,
     pub materials_label: String,
     pub status_label: String,
     pub no_preview_message: String,
-    pub selected_room_panel_title: String,
     pub assigned_here_panel_title: String,
-    pub available_panel_title: String,
-    pub no_room_selected_title: String,
     pub empty_bucket_detail: String,
     pub no_workers_assigned_message: String,
     pub projected_output_template: String,
